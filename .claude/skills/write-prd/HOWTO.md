@@ -14,6 +14,9 @@ Approve that app's brief first; the PRD header's `brief:` line points at it.
 ## 3. Values hard-coded today
 Four interview rounds of 3–5 questions · priorities Must / Should / Could · ids `REQ-nn`, `ST-nn`, `AC-nn.m` ·
 acceptance criteria as Given / When / Then · non-functional requirements must cover accessibility, privacy and security.
+Eight section names are required by the checker (Summary, Users and jobs, Requirements, User stories, Non-functional
+requirements, Non-goals, Open questions, Dependencies). The template's other sections (Goals and measures, In scope,
+How it works, Rules and limits, Assumptions and risks, Trace, Terms) are recommended and not checked by code.
 
 ## 4. Files that make it run
 `SKILL.md` · `assets/prd_template.md` · the checker `../review-doc/tools/check_doc.py` (structure self-check).

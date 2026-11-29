@@ -16,6 +16,20 @@ person decides at every gate.
 3. **Nothing is done on a "success" message.** Every output is read back and traced from requirement to code. Every run
    ends with a report that says what it did **not** do, so nobody assumes coverage that isn't there.
 
+## Two readers for every document
+
+Every lifecycle document is read twice: by the person who decides at its gate, and by the agent that runs the next
+stage. It has to work for both.
+
+- **For the person:** a one-screen summary, short sections, tables for rules, one-sentence stories. A document that
+  passes every check and can't be skimmed is not ready.
+- **For the agent:** everything it may be asked to build or test has an id it can cite: requirements, stories,
+  criteria, the rows of a rules table, open questions. The document says which sections bind the build, each number
+  lives in one place, and a story that rests on an open question says so. Nobody builds past an unanswered question
+  by guessing.
+- **Markdown is the source.** People edit it and gates approve it. Anything a tool needs in another form is derived
+  from it by a script, never written by hand.
+
 ## Six stages, five gates
 
 | # | Stage | Maker skill | Checker | Gate (a person decides) | Output |

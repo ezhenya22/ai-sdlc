@@ -27,6 +27,8 @@ sources:                   # every source the content relies on (URL or repo pat
 | `ST-nn` | User story | two digits | `ST-12` |
 | `AC-nn.m` | Acceptance criterion `m` of story `nn` | story number + index | `AC-12.2` |
 | `ADR-nnn` | Architecture decision record | three digits | `ADR-004` |
+| `Q-nn` | Open question in a PRD, with an owner and an answer-by date | two digits | `Q-12` |
+| `XX-nn` | A row of a rules table in a PRD. The two letters name the table and the PRD declares them (travel: `RF` request fields, `CF` confirmation fields, `PF` policy flags, `NL` numbers and limits, `CC` change or cancel, `PM` who may do what, `WE` worked examples) | two letters + two digits | `RF-05` |
 | `WS-nn` | Program workstream (one owner role, one time zone) | two digits | `WS-03` |
 | `MS-nn` | Milestone (one owner, one committed date or an open question) | two digits | `MS-14` |
 | `DEP-nn` | Dependency: owed by one workstream to another, with a need date | two digits | `DEP-05` |
@@ -35,7 +37,9 @@ sources:                   # every source the content relies on (URL or repo pat
 - Ids are never reused, even after an item is deleted.
 - A story names its requirement on a line `Requirement: REQ-nn`.
 - An acceptance criterion is written as **Given … When … Then …**.
-- A test's name starts with the AC id it proves (`AC-12.2 manager sees the policy flag`).
+- A test's name starts with the AC id it proves (`AC-12.2 manager sees the policy flag`). When the criterion points at
+  a rules table, one test per row, and the name carries the row id too (`AC-01.2 RF-05 end date before start`).
+- A story that can change with an open question says so on a line `Depends on: Q-nn`.
 - A commit message cites the story (`ST-12: manager inbox`).
 
 ## Unknowns

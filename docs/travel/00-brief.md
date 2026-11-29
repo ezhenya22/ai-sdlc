@@ -1,7 +1,7 @@
 ---
 doc_type: brief
 app: travel
-version: 5
+version: 6
 status: approved
 owner: Eugene Tarasov (product owner)
 sources:
@@ -78,6 +78,8 @@ managers are notified before booking becomes a guardrail in the PRD.
 - Decision records (who decided, when, why) are kept and cannot be edited.
   Retention period: confirm — Eugene Tarasov, by 2026-12-04.
 - Demo data only, no real people. Walmart colors as tokens only, no logo, DM Sans, "not affiliated" footer.
+- The walkthrough is remote: people try MVP 1 on their own phones and laptops, as guests in a demo room with invented
+  personas, with no accounts and no app store (owner's decision, 2026-11-23).
 - MVP 1 is due before the walkthrough. MVP 1 date: confirm — Eugene Tarasov, by 2026-11-30.
 - Model spend is capped at $20/month for the organization, plus a per-guest call limit in the app (owner's decision,
   2026-11-23).
