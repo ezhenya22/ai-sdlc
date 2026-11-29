@@ -202,5 +202,40 @@
   "minutes": 40,
   "defects_caught": 0,
   "tokens": null
+ },
+ {
+  "date": "2026-11-29",
+  "stage": "2 Define",
+  "skill": "write-prd",
+  "title": "PRD v5: the 7 Checks of the v4 review folded in; approved",
+  "minutes": 25,
+  "versions": 1,
+  "fix_first": 0,
+  "fix_final": 0,
+  "human_edits": 0,
+  "tokens": null
+ },
+ {
+  "date": "2026-11-29",
+  "stage": "2 Define",
+  "skill": "review-doc",
+  "title": "PRD v5 reviewed: Ready, Fix 0, Check 3",
+  "minutes": 12,
+  "fix_first": 0,
+  "fix_final": 0,
+  "check": 3,
+  "rejected": 0,
+  "merge_attempts": 1,
+  "defects_caught": 3,
+  "tokens": 182441
+ },
+ {
+  "date": "2026-11-29",
+  "stage": "2 Define",
+  "skill": "gate-G2-addendum",
+  "title": "PRD v5 approved; condition C4 closed, C5 carried (3 Checks)",
+  "minutes": 20,
+  "defects_caught": 0,
+  "tokens": null
  }
 ]

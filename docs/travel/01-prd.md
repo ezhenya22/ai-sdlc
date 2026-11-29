@@ -1,7 +1,7 @@
 ---
 doc_type: prd
 app: travel
-version: 4
+version: 5
 status: approved
 owner: Eugene Tarasov (product owner)
 brief: docs/travel/00-brief.md
@@ -15,8 +15,9 @@ sources:
 
 # Business travel requests: product requirements
 
-**What binds the build:** Requirements, "Who may do what", Rules and limits, User stories and Non-functional
-requirements. The other sections explain them. If two places disagree, the document has a defect: stop and ask.
+**What binds the build:** Requirements, "Who may do what", "How each is computed" with its worked examples (WE),
+"What a change or a cancel does" with its notes (CC), Rules and limits, User stories, Non-functional requirements and
+Terms. The other sections explain them. If two places disagree, the document has a defect: stop and ask.
 
 **How to cite it:** every requirement, story, criterion, table row and open question has an id. A test's name starts
 with the criterion it proves and, when that criterion points at a table, the row: `AC-01.2 RF-05 end date before start`.
@@ -59,9 +60,10 @@ with the criterion it proves and, when that criterion points at a table, the row
   Booked trips. A cancelled trip is not counted. The booked date is what the traveler records, so M-02 is
   self-reported until agency data exists. Shown as a whole percent, rounded half up.
 - **M-03** takes the trips whose latest submission was cleared and whose start date has passed, and gives the share
-  that are Booked or Cancelled in the app. A trip whose latest submission is waiting or declined is not counted. Shown
-  as a whole percent, rounded half up. It is the measure the brief's Risks promised for the trusted record. In a room
-  used on a single day it shows the seeded value only: a live trip enters it the day after its start date.
+  that are Booked or Cancelled in the app. A trip whose latest submission is waiting or declined is not counted; a
+  declined change is set aside first (see "What a change or a cancel does"). Shown as a whole percent, rounded half
+  up. It is the measure the brief's Risks promised for the trusted record. In a room used on a single day it shows the
+  seeded value only: a live trip enters it the day after its start date.
 
 **Worked examples** (each row is a test)
 
@@ -77,6 +79,7 @@ with the criterion it proves and, when that criterion points at a table, the row
 | WE-08 | M-02 | No Booked trip | "No booked trips yet" and no percentage |
 | WE-09 | M-03 | Five cleared trips whose start date has passed: three Booked, one Cancelled, one still "Cleared to book" | 80% |
 | WE-10 | M-03 | Every cleared trip starts in the future | "No finished trips yet" and no percentage |
+| WE-11 | M-03 | One trip whose start date has passed. It was Booked, then changed, and the manager declined the change before the start date | 100% (the trip counts, as Booked) |
 
 ## Users and jobs
 
@@ -112,6 +115,10 @@ traveler in the room. **yes:** allowed. **no:** refused.
 | PM-14 | Decide, change, cancel or book a seeded trip | no | no | no |
 | PM-15 | Edit or delete a decision, a history entry, a rule-log entry or a comment | no | no | no |
 | PM-16 | See or change anything in another room | no | no | no |
+| PM-17 | Read or copy a trip's hand-off summary | own | no | no |
+| PM-18 | Ask the assistant to read typed or pasted text | yes | no | no |
+| PM-19 | Ask for the demo agency reply | own | no | no |
+| PM-20 | Open the invite screen (QR code and short link) | no | no | yes |
 
 - **Decided from a Manager seat, never from the seat that submitted.** Every Manager seat in a room manages every
   traveler in that room. With company sign-in the decider is the traveler's direct manager (A-02).
@@ -197,8 +204,12 @@ There is no draft status: nothing is saved until the traveler submits.
 - After every accepted cancel the manager sees the cancellation and its reason within 2 seconds, and the trip's
   record stays readable.
 - **If the manager declines a change** to a trip that was "Cleared to book" or "Booked", the trip returns to the
-  status and values it had before the change, an earlier confirmation is no longer marked "Replaced", and the history
-  shows "Change declined" with the manager's reason. The decline still counts in M-01.
+  status and values of its last cleared submission (also when it was changed again while it waited), an earlier
+  confirmation is no longer marked "Replaced", and the history shows "Change declined" with the manager's reason. The
+  decline still counts in M-01. For M-02, M-03 and the short-notice flag (PF-05) a declined change is set aside: the
+  trip's latest submission is again the one it was last cleared on.
+- **A cancel of a trip that has a confirmation in its history,** in any status, also shows "Cancel the booking at the
+  agency too".
 
 ## Requirements
 
@@ -271,7 +282,7 @@ change or a cancel does (How it works).
 |---|---|---|---|---|
 | PF-01 | Business class | Class is Business, the longest segment is 9 hours or less, and no cost saving is stated | "Business class" with the exact words "Business Class travel may only be booked if the flight time on the longest segment is greater than 9 hours or if there is a cost saving." | Guidelines, section "Air Travel" |
 | PF-02 | Business class, cost saving stated | Class is Business, the longest segment is 9 hours or less, and the traveler states a cost saving | "Business class: the traveler states a cost saving" with the same exact words | Guidelines, section "Air Travel" |
-| PF-03 | Business class, long flight | Class is Business and the longest segment is more than 9 hours | No Business-class flag | Guidelines, section "Air Travel" |
+| PF-03 | Business class, long flight | Class is Business and the longest segment is more than 9 hours | Nothing (no Business-class flag) | Guidelines, section "Air Travel" |
 | PF-04 | Government official | The traveler answers yes to the government-official question | The exact words "If the associate plans to provide travel and/or lodging for a non-US government official, additional approvals may be required." and the line "This app flags it and does not decide it" | Guidelines, section "Travel Approval" |
 | PF-05 | Short notice | The start date is fewer than 14 days after the date of the trip's latest submission | "14 days is a sample threshold. SAMPLE: configurable, not Walmart policy", then "The guidelines give no number here. They say:" and the exact words "Generally, airfare increases significantly closer to the travel date." | SAMPLE; the quote is from the Guidelines, section "Advance Booking Requirements" |
 
@@ -300,6 +311,7 @@ this table is right and the criterion has a defect.
 | NL-13 | Short-notice threshold | 14 days | SAMPLE: configurable, not Walmart policy (Q-10) |
 | NL-14 | Business-class threshold | Longest segment over 9 hours | Guidelines, section "Air Travel" |
 | NL-15 | A save is abandoned when the server does not answer | confirm — Eugene Tarasov, by 2026-12-02 | To be set and measured in the build (Q-14) |
+| NL-16 | Longest free-text entry (business reason, decline reason, change and cancel reasons, comment, destination, booking reference) | confirm — Eugene Tarasov, by 2026-11-29 | To be set in the Stage 3 security checklist (Q-18) |
 
 ## User stories
 
@@ -374,10 +386,12 @@ Acceptance criteria:
 
 Requirement: REQ-04 · Must
 
+Depends on: Q-10
+
 Acceptance criteria:
 
-- **AC-04.1** **Given** a trip meets the "Fires when" of a row (PF-01 to PF-05), **When** its traveler or the manager opens it, **Then** it shows what that row's "The trip shows" says, word for word, with the section name from the row's source.
-- **AC-04.2** **Given** no row that shows a flag fires for a trip, **When** its traveler or the manager opens it, **Then** it shows "No policy flags".
+- **AC-04.1** **Given** a trip meets the "Fires when" of a row that shows a flag (PF-01, PF-02, PF-04, PF-05), **When** its traveler or the manager opens it, **Then** it shows what that row's "The trip shows" says, word for word, with the section name from the row's source.
+- **AC-04.2** **Given** no row that shows a flag fires for a trip (PF-03 shows none), **When** its traveler or the manager opens it, **Then** it shows "No policy flags".
 - **AC-04.3** **Given** a flagged trip is "Waiting for manager", **When** the manager approves it, **Then** the approval is accepted and the history keeps the flags that were shown at the time of the decision.
 - **AC-04.4** **Given** a rule that has neither the SAMPLE label nor a source, a section and a quote found word for word in the guidelines text, **When** the product is built, **Then** the build fails and names the rule.
 
@@ -420,7 +434,7 @@ Acceptance criteria:
 - **AC-07.2** **Given** my trip is "Cleared to book" and a field breaks a rule (CF-01 to CF-04), **When** I record the confirmation, **Then** that field shows the rule's message and the status does not change.
 - **AC-07.3** **Given** my trip is "Cleared to book", **When** I record a booked date earlier than the date it was cleared, **Then** the trip becomes "Booked", carries the label "Booked before it was cleared" and counts against M-02 in the org report.
 - **AC-07.4** **Given** my own trip is in any status other than "Cleared to book", **When** I try to record a confirmation, **Then** the request is refused and the status does not change.
-- **AC-07.5** **Given** my trip is "Cleared to book" in a demo room, **When** I ask for the demo agency reply, **Then** I get a sample confirmation labeled "Demo data: not a real booking" with a reference, a date and a total that I can record.
+- **AC-07.5** **Given** my trip is "Cleared to book" in a demo room, **When** I ask for the demo agency reply, **Then** I get a sample confirmation labeled "Demo data: not a real booking" with a reference, today's date as the booked date and the trip's estimated cost as the total, which I can record.
 
 ### ST-08 — Set my org's rule
 
@@ -445,7 +459,7 @@ Acceptance criteria:
 
 - **AC-09.1** **Given** a new room with only its seeded history and I hold the org-leader seat, **When** I open the org report, **Then** M-01, M-02 and M-03 equal the expected values recorded with the seed, and I see the number of decisions behind M-01, the number of requests waiting and the count of trips by status, each labeled "Demo data".
 - **AC-09.2** **Given** the org report is open, **When** a manager approves or declines a live request, **Then** within 2 seconds (NL-01) and without a reload the number of decisions is one higher and M-01 equals the median over the seeded decisions plus the new one.
-- **AC-09.3** **Given** the data in a row of "Worked examples" (WE-01 to WE-10), **When** the measure in that row is computed, **Then** the result is that row's expected value.
+- **AC-09.3** **Given** the data in a row of "Worked examples" (WE-01 to WE-11), **When** the measure in that row is computed, **Then** the result is that row's expected value.
 - **AC-09.4** **Given** I hold the org-leader seat, **When** I open the org report, **Then** it shows totals only, with no single trip's destination, business reason or cost.
 - **AC-09.5** **Given** a seeded trip, **When** a Manager seat sees it in the team's list or opens it, **Then** it carries the label "Demo data".
 - **AC-09.6** **Given** the seed and the expected M-01, M-02 and M-03 recorded with it, **When** the release checks run, **Then** they fail and name the measure if a computed value differs from the recorded one.
@@ -456,7 +470,7 @@ Acceptance criteria:
 
 Requirement: REQ-10 · Must
 
-Depends on: Q-12
+Depends on: Q-12, Q-13
 
 Acceptance criteria:
 
@@ -510,14 +524,16 @@ Acceptance criteria:
 - **AC-13.3** **Given** I change a trip, **When** I give no business reason, **Then** I see "Add the business reason" and nothing changes.
 - **AC-13.4** **Given** I change a trip, **When** a new value breaks a rule (RF-01 to RF-12), **Then** that field shows the rule's message and nothing changes.
 - **AC-13.5** **Given** I changed any field of a trip, **When** its traveler or the manager opens it, **Then** its policy flags are the ones the new values give (PF-01 to PF-05).
-- **AC-13.6** **Given** a Booked trip I changed is "Cleared to book" again, **When** I record a new confirmation, **Then** its status becomes "Booked" and M-02 compares the new booked date with the latest cleared date.
-- **AC-13.7** **Given** I changed a trip that was "Cleared to book" or "Booked" and it is "Waiting for manager", **When** the manager declines the change with a reason, **Then** the trip shows the status and values it had before the change, the history shows "Change declined" with the reason, and an earlier confirmation is no longer marked "Replaced".
+- **AC-13.6** **Given** a Booked trip I changed is "Cleared to book" again, **When** I record a new confirmation, **Then** its status becomes "Booked", it carries the label "Booked before it was cleared" only when the new booked date is earlier than the date it was last cleared, and M-02 in the org report counts it by that same comparison.
+- **AC-13.7** **Given** I changed a trip that was "Cleared to book" or "Booked" and it is "Waiting for manager", **When** the manager declines the change with a reason, **Then** the trip shows the status and values of its last cleared submission, the history shows "Change declined" with the reason, and an earlier confirmation is no longer marked "Replaced".
 
 ### ST-14 — Describe my trip in a sentence
 
 **As a** traveler, **I want** to type the trip the way I would in an email, **so that** asking in the app costs me no more than asking by email.
 
 Requirement: REQ-13 · Should
+
+Depends on: Q-07, Q-14
 
 Acceptance criteria:
 
@@ -533,6 +549,8 @@ Acceptance criteria:
 **As a** traveler, **I want** to paste the agency's reply and have the confirmation fields filled, **so that** I don't retype a booking reference.
 
 Requirement: REQ-14 · Could
+
+Depends on: Q-07, Q-14
 
 Acceptance criteria:
 
@@ -600,9 +618,10 @@ Requirement: REQ-17 · Must
 
 Acceptance criteria:
 
-- **AC-20.1** **Given** my seat's cell in a row of "Who may do what" (PM-01 to PM-16) says "no", **When** I try that action, through the app's screens or by a request sent straight to the server, **Then** the request is refused, nothing changes and none of the data is shown.
+- **AC-20.1** **Given** my seat's cell in a row of "Who may do what" (PM-01 to PM-20) says "no", **When** I use the app's screens, **Then** that action is not offered, and a link opened directly to a screen for it shows "Your seat can't do this" and none of the data.
 - **AC-20.2** **Given** my seat's cell says "own" and the trip belongs to another traveler, **When** I try that action, **Then** the request is refused, nothing changes, and for a read I see "You can't open this trip" and none of its details.
-- **AC-20.3** **Given** my seat's cell says "yes", "own" or "team" and the trip or record is within that reach, **When** I do that action, **Then** it is allowed.
+- **AC-20.3** **Given** my seat's cell says "yes", "own" or "team" and the trip or record is within that reach, **When** I do that action, **Then** the request is not refused on account of my seat, and its result is the one the action's own story gives (a refusal for another reason still applies: the trip's status in AC-03.5, AC-07.4, AC-13.2 or AC-19.2, or a cap in AC-12.2).
+- **AC-20.4** **Given** my seat's cell in a row of "Who may do what" (PM-01 to PM-20) says "no", **When** a request for that action is sent straight to the server, **Then** the request is refused, nothing changes and none of the data is returned.
 
 ### ST-21 — Know when my screen is not live
 
@@ -641,6 +660,7 @@ Acceptance criteria:
       gets a new count, which is why the total exists. When the total is used up the assistant rests for every room
       until the next UTC day, and every form still works by hand.
     - New guests are rate-limited (NL-10).
+    - A free-text entry longer than NL-16 is refused on the server.
 - **Reliability:** the same request sent twice, by a double tap or a retry after a lost reply, makes one record and
   one history entry.
 - **Brand:** Walmart palette colors as design tokens only. No Walmart logo, wordmark or Spark. DM Sans as the
@@ -673,7 +693,10 @@ The walkthrough date is set by the panel's coordinator and is not known yet. 202
 gate G1; every panel-owned date below moves to the walkthrough date when it is known. The two dry runs under
 Dependencies are on the owner's own schedule; if the walkthrough is set sooner, they move to the two days before it.
 
-A story that says "Depends on: Q-nn" can change with that answer. Nobody builds past an unanswered one by guessing.
+A story that says "Depends on: Q-nn" can change with that answer. Until the answer comes, the story is built exactly
+as written here, and an answer that changes it comes in as a change to this document (after gate G4, as a change
+request). Nobody fills a gap by guessing. Only a value that "Numbers and limits" still shows as an open confirm waits
+for its answer: NL-15 in AC-21.4, and NL-16.
 
 **For the panel**
 
@@ -701,6 +724,7 @@ A story that says "Depends on: Q-nn" can change with that answer. Nobody builds 
 | Q-15 | By when is M-01 judged: 30 days after MVP 1 is in use? (the brief's open item) | Eugene Tarasov | 2026-12-04 |
 | Q-16 | How long are decision records kept in real use? (the brief's open item) | Eugene Tarasov | 2026-12-04 |
 | Q-17 | May this public repo quote the scenario sentence, and in which wording? | Eugene Tarasov | 2026-12-04 |
+| Q-18 | What is the longest free-text entry the server accepts (NL-16)? | Eugene Tarasov, in the Stage 3 security checklist | 2026-11-29 |
 
 ## Dependencies
 

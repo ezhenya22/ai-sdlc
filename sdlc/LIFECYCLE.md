@@ -25,8 +25,8 @@ stage. It has to work for both.
   passes every check and can't be skimmed is not ready.
 - **For the agent:** everything it may be asked to build or test has an id it can cite: requirements, stories,
   criteria, the rows of a rules table, open questions. The document says which sections bind the build, each number
-  lives in one place, and a story that rests on an open question says so. Nobody builds past an unanswered question
-  by guessing.
+  lives in one place, and a story that rests on an open question says so. Until the answer comes the story is
+  built as written; nobody fills a gap by guessing.
 - **Markdown is the source.** People edit it and gates approve it. Anything a tool needs in another form is derived
   from it by a script, never written by hand.
 

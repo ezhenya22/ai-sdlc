@@ -2,7 +2,7 @@
  "schema": "review-doc/1",
  "document": "docs/travel/01-prd.md",
  "doc_type": "prd",
- "version": "4",
+ "version": "5",
  "reviewed_on": "2026-11-29",
  "status": "Rules pass",
  "counts": {

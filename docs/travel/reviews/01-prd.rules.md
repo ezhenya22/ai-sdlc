@@ -1,4 +1,4 @@
-# Rule checks: docs/travel/01-prd.md (v4)
+# Rule checks: docs/travel/01-prd.md (v5)
 
 **Status: Rules pass** · Fix 0 · Check 0 · Note 0 · reviewed 2026-11-29
 
