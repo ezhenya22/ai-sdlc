@@ -4,7 +4,7 @@
 
 ```
 ---
-doc_type: brief            # brief | prd | adr | mvp-slice
+doc_type: brief            # brief | prd | adr | wireframes | mvp-slice | program | rollout
 app: travel                # folder under docs/
 version: 1                 # bump on every gate resubmission
 status: draft              # draft | in-review | approved
@@ -27,6 +27,10 @@ sources:                   # every source the content relies on (URL or repo pat
 | `ST-nn` | User story | two digits | `ST-12` |
 | `AC-nn.m` | Acceptance criterion `m` of story `nn` | story number + index | `AC-12.2` |
 | `ADR-nnn` | Architecture decision record | three digits | `ADR-004` |
+| `WS-nn` | Program workstream (one owner role, one time zone) | two digits | `WS-03` |
+| `MS-nn` | Milestone (one owner, one committed date or an open question) | two digits | `MS-14` |
+| `DEP-nn` | Dependency: owed by one workstream to another, with a need date | two digits | `DEP-05` |
+| `CR-nn` | Change request after G4, with computed critical-path impact | two digits | `CR-02` |
 
 - Ids are never reused, even after an item is deleted.
 - A story names its requirement on a line `Requirement: REQ-nn`.

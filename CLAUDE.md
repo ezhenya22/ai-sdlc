@@ -10,15 +10,25 @@ Walmart craft-demo assignment. Private working notes live in `CLAUDE.local.md` (
 2. **The model extracts, code decides.** Scores, policy checks and coverage are computed, not judged.
 3. **Nothing is done on a 2xx.** Every output is read back and traced; every run says what it did NOT do.
 
-## Lifecycle: 6 stages, 5 human gates, 9 skills (6 makers, 3 checkers)
+## Lifecycle: 6 stages, 5 human gates, 12 skills (8 makers, 4 checkers), one program rail
 | Stage | Maker | Checker | Gate |
 |---|---|---|---|
 | 1 Frame | `frame-problem` | `review-doc` | G1 problem + metric agreed |
 | 2 Define | `write-prd` | `review-doc` | G2 PRD has 0 Fix findings |
-| 3 Design + prototype | `log-decision`, `build-prototype` | `review-doc` | G3 prototype walkthrough |
-| 4 Plan MVP 1 | `slice-mvp` | `review-doc` | G4 scope locked |
+| 3 Design + prototype | `log-decision`, `draw-wireframes`, `build-prototype` | `review-doc` | G3 prototype walkthrough |
+| 4 Plan MVP 1 | `slice-mvp`, `plan-program` | `review-doc`, `run-program` | G4 scope + program plan locked |
 | 5 Build | `build-story` | `review-code` (fresh context, never the author) | each story merged |
-| 6 Release | — | `release-gate` | G5 go / no-go |
+| 6 Release (UAT + rollout) | — | `release-gate` | G5 go / no-go |
+
+**Program rail (every stage).** The lifecycle is run as a program whose product is the app. `program/plan.yaml` holds
+workstreams (`WS-nn`), milestones (`MS-nn`), dependencies (`DEP-nn`, "owed to <team>, needed <date>") and change
+requests (`CR-nn`). `run-program` computes the critical path, slip and needs-attention list from it and from the
+lifecycle's own records (gates, confirms, metrics, trace), renders one dashboard with three audience views (exec,
+eng lead, owner), and drafts owner nudges. Nudge rules: nothing sends without the owner's go (kill switch in the
+sender), one digest per owner, changes only, caps in code; the board updates silently. After G4 every new
+requirement is a change request with its critical-path impact computed. Stage 3 ADRs carry an infra-readiness
+checklist (CloudOps, DevOps, SecOps) that `release-gate` verifies; Stage 6 runs UAT (one step per AC, run by a
+non-builder, one end-to-end pass) and writes `05-rollout.md` (pilot, comms, training, go/no-go for wave 2).
 
 Learn loop: checker findings and human corrections append to `sdlc/corrections.jsonl`; repeated ones become skill rules,
 each with its date and the quote that caused it. **A human decides at every gate.** Never mark a gate passed without the
@@ -57,5 +67,5 @@ Edge Function that calls Claude Haiku for extraction only (`supabase/`) · Astro
 viewports), axe.
 
 ## Layout
-`sdlc/` lifecycle docs · `.claude/skills/` the 9 skills (SKILL.md, HOWTO.md, reference/, tools/, examples/) ·
-`docs/travel/`, `docs/shift-swap/` artifacts · `policy/` · `app/` · `supabase/` · `site/` · `scripts/` · `metrics/` · `logs/`.
+`sdlc/` lifecycle docs · `.claude/skills/` the 10 skills (SKILL.md, HOWTO.md, reference/, tools/, examples/) ·
+`docs/travel/`, `docs/shift-swap/` artifacts · `program/` plan + dashboard · `policy/` · `app/` · `supabase/` · `site/` · `scripts/` · `metrics/` · `logs/`.

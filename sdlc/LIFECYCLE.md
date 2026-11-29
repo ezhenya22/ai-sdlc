@@ -22,10 +22,11 @@ person decides at every gate.
 |---|---|---|---|---|---|
 | 1 | Frame | `frame-problem` | `review-doc` | **G1** problem and metric agreed | `00-brief.md` |
 | 2 | Define | `write-prd` | `review-doc` | **G2** PRD has no Fix findings | `01-prd.md` (requirements, stories, acceptance criteria) |
-| 3 | Design + prototype | `log-decision`, `build-prototype` | `review-doc` | **G3** prototype walkthrough | ADRs, clickable prototype |
-| 4 | Plan MVP 1 | `slice-mvp` | `review-doc` | **G4** scope locked | `03-mvp-slice.md` |
+| 3 | Design + prototype | `log-decision`, `draw-wireframes`, `build-prototype` | `review-doc` | **G3** prototype walkthrough | ADRs, wireframes (one per story), clickable prototype |
+| 4 | Plan MVP 1 | `slice-mvp`, `plan-program` | `review-doc`, `run-program` | **G4** scope and program plan locked | `03-mvp-slice.md`, `program/plan.yaml` |
 | 5 | Build | `build-story` | `review-code` | each story merged | code + tests, one story at a time |
-| 6 | Release | — | `release-gate` | **G5** go / no-go | release report + trace matrix |
+| 6 | Release | — | `release-gate` | **G5** go / no-go | UAT record, release report, trace matrix, `05-rollout.md` |
+| ⇣ | Program rail (every stage) | `plan-program` | `run-program` | change requests after G4 | dashboard (exec · eng lead · owner), nudge digests |
 
 **Learn loop.** Every checker finding and every correction a person makes is appended to `sdlc/corrections.jsonl`.
 When a correction repeats, it becomes a rule in the skill that should have prevented it, with the date and the quote
@@ -34,6 +35,33 @@ that caused it. The corrections are the backlog for the skills.
 **Exception path: a risk spike.** When an unknown is external, slow to resolve and not a product question (a domain, a
 certificate, a hosting choice), it may be tested before Stage 1. It always gets its own decision record and a throwaway
 folder, and nothing in the PRD may rely on it. See [ADR-000](../docs/travel/adr/ADR-000-risk-spike-before-framing.md).
+
+## The program rail
+
+**The lifecycle is a program; the app is its product.** A product team rarely ships alone: platform, cloud ops, security,
+QA and the launch team all owe it something, often from other time zones. The rail makes that visible without meetings.
+
+- **One source of record.** `program/plan.yaml`: workstreams with an owner role and a time zone, milestones with a
+  committed date (or an open question with an owner — an uncommitted date is never drawn as a date), and dependencies
+  worded "owed to <team>, needed <date>".
+- **Computed, not authored.** `run-program` derives the critical path, slip (days a promise sits after its need) and a
+  needs-attention list (overdue · no delivery promise · due in 14 days) from the plan plus the lifecycle's own records:
+  gate files, `confirm — who, by when` items, `metrics/run_metrics.json`, the trace. The burndown counts outcomes
+  (stories accepted, gates passed), never ticket updates.
+- **Three audiences, one dashboard.** Exec: on track, path to green, decisions needed. Eng lead: what is owed to whom
+  and when, the next 14 days, what is blocked. Owner: gates, open confirms, change requests. Rebuilt on every push and
+  nightly; the board updates silently, nobody is pinged with status.
+- **Nudges that people don't mute.** Items due in the next 2 working days and resolved dependencies go to the owner as
+  one digest, at their local morning, changes only. Caps live in code, the kill switch lives in the sender, and
+  nothing sends without the owner's go.
+- **Scope protection.** After G4, a new requirement is a change request (`CR-nn`) with its critical-path impact computed;
+  the product owner decides. Engineers are never asked to absorb it silently.
+- **Infrastructure before code.** Stage 3 decisions carry a readiness checklist — CloudOps (hosting, region, cost caps,
+  keep-alive), DevOps (CI, tests, preview deploys, freeze), SecOps (row-level security, secrets, abuse caps, threat
+  model, dependency scan). `release-gate` verifies every line at G5.
+- **UAT and rollout are part of release.** Each acceptance criterion becomes a UAT step, run by someone who did not build
+  it, plus one end-to-end pass. `05-rollout.md` sets the pilot org, comms, training, the metric baseline and the go/no-go
+  criteria for the next wave.
 
 ## How a skill is built
 
