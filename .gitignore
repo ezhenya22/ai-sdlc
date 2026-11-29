@@ -14,3 +14,5 @@ test-results/
 CLAUDE.local.md
 walmart_craftdemo.md
 assignment.local.md
+__pycache__/
+*.pyc

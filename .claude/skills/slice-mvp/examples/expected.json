@@ -1,0 +1,5 @@
+{
+ "_comment": "Rule ids check_slice.py must report (at least once) for each fixture, with --today 2026-11-28. The perfect fixture must have zero Fix and zero Check findings. Rule-only runs say \"Rules pass\", never \"Ready\".",
+ "perfect/03-mvp-slice.md": {"fix": [], "check": [], "status": "Rules pass", "coverage": "in 2 · out 1 · Must in 2 of 2 · UAT 3 of 3", "cycle": false, "exit": 0},
+ "broken/03-mvp-slice.md": {"fix": ["C02", "C03", "C04", "S01", "S02", "S03", "S04", "S05", "S06", "S07", "S08", "S09", "S10", "S11"], "check": ["S02", "S05", "S06", "S07"], "status": "Needs work", "coverage": "in 1 · out 1 · Must in 1 of 2 · UAT 1 of 2", "cycle": true, "exit": 1}
+}

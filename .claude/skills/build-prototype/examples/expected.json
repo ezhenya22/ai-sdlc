@@ -1,0 +1,5 @@
+{
+ "_comment": "Rule ids check_prototype.py must report (at least once) for each fixture, with --today 2026-11-28. The perfect fixture must have zero Fix and zero Check findings. Rule-only runs say \"Rules pass\", never \"Ready\".",
+ "perfect/prototype": {"fix": [], "check": [], "status": "Rules pass", "coverage": "3 of 3", "exit": 0},
+ "broken/prototype": {"fix": ["C03", "PT01", "PT02", "PT03", "PT04", "PT05", "PT06", "PT07", "PT08", "PT09"], "check": ["PT07", "PT09", "PT10"], "status": "Needs work", "coverage": "1 of 3", "exit": 1}
+}

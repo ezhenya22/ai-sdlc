@@ -1,0 +1,5 @@
+{
+ "_comment": "Rule ids check_wireframes.py must report (at least once) for each fixture, with --today 2026-11-28, and what coverage.py must print and exit with. Perfect fixtures must have zero Fix findings. Fixtures: the meeting-room booking app, invented for testing.",
+ "perfect/02-wireframes.md": {"fix": [], "check": [], "status": "Rules pass", "coverage": "3 of 3", "ac_shown": "4 of 5", "coverage_exit": 0},
+ "broken/02-wireframes.md": {"fix": ["C03", "W01", "W03", "W04", "W05", "W06", "W07", "W08", "W09", "W10"], "check": ["W11", "W12"], "status": "Needs work", "coverage": "2 of 3", "ac_shown": "2 of 5", "coverage_exit": 1}
+}

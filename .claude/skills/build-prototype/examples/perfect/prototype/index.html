@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1b1f24">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Rooms">
+  <title>Room booking · prototype</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<!-- Fixture: a neutral meeting-room booking app, invented for testing build-prototype. All people are "Example". -->
+<div class="app">
+  <header class="appbar"><h1>Rooms</h1><span class="demo-badge">Demo data</span></header>
+  <main>
+    <section class="screen" id="home" data-st="ST-01 ST-02" data-title="Rooms">
+      <h2>Rooms today</h2>
+      <p class="hint">Signed in as Dana Example (team lead). Tap a free slot to book it.</p>
+      <ul class="list">
+        <li><button class="row" data-goto="book-4a">4A · 10:00–11:00 <span class="tag free">Free</span></button></li>
+        <li><div class="row">4B · 10:00–11:00 <span class="tag taken">Booked by Sam</span></div></li>
+        <li><button class="row" data-goto="past-error">4A · 08:00–09:00 (earlier today) <span class="tag">Past</span></button></li>
+      </ul>
+      <button class="btn secondary" data-goto="other-lead">Demo: see it as another lead</button>
+    </section>
+
+    <section class="screen" id="book-4a" data-st="ST-01" data-title="Book a room" data-frame="../wireframes/st-01-book.svg">
+      <h2>Book room 4A</h2>
+      <p class="hint">Today · 10:00–11:00 · seats 8</p>
+      <button class="btn" data-goto="booked-4a">Book</button>
+      <a class="btn secondary" href="#home">Cancel</a>
+    </section>
+
+    <section class="screen" id="booked-4a" data-st="ST-01" data-title="Booked">
+      <div class="notice ok" role="status">Booked. Room 4A · 10:00–11:00 · Dana Example</div>
+      <ul class="list"><li><div class="row">4A · 10:00–11:00 <span class="tag">Dana Example</span></div></li></ul>
+      <a class="btn secondary" href="#home">Back to rooms</a>
+    </section>
+
+    <section class="screen" id="past-error" data-st="ST-01" data-title="Book a room">
+      <div class="notice bad" role="alert">That time has passed</div>
+      <p class="hint">Nothing was booked. Pick a slot later today.</p>
+      <a class="btn secondary" href="#home">Back to rooms</a>
+    </section>
+
+    <section class="screen" id="other-lead" data-st="ST-02" data-title="Rooms">
+      <h2>Rooms today</h2>
+      <p class="hint">Demo: signed in as Sam Example (another lead).</p>
+      <ul class="list"><li><div class="row">4A · 10:00–11:00 <span class="tag taken">Booked by Dana</span></div></li></ul>
+      <button class="btn" data-goto="refused-4a">Try to book 4A at 10:00</button>
+    </section>
+
+    <section class="screen" id="refused-4a" data-st="ST-02" data-title="Booking refused" data-frame="../wireframes/st-02-refused.svg">
+      <div class="notice bad" role="alert">Booked by Dana</div>
+      <p class="hint">Your booking was refused. Dana's booking is unchanged.</p>
+      <a class="btn secondary" href="#other-lead">Pick another slot</a>
+    </section>
+
+    <section class="screen" id="day-view" data-st="ST-03" data-title="Day view" data-frame="../wireframes/st-03-day.svg">
+      <h2>Tomorrow · 12 bookings</h2>
+      <p class="hint">Facilities coordinator view.</p>
+      <table>
+        <thead><tr><th>Room</th><th>Time</th><th>Owner</th></tr></thead>
+        <tbody>
+          <tr><td>4A</td><td>08:00–09:00</td><td>Lee Example</td></tr>
+          <tr><td>4A</td><td>10:00–11:00</td><td>Dana Example</td></tr>
+          <tr><td>4A</td><td>14:00–15:00</td><td>Sam Example</td></tr>
+          <tr><td>4B</td><td>09:00–10:00</td><td>Ari Example</td></tr>
+          <tr><td>4B</td><td>11:00–12:00</td><td>Kim Example</td></tr>
+          <tr><td>4B</td><td>15:00–16:00</td><td>Lee Example</td></tr>
+          <tr><td>5C</td><td>09:30–10:30</td><td>Noa Example</td></tr>
+          <tr><td>5C</td><td>13:00–14:00</td><td>Dana Example</td></tr>
+          <tr><td>5C</td><td>16:00–17:00</td><td>Ari Example</td></tr>
+          <tr><td>6D</td><td>10:00–11:30</td><td>Sam Example</td></tr>
+          <tr><td>6D</td><td>12:00–13:00</td><td>Kim Example</td></tr>
+          <tr><td>6D</td><td>15:30–16:30</td><td>Noa Example</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+  <nav class="tabbar" aria-label="Sections">
+    <a href="#home" data-tab-for="home book-4a booked-4a past-error other-lead refused-4a">Rooms</a>
+    <a href="#day-view" data-tab-for="day-view">Day view</a>
+  </nav>
+  <footer>Independent work, not affiliated with Walmart.</footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

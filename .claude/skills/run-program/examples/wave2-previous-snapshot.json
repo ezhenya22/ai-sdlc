@@ -1,0 +1,131 @@
+{
+ "schema": "run-program/snapshot/1",
+ "built": "2027-02-08",
+ "plan_sha1": "8e116fa3bbae",
+ "status": "At risk",
+ "go_live": {
+  "target": "2027-04-12",
+  "forecast": "2027-04-12"
+ },
+ "critical_path": [
+  "DEP-09",
+  "MS-09",
+  "MS-10"
+ ],
+ "milestones": {
+  "MS-01": {
+   "forecast": "2027-02-12",
+   "done": "2027-02-12",
+   "open": false
+  },
+  "MS-02": {
+   "forecast": "2027-03-05",
+   "done": null,
+   "open": false
+  },
+  "MS-03": {
+   "forecast": "2027-03-05",
+   "done": null,
+   "open": false
+  },
+  "MS-04": {
+   "forecast": "2027-03-12",
+   "done": null,
+   "open": false
+  },
+  "MS-05": {
+   "forecast": "2027-03-10",
+   "done": null,
+   "open": false
+  },
+  "MS-06": {
+   "forecast": "2027-03-19",
+   "done": null,
+   "open": false
+  },
+  "MS-07": {
+   "forecast": "2027-03-31",
+   "done": null,
+   "open": false
+  },
+  "MS-08": {
+   "forecast": "2027-03-31",
+   "done": null,
+   "open": false
+  },
+  "MS-09": {
+   "forecast": "2027-04-07",
+   "done": null,
+   "open": false
+  },
+  "MS-10": {
+   "forecast": "2027-04-12",
+   "done": null,
+   "open": false
+  },
+  "MS-11": {
+   "forecast": null,
+   "done": null,
+   "open": true
+  }
+ },
+ "dependencies": {
+  "DEP-01": {
+   "status": "promised",
+   "promise": "2027-02-24",
+   "slip": 0
+  },
+  "DEP-02": {
+   "status": "promised",
+   "promise": "2027-03-01",
+   "slip": 0
+  },
+  "DEP-03": {
+   "status": "promised",
+   "promise": "2027-02-26",
+   "slip": 0
+  },
+  "DEP-04": {
+   "status": "promised",
+   "promise": "2027-02-12",
+   "slip": 0
+  },
+  "DEP-05": {
+   "status": "promised",
+   "promise": "2027-02-24",
+   "slip": 0
+  },
+  "DEP-06": {
+   "status": "promised",
+   "promise": "2027-03-15",
+   "slip": 0
+  },
+  "DEP-07": {
+   "status": "open",
+   "promise": null,
+   "slip": 0
+  },
+  "DEP-08": {
+   "status": "promised",
+   "promise": "2027-03-19",
+   "slip": 0
+  },
+  "DEP-09": {
+   "status": "promised",
+   "promise": "2027-04-02",
+   "slip": 0
+  }
+ },
+ "change_requests": {},
+ "gates": {
+  "G1": "2027-01-11",
+  "G2": "2027-01-22",
+  "G3": "2027-02-03",
+  "G4": "2027-02-12"
+ },
+ "attention": [
+  "DEP-04:due in 14 days",
+  "DEP-07:no promise"
+ ],
+ "confirms_open": 3
+}

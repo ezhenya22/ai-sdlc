@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Room booking · prototype (broken on purpose)</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body { font-family: "Everyday Sans", sans-serif; }
+    .cta { background: #0053e2; }
+  </style>
+</head>
+<body>
+<!-- PT05 fetch, PT06 personal data, PT07 brand, PT08 no viewport or manifest, PT02/PT03/PT04 screens and links -->
+<div class="app">
+  <header class="appbar"><img src="walmart-spark.svg" alt="Walmart spark"><h1>Walmart Rooms</h1></header>
+  <main>
+    <section class="screen" id="home" data-st="ST-01">
+      <h2>Rooms today</h2>
+      <p>Questions? Write to dana.smith@gmail.com or call (415) 382-2671.</p>
+      <button class="row" data-goto="missing-screen">4A · 10:00–11:00</button>
+      <a href="#nowhere">Help</a>
+    </section>
+    <section class="screen" id="refused" data-st="ST-09">
+      <div class="notice bad">Booked by Dana</div>
+    </section>
+    <section class="screen" id="no-story">
+      <p>A screen with no story.</p>
+    </section>
+  </main>
+</div>
+<script src="app.js"></script>
+<script>
+  fetch('/api/rooms').then(function (r) { return r.json(); });
+</script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+ "_comment": "Rule ids check_adr.py must report (at least once) for each target, with --today 2026-11-28. Perfect targets must have zero Fix findings. A folder target also runs the folder rules (D12) and lists legacy ADRs as a D00 Note. Fixtures: the meeting-room booking app, invented for testing.",
+ "perfect/adr": {"fix": [], "check": [], "note": ["D00"], "status": "Rules pass", "checked": 2},
+ "perfect/adr/ADR-001-booking-store.md": {"fix": [], "check": [], "status": "Rules pass", "checked": 1},
+ "perfect/adr/ADR-002-test-stack.md": {"fix": [], "check": [], "status": "Rules pass", "checked": 1},
+ "broken/adr/ADR-001-booking-store.md": {"fix": ["C03", "C04", "D03", "D04", "D05", "D06", "D07", "D10", "D12"], "check": ["D08", "D10"], "status": "Needs work", "checked": 1},
+ "broken/adr/ADR-002-test-stack.md": {"fix": ["D07", "D09", "D11", "D12"], "check": [], "status": "Needs work", "checked": 1},
+ "broken/adr/ADR-3-notes.md": {"fix": ["C02", "D01", "D02", "D05", "D06", "D11", "D12"], "check": ["D08"], "status": "Needs work", "checked": 1},
+ "broken/adr": {"fix": ["C02", "C03", "C04", "D01", "D02", "D03", "D04", "D05", "D06", "D07", "D09", "D10", "D11", "D12"], "check": ["D08", "D10"], "status": "Needs work", "checked": 3},
+ "_readiness": {"perfect/adr": {"lines": 13, "done": 3, "planned": 9, "n/a": 1, "overdue": 0, "gate_ok": false}}
+}

@@ -1,0 +1,10 @@
+# Evidence: ci (fixture for log-decision tests, not a real pipeline).
+# Stands in for the pull-request workflow: lint, type check, unit tests on every pull request.
+name: ci
+on: [pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm ci && npm run lint && npm run typecheck && npm test

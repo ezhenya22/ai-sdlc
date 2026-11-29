@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 420" font-family="system-ui, sans-serif" font-size="12">
+  <!-- Lo-fi frame: Facilities day view -->
+  <rect x="1" y="1" width="238" height="418" rx="18" fill="#ffffff" stroke="#888888"/>
+  <rect x="1" y="1" width="238" height="40" rx="18" fill="#dddddd"/>
+  <text x="16" y="26">Facilities day view</text>
+  <rect x="16" y="60" width="208" height="44" rx="8" fill="none" stroke="#888888"/>
+  <text x="26" y="87">Tomorrow · 12 bookings</text>
+  <rect x="16" y="340" width="208" height="44" rx="8" fill="#cccccc"/>
+  <text x="26" y="367">room · time · owner</text>
+</svg>

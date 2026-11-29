@@ -1,0 +1,110 @@
+# DEMO DATA — fixture for run-program's tests. A meeting-room booking app, invented for testing
+# (the same invented app as review-doc's fixtures). Roles, not people; every date is made up.
+# Expected: check_plan → Rules pass, Fix 0, Check 0 (one Note: as_of pins the date).
+schema: plan-program/1
+label: "DEMO DATA — fixture"
+program: Meeting rooms, MVP 1
+product: Meeting-room booking app
+app: rooms
+as_of: 2026-06-01
+go_live: MS-06
+
+workstreams:
+  - id: WS-01
+    name: Product
+    owner: Product owner
+    time_zone: America/New_York
+    working_hours: "09:00-17:00"
+  - id: WS-02
+    name: App engineering
+    owner: App engineering lead
+    time_zone: America/New_York
+    working_hours: "09:00-17:00"
+  - id: WS-03
+    name: Platform
+    owner: Platform lead
+    time_zone: Europe/Lisbon
+    working_hours: "09:00-17:30"
+  - id: WS-04
+    name: QA / UAT
+    owner: QA lead
+    time_zone: America/New_York
+    working_hours: "09:00-17:00"
+
+milestones:
+  - id: MS-01
+    title: G4 scope and program plan locked
+    workstream: WS-01
+    owner: Product owner
+    date: 2026-05-29
+    done: 2026-05-29
+    gate: G4
+  - id: MS-02
+    title: Search and book a room accepted
+    workstream: WS-02
+    owner: App engineering lead
+    date: 2026-06-12
+    after: [MS-01]
+    stories: [ST-01, ST-02]
+  - id: MS-03
+    title: Cancel and release a room accepted
+    workstream: WS-02
+    owner: App engineering lead
+    date: 2026-06-19
+    after: [MS-02]
+    stories: [ST-03]
+  - id: MS-04
+    title: UAT pass (one step per AC, run by a non-builder)
+    workstream: WS-04
+    owner: QA lead
+    date: 2026-06-26
+    after: [MS-03]
+  - id: MS-05
+    title: G5 go / no-go
+    workstream: WS-01
+    owner: Product owner
+    date: 2026-06-30
+    after: [MS-04]
+    gate: G5
+  - id: MS-06
+    title: Pilot go-live in one office
+    workstream: WS-01
+    owner: Product owner
+    date: 2026-07-06
+    after: [MS-05]
+
+dependencies:
+  - id: DEP-01
+    from: WS-03
+    owed_to: WS-02
+    what: Preview deploy for every pull request
+    need: 2026-06-03
+    promise: 2026-06-02
+    status: promised
+    blocks: [MS-02]
+  - id: DEP-02
+    from: WS-03
+    owed_to: WS-04
+    what: Test accounts for the pilot office
+    need: 2026-06-22
+    promise: 2026-06-19
+    status: promised
+    blocks: [MS-04]
+  - id: DEP-03
+    from: WS-02
+    owed_to: WS-04
+    what: UAT script with one step per acceptance criterion
+    need: 2026-06-22
+    promise: 2026-06-22
+    status: promised
+    blocks: [MS-04]
+
+change_requests:
+  - id: CR-01
+    title: Recurring weekly bookings
+    raised_by: Product owner (from a pilot office's request)
+    raised: 2026-06-01
+    status: proposed
+    changes:
+      - milestone: MS-03
+        add_days: 3

@@ -1,0 +1,20 @@
+<!doctype html>
+<!-- Broken on purpose (fixture): color, a web font, no viewport, a script, a remote stylesheet, no footer, AC-01.2 not accounted for. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ST-01 — Book a room</title>
+<link rel="stylesheet" href="https://fonts.example.com/css?family=Comic+Neue">
+<style>
+  @font-face { font-family: "Comic Neue"; src: local("Comic Neue"); }
+  body { font-family: "Comic Neue", sans-serif; color: #2a6ebb; }
+  .btn { background: red; border: 1px solid rgb(10, 120, 40); }
+</style>
+<script>console.log('frames are static');</script>
+</head>
+<body>
+<main data-story="ST-01">
+  <section data-ac="AC-01.1"><h2>Book room 4A</h2><p>10:00–11:00 Dana Example</p></section>
+</main>
+</body>
+</html>

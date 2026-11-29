@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="Prototype icon">
+  <!-- Neutral app icon: a rounded square and a generic checklist glyph. Never a brand mark. -->
+  <rect width="96" height="96" rx="22" fill="#1b1f24"/>
+  <rect x="24" y="26" width="48" height="8" rx="4" fill="#ffffff"/>
+  <rect x="24" y="44" width="48" height="8" rx="4" fill="#ffffff" opacity=".75"/>
+  <rect x="24" y="62" width="32" height="8" rx="4" fill="#ffffff" opacity=".5"/>
+</svg>

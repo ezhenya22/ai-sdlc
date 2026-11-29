@@ -1,0 +1,44 @@
+# program/plan.yaml — schema: plan-program/1 (see plan-program/reference/plan_schema.md)
+# Drafted by plan-program, approved by the product owner at G4, checked by run-program/tools/check_plan.py.
+# Owners are roles, never names. Unknowns are "confirm — <who>, by <YYYY-MM-DD>". Every <placeholder> below
+# is a Fix finding until it is filled from the owner's or the owing team's words.
+schema: plan-program/1
+program: <program name>
+product: <product name>
+app: <app-folder>
+go_live: MS-nn
+
+workstreams:
+  - id: WS-01
+    name: Product
+    owner: Product owner
+    time_zone: <IANA zone, e.g. America/Chicago>
+    working_hours: "09:00-17:00"
+  - id: WS-02
+    name: App engineering
+    owner: <role>
+    time_zone: <IANA zone>
+    working_hours: "09:00-17:00"
+  # CloudOps, DevOps, SecOps, QA / UAT, GTM / enablement: one workstream per team the ADRs rely on
+
+milestones:
+  - id: MS-01
+    title: G4 scope and program plan locked
+    workstream: WS-01
+    owner: Product owner
+    open: "confirm — Product owner, by <YYYY-MM-DD>"
+    gate: G4
+  # One per story group from 03-mvp-slice.md (plan-program/tools/slice_to_plan.py drafts them),
+  # then UAT pass, G5 go / no-go, go-live, metric readout.
+
+dependencies:
+  - id: DEP-01
+    from: WS-nn                 # the team that owes it
+    owed_to: WS-nn              # the team that waits
+    what: <the thing handed over>
+    need: <YYYY-MM-DD>
+    promise: "confirm — <owing role>, by <YYYY-MM-DD>"   # the owing team's date, never the maker's
+    status: open
+    blocks: [MS-nn]
+
+change_requests: []             # after G4 only; see plan_schema.md

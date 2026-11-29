@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1b1f24">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="{{Short name}}">
+  <title>{{App name}} · prototype</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<!-- One <section class="screen"> per wireframe frame, plus one per visible failure state.
+     Every screen: a unique id (kebab-case), data-st="ST-nn" (the story or stories it shows), data-title (app bar text),
+     and data-frame="../wireframes/<file>" when it builds a frame. Navigation: href="#id" or data-goto="id". -->
+<div class="app">
+  <header class="appbar"><h1>{{App name}}</h1><span class="demo-badge">Demo data</span></header>
+  <main>
+    <section class="screen" id="home" data-st="{{ST-nn}}" data-title="{{App name}}" data-frame="../wireframes/{{frame file}}">
+      <h2>{{Screen heading}}</h2>
+      <p class="hint">{{One line: what the person does here}}</p>
+      <button class="btn" data-goto="{{next screen id}}">{{Action}}</button>
+    </section>
+  </main>
+  <nav class="tabbar" aria-label="Sections">
+    <a href="#home" data-tab-for="home">{{Tab}}</a>
+  </nav>
+  <footer>Independent work, not affiliated with Walmart.</footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

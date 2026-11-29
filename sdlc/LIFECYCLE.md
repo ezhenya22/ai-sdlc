@@ -28,6 +28,10 @@ person decides at every gate.
 | 6 | Release | — | `release-gate` | **G5** go / no-go | UAT record, release report, trace matrix, `05-rollout.md` |
 | ⇣ | Program rail (every stage) | `plan-program` | `run-program` | change requests after G4 | dashboard (exec · eng lead · owner), nudge digests |
 
+**What a gate records.** The decider's own words, the review at the gate, the conditions carried forward, and **what the
+owner decided or overturned** against the draft, each with the reason. If the owner accepted a draft unchanged, the
+record says so in those words. A gate where the person only clicked "approve" is visible as exactly that.
+
 **Learn loop.** Every checker finding and every correction a person makes is appended to `sdlc/corrections.jsonl`.
 When a correction repeats, it becomes a rule in the skill that should have prevented it, with the date and the quote
 that caused it. The corrections are the backlog for the skills.

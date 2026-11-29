@@ -1,0 +1,7 @@
+[
+ {"date": "2026-05-04", "stage": "1 Frame", "skill": "frame-problem", "title": "DEMO DATA: rooms brief v1", "minutes": 40, "fix_first": 1, "fix_final": 0, "defects_caught": 2},
+ {"date": "2026-05-04", "stage": "1 Frame", "skill": "review-doc", "title": "DEMO DATA: rooms brief reviewed", "minutes": 4, "fix_first": 1, "fix_final": 0, "defects_caught": 3},
+ {"date": "2026-05-12", "stage": "2 Define", "skill": "write-prd", "title": "DEMO DATA: rooms PRD v1", "minutes": 70, "fix_first": 3, "fix_final": 0, "defects_caught": 0},
+ {"date": "2026-05-12", "stage": "2 Define", "skill": "review-doc", "title": "DEMO DATA: rooms PRD reviewed", "minutes": 5, "fix_first": 3, "fix_final": 0, "defects_caught": 5},
+ {"date": "2026-05-29", "stage": "4 Plan MVP 1", "skill": "run-program", "title": "DEMO DATA: plan checked", "minutes": 3, "fix_first": 2, "fix_final": 0, "defects_caught": 2}
+]
