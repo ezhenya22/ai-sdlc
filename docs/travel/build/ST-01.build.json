@@ -1,0 +1,101 @@
+{
+ "app": "travel",
+ "author": {
+  "agent": "build-story",
+  "session": "d7b85ece-db78-468f-89c2-7b5e0171528b"
+ },
+ "base": "ffcd1ca1e49a421178c43e47044f504abe3e5586",
+ "commits": [
+  {
+   "sha": "20f129e29e0f280f515e98fd18b3f1548627cf65",
+   "subject": "ST-01: tests for AC-01.1 to AC-01.3 (RF-01 to RF-12, NL-16)"
+  },
+  {
+   "sha": "a3a87dc79d2b85ddca32d65cb0af3f359cf54fc4",
+   "subject": "ST-01: tests: New trip is enabled on arrival now that ST-01 builds the form; ST-10's e2e reuses the shared fillRoom helper"
+  },
+  {
+   "sha": "3b8eaa6bd0171117e2019c47845a9850ca2f8747",
+   "subject": "ST-01: submit_trip checks the seat, RF-01 to RF-12 and NL-16 on the server, writes once per request key; reads name the window's seat"
+  },
+  {
+   "sha": "e86c9129e0d1be72bcc6625254362a4602e9c01a",
+   "subject": "ST-01: My trips, New trip with the PRD's field messages, the trip with its history"
+  },
+  {
+   "sha": "a4d1649c9b8348596b4cbbfa04cebeea120dd6fc",
+   "subject": "ST-01: test reports and screenshots"
+  }
+ ],
+ "deferred": [],
+ "functions": [
+  "submit_trip",
+  "trip_field_errors",
+  "acting_seat"
+ ],
+ "head": "a4d1649c9b8348596b4cbbfa04cebeea120dd6fc",
+ "measured": {
+  "minutes": 16,
+  "tokens": null
+ },
+ "migrations": [
+  "supabase/migrations/20261130160000_st01_submit_trip.sql"
+ ],
+ "not_done": [
+  "Golden thread: no policy flags yet. ST-04 attaches compute_flags() inside submit_trip (the comment marks the line) and shows the flags on the trip screen, where the prototype #st01-trip already shows them.",
+  "Against the prototype, left to the stories that own them: the \"Describe your trip in a sentence\" link (ST-14, outside the slice), the \"Waiting for your manager\" line on a waiting trip (AC-02.3, ST-02), the prototype-only buttons. The form has a \"Choose a class\" first option, which the prototype does not show, so RF-08's broken case can be reached on screen.",
+  "Reads name the window's seat in an x-seat request header (acting_seat()): a browser's org-leader or Manager window reads none of its Traveler window's trips. Realtime does not send that header: ST-02 must decide how live updates respect the seat.",
+  "AC-01.1 \"the status the org's rule gives it\": the screen tests run in an approval-required room (every new room starts there); the notice-only case (Cleared to book, with the notice in the history) is tested on the server, because switching the rule is ST-08, outside the slice.",
+  "The form checks the same rules before sending, so the server's refusal is reached on screen only if the two disagree; the server half of every row (and NL-16) is tested by requests sent straight to submit_trip.",
+  "The org's time zone is shown as \"CT\" (US Central, the demo org's sample setting); a room with another zone would show its zone name.",
+  "Tidied from ST-10's review (J7): PickSeat's doc comment, and the e2e fill helper now reuses fillRoom. ST-10's AC-10.3 test now expects New trip enabled, because this story builds it.",
+  "Minutes are wall clock on the story branch, 1:06 to 1:22 PM PT by the shell clock; tokens are not known."
+ ],
+ "pack": "docs/travel/packs/ST-01.pack.json",
+ "prd_sha256": "29f8b68c5d09b557b5cd764e9ae64b43904f9f1b57cf2421c27578c6b6f459f0",
+ "reports": [
+  "docs/travel/build/ST-01/vitest.json",
+  "docs/travel/build/ST-01/playwright.json"
+ ],
+ "schema": "build-story/1",
+ "screens": [
+  {
+   "adr": null,
+   "prototype": "docs/travel/prototype/index.html#st01-form",
+   "screen": "New trip",
+   "screenshot": "docs/travel/build/ST-01/st01-form-360.png"
+  },
+  {
+   "adr": null,
+   "prototype": "docs/travel/prototype/index.html#st01-errors",
+   "screen": "New trip with a broken field",
+   "screenshot": "docs/travel/build/ST-01/st01-errors-360.png"
+  },
+  {
+   "adr": null,
+   "prototype": "docs/travel/prototype/index.html#st01-toolong",
+   "screen": "New trip with a reason over 500 characters",
+   "screenshot": "docs/travel/build/ST-01/st01-toolong-360.png"
+  },
+  {
+   "adr": null,
+   "prototype": "docs/travel/prototype/index.html#st01-submitted",
+   "screen": "My trips after a submit",
+   "screenshot": "docs/travel/build/ST-01/st01-submitted-360.png"
+  },
+  {
+   "adr": null,
+   "prototype": "docs/travel/prototype/index.html#st01-trip",
+   "screen": "The trip with its history",
+   "screenshot": "docs/travel/build/ST-01/st01-trip-360.png"
+  }
+ ],
+ "status": "ready for review",
+ "story": "ST-01",
+ "tests": [
+  "app/e2e/st01-request.spec.ts",
+  "app/e2e/st10-join.spec.ts",
+  "app/tests/helpers/trips.ts",
+  "app/tests/security/st01-request.test.ts"
+ ]
+}
