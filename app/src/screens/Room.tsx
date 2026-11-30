@@ -34,9 +34,10 @@ export function OrgHome({ seat, onInvite }: { seat: Seat; onInvite: () => void }
 export function Invite({ seat, onBack }: { seat: Seat; onBack: () => void }) {
   const link = shortLink(seat.code);
   const [svg, setSvg] = useState('');
+  const [qrFailed, setQrFailed] = useState(false);
   const [copy, setCopy] = useState<'idle' | 'copied' | 'failed'>('idle');
   useEffect(() => {
-    QRCode.toString(link, { type: 'svg', margin: 2, errorCorrectionLevel: 'M' }).then(setSvg, () => setSvg(''));
+    QRCode.toString(link, { type: 'svg', margin: 2, errorCorrectionLevel: 'M' }).then(setSvg, () => setQrFailed(true));
   }, [link]);
   const doCopy = async () => {
     try {
@@ -52,8 +53,10 @@ export function Invite({ seat, onBack }: { seat: Seat; onBack: () => void }) {
       <h2 id="h-invite">Invite to this room</h2>
       <SeatLine seat={seat} />
       <RoomCode code={seat.code} />
-      <div className="qr" role="img" aria-label="QR code for this room's link" data-qr-text={link}
-        dangerouslySetInnerHTML={{ __html: svg.replace(/<svg /, '<svg aria-hidden="true" focusable="false" ') }} />
+      {qrFailed
+        ? <p className="msg bad" role="alert">The QR code couldn't be drawn. Share the short link below instead.</p>
+        : <div className="qr" role="img" aria-label="QR code for this room's link"
+            dangerouslySetInnerHTML={{ __html: svg.replace(/<svg /, '<svg aria-hidden="true" focusable="false" ') }} />}
       <p className="sec">Short link</p>
       <p className="card"><span className="code link" data-testid="short-link">{link}</span></p>
       {copy === 'copied' && <p className="msg" role="status">Copied</p>}
@@ -104,12 +107,13 @@ export function SeatHome({ seat }: { seat: Seat }) {
 }
 
 /** A screen the seat may not use, opened by its address (PM-20 for the invite screen). */
-export function Refused({ seat }: { seat: Seat }) {
+export function Refused({ seat, onBack }: { seat: Seat; onBack: () => void }) {
   return (
     <section aria-labelledby="h-refused">
       <h2 id="h-refused">Invite to this room</h2>
       <SeatLine seat={seat} />
       <p className="msg bad">Your seat can't do this</p>
+      <button className="btn" onClick={onBack}>{seat.role === 'manager' ? 'Back to Team trips' : 'Back to My trips'}</button>
     </section>
   );
 }

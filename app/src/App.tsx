@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Footer } from './Footer';
 import { Closed, Invite, OrgHome, PickSeat, Refused, SeatHome } from './screens/Room';
-import { loadSeat, openedRoom, openRoom, ROOM_CODE, roomStatus, signIn, takeSeat, windowSeat, type Seat } from './lib/session';
+import { loadSeat, openedRoom, openRoom, ROOM_CODE, roomStatus, sayError, signIn, takeSeat, windowSeat, type Seat } from './lib/session';
 
 type View =
   | { kind: 'loading' }
@@ -45,7 +45,7 @@ export function App() {
       }
       setView({ kind: 'seat', seat: await openRoom() });
     } catch (e) {
-      setView({ kind: 'error', message: (e as Error).message });
+      setView({ kind: 'error', message: sayError((e as Error).message) });
     }
   }, []);
 
@@ -58,7 +58,7 @@ export function App() {
       setView({ kind: 'seat', seat: await takeSeat(view.code, role) });
     } catch (e) {
       if ((e as Error).message === 'room_closed') return setView({ kind: 'closed' });
-      setView({ kind: 'error', message: (e as Error).message });
+      setView({ kind: 'error', message: sayError((e as Error).message) });
     }
   };
 
@@ -66,10 +66,10 @@ export function App() {
 
   let body;
   if (view.kind === 'loading') body = <p className="hint" role="status">Opening the room…</p>;
-  else if (view.kind === 'error') body = <p className="msg bad" role="alert">Something went wrong: {view.message}</p>;
+  else if (view.kind === 'error') body = <p className="msg bad" role="alert">{view.message}</p>;
   else if (view.kind === 'closed') body = <Closed onOpenOwn={openOwn} />;
   else if (view.kind === 'pick') body = <PickSeat code={view.code} busy={view.busy} onPick={pick} />;
-  else if (screen === 'invite') body = view.seat.role === 'org_leader' ? <Invite seat={view.seat} onBack={() => go('')} /> : <Refused seat={view.seat} />;
+  else if (screen === 'invite') body = view.seat.role === 'org_leader' ? <Invite seat={view.seat} onBack={() => go('')} /> : <Refused seat={view.seat} onBack={() => go('')} />;
   else if (view.seat.role === 'org_leader') body = <OrgHome seat={view.seat} onInvite={() => go('invite')} />;
   else body = <SeatHome seat={view.seat} />;
 
