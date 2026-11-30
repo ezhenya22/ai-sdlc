@@ -77,15 +77,20 @@
   {
    "sha": "3c783ccfb1b3fbbfb266f473585416b31689dfca",
    "subject": "ST-01: test reports and screenshots (review round 2 fixes)"
+  },
+  {
+   "sha": "66a4a6794da844d63d417414607437986b422da8",
+   "subject": "ST-01: build record (review round 2 fixes)"
   }
  ],
  "deferred": [],
  "functions": [
   "submit_trip",
   "trip_field_errors",
-  "acting_seat"
+  "acting_seat",
+  "trim_space"
  ],
- "head": "3c783ccfb1b3fbbfb266f473585416b31689dfca",
+ "head": "66a4a6794da844d63d417414607437986b422da8",
  "measured": {
   "minutes": 29,
   "tokens": null
