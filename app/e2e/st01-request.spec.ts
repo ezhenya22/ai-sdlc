@@ -112,7 +112,7 @@ test.describe('ST-01 Request a trip', () => {
   test('AC-01.1 RF-11 a trip whose cost_saving meets the row appears in My trips as "Waiting for manager", its history "Submitted" with the persona and the time', ({}, info) => meetsOnScreen('RF-11', info));
   test('AC-01.1 RF-12 a trip whose gov_official meets the row appears in My trips as "Waiting for manager", its history "Submitted" with the persona and the time', ({}, info) => meetsOnScreen('RF-12', info));
 
-  test(`AC-01.3 NL-16 a destination or business reason over 500 characters shows "${TOO_LONG}" and nothing is saved; 500 is accepted`, async ({}, info) => {
+  test('AC-01.3 NL-16 a destination or business reason over 500 characters shows "Use 500 characters or fewer" and nothing is saved; 500 is accepted', async ({}, info) => {
     for (const field of ['destination', 'business_reason'] as const) {
       await page.goto(`${info.project.use.baseURL}#new`);
       await fill(page, { ...validTrip(), [field]: chars(501) });
