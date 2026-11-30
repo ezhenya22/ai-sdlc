@@ -29,6 +29,22 @@
   {
    "sha": "e8711af1e78d78e8e4372da7d60970fba7afc0c1",
    "subject": "ST-10: test reports and screenshots"
+  },
+  {
+   "sha": "5283d68d331dfb1e85e2071d356a6f4d37bb14d2",
+   "subject": "ST-10: build record"
+  },
+  {
+   "sha": "a13fb15e005346aced7213bf4d424f6535c474ad",
+   "subject": "ST-10: tests for review round 1: no write request reaches the server when sign-in is refused (AC-10.6); an empty list on arrival (AC-10.3)"
+  },
+  {
+   "sha": "dd81917b3bf65bb3947f9a7615d81a5b459020a3",
+   "subject": "ST-10: an empty list and a disabled New trip on arrival, the seat line counts every seat the browser holds, a failed re-read shows a message (review J2, J5, J7)"
+  },
+  {
+   "sha": "79e6651d9ddb9a7dfe2013a33e552a7d9f4e3baa",
+   "subject": "ST-10: test reports and screenshots (review round 1 fixes)"
   }
  ],
  "deferred": [],
@@ -36,9 +52,9 @@
   "take_seat",
   "room_status"
  ],
- "head": "e8711af1e78d78e8e4372da7d60970fba7afc0c1",
+ "head": "79e6651d9ddb9a7dfe2013a33e552a7d9f4e3baa",
  "measured": {
-  "minutes": 20,
+  "minutes": 26,
   "tokens": null
  },
  "migrations": [
@@ -47,6 +63,7 @@
  "not_done": [
   "Owner's decision (2026-11-30, \"continue_as: OK\"): ST-10 builds a minimal \"Continue as\" (this browser's seats in the room that no open window uses, newest first, one Web Lock per window) so AC-10.7 is tested in full. ST-18 keeps reload, the installed app, AC-18.2's return after closing the window, and the 4th-window message of AC-18.7 as a criterion of its own (the message is built here and shown, but its test is ST-18's).",
   "When the browser holds seats that can be continued, \"Take a new seat\" shows the Traveler and Manager buttons directly under it, instead of the prototype's single \"Take a new seat\" button (#st18-continue), so AC-10.4's second window is offered both seats in one tap; no ADR records this.",
+  "Against the prototype: the persona screen lands straight on My trips with \"You are …\" instead of the prototype's extra \"Go to My trips\" step (#st10-persona); the seat line cannot say how the link was opened (\"phone browser, opened from the camera\", #st10-scan), so it says \"No seat yet · joined by link\". No ADR records these. The disabled \"New trip\" waits for ST-01.",
   "AC-10.6 (NL-10): the limit is Supabase's own setting. The test makes Supabase's sign-in answer 429 and checks the screen, no seat and no room; a second test reads the live project's settings read back on 2026-11-29 (30 per hour). Nobody hit the real limit of the live project.",
   "AC-10.1: the phone 'scan' is the QR image decoded by jsQR in the test and opened in a phone-sized browser; a real camera scan from a shared video screen is the dry-run scan test (2026-12-06).",
   "Tests written first that already passed before any ST-10 code, because ST-11 built the join path: AC-10.1, AC-10.2, AC-10.4 NL-18 and NL-17 on screen, AC-10.5, and the server cases AC-10.3, AC-10.4 NL-17, AC-10.5, AC-10.6 NL-10, AC-10.7 NL-18. They prove ST-10's criteria all the same.",
@@ -54,7 +71,7 @@
   "The test project's guest sign-in limit was raised by the owner (2026-11-30) after the tests used up 300 an hour; a full test run makes about 90 guests.",
   "Carried from ST-11's review (J5): signIn() now checks a kept sign-in with the server and replaces a deleted one; it has a test, but no criterion of its own.",
   "Database test files now run one at a time (vitest.config.ts), because a call in one file closed another file's expired room.",
-  "Minutes are wall clock on the story branch, 12:34 to 12:54 PM PT by the shell clock, including about 8 minutes blocked on the test project's sign-in limit; tokens are not known."
+  "Minutes are build time on the story branch by the shell clock: 12:34 to 12:54 PM PT (about 8 of them blocked on the test project's sign-in limit), plus about 6 for review round 1; review waits are not counted. Tokens are not known."
  ],
  "pack": "docs/travel/packs/ST-10.pack.json",
  "prd_sha256": "29f8b68c5d09b557b5cd764e9ae64b43904f9f1b57cf2421c27578c6b6f459f0",
