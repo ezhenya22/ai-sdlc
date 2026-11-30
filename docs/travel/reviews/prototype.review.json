@@ -7,7 +7,7 @@
  "status": "Ready",
  "counts": {
   "Fix": 0,
-  "Check": 95,
+  "Check": 94,
   "Note": 0
  },
  "coverage": {
@@ -28,6 +28,12 @@
   "missing": [],
   "rejected": [],
   "passed": [
+   {
+    "id": "J1",
+    "unit": null,
+    "quote": "The room at 10:15 CT, just after the switch to notice only.",
+    "file": "docs/travel/prototype/index.html"
+   },
    {
     "id": "J2",
     "unit": null,
@@ -73,8 +79,8 @@
   ]
  },
  "since_last_run": {
-  "new": 20,
-  "resolved": 23
+  "new": 33,
+  "resolved": 34
  },
  "findings": [
   {
@@ -638,330 +644,330 @@
    "source": "rule"
   },
   {
-   "id": "7dfb196b",
+   "id": "a2e1fcf1",
    "rule": "PT07",
    "grade": "Check",
-   "where": "prototype/index.html line 346",
+   "where": "prototype/index.html line 347",
    "message": "The word Walmart appears outside the footer: it can read as a wordmark or a claim of affiliation.",
    "suggested": "Keep the name to the footer, or say why it is there.",
    "quote": "Org rule: Notice only · SAMPLE: configurable, not Walmart policy",
    "source": "rule"
   },
   {
-   "id": "c2db3bb7",
+   "id": "c2de8730",
    "rule": "PT07",
    "grade": "Check",
-   "where": "prototype/index.html line 386",
+   "where": "prototype/index.html line 378",
    "message": "The word Walmart appears outside the footer: it can read as a wordmark or a claim of affiliation.",
    "suggested": "Keep the name to the footer, or say why it is there.",
    "quote": "SAMPLE: configurable, not Walmart policy",
    "source": "rule"
   },
   {
-   "id": "28d60be7",
+   "id": "b06e8d46",
    "rule": "PT07",
    "grade": "Check",
-   "where": "prototype/index.html line 401",
+   "where": "prototype/index.html line 394",
    "message": "The word Walmart appears outside the footer: it can read as a wordmark or a claim of affiliation.",
    "suggested": "Keep the name to the footer, or say why it is there.",
    "quote": "SAMPLE: configurable, not Walmart policy",
    "source": "rule"
   },
   {
-   "id": "e132f2dd",
+   "id": "50c178d0",
    "rule": "PT07",
    "grade": "Check",
-   "where": "prototype/index.html line 415",
+   "where": "prototype/index.html line 408",
    "message": "The word Walmart appears outside the footer: it can read as a wordmark or a claim of affiliation.",
    "suggested": "Keep the name to the footer, or say why it is there.",
    "quote": "SAMPLE: configurable, not Walmart policy",
    "source": "rule"
   },
   {
-   "id": "3f700781",
+   "id": "f9b34330",
    "rule": "PT07",
    "grade": "Check",
-   "where": "prototype/index.html line 829",
+   "where": "prototype/index.html line 822",
    "message": "The word Walmart appears outside the footer: it can read as a wordmark or a claim of affiliation.",
    "suggested": "Keep the name to the footer, or say why it is there.",
    "quote": "Org rule: approval required · SAMPLE: configurable, not Walmart policy",
    "source": "rule"
   },
   {
-   "id": "f45b905f",
+   "id": "c3c423b5",
    "rule": "PT07",
    "grade": "Check",
-   "where": "prototype/index.html line 846",
+   "where": "prototype/index.html line 839",
    "message": "The word Walmart appears outside the footer: it can read as a wordmark or a claim of affiliation.",
    "suggested": "Keep the name to the footer, or say why it is there.",
    "quote": "Org rule: approval required · SAMPLE: configurable, not Walmart policy",
    "source": "rule"
   },
   {
-   "id": "70880c48",
+   "id": "2795626f",
    "rule": "PT07",
    "grade": "Check",
-   "where": "prototype/index.html line 849",
+   "where": "prototype/index.html line 842",
    "message": "The word Walmart appears outside the footer: it can read as a wordmark or a claim of affiliation.",
    "suggested": "Keep the name to the footer, or say why it is there.",
    "quote": "Org rule: approval required · SAMPLE: configurable, not Walmart policy",
    "source": "rule"
   },
   {
-   "id": "be0f6171",
+   "id": "aa355825",
    "rule": "PT07",
    "grade": "Check",
-   "where": "prototype/index.html line 855",
+   "where": "prototype/index.html line 848",
    "message": "The word Walmart appears outside the footer: it can read as a wordmark or a claim of affiliation.",
    "suggested": "Keep the name to the footer, or say why it is there.",
    "quote": "Org rule: approval required · SAMPLE: configurable, not Walmart policy",
    "source": "rule"
   },
   {
-   "id": "bff6e150",
+   "id": "15b52815",
    "rule": "PT07",
    "grade": "Check",
-   "where": "prototype/index.html line 858",
+   "where": "prototype/index.html line 851",
    "message": "The word Walmart appears outside the footer: it can read as a wordmark or a claim of affiliation.",
    "suggested": "Keep the name to the footer, or say why it is there.",
    "quote": "Org rule: approval required · SAMPLE: configurable, not Walmart policy",
    "source": "rule"
   },
   {
-   "id": "d972fc1e",
+   "id": "4759ba5c",
    "rule": "PT07",
    "grade": "Check",
-   "where": "prototype/index.html line 876",
+   "where": "prototype/index.html line 869",
    "message": "The word Walmart appears outside the footer: it can read as a wordmark or a claim of affiliation.",
    "suggested": "Keep the name to the footer, or say why it is there.",
    "quote": "Org rule: approval required · SAMPLE: configurable, not Walmart policy",
    "source": "rule"
   },
   {
-   "id": "b01ecab0",
+   "id": "8f1400f9",
    "rule": "PT07",
    "grade": "Check",
-   "where": "prototype/index.html line 879",
+   "where": "prototype/index.html line 872",
    "message": "The word Walmart appears outside the footer: it can read as a wordmark or a claim of affiliation.",
    "suggested": "Keep the name to the footer, or say why it is there.",
    "quote": "Org rule: approval required · SAMPLE: configurable, not Walmart policy",
    "source": "rule"
   },
   {
-   "id": "609e6b20",
+   "id": "9074dd95",
    "rule": "PT07",
    "grade": "Check",
-   "where": "prototype/index.html line 882",
+   "where": "prototype/index.html line 875",
    "message": "The word Walmart appears outside the footer: it can read as a wordmark or a claim of affiliation.",
    "suggested": "Keep the name to the footer, or say why it is there.",
    "quote": "Org rule: approval required · SAMPLE: configurable, not Walmart policy",
    "source": "rule"
   },
   {
-   "id": "369e5307",
+   "id": "1247740a",
    "rule": "PT07",
    "grade": "Check",
-   "where": "prototype/index.html line 885",
+   "where": "prototype/index.html line 878",
    "message": "The word Walmart appears outside the footer: it can read as a wordmark or a claim of affiliation.",
    "suggested": "Keep the name to the footer, or say why it is there.",
    "quote": "Org rule: approval required · SAMPLE: configurable, not Walmart policy",
    "source": "rule"
   },
   {
-   "id": "76dda19e",
+   "id": "921066a8",
    "rule": "PT07",
    "grade": "Check",
-   "where": "prototype/index.html line 888",
+   "where": "prototype/index.html line 881",
    "message": "The word Walmart appears outside the footer: it can read as a wordmark or a claim of affiliation.",
    "suggested": "Keep the name to the footer, or say why it is there.",
    "quote": "Org rule: approval required · SAMPLE: configurable, not Walmart policy",
    "source": "rule"
   },
   {
-   "id": "ebbba14d",
+   "id": "c203e6d9",
    "rule": "PT07",
    "grade": "Check",
-   "where": "prototype/index.html line 891",
+   "where": "prototype/index.html line 884",
    "message": "The word Walmart appears outside the footer: it can read as a wordmark or a claim of affiliation.",
    "suggested": "Keep the name to the footer, or say why it is there.",
    "quote": "Org rule: approval required · SAMPLE: configurable, not Walmart policy",
    "source": "rule"
   },
   {
-   "id": "7a202c9c",
+   "id": "596c729b",
    "rule": "PT07",
    "grade": "Check",
-   "where": "prototype/index.html line 894",
+   "where": "prototype/index.html line 887",
    "message": "The word Walmart appears outside the footer: it can read as a wordmark or a claim of affiliation.",
    "suggested": "Keep the name to the footer, or say why it is there.",
    "quote": "Org rule: approval required · SAMPLE: configurable, not Walmart policy",
    "source": "rule"
   },
   {
-   "id": "3ff9e7f9",
+   "id": "fb81afd3",
    "rule": "PT07",
    "grade": "Check",
-   "where": "prototype/index.html line 897",
+   "where": "prototype/index.html line 890",
    "message": "The word Walmart appears outside the footer: it can read as a wordmark or a claim of affiliation.",
    "suggested": "Keep the name to the footer, or say why it is there.",
    "quote": "Org rule: approval required · SAMPLE: configurable, not Walmart policy",
    "source": "rule"
   },
   {
-   "id": "89f181cd",
+   "id": "00feaa4f",
    "rule": "PT07",
    "grade": "Check",
-   "where": "prototype/index.html line 900",
+   "where": "prototype/index.html line 893",
    "message": "The word Walmart appears outside the footer: it can read as a wordmark or a claim of affiliation.",
    "suggested": "Keep the name to the footer, or say why it is there.",
    "quote": "Org rule: approval required · SAMPLE: configurable, not Walmart policy",
    "source": "rule"
   },
   {
-   "id": "95237fb1",
+   "id": "2f870223",
    "rule": "PT07",
    "grade": "Check",
-   "where": "prototype/index.html line 903",
+   "where": "prototype/index.html line 896",
    "message": "The word Walmart appears outside the footer: it can read as a wordmark or a claim of affiliation.",
    "suggested": "Keep the name to the footer, or say why it is there.",
    "quote": "Org rule: approval required · SAMPLE: configurable, not Walmart policy",
    "source": "rule"
   },
   {
-   "id": "4bedb8f9",
+   "id": "acf705ee",
    "rule": "PT07",
    "grade": "Check",
-   "where": "prototype/index.html line 906",
+   "where": "prototype/index.html line 899",
    "message": "The word Walmart appears outside the footer: it can read as a wordmark or a claim of affiliation.",
    "suggested": "Keep the name to the footer, or say why it is there.",
    "quote": "Org rule: notice only · SAMPLE: configurable, not Walmart policy",
    "source": "rule"
   },
   {
-   "id": "74608179",
+   "id": "54247322",
    "rule": "PT07",
    "grade": "Check",
-   "where": "prototype/index.html line 909",
+   "where": "prototype/index.html line 902",
    "message": "The word Walmart appears outside the footer: it can read as a wordmark or a claim of affiliation.",
    "suggested": "Keep the name to the footer, or say why it is there.",
    "quote": "Org rule: notice only · SAMPLE: configurable, not Walmart policy",
    "source": "rule"
   },
   {
-   "id": "be403704",
+   "id": "10de8ca4",
    "rule": "PT07",
    "grade": "Check",
-   "where": "prototype/index.html line 912",
+   "where": "prototype/index.html line 905",
    "message": "The word Walmart appears outside the footer: it can read as a wordmark or a claim of affiliation.",
    "suggested": "Keep the name to the footer, or say why it is there.",
    "quote": "Org rule: notice only · SAMPLE: configurable, not Walmart policy",
    "source": "rule"
   },
   {
-   "id": "63803ee0",
+   "id": "2a3dd3f7",
    "rule": "PT07",
    "grade": "Check",
-   "where": "prototype/index.html line 915",
+   "where": "prototype/index.html line 908",
    "message": "The word Walmart appears outside the footer: it can read as a wordmark or a claim of affiliation.",
    "suggested": "Keep the name to the footer, or say why it is there.",
    "quote": "Org rule: approval required · SAMPLE: configurable, not Walmart policy",
    "source": "rule"
   },
   {
-   "id": "9add5f56",
+   "id": "62a3c34c",
    "rule": "PT07",
    "grade": "Check",
-   "where": "prototype/index.html line 918",
+   "where": "prototype/index.html line 911",
    "message": "The word Walmart appears outside the footer: it can read as a wordmark or a claim of affiliation.",
    "suggested": "Keep the name to the footer, or say why it is there.",
    "quote": "Org rule: approval required · SAMPLE: configurable, not Walmart policy",
    "source": "rule"
   },
   {
-   "id": "0338a471",
+   "id": "d8dbb170",
    "rule": "PT07",
    "grade": "Check",
-   "where": "prototype/index.html line 921",
+   "where": "prototype/index.html line 914",
    "message": "The word Walmart appears outside the footer: it can read as a wordmark or a claim of affiliation.",
    "suggested": "Keep the name to the footer, or say why it is there.",
    "quote": "Org rule: approval required · SAMPLE: configurable, not Walmart policy",
    "source": "rule"
   },
   {
-   "id": "b3528243",
+   "id": "3d80ce37",
    "rule": "PT07",
    "grade": "Check",
-   "where": "prototype/index.html line 924",
+   "where": "prototype/index.html line 917",
    "message": "The word Walmart appears outside the footer: it can read as a wordmark or a claim of affiliation.",
    "suggested": "Keep the name to the footer, or say why it is there.",
    "quote": "Org rule: approval required · SAMPLE: configurable, not Walmart policy",
    "source": "rule"
   },
   {
-   "id": "42d15654",
+   "id": "71b1e044",
    "rule": "PT07",
    "grade": "Check",
-   "where": "prototype/index.html line 927",
+   "where": "prototype/index.html line 920",
    "message": "The word Walmart appears outside the footer: it can read as a wordmark or a claim of affiliation.",
    "suggested": "Keep the name to the footer, or say why it is there.",
    "quote": "Org rule: approval required · SAMPLE: configurable, not Walmart policy",
    "source": "rule"
   },
   {
-   "id": "a797edc9",
+   "id": "9153db9b",
    "rule": "PT07",
    "grade": "Check",
-   "where": "prototype/index.html line 933",
+   "where": "prototype/index.html line 926",
    "message": "The word Walmart appears outside the footer: it can read as a wordmark or a claim of affiliation.",
    "suggested": "Keep the name to the footer, or say why it is there.",
    "quote": "Org rule: approval required · SAMPLE: configurable, not Walmart policy",
    "source": "rule"
   },
   {
-   "id": "36e6acc5",
+   "id": "d2e185d2",
    "rule": "PT07",
    "grade": "Check",
-   "where": "prototype/index.html line 936",
+   "where": "prototype/index.html line 929",
    "message": "The word Walmart appears outside the footer: it can read as a wordmark or a claim of affiliation.",
    "suggested": "Keep the name to the footer, or say why it is there.",
    "quote": "Org rule: approval required · SAMPLE: configurable, not Walmart policy",
    "source": "rule"
   },
   {
-   "id": "8fa89f27",
+   "id": "09276e67",
    "rule": "PT07",
    "grade": "Check",
-   "where": "prototype/index.html line 939",
+   "where": "prototype/index.html line 932",
    "message": "The word Walmart appears outside the footer: it can read as a wordmark or a claim of affiliation.",
    "suggested": "Keep the name to the footer, or say why it is there.",
    "quote": "Org rule: approval required · SAMPLE: configurable, not Walmart policy",
    "source": "rule"
   },
   {
-   "id": "96c9dae4",
+   "id": "3c8801f9",
    "rule": "PT07",
    "grade": "Check",
-   "where": "prototype/index.html line 942",
+   "where": "prototype/index.html line 935",
    "message": "The word Walmart appears outside the footer: it can read as a wordmark or a claim of affiliation.",
    "suggested": "Keep the name to the footer, or say why it is there.",
    "quote": "Org rule: approval required · SAMPLE: configurable, not Walmart policy",
    "source": "rule"
   },
   {
-   "id": "e0c4254d",
+   "id": "d18e5b3f",
    "rule": "PT07",
    "grade": "Check",
-   "where": "prototype/index.html line 945",
+   "where": "prototype/index.html line 938",
    "message": "The word Walmart appears outside the footer: it can read as a wordmark or a claim of affiliation.",
    "suggested": "Keep the name to the footer, or say why it is there.",
    "quote": "Org rule: approval required · SAMPLE: configurable, not Walmart policy",
    "source": "rule"
   },
   {
-   "id": "10be7957",
+   "id": "80cbd3b1",
    "rule": "PT07",
    "grade": "Check",
-   "where": "prototype/index.html line 948",
+   "where": "prototype/index.html line 941",
    "message": "The word Walmart appears outside the footer: it can read as a wordmark or a claim of affiliation.",
    "suggested": "Keep the name to the footer, or say why it is there.",
    "quote": "Org rule: approval required · SAMPLE: configurable, not Walmart policy",
@@ -1016,17 +1022,6 @@
    "suggested": "Add it to a path's `Shows:` line, or say in the path why it cannot be clicked.",
    "quote": null,
    "source": "rule"
-  },
-  {
-   "id": "b73d7355",
-   "rule": "J1",
-   "grade": "Check",
-   "where": "Each screen shows what its story's criteria say",
-   "message": "st08-waiting, the Manager's list just after the 10:15 switch to notice only, shows Atlanta and Seattle waiting with no \"Submitted when approval was required\" mark, which reads as trips submitted under notice only that still wait (against AC-08.1), and holds rows that only exist after 10:28.",
-   "suggested": "Show the room as it is at 10:15: five waiting trips, each marked \"Submitted when approval was required\"; drop rows that come later.",
-   "quote": "Org rule: Notice only · SAMPLE: configurable, not Walmart policy",
-   "source": "judgment",
-   "file": "docs/travel/prototype/index.html"
   }
  ],
  "rule_pass": {
