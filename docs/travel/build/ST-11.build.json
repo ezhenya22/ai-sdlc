@@ -4,23 +4,43 @@
   "agent": "build-story",
   "session": "d7b85ece-db78-468f-89c2-7b5e0171528b"
  },
- "base": "c51a44e2f9fbfe7d54e12b3367dfd83453a822af",
+ "base": "6c81dbadbf704bdf6236c30d7dfd2b00e32a672c",
  "commits": [
   {
-   "sha": "675b6be0079aa7e83aceb6d225d2e93a381171b5",
+   "sha": "6879a9f3cd4c0d5e93f64d1eb43bbab2a27c55fa",
    "subject": "ST-11: tests for AC-11.1 to AC-11.6"
   },
   {
-   "sha": "475bcee0636b9051236585513ef2e7ed59365c49",
+   "sha": "14f7fc4c97f82cf1195b6f4d46efde0f442fd20a",
    "subject": "ST-11: rooms, seats and the seeded history; open_room, room_status, take_seat (one database function per action)"
   },
   {
-   "sha": "2d47e06b9035d82fcf713ace2f648514001dd010",
+   "sha": "ae9ebe2d8064fea31bc1252d3ef96a2e36ccbe51",
    "subject": "ST-11: org home, invite screen with QR code and short link, seat choice, closed room"
   },
   {
-   "sha": "9d773e96bf8e8576b020a768139e7fd97471c825",
+   "sha": "75fa277c514b301b354818c89c61b7c209f713be",
    "subject": "ST-11: test reports and screenshots"
+  },
+  {
+   "sha": "d3c7a4c2699bd6f316b14bc2382bb29098d23f04",
+   "subject": "ST-11: build record"
+  },
+  {
+   "sha": "8513acb2af1d28cbf8401f83a26c210f60770a68",
+   "subject": "ST-11: tests for review round 1: request keys (AC-11.1, AC-11.3), QR decoded (AC-11.2), PM-20 screen rule and way back"
+  },
+  {
+   "sha": "1cf8955bc863db24d68a151adbf682c08bc17ffc",
+   "subject": "ST-11: open_room and take_seat write once per request key (review J4)"
+  },
+  {
+   "sha": "de4b5836878dd8963166938d6fd1463e1652d8a1",
+   "subject": "ST-11: request keys kept across a reload, read errors surface, the pack's words for refusals, a way back from a refused screen, QR failure shown (review J2, J5)"
+  },
+  {
+   "sha": "f15eab134a7ecebfc7cd48040ad888b4aa92e53f",
+   "subject": "ST-11: test reports and screenshots (review round 1 fixes)"
   }
  ],
  "deferred": [],
@@ -36,23 +56,27 @@
   "new_room_code",
   "guest_personas"
  ],
- "head": "9d773e96bf8e8576b020a768139e7fd97471c825",
+ "head": "f15eab134a7ecebfc7cd48040ad888b4aa92e53f",
  "measured": {
-  "minutes": 6,
+  "minutes": 13,
   "tokens": null
  },
  "migrations": [
-  "supabase/migrations/20261130120000_st11_rooms_and_seats.sql"
+  "supabase/migrations/20261130120000_st11_rooms_and_seats.sql",
+  "supabase/migrations/20261130130000_st11_request_keys.sql"
  ],
  "not_done": [
   "The org home shows the org rule read-only: the rule's radio buttons and Save rule (ST-08), and the Org report and Rule log buttons (ST-09, ST-08), belong to other stories; ST-08 is outside the MVP 1 slice.",
+  "PM-20 (the invite screen) is a screen rule, the rubric's J3 exception: the screen shows only the room link every seat in the room already reads. The e2e test proves the Traveler and Manager windows are refused it; the server test proves the premise (every value it shows is readable by those seats, and no server function serves an invite). No row-level rule refuses it, because there is nothing to refuse.",
+  "Two messages are not the pack's words, because the pack fixes none for these cases: \"The QR code couldn't be drawn. Share the short link below instead.\" and \"Something went wrong. Check your connection and try again.\" A full room uses the PRD's own message from AC-10.7 (ST-10).",
+  "A request key survives a reload in the same window (sessionStorage) until the reply is stored; a reload in a NEW window before the reply would send a new key. Two windows opening the app at once still open two rooms, as AC-11.1 allows.",
   "Reads are scoped by sign-in, not by window: one browser's sign-in can hold an org-leader, a Traveler and a Manager seat (ADR-007), so a read policy cannot tell which window asks. Trips get no read policy here; the stories that show trips (ST-01, ST-02) must decide how a read names its seat, and how Realtime (ST-02) respects it.",
   "The seeded history (10 trips, fixed dates in US Central time) is built; its M-01, M-02 and M-03 values are not worked out or hand-checked here (DEP-12, owed 2026-12-01, ST-09).",
   "Seat caps (24 a room, 3 a browser), \"Continue as\" and the join messages are ST-10 and ST-18; take_seat only refuses the org-leader seat and a closed room here. With no room link, a device that opened a room still open goes straight back to its org-leader seat; the offer itself (AC-18.3) is ST-18.",
   "The QR code was not scanned from a shared video screen: that is the scan test planned for the 2026-12-06 dry run (PRD Dependencies).",
   "Rooms close lazily (on any room_status or take_seat call) and once a day through keepalive(); there is no other scheduler.",
   "The test database is reached over TLS without certificate-chain checks (scripts/migrate.ts, tests' admin helper): test project only (ADR-010); the live deploy must verify.",
-  "Minutes are wall-clock from the story branch to the record (10:41 to 10:47 AM PT by the shell clock); tokens for this session are not known."
+  "Minutes are build time on the story branch by the shell clock: round 0 from 10:41 to 10:47 AM PT, round 1 (review fixes) from about 10:54 to 11:01 AM PT; the review waits are not counted. Tokens for this session are not known."
  ],
  "pack": "docs/travel/packs/ST-11.pack.json",
  "prd_sha256": "29f8b68c5d09b557b5cd764e9ae64b43904f9f1b57cf2421c27578c6b6f459f0",
