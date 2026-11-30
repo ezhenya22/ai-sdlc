@@ -173,4 +173,26 @@ describe('ST-01 Request a trip (server)', () => {
     const row = await admin(async (db) => (await db.query('select estimated_cost::text c, longest_segment_hours::text h from public.trips where id = $1', [r.data.trip_id])).rows[0]);
     expect(row).toEqual({ c: '12345678901.24', h: '1000.00' });
   });
+
+  // Review round 2 (J3): blank means the same on the server as in the form (JavaScript's trim: every Unicode space).
+  test('AC-01.2 RF-01 a destination of only tabs, line breaks or no-break spaces is refused with "Needed to submit"', async () => {
+    const { g, seat } = await travelerInRoom();
+    for (const blank of ['\t', '\n\r', '\u00a0', '\u2003\u3000', '\ufeff']) {
+      const r = await submit(g, seat.seat_id, { ...validTrip(), destination: blank });
+      expect(fieldErrors(r.error), JSON.stringify(blank)).toEqual({ destination: 'Needed to submit' });
+    }
+    expect(await trips(seat.seat_id)).toEqual([]);
+  });
+
+  test('AC-01.2 RF-06 a business reason of only tabs, line breaks or no-break spaces is refused with "Add the business reason"', async () => {
+    const { g, seat } = await travelerInRoom();
+    for (const blank of ['\t', '\n\r', '\u00a0', '\u2003\u3000', '\ufeff']) {
+      const r = await submit(g, seat.seat_id, { ...validTrip(), business_reason: blank });
+      expect(fieldErrors(r.error), JSON.stringify(blank)).toEqual({ business_reason: 'Add the business reason' });
+    }
+    const ok = await submit(g, seat.seat_id, { ...validTrip(), destination: '\u00a0 Toronto \t' });
+    expect(ok.error).toBeNull();
+    const stored = await admin(async (db) => (await db.query('select destination from public.trips where id = $1', [ok.data.trip_id])).rows[0].destination);
+    expect(stored).toBe('Toronto');                                    // stored trimmed the same way
+  });
 });

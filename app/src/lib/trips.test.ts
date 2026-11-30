@@ -14,4 +14,9 @@ describe('ST-01 the form checks the rules the server checks', () => {
     expect(fieldErrors({ ...b, longest_segment_hours: 0.001 }, orgDay(0))).toEqual({ longest_segment_hours: 'Enter hours above 0' });
     expect(fieldErrors({ ...b, longest_segment_hours: 0.01 }, orgDay(0))).toEqual({});
   });
+  test('AC-01.2 RF-06 a business reason of only a tab or a no-break space shows "Add the business reason" in the form, as the server would', () => {
+    for (const blank of ['\t', '\u00a0', '\u3000']) {
+      expect(fieldErrors({ ...validTrip(), business_reason: blank }, orgDay(0))).toEqual({ business_reason: 'Add the business reason' });
+    }
+  });
 });
