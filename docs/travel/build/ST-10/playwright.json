@@ -176,12 +176,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 845,
+                  "duration": 967,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-30T20:53:17.722Z",
+                  "startTime": "2026-11-30T20:59:41.661Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -197,14 +197,14 @@
               "results": [
                 {
                   "workerIndex": 4,
-                  "parallelIndex": 2,
+                  "parallelIndex": 3,
                   "status": "passed",
-                  "duration": 864,
+                  "duration": 526,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-30T20:53:33.041Z",
+                  "startTime": "2026-11-30T20:59:56.343Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -233,12 +233,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 1,
                   "status": "passed",
-                  "duration": 877,
+                  "duration": 955,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-30T20:53:17.732Z",
+                  "startTime": "2026-11-30T20:59:41.657Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -254,14 +254,14 @@
               "results": [
                 {
                   "workerIndex": 5,
-                  "parallelIndex": 0,
+                  "parallelIndex": 1,
                   "status": "passed",
-                  "duration": 889,
+                  "duration": 564,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-30T20:53:33.041Z",
+                  "startTime": "2026-11-30T20:59:56.414Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -290,12 +290,12 @@
                   "workerIndex": 2,
                   "parallelIndex": 2,
                   "status": "passed",
-                  "duration": 843,
+                  "duration": 957,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-30T20:53:17.732Z",
+                  "startTime": "2026-11-30T20:59:41.654Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -311,14 +311,14 @@
               "results": [
                 {
                   "workerIndex": 6,
-                  "parallelIndex": 3,
+                  "parallelIndex": 2,
                   "status": "passed",
-                  "duration": 526,
+                  "duration": 532,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-30T20:53:33.277Z",
+                  "startTime": "2026-11-30T20:59:57.020Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -362,12 +362,12 @@
                       "workerIndex": 3,
                       "parallelIndex": 3,
                       "status": "passed",
-                      "duration": 2742,
+                      "duration": 2748,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T20:53:17.787Z",
+                      "startTime": "2026-11-30T20:59:41.732Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -382,15 +382,15 @@
                   "projectName": "laptop-1280",
                   "results": [
                     {
-                      "workerIndex": 6,
-                      "parallelIndex": 3,
+                      "workerIndex": 7,
+                      "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2557,
+                      "duration": 2436,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T20:53:34.080Z",
+                      "startTime": "2026-11-30T20:59:57.416Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -416,15 +416,15 @@
                   "projectName": "phone-360",
                   "results": [
                     {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
                       "status": "passed",
-                      "duration": 2461,
+                      "duration": 2507,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T20:53:19.000Z",
+                      "startTime": "2026-11-30T20:59:43.082Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -439,15 +439,15 @@
                   "projectName": "laptop-1280",
                   "results": [
                     {
-                      "workerIndex": 7,
-                      "parallelIndex": 1,
+                      "workerIndex": 4,
+                      "parallelIndex": 3,
                       "status": "passed",
-                      "duration": 2278,
+                      "duration": 2374,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T20:53:34.692Z",
+                      "startTime": "2026-11-30T20:59:57.073Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -476,12 +476,12 @@
                       "workerIndex": 2,
                       "parallelIndex": 2,
                       "status": "passed",
-                      "duration": 3801,
+                      "duration": 3809,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T20:53:19.001Z",
+                      "startTime": "2026-11-30T20:59:43.079Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -496,15 +496,15 @@
                   "projectName": "laptop-1280",
                   "results": [
                     {
-                      "workerIndex": 4,
-                      "parallelIndex": 2,
+                      "workerIndex": 5,
+                      "parallelIndex": 1,
                       "status": "passed",
-                      "duration": 3672,
+                      "duration": 3642,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T20:53:34.100Z",
+                      "startTime": "2026-11-30T20:59:57.262Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -530,15 +530,15 @@
                   "projectName": "phone-360",
                   "results": [
                     {
-                      "workerIndex": 1,
-                      "parallelIndex": 1,
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 4382,
+                      "duration": 4415,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T20:53:19.025Z",
+                      "startTime": "2026-11-30T20:59:43.085Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -553,15 +553,15 @@
                   "projectName": "laptop-1280",
                   "results": [
                     {
-                      "workerIndex": 5,
-                      "parallelIndex": 0,
+                      "workerIndex": 6,
+                      "parallelIndex": 2,
                       "status": "passed",
-                      "duration": 4244,
+                      "duration": 3127,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T20:53:34.122Z",
+                      "startTime": "2026-11-30T20:59:57.728Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -571,7 +571,7 @@
               ],
               "id": "649a0695bdba5fbb81f4-22f3e7ac9aef6d967fd7",
               "file": "st10-join.spec.ts",
-              "line": 91,
+              "line": 95,
               "column": 3
             },
             {
@@ -590,12 +590,12 @@
                       "workerIndex": 3,
                       "parallelIndex": 3,
                       "status": "passed",
-                      "duration": 3618,
+                      "duration": 3592,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T20:53:20.836Z",
+                      "startTime": "2026-11-30T20:59:44.806Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -610,15 +610,15 @@
                   "projectName": "laptop-1280",
                   "results": [
                     {
-                      "workerIndex": 6,
+                      "workerIndex": 4,
                       "parallelIndex": 3,
                       "status": "passed",
-                      "duration": 3555,
+                      "duration": 3692,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T20:53:36.646Z",
+                      "startTime": "2026-11-30T20:59:59.462Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -628,7 +628,7 @@
               ],
               "id": "649a0695bdba5fbb81f4-4b0ff1eab25078f896e0",
               "file": "st10-join.spec.ts",
-              "line": 112,
+              "line": 116,
               "column": 3
             },
             {
@@ -644,15 +644,15 @@
                   "projectName": "phone-360",
                   "results": [
                     {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
                       "status": "passed",
-                      "duration": 1464,
+                      "duration": 1466,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T20:53:21.471Z",
+                      "startTime": "2026-11-30T20:59:45.601Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -668,14 +668,14 @@
                   "results": [
                     {
                       "workerIndex": 7,
-                      "parallelIndex": 1,
+                      "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1395,
+                      "duration": 1457,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T20:53:37.112Z",
+                      "startTime": "2026-11-30T20:59:59.978Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -685,7 +685,7 @@
               ],
               "id": "649a0695bdba5fbb81f4-e4d720ba72a72d1b3543",
               "file": "st10-join.spec.ts",
-              "line": 124,
+              "line": 128,
               "column": 3
             },
             {
@@ -704,12 +704,12 @@
                       "workerIndex": 2,
                       "parallelIndex": 2,
                       "status": "passed",
-                      "duration": 6116,
+                      "duration": 4952,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T20:53:22.817Z",
+                      "startTime": "2026-11-30T20:59:46.905Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -724,15 +724,15 @@
                   "projectName": "laptop-1280",
                   "results": [
                     {
-                      "workerIndex": 4,
+                      "workerIndex": 6,
                       "parallelIndex": 2,
                       "status": "passed",
-                      "duration": 6073,
+                      "duration": 5047,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T20:53:37.786Z",
+                      "startTime": "2026-11-30T21:00:00.872Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -742,7 +742,7 @@
               ],
               "id": "649a0695bdba5fbb81f4-63436d19f1133f177b74",
               "file": "st10-join.spec.ts",
-              "line": 137,
+              "line": 141,
               "column": 3
             },
             {
@@ -758,15 +758,15 @@
                   "projectName": "phone-360",
                   "results": [
                     {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
                       "status": "passed",
-                      "duration": 3495,
+                      "duration": 3422,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T20:53:22.948Z",
+                      "startTime": "2026-11-30T20:59:47.080Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -782,14 +782,14 @@
                   "results": [
                     {
                       "workerIndex": 5,
-                      "parallelIndex": 0,
+                      "parallelIndex": 1,
                       "status": "passed",
-                      "duration": 3519,
+                      "duration": 3508,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T20:53:38.378Z",
+                      "startTime": "2026-11-30T21:00:00.921Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -799,7 +799,7 @@
               ],
               "id": "649a0695bdba5fbb81f4-2a9a1937b2e6c786c044",
               "file": "st10-join.spec.ts",
-              "line": 165,
+              "line": 170,
               "column": 3
             },
             {
@@ -815,15 +815,15 @@
                   "projectName": "phone-360",
                   "results": [
                     {
-                      "workerIndex": 1,
-                      "parallelIndex": 1,
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 5724,
+                      "duration": 5626,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T20:53:23.424Z",
+                      "startTime": "2026-11-30T20:59:47.521Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -839,14 +839,14 @@
                   "results": [
                     {
                       "workerIndex": 7,
-                      "parallelIndex": 1,
+                      "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 6786,
+                      "duration": 6384,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T20:53:38.516Z",
+                      "startTime": "2026-11-30T21:00:01.450Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -856,7 +856,7 @@
               ],
               "id": "649a0695bdba5fbb81f4-d5258c970e2db67d5e88",
               "file": "st10-join.spec.ts",
-              "line": 178,
+              "line": 183,
               "column": 3
             },
             {
@@ -875,12 +875,12 @@
                       "workerIndex": 3,
                       "parallelIndex": 3,
                       "status": "passed",
-                      "duration": 4706,
+                      "duration": 4707,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T20:53:24.464Z",
+                      "startTime": "2026-11-30T20:59:48.407Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -895,15 +895,15 @@
                   "projectName": "laptop-1280",
                   "results": [
                     {
-                      "workerIndex": 6,
+                      "workerIndex": 4,
                       "parallelIndex": 3,
                       "status": "passed",
-                      "duration": 5616,
+                      "duration": 4914,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T20:53:40.209Z",
+                      "startTime": "2026-11-30T21:00:03.164Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -913,7 +913,7 @@
               ],
               "id": "649a0695bdba5fbb81f4-5439d4678cefb68dd466",
               "file": "st10-join.spec.ts",
-              "line": 211,
+              "line": 216,
               "column": 3
             }
           ]
@@ -946,15 +946,15 @@
                   "projectName": "phone-360",
                   "results": [
                     {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
                       "status": "passed",
-                      "duration": 1205,
+                      "duration": 1279,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T20:53:26.456Z",
+                      "startTime": "2026-11-30T20:59:50.518Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -970,14 +970,14 @@
                   "results": [
                     {
                       "workerIndex": 5,
-                      "parallelIndex": 0,
+                      "parallelIndex": 1,
                       "status": "passed",
-                      "duration": 1258,
+                      "duration": 1413,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T20:53:41.916Z",
+                      "startTime": "2026-11-30T21:00:04.446Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1003,15 +1003,15 @@
                   "projectName": "phone-360",
                   "results": [
                     {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
                       "status": "passed",
-                      "duration": 3295,
+                      "duration": 2692,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T20:53:27.666Z",
+                      "startTime": "2026-11-30T20:59:51.808Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1027,14 +1027,14 @@
                   "results": [
                     {
                       "workerIndex": 5,
-                      "parallelIndex": 0,
+                      "parallelIndex": 1,
                       "status": "passed",
-                      "duration": 3471,
+                      "duration": 2862,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T20:53:43.179Z",
+                      "startTime": "2026-11-30T21:00:05.863Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1063,12 +1063,12 @@
                       "workerIndex": 2,
                       "parallelIndex": 2,
                       "status": "passed",
-                      "duration": 3468,
+                      "duration": 3052,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T20:53:28.955Z",
+                      "startTime": "2026-11-30T20:59:51.891Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1083,15 +1083,15 @@
                   "projectName": "laptop-1280",
                   "results": [
                     {
-                      "workerIndex": 4,
+                      "workerIndex": 6,
                       "parallelIndex": 2,
                       "status": "passed",
-                      "duration": 4129,
+                      "duration": 3840,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T20:53:44.036Z",
+                      "startTime": "2026-11-30T21:00:05.978Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1117,15 +1117,15 @@
                   "projectName": "phone-360",
                   "results": [
                     {
-                      "workerIndex": 1,
-                      "parallelIndex": 1,
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
                       "status": "passed",
-                      "duration": 3232,
+                      "duration": 2667,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T20:53:29.162Z",
+                      "startTime": "2026-11-30T20:59:53.131Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1141,14 +1141,14 @@
                   "results": [
                     {
                       "workerIndex": 7,
-                      "parallelIndex": 1,
+                      "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 3304,
+                      "duration": 2631,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T20:53:45.328Z",
+                      "startTime": "2026-11-30T21:00:07.850Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1174,15 +1174,15 @@
                   "projectName": "phone-360",
                   "results": [
                     {
-                      "workerIndex": 3,
-                      "parallelIndex": 3,
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 3596,
+                      "duration": 3477,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T20:53:29.182Z",
+                      "startTime": "2026-11-30T20:59:53.164Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1197,15 +1197,15 @@
                   "projectName": "laptop-1280",
                   "results": [
                     {
-                      "workerIndex": 6,
+                      "workerIndex": 4,
                       "parallelIndex": 3,
                       "status": "passed",
-                      "duration": 3747,
+                      "duration": 3155,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T20:53:45.852Z",
+                      "startTime": "2026-11-30T21:00:08.096Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1231,15 +1231,15 @@
                   "projectName": "phone-360",
                   "results": [
                     {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
                       "status": "passed",
-                      "duration": 1586,
+                      "duration": 1365,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T20:53:30.975Z",
+                      "startTime": "2026-11-30T20:59:54.512Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1255,14 +1255,14 @@
                   "results": [
                     {
                       "workerIndex": 5,
-                      "parallelIndex": 0,
+                      "parallelIndex": 1,
                       "status": "passed",
-                      "duration": 1536,
+                      "duration": 1412,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T20:53:46.665Z",
+                      "startTime": "2026-11-30T21:00:08.738Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1288,15 +1288,15 @@
                   "projectName": "phone-360",
                   "results": [
                     {
-                      "workerIndex": 1,
-                      "parallelIndex": 1,
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
                       "status": "passed",
-                      "duration": 1610,
+                      "duration": 1351,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T20:53:32.405Z",
+                      "startTime": "2026-11-30T20:59:54.948Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1311,15 +1311,15 @@
                   "projectName": "laptop-1280",
                   "results": [
                     {
-                      "workerIndex": 4,
+                      "workerIndex": 6,
                       "parallelIndex": 2,
                       "status": "passed",
-                      "duration": 1336,
+                      "duration": 1343,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T20:53:48.180Z",
+                      "startTime": "2026-11-30T21:00:09.826Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1339,8 +1339,8 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-11-30T20:53:15.286Z",
-    "duration": 34427.642,
+    "startTime": "2026-11-30T20:59:39.094Z",
+    "duration": 32266.354,
     "expected": 40,
     "skipped": 0,
     "unexpected": 0,
