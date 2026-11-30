@@ -1,0 +1,142 @@
+{
+ "schema": "review-doc/1",
+ "document": "docs/travel/02-wireframes.md",
+ "doc_type": "wireframes",
+ "version": "3",
+ "reviewed_on": "2026-11-29",
+ "status": "Ready",
+ "counts": {
+  "Fix": 0,
+  "Check": 0,
+  "Note": 0
+ },
+ "coverage": {
+  "stories": 21,
+  "covered": 21,
+  "frames": 21,
+  "acs": 97,
+  "shown": 86,
+  "not_shown": 11,
+  "unaccounted": 0,
+  "prd_problems": 0
+ },
+ "judgments": {
+  "criteria": 8,
+  "answered": 8,
+  "missing": [],
+  "rejected": [],
+  "passed": [
+   {
+    "id": "J1",
+    "unit": null,
+    "quote": "the room code, a QR code placeholder and the short link; both open this same room.",
+    "file": "docs/travel/02-wireframes.md"
+   },
+   {
+    "id": "J2",
+    "unit": null,
+    "quote": "Travel class meets its rule (Business), so it shows no message. No trip is created.",
+    "file": "docs/travel/02-wireframes.md"
+   },
+   {
+    "id": "J3",
+    "unit": null,
+    "quote": "Tapping Decline again makes one record, not two.",
+    "file": "docs/travel/wireframes/ST-21-screen-not-live.html"
+   },
+   {
+    "id": "J4",
+    "unit": null,
+    "quote": "a cancel sent anyway is refused on the server and nothing changes, which a test proves",
+    "file": "docs/travel/02-wireframes.md"
+   },
+   {
+    "id": "J5",
+    "unit": null,
+    "quote": "Updated in place, within 2 seconds and without a reload, after a manager decides a live request",
+    "file": "docs/travel/wireframes/ST-09-see-my-org-numbers.html"
+   },
+   {
+    "id": "J6",
+    "unit": null,
+    "quote": "button (44 px) under the rule line on Team trips",
+    "file": "docs/travel/02-wireframes.md"
+   },
+   {
+    "id": "J7",
+    "unit": null,
+    "quote": "Every booking reference carries the DEMO- prefix, including those typed by hand, so none can be mistaken for a real record.",
+    "file": "docs/travel/02-wireframes.md"
+   },
+   {
+    "id": "J8",
+    "unit": null,
+    "quote": "This is one alternative ending of the London trip; the ST-13 frame shows the other (a change).",
+    "file": "docs/travel/wireframes/ST-19-cancel-a-trip.html"
+   }
+  ]
+ },
+ "since_last_run": {
+  "new": 0,
+  "resolved": 2
+ },
+ "findings": [],
+ "rule_pass": {
+  "checker": "draw-wireframes/tools/check_wireframes.py",
+  "exit": 0,
+  "schema": "draw-wireframes/1",
+  "status": "Rules pass"
+ },
+ "summary": "21 frames · stories with a frame 21 of 21 · AC shown 86 of 97",
+ "artifact_files": [
+  "docs/travel/02-wireframes.md",
+  "docs/travel/wireframes/ST-01-request-a-trip.html",
+  "docs/travel/wireframes/ST-02-wait-or-book.html",
+  "docs/travel/wireframes/ST-03-decide-a-request.html",
+  "docs/travel/wireframes/ST-04-policy-flags-with-source.html",
+  "docs/travel/wireframes/ST-05-follow-my-trip.html",
+  "docs/travel/wireframes/ST-06-hand-off-to-agency.html",
+  "docs/travel/wireframes/ST-07-record-confirmation.html",
+  "docs/travel/wireframes/ST-08-set-my-org-rule.html",
+  "docs/travel/wireframes/ST-09-see-my-org-numbers.html",
+  "docs/travel/wireframes/ST-10-join-from-my-own-device.html",
+  "docs/travel/wireframes/ST-11-open-a-room-and-invite.html",
+  "docs/travel/wireframes/ST-12-keep-model-spend-capped.html",
+  "docs/travel/wireframes/ST-13-change-a-trip.html",
+  "docs/travel/wireframes/ST-14-describe-trip-in-a-sentence.html",
+  "docs/travel/wireframes/ST-15-paste-agency-reply.html",
+  "docs/travel/wireframes/ST-16-booking-cost-more.html",
+  "docs/travel/wireframes/ST-17-comment-on-a-notice.html",
+  "docs/travel/wireframes/ST-18-come-back-to-my-seat.html",
+  "docs/travel/wireframes/ST-19-cancel-a-trip.html",
+  "docs/travel/wireframes/ST-20-be-refused-what-my-seat-may-not-do.html",
+  "docs/travel/wireframes/ST-21-screen-not-live.html"
+ ],
+ "units": {
+  "name": "frames",
+  "count": 21,
+  "ids": [
+   "ST-01-request-a-trip.html",
+   "ST-02-wait-or-book.html",
+   "ST-03-decide-a-request.html",
+   "ST-04-policy-flags-with-source.html",
+   "ST-05-follow-my-trip.html",
+   "ST-06-hand-off-to-agency.html",
+   "ST-07-record-confirmation.html",
+   "ST-08-set-my-org-rule.html",
+   "ST-09-see-my-org-numbers.html",
+   "ST-10-join-from-my-own-device.html",
+   "ST-11-open-a-room-and-invite.html",
+   "ST-12-keep-model-spend-capped.html",
+   "ST-13-change-a-trip.html",
+   "ST-14-describe-trip-in-a-sentence.html",
+   "ST-15-paste-agency-reply.html",
+   "ST-16-booking-cost-more.html",
+   "ST-17-comment-on-a-notice.html",
+   "ST-18-come-back-to-my-seat.html",
+   "ST-19-cancel-a-trip.html",
+   "ST-20-be-refused-what-my-seat-may-not-do.html",
+   "ST-21-screen-not-live.html"
+  ]
+ }
+}

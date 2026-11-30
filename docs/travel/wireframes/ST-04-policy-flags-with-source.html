@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ST-04 — See policy flags with their source (wireframe)</title>
+<style>
+  :root { --ink: #222222; --mid: #666666; --line: #bbbbbb; --fill: #eeeeee; --paper: #ffffff; --desk: #f4f4f4; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 16px; background: var(--desk); color: var(--ink);
+         font: 15px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  h1 { font-size: 18px; margin: 0 0 4px; }
+  .meta { color: var(--mid); font-size: 13px; margin: 0 0 16px; }
+  .states { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; }
+  .state { width: 390px; }
+  .state > h2 { font-size: 13px; font-weight: 600; margin: 0 0 6px; color: var(--mid); }
+  .phone { width: 390px; height: 844px; border: 2px solid var(--ink); border-radius: 28px; background: var(--paper);
+           padding: 36px 16px 24px; position: relative; overflow: hidden; }
+  .bar { height: 44px; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; font-weight: 600; margin-bottom: 8px; }
+  .seat { font-size: 12px; color: var(--mid); margin: 0 0 8px; }
+  .status { display: inline-block; border: 2px solid var(--ink); border-radius: 4px; padding: 0 6px; font-size: 13px; font-weight: 600; }
+  .box { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; margin-bottom: 10px; }
+  .row { display: flex; justify-content: space-between; border-bottom: 1px solid var(--fill); padding: 2px 0; font-size: 13px; }
+  .row span:first-child { color: var(--mid); }
+  .sec { font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--mid); margin: 10px 0 6px; }
+  .flag { border: 2px solid var(--ink); border-left-width: 8px; border-radius: 6px; padding: 6px 10px; margin-bottom: 6px; font-size: 12.5px; line-height: 1.3; }
+  .flag .ln { display: block; }
+  .flag b { display: block; font-size: 14px; margin-bottom: 2px; }
+  .flag q { display: block; font-style: italic; margin: 2px 0; }
+  .flag .src { display: block; color: var(--mid); font-size: 12px; margin-top: 2px; }
+  .none { border: 2px dashed var(--mid); border-radius: 6px; padding: 10px; font-weight: 600; margin-bottom: 8px; }
+  .btns { display: flex; gap: 8px; position: absolute; left: 0; right: 0; bottom: 0; padding: 8px 16px 20px; background: var(--paper); border-top: 1px solid var(--line); }
+  .btn { display: block; width: 100%; min-height: 44px; border: 2px solid var(--ink); border-radius: 8px; background: var(--fill);
+         font: inherit; font-weight: 600; text-align: center; padding: 10px; }
+  .hist { font-size: 13px; }
+  .hist li { margin-bottom: 6px; }
+  .msg { border: 2px solid var(--ink); border-radius: 8px; padding: 10px 12px; font-weight: 600; margin-bottom: 10px; }
+  .anno { border: 1px dashed var(--mid); border-radius: 6px; padding: 6px 8px; color: var(--mid); font-size: 12px; margin: 6px 0; background: var(--desk); }
+  .anno::before { content: "Note: "; font-weight: 700; }
+  .ac { display: inline-block; border: 1px dashed var(--mid); border-radius: 4px; font-size: 11px; padding: 0 4px; color: var(--mid); }
+  .not-shown { width: 390px; border: 1px dashed var(--mid); border-radius: 8px; padding: 12px; color: var(--mid); font-size: 13px; }
+  footer { margin-top: 24px; color: var(--mid); font-size: 12px; }
+</style>
+</head>
+<body>
+<main class="frame" data-story="ST-04" data-viewport="390x844">
+  <h1>ST-04 · See policy flags with their source</h1>
+  <p class="meta">Requirement REQ-04 · lo-fi wireframe, grayscale, not a visual design · demo data only · the walkthrough's golden thread</p>
+  <div class="states">
+
+    <section class="state" data-ac="AC-04.1" aria-label="State 1: manager opens a trip with three flags">
+      <h2>1 · Manager opens a waiting trip: three flags fire (PF-01, PF-04, PF-05) <span class="ac">AC-04.1</span></h2>
+      <div class="phone">
+        <div class="bar"><span>‹ Team trips</span><span class="status">Waiting for manager</span></div>
+        <p class="seat">Manager seat · Jordan (demo)</p>
+        <div class="box">
+          <div class="row"><span>Traveler</span><span>Avery (demo)</span></div>
+          <div class="row"><span>Destination</span><span>London</span></div>
+          <div class="row"><span>Dates</span><span>2026-12-08 to 2026-12-11</span></div>
+          <div class="row"><span>Class</span><span>Business · longest segment 8 h</span></div>
+          <div class="row"><span>Cost saving stated</span><span>No</span></div>
+          <div class="row"><span>Non-US government official</span><span>Yes</span></div>
+          <div class="row"><span>Estimated cost, in US dollars</span><span>$4,200</span></div>
+        </div>
+        <p class="sec">Policy flags (3)</p>
+        <div class="flag" role="note">
+          <b>⚑ Business class</b>
+          <q>Business Class travel may only be booked if the flight time on the longest segment is greater than 9 hours or if there is a cost saving.</q>
+          <span class="src">Source: Guidelines, section "Air Travel"</span>
+        </div>
+        <div class="flag" role="note">
+          <b>⚑ Government official</b>
+          <q>If the associate plans to provide travel and/or lodging for a non-US government official, additional approvals may be required.</q>
+          <span class="ln">This app flags it and does not decide it</span>
+          <span class="src">Source: Guidelines, section "Travel Approval"</span>
+        </div>
+        <div class="flag" role="note">
+          <b>⚑ Short notice</b>
+          <span class="ln">14 days is a sample threshold. SAMPLE: configurable, not Walmart policy</span>
+          <span class="ln">The guidelines give no number here. They say:</span>
+          <q>Generally, airfare increases significantly closer to the travel date.</q>
+          <span class="src">Source: Guidelines, section "Advance Booking Requirements"</span>
+        </div>
+        <div class="btns"><span class="btn" role="button">Approve</span><span class="btn" role="button">Decline</span></div>
+      </div>
+    </section>
+
+    <section class="state" data-ac="AC-04.1" aria-label="State 2: traveler opens a trip with a cost saving stated">
+      <h2>2 · Traveler opens own trip: cost saving stated (PF-02) <span class="ac">AC-04.1</span></h2>
+      <div class="phone">
+        <div class="bar"><span>‹ My trips</span><span class="status">Waiting for manager</span></div>
+        <p class="seat">Traveler seat · Avery (demo)</p>
+        <div class="box">
+          <div class="row"><span>Destination</span><span>Toronto</span></div>
+          <div class="row"><span>Dates</span><span>2027-01-11 to 2027-01-13</span></div>
+          <div class="row"><span>Class</span><span>Business · longest segment 3 h</span></div>
+          <div class="row"><span>Cost saving stated</span><span>Yes</span></div>
+          <div class="row"><span>Non-US government official</span><span>No</span></div>
+          <div class="row"><span>Estimated cost, in US dollars</span><span>$1,150</span></div>
+        </div>
+        <p class="msg">Waiting for your manager</p>
+        <p class="sec">Policy flags (1)</p>
+        <div class="flag" role="note">
+          <b>⚑ Business class: the traveler states a cost saving</b>
+          <q>Business Class travel may only be booked if the flight time on the longest segment is greater than 9 hours or if there is a cost saving.</q>
+          <span class="src">Source: Guidelines, section "Air Travel"</span>
+        </div>
+      </div>
+
+      <p class="anno">The traveler sees the same flags, word for word, as the manager. No Approve or Decline here.</p>
+    </section>
+
+    <section class="state" data-ac="AC-04.2" aria-label="State 3: no flag fires">
+      <h2>3 · No row fires: Business on an 11-hour flight (PF-03) <span class="ac">AC-04.2</span></h2>
+      <div class="phone">
+        <div class="bar"><span>‹ Team trips</span><span class="status">Waiting for manager</span></div>
+        <p class="seat">Manager seat · Jordan (demo)</p>
+        <div class="box">
+          <div class="row"><span>Traveler</span><span>Riley (demo)</span></div>
+          <div class="row"><span>Destination</span><span>Shenzhen</span></div>
+          <div class="row"><span>Dates</span><span>2027-01-18 to 2027-01-22</span></div>
+          <div class="row"><span>Class</span><span>Business · longest segment 11 h</span></div>
+          <div class="row"><span>Cost saving stated</span><span>No</span></div>
+          <div class="row"><span>Non-US government official</span><span>No</span></div>
+          <div class="row"><span>Estimated cost, in US dollars</span><span>$6,800</span></div>
+        </div>
+        <p class="sec">Policy flags</p>
+        <p class="none" role="note">No policy flags</p>
+        <div class="btns"><span class="btn" role="button">Approve</span><span class="btn" role="button">Decline</span></div>
+      </div>
+    </section>
+
+    <section class="state" data-ac="AC-04.3" aria-label="State 4: approved with flags kept in the history">
+      <h2>4 · Manager approves the flagged trip: accepted, flags kept <span class="ac">AC-04.3</span></h2>
+      <div class="phone">
+        <div class="bar"><span>‹ Team trips</span><span class="status">Cleared to book</span></div>
+        <p class="seat">Manager seat · Jordan (demo)</p>
+        <div class="box">
+          <div class="row"><span>Traveler</span><span>Avery (demo)</span></div>
+          <div class="row"><span>Destination</span><span>London</span></div>
+          <div class="row"><span>Dates</span><span>2026-12-08 to 2026-12-11</span></div>
+        </div>
+        <p class="sec">History</p>
+        <ol class="hist box">
+          <li><b>Submitted</b> · Avery (demo) · 2026-11-29 10:02 CT</li>
+          <li><b>Approved</b> · Jordan (demo) · 2026-11-29 10:15 CT<br>
+            Flags shown at the decision: Business class · Government official · Short notice</li>
+        </ol>
+        <p class="sec">Policy flags (3)</p>
+      </div>
+
+      <p class="anno">Below the history, scrolled: the same three flags with the same words and sources as state 1.</p>
+      <p class="anno">The flags informed the decision and did not block it.</p>
+    </section>
+
+    <p class="not-shown" data-not-shown="AC-04.4">AC-04.4 is not drawn: it is a build check with no screen; scripts/check-sources.ts fails and names the rule, and the walkthrough shows that terminal output, not an app screen.</p>
+
+  </div>
+</main>
+<footer>Independent work, not affiliated with Walmart. Lo-fi wireframe for review, not a visual design.</footer>
+</body>
+</html>

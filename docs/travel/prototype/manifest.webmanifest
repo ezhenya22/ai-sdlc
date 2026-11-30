@@ -1,0 +1,16 @@
+{
+ "name": "Business travel requests prototype",
+ "short_name": "Travel requests",
+ "start_url": "./index.html",
+ "display": "standalone",
+ "background_color": "#ffffff",
+ "theme_color": "#1b1f24",
+ "icons": [
+  {
+   "src": "icon.svg",
+   "sizes": "any",
+   "type": "image/svg+xml",
+   "purpose": "any"
+  }
+ ]
+}

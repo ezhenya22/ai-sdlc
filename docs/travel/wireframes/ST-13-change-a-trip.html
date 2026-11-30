@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ST-13 — Change a trip (wireframe)</title>
+<style>
+  :root { --ink: #222222; --mid: #666666; --line: #bbbbbb; --fill: #eeeeee; --paper: #ffffff; --desk: #f4f4f4; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 16px; background: var(--desk); color: var(--ink);
+         font: 15px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  h1 { font-size: 18px; margin: 0 0 4px; }
+  .meta { color: var(--mid); font-size: 13px; margin: 0 0 16px; }
+  .states { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; }
+  .state { width: 390px; }
+  .state > h2 { font-size: 13px; font-weight: 600; margin: 0 0 6px; color: var(--mid); }
+  .phone { width: 390px; height: 844px; border: 2px solid var(--ink); border-radius: 28px; background: var(--paper);
+           padding: 36px 16px 24px; position: relative; overflow: hidden; }
+  .bar { height: 44px; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; font-weight: 600; margin-bottom: 8px; }
+  .seat { font-size: 12px; color: var(--mid); margin: 0 0 8px; }
+  .status { display: inline-block; border: 2px solid var(--ink); border-radius: 4px; padding: 0 6px; font-size: 13px; font-weight: 600; }
+  .box { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; margin-bottom: 10px; }
+  .row { display: flex; justify-content: space-between; border-bottom: 1px solid var(--fill); padding: 2px 0; font-size: 13px; }
+  .row span:first-child { color: var(--mid); }
+  .sec { font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--mid); margin: 10px 0 6px; }
+  .flag { border: 2px solid var(--ink); border-left-width: 8px; border-radius: 6px; padding: 6px 10px; margin-bottom: 6px; font-size: 12.5px; line-height: 1.3; }
+  .flag .ln { display: block; }
+  .flag b { display: block; font-size: 14px; margin-bottom: 2px; }
+  .flag q { display: block; font-style: italic; margin: 2px 0; }
+  .flag .src { display: block; color: var(--mid); font-size: 12px; margin-top: 2px; }
+  .none { border: 2px dashed var(--mid); border-radius: 6px; padding: 10px; font-weight: 600; margin-bottom: 8px; }
+  .btns { display: flex; gap: 8px; position: absolute; left: 0; right: 0; bottom: 0; padding: 8px 16px 20px; background: var(--paper); border-top: 1px solid var(--line); }
+  .btn { display: block; width: 100%; min-height: 44px; border: 2px solid var(--ink); border-radius: 8px; background: var(--fill);
+         font: inherit; font-weight: 600; text-align: center; padding: 10px; }
+  .hist { font-size: 13px; }
+  .hist li { margin-bottom: 6px; }
+  .msg { border: 2px solid var(--ink); border-radius: 8px; padding: 10px 12px; font-weight: 600; margin-bottom: 10px; }
+  .anno { border: 1px dashed var(--mid); border-radius: 6px; padding: 6px 8px; color: var(--mid); font-size: 12px; margin: 6px 0; background: var(--desk); }
+  .anno::before { content: "Note: "; font-weight: 700; }
+  .ac { display: inline-block; border: 1px dashed var(--mid); border-radius: 4px; font-size: 11px; padding: 0 4px; color: var(--mid); }
+  .not-shown { width: 390px; border: 1px dashed var(--mid); border-radius: 8px; padding: 12px; color: var(--mid); font-size: 13px; }
+  footer { margin-top: 24px; color: var(--mid); font-size: 12px; }
+  .btn[aria-disabled="true"] { border-style: dashed; color: var(--mid); }
+  .lbl { display: block; font-size: 13px; font-weight: 600; margin: 6px 0 2px; }
+  .in { display: block; min-height: 44px; border: 1px solid var(--ink); border-radius: 6px; padding: 11px 10px; font-size: 14px; background: var(--paper); }
+  .in.tall { min-height: 60px; }
+  .opt { display: flex; align-items: center; min-height: 44px; border: 1px solid var(--ink); border-radius: 6px; padding: 0 10px; margin-top: 4px; font-size: 14px; }
+  .pair { display: flex; gap: 8px; } .pair > div { flex: 1; }
+  .hint { display: block; font-size: 11.5px; color: var(--mid); margin-top: 2px; }
+  .err { display: block; font-size: 12.5px; font-weight: 700; border-left: 4px solid var(--ink); padding-left: 6px; margin-top: 3px; }
+  .lab { display: inline-block; border: 1px solid var(--ink); border-radius: 4px; padding: 0 6px; font-size: 12px; font-weight: 600; }
+  .li { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; margin-bottom: 8px; font-size: 13px; }
+  .li b { display: block; font-size: 14px; }
+  .row { gap: 10px; } .row span:last-child { text-align: right; }
+  .note { font-size: 12px; color: var(--mid); margin: 6px 0; }
+</style>
+</head>
+<body>
+<main class="frame" data-story="ST-13" data-viewport="390x844">
+  <h1>ST-13 · Change a trip</h1>
+  <p class="meta">Requirement REQ-12 · lo-fi wireframe, grayscale, not a visual design · demo data only · held until CR-01 (PRD "Known defect, held on purpose"); drawn as written</p>
+  <div class="states">
+
+    <section class="state" aria-label="State 1: Change the Booked London trip (before saving)">
+      <h2>1 · Change the Booked London trip (before saving)</h2>
+      <div class="phone">
+        <div class="bar"><span>‹ My trips</span><span class="status">Booked</span></div>
+        <p class="seat">Traveler seat · Avery (demo)</p>
+        <p class="sec">Change trip</p>
+        <div><span class="lbl">Destination</span><span class="in">London</span><span class="hint">Demo: don't enter real personal data</span></div>
+        <div class="pair"><div><span class="lbl">Start date</span><span class="in">2026-12-09</span></div><div><span class="lbl">End date</span><span class="in">2026-12-12</span></div></div>
+        <div><span class="lbl">Estimated cost, in US dollars</span><span class="in">4,200</span></div>
+        <div><span class="lbl">Travel class</span><span class="in">Business ▾</span></div>
+        <div><span class="lbl">Business reason for the change</span><span class="in">Supplier review moved by a day</span><span class="hint">Demo: don't enter real personal data</span></div>
+        <div class="btns"><span class="btn" role="button">Save change</span></div>
+      </div>
+      <p class="anno">Every request field can be changed; the other fields are further down the form.</p>
+    </section>
+    <section class="state" data-ac="AC-13.1" aria-label="State 2: Booked + approval required (CC-04)">
+      <h2>2 · Booked + approval required (CC-04) <span class="ac">AC-13.1</span></h2>
+      <div class="phone">
+        <div class="bar"><span>‹ My trips</span><span class="status">Waiting for manager</span></div>
+        <p class="seat">Traveler seat · Avery (demo)</p>
+        <p class="msg" role="status">Change the booking at the agency after your manager approves the change</p>
+        <p class="sec">History</p>
+        <ol class="hist box"><li><b>Booked</b> · Avery (demo) · 2026-11-29 11:40 CT · Reference DEMO-7Q4K2 · booked date 2026-11-29 · total $4,200</li><li><b>Changed</b> · Avery (demo) · 2026-11-30 09:15 CT<br>Dates: 2026-12-08 to 2026-12-11 → 2026-12-09 to 2026-12-12<br>Reason: Supplier review moved by a day</li><li><b>Confirmation replaced</b> · Avery (demo) · 2026-11-30 09:15 CT · DEMO-7Q4K2</li></ol>
+        <div class="box"><div class="row"><span>Confirmation DEMO-7Q4K2</span><span><span class="lab">Replaced</span></span></div></div>
+      </div>
+      <p class="anno">History excerpt: earlier entries above.</p>
+      <p class="anno">A new M-01 clock starts. A trip still "Waiting for manager" (CC-01) stays waiting and its clock keeps running.</p>
+    </section>
+    <section class="state" data-ac="AC-13.1" aria-label="State 3: Booked + notice only (CC-05)">
+      <h2>3 · Booked + notice only (CC-05) <span class="ac">AC-13.1</span></h2>
+      <div class="phone">
+        <div class="bar"><span>‹ My trips</span><span class="status">Cleared to book</span></div>
+        <p class="seat">Traveler seat · Avery (demo)</p>
+        <p class="msg" role="status">Change the booking at the agency too</p>
+        <p class="sec">History</p>
+        <ol class="hist box"><li><b>Booked</b> · Avery (demo) · 2026-11-29 11:40 CT · Reference DEMO-7Q4K2 · booked date 2026-11-29 · total $4,200</li><li><b>Changed</b> · Avery (demo) · 2026-11-30 09:15 CT<br>Dates: 2026-12-08 to 2026-12-11 → 2026-12-09 to 2026-12-12<br>Reason: Supplier review moved by a day</li><li><b>Confirmation replaced</b> · Avery (demo) · 2026-11-30 09:15 CT · DEMO-7Q4K2</li><li><b>Notice sent to manager</b> · 2026-11-30 09:15 CT</li></ol>
+        <div class="box"><div class="row"><span>Confirmation DEMO-7Q4K2</span><span><span class="lab">Replaced</span></span></div></div>
+      </div>
+      <p class="anno">History excerpt: earlier entries above.</p>
+      <p class="anno">The same London trip in a notice-only room. "Cleared to book" + notice only (CC-03) looks the same without the message and the replaced confirmation.</p>
+    </section>
+    <section class="state" data-ac="AC-13.1" aria-label="State 4: Cleared to book + approval required (CC-02)">
+      <h2>4 · Cleared to book + approval required (CC-02) <span class="ac">AC-13.1</span></h2>
+      <div class="phone">
+        <div class="bar"><span>‹ My trips</span><span class="status">Waiting for manager</span></div>
+        <p class="seat">Traveler seat · Avery (demo)</p>
+        <p class="msg" role="status">Waiting for your manager</p>
+        <div class="box"><div class="row"><span>Destination</span><span>Denver</span></div><div class="row"><span>Dates</span><span>2027-01-25 to 2027-01-27</span></div><div class="row"><span>Estimated cost, in US dollars</span><span>$1,250</span></div></div>
+        <p class="sec">History</p>
+        <ol class="hist box"><li><b>Submitted</b> · Avery (demo) · 2026-11-29 10:20 CT</li><li><b>Approved</b> · Jordan (demo) · 2026-11-29 10:40 CT</li><li><b>Changed</b> · Avery (demo) · 2026-11-29 16:00 CT<br>Cost: $1,050 → $1,250<br>Reason: Hotel next to the plant</li></ol>
+      </div>
+      <p class="anno">Back to "Waiting for manager"; a new M-01 clock starts.</p>
+    </section>
+    <section class="state" data-ac="AC-13.2" aria-label="State 5: The trip has started (CC-08)">
+      <h2>5 · The trip has started (CC-08) <span class="ac">AC-13.2</span></h2>
+      <div class="phone">
+        <div class="bar"><span>‹ My trips</span><span class="status">Booked</span></div>
+        <p class="seat">Traveler seat · Avery (demo)</p>
+        <p class="msg" role="alert">This trip has started. It can't be changed here.</p>
+        <div class="box"><div class="row"><span>Destination</span><span>Chicago</span></div><div class="row"><span>Dates</span><span>2026-11-28 to 2026-11-30</span></div><div class="row"><span>Estimated cost, in US dollars</span><span>$700</span></div></div>
+      </div>
+      <p class="anno">Nothing changes.</p>
+    </section>
+    <section class="state" data-ac="AC-13.2" aria-label="State 6: Declined (CC-06) or Cancelled (CC-07): no change offered">
+      <h2>6 · Declined (CC-06) or Cancelled (CC-07): no change offered <span class="ac">AC-13.2</span></h2>
+      <div class="phone">
+        <div class="bar"><span>‹ My trips</span><span class="status">Declined</span></div>
+        <p class="seat">Traveler seat · Avery (demo)</p>
+        <p class="msg" role="status">Declined by Jordan (demo) · 2026-11-29 10:20 CT<br>Reason: Combine it with the January visit</p>
+        <div class="box"><div class="row"><span>Destination</span><span>Bentonville</span></div><div class="row"><span>Dates</span><span>2026-12-15 to 2026-12-17</span></div></div>
+        <div class="btns"><span class="btn" role="button">Revise and submit again</span></div>
+      </div>
+      <p class="anno">No "Change trip". A declined trip offers "Revise and submit again" instead; a cancelled trip offers neither. A change sent straight to the server is refused (a server test).</p>
+    </section>
+    <section class="state" data-ac="AC-13.3" aria-label="State 7: Change with no reason">
+      <h2>7 · Change with no reason <span class="ac">AC-13.3</span></h2>
+      <div class="phone">
+        <div class="bar"><span>‹ My trips</span><span class="status">Booked</span></div>
+        <p class="seat">Traveler seat · Avery (demo)</p>
+        <p class="sec">Change trip</p>
+        <div class="pair"><div><span class="lbl">Start date</span><span class="in">2026-12-09</span></div><div><span class="lbl">End date</span><span class="in">2026-12-12</span></div></div>
+        <div><span class="lbl">Business reason for the change</span><span class="in"></span><span class="hint">Demo: don't enter real personal data</span><span class="err" role="alert">Add the business reason</span></div>
+        <div class="btns"><span class="btn" role="button">Save change</span></div>
+      </div>
+      <p class="anno">Nothing changes.</p>
+    </section>
+    <section class="state" data-ac="AC-13.4" aria-label="State 8: A new value breaks a rule">
+      <h2>8 · A new value breaks a rule <span class="ac">AC-13.4</span></h2>
+      <div class="phone">
+        <div class="bar"><span>‹ My trips</span><span class="status">Booked</span></div>
+        <p class="seat">Traveler seat · Avery (demo)</p>
+        <p class="sec">Change trip</p>
+        <div class="pair"><div><span class="lbl">Start date</span><span class="in">2026-12-09</span></div><div><span class="lbl">End date</span><span class="in">2026-12-07</span><span class="err" role="alert">End date is before the start date</span></div></div>
+        <div><span class="lbl">Business reason for the change</span><span class="in">Supplier review moved by a day</span><span class="hint">Demo: don't enter real personal data</span></div>
+        <div class="btns"><span class="btn" role="button">Save change</span></div>
+      </div>
+      <p class="anno">Nothing changes.</p>
+    </section>
+    <section class="state" data-ac="AC-13.5" aria-label="State 9: Flags follow the new values">
+      <h2>9 · Flags follow the new values <span class="ac">AC-13.5</span></h2>
+      <div class="phone">
+        <div class="bar"><span>‹ Team trips</span><span class="status">Waiting for manager</span></div>
+        <p class="seat">Manager seat · Jordan (demo)</p>
+        <div class="box"><div class="row"><span>Traveler</span><span>Avery (demo)</span></div><div class="row"><span>Destination</span><span>Seattle</span></div><div class="row"><span>Dates</span><span>2027-01-20 to 2027-01-21</span></div><div class="row"><span>Class</span><span>Business · longest segment 5 h</span></div><div class="row"><span>Cost saving stated</span><span>No</span></div></div>
+        <p class="sec">Policy flags (1)</p>
+        <div class="flag" role="note"><b>⚑ Business class</b><q>Business Class travel may only be booked if the flight time on the longest segment is greater than 9 hours or if there is a cost saving.</q><span class="src">Source: Guidelines, section "Air Travel"</span></div>
+        <p class="sec">History</p>
+        <ol class="hist box"><li><b>Submitted</b> · Avery (demo) · 2026-11-29 14:30 CT</li><li><b>Changed</b> · Avery (demo) · 2026-11-29 15:00 CT · Class: Economy → Business · Reason: Client asked to work on the flight</li></ol>
+        <div class="btns"><span class="btn" role="button">Approve</span><span class="btn" role="button">Decline</span></div>
+      </div>
+      <p class="anno">The flags are the ones the new values give (PF-01 to PF-05), on both the traveler's and the manager's screen.</p>
+    </section>
+    <section class="state" data-ac="AC-13.6" aria-label="State 10: Cleared again, new confirmation recorded">
+      <h2>10 · Cleared again, new confirmation recorded <span class="ac">AC-13.6</span></h2>
+      <div class="phone">
+        <div class="bar"><span>‹ My trips</span><span class="status">Booked</span></div>
+        <p class="seat">Traveler seat · Avery (demo)</p>
+        <p class="msg" role="status">Booked before it was cleared</p>
+        <p class="sec">History</p>
+        <ol class="hist box"><li><b>Changed</b> · Avery (demo) · 2026-11-30 09:15 CT<br>Dates: 2026-12-08 to 2026-12-11 → 2026-12-09 to 2026-12-12<br>Reason: Supplier review moved by a day</li><li><b>Confirmation replaced</b> · Avery (demo) · 2026-11-30 09:15 CT · DEMO-7Q4K2</li><li><b>Approved</b> · Jordan (demo) · 2026-12-01 10:00 CT</li><li><b>Booked</b> · Avery (demo) · 2026-12-01 11:00 CT · Reference DEMO-M4V8C · booked date 2026-11-30 · total $4,350</li></ol>
+      </div>
+      <p class="anno">History excerpt: earlier entries above.</p>
+      <p class="anno">The label shows only because the new booked date (2026-11-30) is earlier than the date the trip was last cleared (2026-12-01). Booked on or after that date: no label. M-02 counts it by the same comparison.</p>
+    </section>
+    <section class="state" data-ac="AC-13.7" aria-label="State 11: The manager declines the change">
+      <h2>11 · The manager declines the change <span class="ac">AC-13.7</span></h2>
+      <div class="phone">
+        <div class="bar"><span>‹ My trips</span><span class="status">Booked</span></div>
+        <p class="seat">Traveler seat · Avery (demo)</p>
+        <div class="box"><div class="row"><span>Destination</span><span>London</span></div><div class="row"><span>Dates</span><span>2026-12-08 to 2026-12-11</span></div><div class="row"><span>Estimated cost, in US dollars</span><span>$4,200</span></div></div>
+        <p class="sec">History</p>
+        <ol class="hist box"><li><b>Booked</b> · Avery (demo) · 2026-11-29 11:40 CT · Reference DEMO-7Q4K2 · booked date 2026-11-29 · total $4,200</li><li><b>Changed</b> · Avery (demo) · 2026-11-30 09:15 CT<br>Dates: 2026-12-08 to 2026-12-11 → 2026-12-09 to 2026-12-12<br>Reason: Supplier review moved by a day</li><li><b>Confirmation replaced</b> · Avery (demo) · 2026-11-30 09:15 CT · DEMO-7Q4K2</li><li><b>Change declined</b> · Jordan (demo) · 2026-11-30 10:00 CT · Reason: Keep the original dates</li></ol>
+        <div class="box"><div class="row"><span>Confirmation DEMO-7Q4K2</span><span>in force</span></div></div>
+      </div>
+      <p class="anno">History excerpt: earlier entries above.</p>
+      <p class="anno">Back to the status and values of the last cleared submission; DEMO-7Q4K2 is no longer marked "Replaced".</p>
+    </section>
+
+  </div>
+</main>
+<footer>Independent work, not affiliated with Walmart. Lo-fi wireframe for review, not a visual design.</footer>
+</body>
+</html>

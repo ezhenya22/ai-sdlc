@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ST-02 — Know whether I wait or can book (wireframe)</title>
+<style>
+  :root { --ink: #222222; --mid: #666666; --line: #bbbbbb; --fill: #eeeeee; --paper: #ffffff; --desk: #f4f4f4; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 16px; background: var(--desk); color: var(--ink);
+         font: 15px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  h1 { font-size: 18px; margin: 0 0 4px; }
+  .meta { color: var(--mid); font-size: 13px; margin: 0 0 16px; }
+  .states { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; }
+  .state { width: 390px; }
+  .state > h2 { font-size: 13px; font-weight: 600; margin: 0 0 6px; color: var(--mid); }
+  .phone { width: 390px; height: 844px; border: 2px solid var(--ink); border-radius: 28px; background: var(--paper);
+           padding: 36px 16px 24px; position: relative; overflow: hidden; }
+  .bar { height: 44px; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; font-weight: 600; margin-bottom: 8px; }
+  .seat { font-size: 12px; color: var(--mid); margin: 0 0 8px; }
+  .status { display: inline-block; border: 2px solid var(--ink); border-radius: 4px; padding: 0 6px; font-size: 13px; font-weight: 600; }
+  .box { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; margin-bottom: 10px; }
+  .row { display: flex; justify-content: space-between; border-bottom: 1px solid var(--fill); padding: 2px 0; font-size: 13px; }
+  .row span:first-child { color: var(--mid); }
+  .sec { font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--mid); margin: 10px 0 6px; }
+  .flag { border: 2px solid var(--ink); border-left-width: 8px; border-radius: 6px; padding: 6px 10px; margin-bottom: 6px; font-size: 12.5px; line-height: 1.3; }
+  .flag .ln { display: block; }
+  .flag b { display: block; font-size: 14px; margin-bottom: 2px; }
+  .flag q { display: block; font-style: italic; margin: 2px 0; }
+  .flag .src { display: block; color: var(--mid); font-size: 12px; margin-top: 2px; }
+  .none { border: 2px dashed var(--mid); border-radius: 6px; padding: 10px; font-weight: 600; margin-bottom: 8px; }
+  .btns { display: flex; gap: 8px; position: absolute; left: 0; right: 0; bottom: 0; padding: 8px 16px 20px; background: var(--paper); border-top: 1px solid var(--line); }
+  .btn { display: block; width: 100%; min-height: 44px; border: 2px solid var(--ink); border-radius: 8px; background: var(--fill);
+         font: inherit; font-weight: 600; text-align: center; padding: 10px; }
+  .hist { font-size: 13px; }
+  .hist li { margin-bottom: 6px; }
+  .msg { border: 2px solid var(--ink); border-radius: 8px; padding: 10px 12px; font-weight: 600; margin-bottom: 10px; }
+  .anno { border: 1px dashed var(--mid); border-radius: 6px; padding: 6px 8px; color: var(--mid); font-size: 12px; margin: 6px 0; background: var(--desk); }
+  .anno::before { content: "Note: "; font-weight: 700; }
+  .ac { display: inline-block; border: 1px dashed var(--mid); border-radius: 4px; font-size: 11px; padding: 0 4px; color: var(--mid); }
+  .not-shown { width: 390px; border: 1px dashed var(--mid); border-radius: 8px; padding: 12px; color: var(--mid); font-size: 13px; }
+  footer { margin-top: 24px; color: var(--mid); font-size: 12px; }
+  .btn[aria-disabled="true"] { border-style: dashed; color: var(--mid); }
+  .lbl { display: block; font-size: 13px; font-weight: 600; margin: 6px 0 2px; }
+  .in { display: block; min-height: 44px; border: 1px solid var(--ink); border-radius: 6px; padding: 11px 10px; font-size: 14px; background: var(--paper); }
+  .in.tall { min-height: 60px; }
+  .opt { display: flex; align-items: center; min-height: 44px; border: 1px solid var(--ink); border-radius: 6px; padding: 0 10px; margin-top: 4px; font-size: 14px; }
+  .pair { display: flex; gap: 8px; } .pair > div { flex: 1; }
+  .hint { display: block; font-size: 11.5px; color: var(--mid); margin-top: 2px; }
+  .err { display: block; font-size: 12.5px; font-weight: 700; border-left: 4px solid var(--ink); padding-left: 6px; margin-top: 3px; }
+  .lab { display: inline-block; border: 1px solid var(--ink); border-radius: 4px; padding: 0 6px; font-size: 12px; font-weight: 600; }
+  .li { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; margin-bottom: 8px; font-size: 13px; }
+  .li b { display: block; font-size: 14px; }
+  .row { gap: 10px; } .row span:last-child { text-align: right; }
+  .note { font-size: 12px; color: var(--mid); margin: 6px 0; }
+</style>
+</head>
+<body>
+<main class="frame" data-story="ST-02" data-viewport="390x844">
+  <h1>ST-02 · Know whether I wait or can book</h1>
+  <p class="meta">Requirement REQ-02 · lo-fi wireframe, grayscale, not a visual design · demo data only</p>
+  <div class="states">
+
+    <section class="state" data-ac="AC-02.1" aria-label="State 1: Approval required: my trip waits">
+      <h2>1 · Approval required: my trip waits <span class="ac">AC-02.1</span></h2>
+      <div class="phone">
+        <div class="bar"><span>My trips</span></div>
+        <p class="seat">Traveler seat · Avery (demo)</p>
+        <span class="btn" role="button">New trip</span>
+        <p class="sec">My trips (1)</p>
+        <div class="li"><b>Bentonville · 2026-12-15 to 2026-12-17</b><span class="status">Waiting for manager</span></div>
+      </div>
+      <p class="anno">Org rule "approval required".</p>
+    </section>
+    <section class="state" data-ac="AC-02.1" aria-label="State 2: The manager's list, no reload">
+      <h2>2 · The manager's list, no reload <span class="ac">AC-02.1</span></h2>
+      <div class="phone">
+        <div class="bar"><span>Team trips</span></div>
+        <p class="seat">Manager seat · Jordan (demo)</p>
+        <p class="sec">Waiting for manager (1)</p>
+        <div class="li"><b>Avery (demo) · Bentonville</b>2026-12-15 to 2026-12-17 · $900 · <span class="status">Waiting for manager</span></div>
+        <p class="sec">Decided</p>
+        <div class="li"><b>Riley (demo) · Chicago</b><span class="status">Cleared to book</span> · Approved by Jordan (demo)</div>
+      </div>
+      <p class="anno">The new trip appears here within 2 seconds of the submit, without a reload (NL-01; the timing is proven by a test).</p>
+    </section>
+    <section class="state" data-ac="AC-02.2" aria-label="State 3: Notice only: cleared at once">
+      <h2>3 · Notice only: cleared at once <span class="ac">AC-02.2</span></h2>
+      <div class="phone">
+        <div class="bar"><span>‹ My trips</span><span class="status">Cleared to book</span></div>
+        <p class="seat">Traveler seat · Avery (demo)</p>
+        <div class="box"><div class="row"><span>Destination</span><span>Bentonville</span></div><div class="row"><span>Dates</span><span>2026-12-15 to 2026-12-17</span></div><div class="row"><span>Estimated cost, in US dollars</span><span>$900</span></div></div>
+        <p class="sec">History</p>
+        <ol class="hist box"><li><b>Submitted</b> · Avery (demo) · 2026-11-29 10:02 CT</li><li><b>Notice sent to manager</b> · 2026-11-29 10:02 CT</li></ol>
+      </div>
+      <p class="anno">Org rule "notice only". The hand-off summary (ST-06) sits further down this screen.</p>
+    </section>
+    <section class="state" data-ac="AC-02.2" aria-label="State 4: Notice only: the notice in the manager's list">
+      <h2>4 · Notice only: the notice in the manager's list <span class="ac">AC-02.2</span></h2>
+      <div class="phone">
+        <div class="bar"><span>Team trips</span></div>
+        <p class="seat">Manager seat · Jordan (demo)</p>
+        <p class="sec">Notices (1)</p>
+        <div class="li"><b>Avery (demo) · Bentonville</b><span class="status">Cleared to book</span> · Notice sent to manager · 2026-11-29 10:02 CT</div>
+      </div>
+      <p class="anno">Appears within 2 seconds (NL-01). There is nothing to approve: a notice informs.</p>
+    </section>
+    <section class="state" data-ac="AC-02.3" aria-label="State 5: Traveler opens a waiting trip">
+      <h2>5 · Traveler opens a waiting trip <span class="ac">AC-02.3</span></h2>
+      <div class="phone">
+        <div class="bar"><span>‹ My trips</span><span class="status">Waiting for manager</span></div>
+        <p class="seat">Traveler seat · Avery (demo)</p>
+        <p class="msg" role="status">Waiting for your manager</p>
+        <div class="box"><div class="row"><span>Destination</span><span>Bentonville</span></div><div class="row"><span>Dates</span><span>2026-12-15 to 2026-12-17</span></div><div class="row"><span>Estimated cost, in US dollars</span><span>$900</span></div></div>
+        <p class="sec">History</p>
+        <ol class="hist box"><li><b>Submitted</b> · Avery (demo) · 2026-11-29 10:02 CT</li></ol>
+      </div>
+      <p class="anno">No hand-off summary is offered while the trip waits.</p>
+    </section>
+    <section class="state" aria-label="State 6: A declined trip (before revising)">
+      <h2>6 · A declined trip (before revising)</h2>
+      <div class="phone">
+        <div class="bar"><span>‹ My trips</span><span class="status">Declined</span></div>
+        <p class="seat">Traveler seat · Avery (demo)</p>
+        <p class="msg" role="status">Declined by Jordan (demo) · 2026-11-29 10:20 CT<br>Reason: Combine it with the January visit</p>
+        <div class="box"><div class="row"><span>Destination</span><span>Bentonville</span></div><div class="row"><span>Dates</span><span>2026-12-15 to 2026-12-17</span></div><div class="row"><span>Estimated cost, in US dollars</span><span>$900</span></div></div>
+        <div class="btns"><span class="btn" role="button">Revise and submit again</span></div>
+      </div>
+    </section>
+    <section class="state" data-ac="AC-02.4" aria-label="State 7: Revised and submitted again: a new submission">
+      <h2>7 · Revised and submitted again: a new submission <span class="ac">AC-02.4</span></h2>
+      <div class="phone">
+        <div class="bar"><span>‹ My trips</span><span class="status">Waiting for manager</span></div>
+        <p class="seat">Traveler seat · Avery (demo)</p>
+        <div class="box"><div class="row"><span>Destination</span><span>Bentonville</span></div><div class="row"><span>Dates</span><span>2027-01-12 to 2027-01-14</span></div><div class="row"><span>Estimated cost, in US dollars</span><span>$900</span></div></div>
+        <p class="sec">History</p>
+        <ol class="hist box"><li><b>Submitted</b> · Avery (demo) · 2026-11-29 10:02 CT</li><li><b>Declined</b> · Jordan (demo) · 2026-11-29 10:20 CT · Reason: Combine it with the January visit</li><li><b>Resubmitted</b> · Avery (demo) · 2026-11-29 11:05 CT</li></ol>
+      </div>
+      <p class="anno">The status comes from the org's rule (approval required here). The M-01 clock starts again at 11:05.</p>
+    </section>
+    <section class="state" data-ac="AC-02.5" aria-label="State 8: Revising with a broken value: nothing is submitted">
+      <h2>8 · Revising with a broken value: nothing is submitted <span class="ac">AC-02.5</span></h2>
+      <div class="phone">
+        <div class="bar"><span>‹ My trips</span><span class="status">Declined</span></div>
+        <p class="seat">Traveler seat · Avery (demo)</p>
+        <div><span class="lbl">Destination</span><span class="in">Bentonville</span><span class="hint">Demo: don't enter real personal data</span></div>
+        <div><span class="lbl">Start date</span><span class="in">2026-11-25</span><span class="err" role="alert">Start date has passed</span></div>
+        <div><span class="lbl">End date</span><span class="in">2026-11-27</span></div>
+        <div><span class="lbl">Business reason</span><span class="in">Quarterly supplier review</span><span class="hint">Demo: don't enter real personal data</span></div>
+        <div class="btns"><span class="btn" role="button">Submit again</span></div>
+      </div>
+      <p class="anno">The trip stays "Declined".</p>
+    </section>
+
+  </div>
+</main>
+<footer>Independent work, not affiliated with Walmart. Lo-fi wireframe for review, not a visual design.</footer>
+</body>
+</html>

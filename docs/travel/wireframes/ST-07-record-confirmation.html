@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ST-07 — Record the agency's confirmation (wireframe)</title>
+<style>
+  :root { --ink: #222222; --mid: #666666; --line: #bbbbbb; --fill: #eeeeee; --paper: #ffffff; --desk: #f4f4f4; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 16px; background: var(--desk); color: var(--ink);
+         font: 15px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  h1 { font-size: 18px; margin: 0 0 4px; }
+  .meta { color: var(--mid); font-size: 13px; margin: 0 0 16px; }
+  .states { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; }
+  .state { width: 390px; }
+  .state > h2 { font-size: 13px; font-weight: 600; margin: 0 0 6px; color: var(--mid); }
+  .phone { width: 390px; height: 844px; border: 2px solid var(--ink); border-radius: 28px; background: var(--paper);
+           padding: 36px 16px 24px; position: relative; overflow: hidden; }
+  .bar { height: 44px; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; font-weight: 600; margin-bottom: 8px; }
+  .seat { font-size: 12px; color: var(--mid); margin: 0 0 8px; }
+  .status { display: inline-block; border: 2px solid var(--ink); border-radius: 4px; padding: 0 6px; font-size: 13px; font-weight: 600; }
+  .box { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; margin-bottom: 10px; }
+  .row { display: flex; justify-content: space-between; border-bottom: 1px solid var(--fill); padding: 2px 0; font-size: 13px; }
+  .row span:first-child { color: var(--mid); }
+  .sec { font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--mid); margin: 10px 0 6px; }
+  .flag { border: 2px solid var(--ink); border-left-width: 8px; border-radius: 6px; padding: 6px 10px; margin-bottom: 6px; font-size: 12.5px; line-height: 1.3; }
+  .flag .ln { display: block; }
+  .flag b { display: block; font-size: 14px; margin-bottom: 2px; }
+  .flag q { display: block; font-style: italic; margin: 2px 0; }
+  .flag .src { display: block; color: var(--mid); font-size: 12px; margin-top: 2px; }
+  .none { border: 2px dashed var(--mid); border-radius: 6px; padding: 10px; font-weight: 600; margin-bottom: 8px; }
+  .btns { display: flex; gap: 8px; position: absolute; left: 0; right: 0; bottom: 0; padding: 8px 16px 20px; background: var(--paper); border-top: 1px solid var(--line); }
+  .btn { display: block; width: 100%; min-height: 44px; border: 2px solid var(--ink); border-radius: 8px; background: var(--fill);
+         font: inherit; font-weight: 600; text-align: center; padding: 10px; }
+  .hist { font-size: 13px; }
+  .hist li { margin-bottom: 6px; }
+  .msg { border: 2px solid var(--ink); border-radius: 8px; padding: 10px 12px; font-weight: 600; margin-bottom: 10px; }
+  .anno { border: 1px dashed var(--mid); border-radius: 6px; padding: 6px 8px; color: var(--mid); font-size: 12px; margin: 6px 0; background: var(--desk); }
+  .anno::before { content: "Note: "; font-weight: 700; }
+  .ac { display: inline-block; border: 1px dashed var(--mid); border-radius: 4px; font-size: 11px; padding: 0 4px; color: var(--mid); }
+  .not-shown { width: 390px; border: 1px dashed var(--mid); border-radius: 8px; padding: 12px; color: var(--mid); font-size: 13px; }
+  footer { margin-top: 24px; color: var(--mid); font-size: 12px; }
+  .btn[aria-disabled="true"] { border-style: dashed; color: var(--mid); }
+  .lbl { display: block; font-size: 13px; font-weight: 600; margin: 6px 0 2px; }
+  .in { display: block; min-height: 44px; border: 1px solid var(--ink); border-radius: 6px; padding: 11px 10px; font-size: 14px; background: var(--paper); }
+  .in.tall { min-height: 60px; }
+  .opt { display: flex; align-items: center; min-height: 44px; border: 1px solid var(--ink); border-radius: 6px; padding: 0 10px; margin-top: 4px; font-size: 14px; }
+  .pair { display: flex; gap: 8px; } .pair > div { flex: 1; }
+  .hint { display: block; font-size: 11.5px; color: var(--mid); margin-top: 2px; }
+  .err { display: block; font-size: 12.5px; font-weight: 700; border-left: 4px solid var(--ink); padding-left: 6px; margin-top: 3px; }
+  .lab { display: inline-block; border: 1px solid var(--ink); border-radius: 4px; padding: 0 6px; font-size: 12px; font-weight: 600; }
+  .li { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; margin-bottom: 8px; font-size: 13px; }
+  .li b { display: block; font-size: 14px; }
+  .row { gap: 10px; } .row span:last-child { text-align: right; }
+  .note { font-size: 12px; color: var(--mid); margin: 6px 0; }
+</style>
+</head>
+<body>
+<main class="frame" data-story="ST-07" data-viewport="390x844">
+  <h1>ST-07 · Record the agency's confirmation</h1>
+  <p class="meta">Requirement REQ-07 · lo-fi wireframe, grayscale, not a visual design · demo data only</p>
+  <div class="states">
+
+    <section class="state" aria-label="State 1: Cleared trip: the confirmation form (before filling)">
+      <h2>1 · Cleared trip: the confirmation form (before filling)</h2>
+      <div class="phone">
+        <div class="bar"><span>‹ My trips</span><span class="status">Cleared to book</span></div>
+        <p class="seat">Traveler seat · Avery (demo)</p>
+        <div class="box"><div class="row"><span>Destination</span><span>London</span></div><div class="row"><span>Dates</span><span>2026-12-08 to 2026-12-11</span></div><div class="row"><span>Estimated cost, in US dollars</span><span>$4,200</span></div><div class="row"><span>Cleared</span><span>Approved by Jordan (demo) · 2026-11-29 10:15 CT</span></div></div>
+        <p class="sec">Agency confirmation</p>
+        <div><span class="lbl">Booking reference</span><span class="in"></span><span class="hint">Demo: don't enter real personal data</span></div>
+        <div><span class="lbl">Booked date</span><span class="in"></span></div>
+        <div><span class="lbl">Total, in US dollars</span><span class="in"></span></div>
+        <span class="btn" role="button">Get the demo agency reply</span>
+        <div class="btns"><span class="btn" role="button">Record the confirmation</span></div>
+      </div>
+    </section>
+    <section class="state" data-ac="AC-07.5" aria-label="State 2: Demo room: the demo agency reply fills the fields">
+      <h2>2 · Demo room: the demo agency reply fills the fields <span class="ac">AC-07.5</span></h2>
+      <div class="phone">
+        <div class="bar"><span>‹ My trips</span><span class="status">Cleared to book</span></div>
+        <p class="seat">Traveler seat · Avery (demo)</p>
+        <div class="box"><div class="row"><span>Destination</span><span>London</span></div><div class="row"><span>Dates</span><span>2026-12-08 to 2026-12-11</span></div><div class="row"><span>Estimated cost, in US dollars</span><span>$4,200</span></div><div class="row"><span>Cleared</span><span>Approved by Jordan (demo) · 2026-11-29 10:15 CT</span></div></div>
+        <div class="box" role="note"><span class="lab">Demo data: not a real booking</span><div class="row"><span>Reference</span><span>DEMO-7Q4K2</span></div><div class="row"><span>Booked date</span><span>2026-11-29</span></div><div class="row"><span>Total, in US dollars</span><span>$4,200</span></div></div>
+        <div><span class="lbl">Booking reference</span><span class="in">DEMO-7Q4K2</span><span class="hint">Demo: don't enter real personal data</span></div>
+        <div class="pair"><div><span class="lbl">Booked date</span><span class="in">2026-11-29</span></div><div><span class="lbl">Total, in US dollars</span><span class="in">4,200</span></div></div>
+        <div class="btns"><span class="btn" role="button">Record the confirmation</span></div>
+      </div>
+      <p class="anno">Booked date = today; total = the trip's estimated cost. The traveler records it like any confirmation.</p>
+    </section>
+    <section class="state" data-ac="AC-07.1" aria-label="State 3: Recorded: the trip is Booked">
+      <h2>3 · Recorded: the trip is Booked <span class="ac">AC-07.1</span></h2>
+      <div class="phone">
+        <div class="bar"><span>‹ My trips</span><span class="status">Booked</span></div>
+        <p class="seat">Traveler seat · Avery (demo)</p>
+        <div class="box"><div class="row"><span>Destination</span><span>London</span></div><div class="row"><span>Dates</span><span>2026-12-08 to 2026-12-11</span></div><div class="row"><span>Estimated cost, in US dollars</span><span>$4,200</span></div><div class="row"><span>Cleared</span><span>Approved by Jordan (demo) · 2026-11-29 10:15 CT</span></div></div>
+        <p class="sec">History</p>
+        <ol class="hist box"><li><b>Submitted</b> · Avery (demo) · 2026-11-29 10:02 CT</li><li><b>Approved</b> · Jordan (demo) · 2026-11-29 10:15 CT</li><li><b>Booked</b> · Avery (demo) · 2026-11-29 11:40 CT · Reference DEMO-7Q4K2 · booked date 2026-11-29 · total $4,200</li></ol>
+      </div>
+    </section>
+    <section class="state" data-ac="AC-07.2" aria-label="State 4: A field breaks a rule: the status does not change">
+      <h2>4 · A field breaks a rule: the status does not change <span class="ac">AC-07.2</span></h2>
+      <div class="phone">
+        <div class="bar"><span>‹ My trips</span><span class="status">Cleared to book</span></div>
+        <p class="seat">Traveler seat · Avery (demo)</p>
+        <div class="box"><div class="row"><span>Destination</span><span>London</span></div><div class="row"><span>Dates</span><span>2026-12-08 to 2026-12-11</span></div><div class="row"><span>Estimated cost, in US dollars</span><span>$4,200</span></div><div class="row"><span>Cleared</span><span>Approved by Jordan (demo) · 2026-11-29 10:15 CT</span></div></div>
+        <p class="sec">Agency confirmation</p>
+        <div><span class="lbl">Booking reference</span><span class="in"></span><span class="hint">Demo: don't enter real personal data</span><span class="err" role="alert">Add the booking reference</span></div>
+        <div><span class="lbl">Booked date</span><span class="in">2026-12-05</span><span class="err" role="alert">The booked date can't be in the future</span></div>
+        <div><span class="lbl">Total, in US dollars</span><span class="in">0</span><span class="err" role="alert">Enter a total above 0</span></div>
+        <div class="btns"><span class="btn" role="button">Record the confirmation</span></div>
+      </div>
+      <p class="anno">An empty booked date shows "Add the booked date".</p>
+    </section>
+    <section class="state" data-ac="AC-07.3" aria-label="State 5: Booked date earlier than the cleared date">
+      <h2>5 · Booked date earlier than the cleared date <span class="ac">AC-07.3</span></h2>
+      <div class="phone">
+        <div class="bar"><span>‹ My trips</span><span class="status">Booked</span></div>
+        <p class="seat">Traveler seat · Avery (demo)</p>
+        <p class="msg" role="status">Booked before it was cleared</p>
+        <div class="box"><div class="row"><span>Destination</span><span>Austin</span></div><div class="row"><span>Dates</span><span>2026-12-14 to 2026-12-15</span></div><div class="row"><span>Estimated cost, in US dollars</span><span>$700</span></div><div class="row"><span>Cleared</span><span>Approved by Jordan (demo) · 2026-11-29 09:30 CT</span></div></div>
+        <p class="sec">History</p>
+        <ol class="hist box"><li><b>Submitted</b> · Avery (demo) · 2026-11-29 09:05 CT</li><li><b>Approved</b> · Jordan (demo) · 2026-11-29 09:30 CT</li><li><b>Booked</b> · Avery (demo) · 2026-11-29 09:50 CT · Reference DEMO-P3M8C · booked date 2026-11-27 · total $690</li></ol>
+      </div>
+      <p class="anno">The trip is Booked and carries the label. It counts against M-02 in the org report (ST-09).</p>
+    </section>
+    <section class="state" aria-label="State 6: A trip that is not "Cleared to book": no confirmation offered">
+      <h2>6 · A trip that is not "Cleared to book": no confirmation offered</h2>
+      <div class="phone">
+        <div class="bar"><span>‹ My trips</span><span class="status">Waiting for manager</span></div>
+        <p class="seat">Traveler seat · Avery (demo)</p>
+        <p class="msg" role="status">Waiting for your manager</p>
+        <div class="box"><div class="row"><span>Destination</span><span>Bentonville</span></div><div class="row"><span>Dates</span><span>2026-12-15 to 2026-12-17</span></div><div class="row"><span>Estimated cost, in US dollars</span><span>$900</span></div></div>
+      </div>
+      <p class="anno">No "Record the confirmation" on a trip in any status other than "Cleared to book".</p>
+    </section>
+    <p class="not-shown" data-not-shown="AC-07.4">AC-07.4 is not drawn: the screens offer no Record the confirmation on a trip in that status, as state 6 shows untagged; a request sent anyway is refused on the server, the status does not change and nothing is recorded, which a test proves.</p>
+
+  </div>
+</main>
+<footer>Independent work, not affiliated with Walmart. Lo-fi wireframe for review, not a visual design.</footer>
+</body>
+</html>
