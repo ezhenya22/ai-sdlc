@@ -25,6 +25,18 @@
   {
    "sha": "a4d1649c9b8348596b4cbbfa04cebeea120dd6fc",
    "subject": "ST-01: test reports and screenshots"
+  },
+  {
+   "sha": "a0d86676a2b564ac355c8b720ce39e3812000956",
+   "subject": "ST-01: build record"
+  },
+  {
+   "sha": "abcee71b7a6a9345b5073494a1ee94a9ce0d54d6",
+   "subject": "ST-01: AC-01.3's screen test has a literal name, so the trace reads all of it"
+  },
+  {
+   "sha": "c5f8dcd6e51ddb9296da1c71cf08573c0f628ad2",
+   "subject": "ST-01: test reports and screenshots (literal test name)"
   }
  ],
  "deferred": [],
@@ -33,7 +45,7 @@
   "trip_field_errors",
   "acting_seat"
  ],
- "head": "a4d1649c9b8348596b4cbbfa04cebeea120dd6fc",
+ "head": "c5f8dcd6e51ddb9296da1c71cf08573c0f628ad2",
  "measured": {
   "minutes": 16,
   "tokens": null
