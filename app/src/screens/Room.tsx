@@ -142,7 +142,6 @@ export function SeatHome({ seat, justSeated }: { seat: Seat; justSeated: boolean
       <SeatLine seat={seat} />
       {justSeated && <p className="msg" role="status">You are {seat.persona}, {ROLE_NAME[seat.role]}.</p>}
       <RoomCode code={seat.code} />
-
     </section>
   );
 }

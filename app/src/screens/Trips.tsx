@@ -90,8 +90,11 @@ export function NewTrip({ seat, onBack, onDone }: { seat: Seat; onBack: () => vo
       const r = await submitTrip(seat.seat_id, input);
       if (r.ok) return onDone();
       setErrors(r.errors);                                      // the server's own words, if it disagrees with the form
-    } catch {
-      setFailed('Your trip was not sent. Check your connection and submit again.');
+    } catch (e) {
+      // A seat the server refuses (its room closed, or the sign-in no longer holds it) can't succeed on a retry.
+      const code = (e as Error).message;
+      setFailed(code === 'seat_refused' || code === 'not_signed_in' ? "Your seat can't do this"
+        : 'Your trip was not sent. Check your connection and submit again.');
     } finally {
       setBusy(false);
     }
