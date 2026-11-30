@@ -4,12 +4,14 @@
 #   sh scripts/save-key.sh            Anthropic API key        (sk-ant-…)  -> ANTHROPIC_API_KEY
 #   sh scripts/save-key.sh supabase   Supabase access token    (sbp_…)     -> SUPABASE_ACCESS_TOKEN
 #   sh scripts/save-key.sh testdb     test project's database password      -> SUPABASE_TEST_DB_PASSWORD
+#   sh scripts/save-key.sh testkey    test project's publishable key (sb_publishable_…) -> SUPABASE_TEST_PUBLISHABLE_KEY
 cd "$(dirname "$0")/.." || exit 1
 case "${1:-anthropic}" in
   anthropic) var=ANTHROPIC_API_KEY;    prefix='sk-ant-'; label='an Anthropic key';;
   supabase)  var=SUPABASE_ACCESS_TOKEN; prefix='sbp_';    label='a Supabase access token';;
   testdb)    var=SUPABASE_TEST_DB_PASSWORD; prefix='';   label="the test project's database password";;
-  *) echo "Unknown kind '$1'. Use: anthropic | supabase | testdb"; exit 1;;
+  testkey)   var=SUPABASE_TEST_PUBLISHABLE_KEY; prefix='sb_publishable_'; label="the test project's publishable key";;
+  *) echo "Unknown kind '$1'. Use: anthropic | supabase | testdb | testkey"; exit 1;;
 esac
 k="$(pbpaste | tr -d '[:space:]')"
 case "$k" in
