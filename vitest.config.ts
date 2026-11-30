@@ -7,5 +7,8 @@ export default defineConfig({
     include: ['app/**/*.test.{ts,tsx}', 'scripts/**/*.test.ts', 'supabase/**/*.test.ts'],
     exclude: ['node_modules/**', 'dist/**', 'app/e2e/**', 'supabase/functions/**'],
     testTimeout: 20000,
+    // Database tests share one test project, and any call may close rooms that reached 30 days (NL-09): files run one
+    // at a time so one file's call never closes another file's room mid-test.
+    fileParallelism: false,
   },
 });
