@@ -57,6 +57,26 @@
   {
    "sha": "635334d9b3ca5c9b3d6d90b53a444448667dd553",
    "subject": "ST-01: test reports and screenshots (review round 1 fixes)"
+  },
+  {
+   "sha": "7d887fce944f7e2aa9c5cff92b314da64bb0d762",
+   "subject": "ST-01: build record (review round 1 fixes)"
+  },
+  {
+   "sha": "794b47b6708146e7d7b10ed12ed22f35595137c5",
+   "subject": "ST-01: tests for review round 2: blank destination and business reason mean the same on the server as in the form (RF-01, RF-06)"
+  },
+  {
+   "sha": "7c4af59bac2e3483ec2a45e8efd60f509369a63c",
+   "subject": "ST-01: the server trims what the form trims, so a blank destination or reason is refused on both (review J3)"
+  },
+  {
+   "sha": "5b34141b0e78f8969e35d134ceea5896a944e913",
+   "subject": "ST-01: a refused seat says \"Your seat can't do this\" instead of asking for a retry (review J5)"
+  },
+  {
+   "sha": "3c783ccfb1b3fbbfb266f473585416b31689dfca",
+   "subject": "ST-01: test reports and screenshots (review round 2 fixes)"
   }
  ],
  "deferred": [],
@@ -65,14 +85,15 @@
   "trip_field_errors",
   "acting_seat"
  ],
- "head": "635334d9b3ca5c9b3d6d90b53a444448667dd553",
+ "head": "3c783ccfb1b3fbbfb266f473585416b31689dfca",
  "measured": {
-  "minutes": 24,
+  "minutes": 29,
   "tokens": null
  },
  "migrations": [
   "supabase/migrations/20261130160000_st01_submit_trip.sql",
-  "supabase/migrations/20261130170000_st01_number_and_date_edges.sql"
+  "supabase/migrations/20261130170000_st01_number_and_date_edges.sql",
+  "supabase/migrations/20261130180000_st01_trim_like_the_form.sql"
  ],
  "not_done": [
   "Golden thread: no policy flags yet. ST-04 attaches compute_flags() inside submit_trip (the comment marks the line) and shows the flags on the trip screen, where the prototype #st01-trip already shows them.",
@@ -83,7 +104,8 @@
   "The org's time zone is shown as \"CT\" (US Central, the demo org's sample setting); a room with another zone would show its zone name.",
   "ST-10's AC-10.3 test now expects New trip enabled, because this story builds the form. ST-10's review tidy-ups (J7: PickSeat's doc comment, the shared fill helper) are not in this story; they go to main as their own ST-10 commit (review J6).",
   "Review round 1 (J3, J5): the server now refuses NaN, infinity and values that round to 0.00 for cost and hours, and 'infinity' dates. Cost and hours have no upper bound because no rule sets one; any other server error still shows \"Your trip was not sent. Check your connection and submit again.\", words the pack does not fix.",
-  "Minutes are build time on the story branch by the shell clock: 1:06 to 1:22 PM PT, plus about 8 for review round 1; review waits are not counted. Tokens are not known."
+  "Review round 2 (J3): the server trims what JavaScript's trim() trims (trim_space(): every Unicode space and line break), so a blank destination or business reason is refused on both sides and stored trimmed. A refused seat on submit now says \"Your seat can't do this\" (J5).",
+  "Minutes are build time on the story branch by the shell clock: 1:06 to 1:22 PM PT, plus about 8 for review round 1 and about 5 for round 2; review waits are not counted. Tokens are not known."
  ],
  "pack": "docs/travel/packs/ST-01.pack.json",
  "prd_sha256": "29f8b68c5d09b557b5cd764e9ae64b43904f9f1b57cf2421c27578c6b6f459f0",
