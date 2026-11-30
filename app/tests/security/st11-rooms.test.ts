@@ -1,0 +1,88 @@
+import { afterAll, describe, expect, test } from 'vitest';
+import { admin, guest, ROOM_CODE } from '../helpers/supabase';
+
+// ST-11 server cases, sent straight to the test project (ADR-010). Names start with their AC id (sdlc/ids.md).
+const opened: string[] = [];
+afterAll(async () => {
+  if (opened.length) await admin((db) => db.query('delete from public.rooms where code = any($1)', [opened]));
+});
+
+async function openRoom() {
+  const g = await guest();
+  const { data, error } = await g.rpc('open_room');
+  expect(error).toBeNull();
+  opened.push(data.code);
+  return { g, room: data as { code: string; seat_id: string; role: string; persona: string; org_rule: string } };
+}
+
+describe('ST-11 Open a room and invite others (server)', () => {
+  test('AC-11.1 a new room gets its own seeded history, the opener holds the org-leader seat, rule is approval required', async () => {
+    const { g, room } = await openRoom();
+    expect(room.code).toMatch(ROOM_CODE);
+    expect(room.role).toBe('org_leader');
+    expect(room.persona).toMatch(/^[A-Z][a-z]+ \(demo\)$/);
+    expect(room.org_rule).toBe('approval_required');
+
+    const { data: user } = await g.auth.getUser();
+    const facts = await admin(async (db) => (await db.query(
+      `select r.org_rule, r.opened_by,
+              (select count(*) from public.trips t where t.room_id = r.id)::int as trips,
+              (select count(*) from public.trips t where t.room_id = r.id and not t.seeded)::int as not_seeded,
+              (select count(*) from public.trips t where t.room_id = r.id and t.status = 'waiting')::int as undecided,
+              (select count(*) from public.trips t where t.room_id = r.id and t.start_date >= current_date)::int as not_passed,
+              (select count(*) from public.trip_events e where e.room_id = r.id)::int as events,
+              (select count(*) from public.seats s where s.room_id = r.id and s.role = 'org_leader')::int as leaders
+         from public.rooms r where r.code = $1`, [room.code])).rows[0]);
+    expect(facts.org_rule).toBe('approval_required');
+    expect(facts.opened_by).toBe(user.user!.id);
+    expect(facts.trips).toBeGreaterThan(0);
+    expect(facts).toMatchObject({ not_seeded: 0, undecided: 0, not_passed: 0, leaders: 1 });
+    expect(facts.events).toBeGreaterThanOrEqual(facts.trips * 2);   // each seeded trip: submitted + a decision
+
+    // its OWN history: a second room gets a second copy, and neither room sees the other's rows
+    const other = await openRoom();
+    expect(other.room.code).not.toBe(room.code);
+    const { data: mine } = await g.from('rooms').select('code');
+    expect(mine!.map((r) => r.code)).toEqual([room.code]);
+  });
+
+  test('AC-11.3 the org-leader seat is never given to a guest who joined by link, and a direct request is refused', async () => {
+    const { room } = await openRoom();
+    const joiner = await guest();
+    const asked = await joiner.rpc('take_seat', { p_code: room.code, p_role: 'org_leader' });
+    expect(asked.data).toBeNull();
+    expect(asked.error?.message).toBe('seat_not_offered');
+
+    const direct = await joiner.from('seats').insert({ role: 'org_leader', persona: 'Mallory (demo)' });
+    expect(direct.error).not.toBeNull();
+
+    const took = await joiner.rpc('take_seat', { p_code: room.code, p_role: 'traveler' });
+    expect(took.error).toBeNull();
+    expect(took.data.role).toBe('traveler');
+    const leaders = await admin(async (db) => (await db.query(
+      `select count(*)::int as n from public.seats s join public.rooms r on r.id = s.room_id where r.code = $1 and s.role = 'org_leader'`,
+      [room.code])).rows[0].n);
+    expect(leaders).toBe(1);
+  });
+
+  test('AC-11.4 NL-09 a room opened 30 days ago reads closed and its trips, personas and history are deleted', async () => {
+    const { room } = await openRoom();
+    const joiner = await guest();
+    expect((await joiner.rpc('take_seat', { p_code: room.code, p_role: 'manager' })).error).toBeNull();
+
+    await admin((db) => db.query(`update public.rooms set opened_at = now() - interval '30 days' + interval '1 minute' where code = $1`, [room.code]));
+    expect((await joiner.rpc('room_status', { p_code: room.code })).data).toBe('open');   // a minute short of 30 days
+
+    await admin((db) => db.query(`update public.rooms set opened_at = now() - interval '30 days' where code = $1`, [room.code]));
+    const status = await joiner.rpc('room_status', { p_code: room.code });
+    expect(status.data).toBe('closed');
+    const left = await admin(async (db) => (await db.query(
+      `select (select count(*) from public.rooms where code = $1)::int as rooms,
+              (select count(*) from public.trips t where not exists (select 1 from public.rooms r where r.id = t.room_id))::int as orphan_trips,
+              (select count(*) from public.seats s where not exists (select 1 from public.rooms r where r.id = s.room_id))::int as orphan_seats,
+              (select count(*) from public.trip_events e where not exists (select 1 from public.rooms r where r.id = e.room_id))::int as orphan_events`,
+      [room.code])).rows[0]);
+    expect(left).toEqual({ rooms: 0, orphan_trips: 0, orphan_seats: 0, orphan_events: 0 });
+    expect((await joiner.rpc('take_seat', { p_code: room.code, p_role: 'traveler' })).error?.message).toBe('room_closed');
+  });
+});
