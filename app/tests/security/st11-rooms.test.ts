@@ -91,7 +91,7 @@ describe('ST-11 Open a room and invite others (server)', () => {
 
     await admin((db) => db.query(`update public.rooms set opened_at = now() - interval '30 days' where code = $1`, [room.code]));
     const status = await joiner.rpc('room_status', { p_code: room.code });
-    expect(status.data).toBe('closed');
+    expect(status.data).toBe('expired');
     const left = await admin(async (db) => (await db.query(
       `select (select count(*) from public.rooms where code = $1)::int as rooms,
               (select count(*) from public.trips t where not exists (select 1 from public.rooms r where r.id = t.room_id))::int as orphan_trips,
@@ -100,6 +100,22 @@ describe('ST-11 Open a room and invite others (server)', () => {
       [room.code])).rows[0]);
     expect(left).toEqual({ rooms: 0, orphan_trips: 0, orphan_seats: 0, orphan_events: 0 });
     expect((await joiner.rpc('take_seat', { p_code: room.code, p_role: 'traveler', p_request: randomUUID() })).error?.message).toBe('room_closed');
+  });
+
+  test('AC-11.4 NL-09 the guest who opens the closed link keeps their own sign-in, so the opener can open a new room and keep it', async () => {
+    const { g, room } = await openRoom();
+    const { data: user } = await g.auth.getUser();
+    await admin((db) => db.query(`update public.rooms set opened_at = now() - interval '30 days' where code = $1`, [room.code]));
+    const status = await g.rpc('room_status', { p_code: room.code });
+    expect(status.data).toBe('expired');                               // closed by this very call: the st11-closed screen
+    expect((await g.rpc('room_status', { p_code: room.code })).data).toBe('closed');   // later, closed or never existed
+    const alive = await admin(async (db) => (await db.query('select count(*)::int as n from auth.users where id = $1', [user.user!.id])).rows[0].n);
+    expect(alive).toBe(1);
+    const again = await g.rpc('open_room', { p_request: randomUUID() });
+    expect(again.error).toBeNull();
+    opened.push(again.data.code);
+    const { data: mine } = await g.from('rooms').select('code');
+    expect(mine!.map((r) => r.code)).toEqual([again.data.code]);
   });
 
   test('AC-11.2 PM-20 the invite screen is a screen rule: a Traveler or Manager seat already reads everything it would show, and no server call serves it', async () => {
