@@ -24,6 +24,9 @@ jobs:
 
       - uses: astral-sh/setup-uv@v5
 
+      - name: Put PyYAML in uv's cache (review-doc's self-test runs uv offline)
+        run: uv run --quiet --python 3.12 --with pyyaml python -c "import yaml"
+
       - name: The PRD's JSON is what the Markdown gives (prd_json.py --check)
         run: |
           set -e

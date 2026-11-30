@@ -292,8 +292,9 @@ def all_pass(target, today, root, kind):
 def test_registry(tmp, expected, cd):
     reg = expected['_registry']
     try:
-        cd.python_for('yaml')
-        yaml_ok = True
+        py = cd.python_for('yaml')
+        # uv runs offline here (UV_OFFLINE): with a cold cache it can't fetch PyYAML, so probe it, never assume it
+        yaml_ok = subprocess.run(py + ['-c', 'import yaml'], capture_output=True).returncode == 0
     except SystemExit:
         yaml_ok = False
     roots = {}
