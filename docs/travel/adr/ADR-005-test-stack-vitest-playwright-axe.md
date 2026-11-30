@@ -5,7 +5,8 @@ id: ADR-005
 title: Test with Vitest for rules and the server, Playwright in real time on phone and laptop sizes, and axe for accessibility
 kind: tool-choice
 version: 1
-status: draft
+status: approved
+approved_on: 2026-11-29
 owner: Eugene Tarasov (product owner)
 prd: docs/travel/01-prd.md
 sources:

@@ -5,7 +5,8 @@ id: ADR-009
 title: A static app reads through row-level security and writes only through one database function per action; one Edge Function calls the model
 kind: architecture
 version: 1
-status: draft
+status: approved
+approved_on: 2026-11-29
 owner: Eugene Tarasov (product owner)
 prd: docs/travel/01-prd.md
 sources:

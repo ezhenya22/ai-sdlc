@@ -5,7 +5,8 @@ id: ADR-006
 title: Keep each policy rule as data with its quote and section, compute flags in the database, and fail the build on an unsourced rule
 kind: decision
 version: 1
-status: draft
+status: approved
+approved_on: 2026-11-29
 owner: Eugene Tarasov (product owner)
 prd: docs/travel/01-prd.md
 sources:

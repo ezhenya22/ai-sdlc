@@ -42,6 +42,8 @@ so nobody mistakes it for the product and nothing in it can leak data.
 
 4. **Build it.** Copy `assets/` into `docs/<app>/prototype/` and fill in the screens. Rules:
    - Static only: HTML, CSS, JS. No backend, no `fetch`, no CDN, no web fonts from a server. Demo data lives in the page.
+   - One demo world: build from the demo-data registry the wireframes used (each record's owner, values and
+     timeline; the same rows in every list), so a list row always opens the record it names (added 2026-11-29).
    - Navigation is `href="#screen-id"` or `data-goto="screen-id"`, the two things the router in `app.js` follows;
      every target must exist, and every screen must be reachable from the first screen by them. No other
      navigation attribute counts.

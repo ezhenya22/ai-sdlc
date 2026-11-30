@@ -2,7 +2,7 @@
 doc_type: prototype
 app: travel
 version: 1
-status: draft
+status: approved
 owner: Eugene Tarasov (product owner)
 prd: docs/travel/01-prd.md
 wireframes: docs/travel/02-wireframes.md

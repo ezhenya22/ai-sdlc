@@ -5,7 +5,8 @@ id: ADR-001
 title: Run the lifecycle in Claude Code, with each skill as files in this repo
 kind: tool-choice
 version: 1
-status: draft
+status: approved
+approved_on: 2026-11-29
 owner: Eugene Tarasov (product owner)
 prd: docs/travel/01-prd.md
 sources:

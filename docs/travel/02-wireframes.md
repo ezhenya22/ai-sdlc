@@ -2,7 +2,7 @@
 doc_type: wireframes
 app: travel
 version: 3
-status: draft
+status: approved
 owner: Eugene Tarasov (product owner)
 prd: docs/travel/01-prd.md
 frames: docs/travel/wireframes
@@ -349,6 +349,8 @@ Stories with a frame: 21 of 21 · AC shown: 86 of 97 · not shown with a reason:
 - The London trip is the canonical one in ST-15, ST-19 and ST-21 (submitted 2026-11-29 10:02 CT, approved by Jordan 10:15 CT, booked DEMO-7Q4K2 at 11:40 CT, total $4,200).
 
 ## Open questions
+All six were answered by the owner at gate G3 on 2026-11-29, each as proposed; the answers and what they change are in `docs/travel/gates/G3.md`. Two of them change the PRD (v7, before G4) and are drawn only after it.
+
 | Question | Owner | Answer by |
 |---|---|---|
 | Should the history's "Notice sent to manager" entry carry a persona (the app's own event), or is a time enough for AC-05.2? | Eugene Tarasov | 2026-12-02 |

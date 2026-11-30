@@ -5,7 +5,8 @@ id: ADR-007
 title: Rooms carry an 80-bit code and hold 24 seats; a browser holds up to 3 seats, kept per window and offered back with "Continue as"
 kind: decision
 version: 1
-status: draft
+status: approved
+approved_on: 2026-11-29
 owner: Eugene Tarasov (product owner)
 prd: docs/travel/01-prd.md
 sources:

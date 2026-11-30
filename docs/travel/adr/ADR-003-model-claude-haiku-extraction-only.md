@@ -5,7 +5,8 @@ id: ADR-003
 title: Use Claude Haiku 5.5 for extraction only, pinned, with the worst month bounded in code
 kind: tool-choice
 version: 1
-status: draft
+status: approved
+approved_on: 2026-11-29
 owner: Eugene Tarasov (product owner)
 prd: docs/travel/01-prd.md
 sources:

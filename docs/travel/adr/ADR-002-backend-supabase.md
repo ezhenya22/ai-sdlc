@@ -5,7 +5,8 @@ id: ADR-002
 title: Keep trips, seats and their rules in Supabase (Postgres with row-level security, Realtime, anonymous sign-in)
 kind: tool-choice
 version: 1
-status: draft
+status: approved
+approved_on: 2026-11-29
 owner: Eugene Tarasov (product owner)
 prd: docs/travel/01-prd.md
 sources:

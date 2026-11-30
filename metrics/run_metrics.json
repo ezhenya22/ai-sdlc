@@ -281,5 +281,52 @@
   "fix_final": 0,
   "human_edits": 0,
   "tokens": null
+ },
+ {
+  "date": "2026-11-29",
+  "stage": "3b Design + prototype",
+  "skill": "draw-wireframes",
+  "title": "21 lo-fi frames, one per story, ST-04 first; three review rounds to Ready",
+  "minutes": 55,
+  "fix_first": 1,
+  "fix_final": 0,
+  "human_edits": 0,
+  "tokens": 1100000,
+  "defects_caught": 21
+ },
+ {
+  "date": "2026-11-29",
+  "stage": "3b Design + prototype",
+  "skill": "build-prototype",
+  "title": "Clickable static prototype: 130 screens, 52 walkthrough paths; four review rounds to Ready",
+  "minutes": 50,
+  "fix_first": 1,
+  "fix_final": 0,
+  "human_edits": 0,
+  "tokens": 1400000,
+  "defects_caught": 27
+ },
+ {
+  "date": "2026-11-29",
+  "stage": "3b Design + prototype",
+  "skill": "gate-G3",
+  "title": "G3 approved: wireframes, prototype and ADR-001 to ADR-009, nine decisions as proposed",
+  "minutes": 10,
+  "fix_first": 0,
+  "fix_final": 0,
+  "human_edits": 0,
+  "tokens": null
+ },
+ {
+  "date": "2026-11-29",
+  "stage": "3b Design + prototype",
+  "skill": "review-doc-G3",
+  "title": "Fresh-context reviews of the wireframes (3 rounds) and the prototype (4 rounds)",
+  "minutes": 45,
+  "fix_first": 2,
+  "fix_final": 0,
+  "human_edits": 0,
+  "tokens": 800000,
+  "defects_caught": 48
  }
 ]

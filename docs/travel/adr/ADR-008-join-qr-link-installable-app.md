@@ -5,7 +5,8 @@ id: ADR-008
 title: Guests join by a QR code on the shared screen or a link in the chat, both carrying the room, into an installable web app
 kind: decision
 version: 1
-status: draft
+status: approved
+approved_on: 2026-11-29
 owner: Eugene Tarasov (product owner)
 prd: docs/travel/01-prd.md
 sources:

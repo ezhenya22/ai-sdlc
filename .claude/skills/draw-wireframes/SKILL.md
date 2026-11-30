@@ -42,6 +42,12 @@ not on color and type. And because each frame is tagged with its ids, coverage i
    the web, the repo's footer. Copy every message and value an AC's Then names **word for word**. Demo names only
    (`Dana Example`, `Lead A`). Tag each criterion on the element that shows it: one id per `data-ac`, and the element
    needs real screen text (3 words or more) or a labeled control, or the script does not count it as shown.
+   - **One demo world, written first** (added 2026-11-29 after the travel Stage 3b reviews: 18 of 48 defects were one
+     trip drawn with different data in different frames). Before the first frame, write a demo-data registry: each
+     record's owner, its values, its timeline (and any rule in force at each time), and the rows every list shows.
+     Every frame uses it; parallel makers get the same file.
+   - **Notes are not screen text.** A note about a frame uses the template's `.anno` class and sits outside `.phone`.
+   - **A control an ADR proposes is not scope.** It is an open question until the PRD carries it; draw it after.
 4. **Write the doc** from `assets/wireframes_template.md`, then let the script write the table:
    `python3 -I .claude/skills/draw-wireframes/tools/coverage.py docs/<app>/02-wireframes.md --write`.
 5. **Self-check the structure**: `python3 -I .claude/skills/draw-wireframes/tools/check_wireframes.py
