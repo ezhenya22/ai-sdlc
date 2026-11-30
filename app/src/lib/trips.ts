@@ -20,6 +20,8 @@ const TZ_LABEL: Record<string, string> = { 'America/Chicago': 'CT' };
 export const ORG_TZ = 'America/Chicago';   // the demo org's sample setting (PRD Terms)
 
 const chars = (s: string) => [...s].length;   // Unicode characters, as the server's char_length (NL-16)
+/** Above 0 once stored to the cent, as the server rounds it (round half away from zero); NaN and infinity are not. */
+const aboveZeroInCents = (n: number | null) => n != null && Number.isFinite(n) && Math.round(n * 100) / 100 > 0;
 
 export function today(tz = ORG_TZ): string {
   return new Intl.DateTimeFormat('en-CA', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
@@ -37,10 +39,10 @@ export function fieldErrors(t: TripInput, todayInOrg = today()): FieldErrors {
   else if (t.start_date && t.end_date < t.start_date) e.end_date = 'End date is before the start date'; // RF-05
   if (chars(t.business_reason ?? '') > 500) e.business_reason = 'Use 500 characters or fewer';
   else if (!reason) e.business_reason = 'Add the business reason';                                      // RF-06
-  if (t.estimated_cost == null || !(t.estimated_cost > 0)) e.estimated_cost = 'Enter a cost above 0';   // RF-07
+  if (!aboveZeroInCents(t.estimated_cost)) e.estimated_cost = 'Enter a cost above 0';                    // RF-07
   if (!t.travel_class || !CLASSES.includes(t.travel_class)) e.travel_class = 'Needed to submit';        // RF-08
   if (t.travel_class === 'Business' && t.longest_segment_hours == null) e.longest_segment_hours = 'Needed for Business class'; // RF-09
-  else if (t.longest_segment_hours != null && !(t.longest_segment_hours > 0)) e.longest_segment_hours = 'Enter hours above 0'; // RF-10
+  else if (t.longest_segment_hours != null && !aboveZeroInCents(t.longest_segment_hours)) e.longest_segment_hours = 'Enter hours above 0'; // RF-10
   if (t.travel_class === 'Business' && t.cost_saving == null) e.cost_saving = 'Needed for Business class'; // RF-11
   if (t.gov_official == null) e.gov_official = 'Needed to submit';                                      // RF-12
   return e;
