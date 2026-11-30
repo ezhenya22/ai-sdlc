@@ -1,0 +1,3 @@
+DM Sans is licensed under the SIL Open Font License, Version 1.1 (https://openfontlicense.org).
+Copyright 2014 The DM Sans Project Authors (https://github.com/googlefonts/dm-fonts).
+It stands in for Walmart's licensed typeface, which this project never embeds or installs.

@@ -1,0 +1,41 @@
+{
+  "name": "ai-sdlc-travel",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "MVP 1 of the travel app, built through the AI-SDLC. Independent work, not affiliated with Walmart.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "vite --config app/vite.config.ts",
+    "build": "vite build --config app/vite.config.ts",
+    "preview": "vite preview --config app/vite.config.ts --port 4173 --strictPort",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "e2e": "playwright test -c app/playwright.config.ts",
+    "check-sources": "tsx scripts/check-sources.ts",
+    "trace": "tsx scripts/trace.ts",
+    "migrate:test": "tsx scripts/migrate.ts"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.120.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^26.6.11",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "pg": "^8.23.1",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.0",
+    "vitest": "^4.1.12",
+    "yaml": "^2.9.1"
+  }
+}

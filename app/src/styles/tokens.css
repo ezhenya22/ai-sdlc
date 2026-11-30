@@ -1,0 +1,24 @@
+/* Design tokens. Walmart palette colors are used as tokens only: no Walmart logo, wordmark or Spark anywhere.
+   DM Sans (SIL Open Font License, app/public/fonts/OFL.txt) stands in for Walmart's licensed typeface. */
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/ai-sdlc/app/fonts/dm-sans-latin.woff2') format('woff2');
+}
+:root {
+  --blue: #0053e2;          /* Walmart palette, token only */
+  --navy: #001e60;          /* Walmart palette, token only */
+  --yellow: #ffc220;        /* Walmart palette, token only */
+  --ink: #1b1f24;
+  --muted: #5b6470;
+  --line: #d9dde3;
+  --bg: #f4f5f7;
+  --card: #ffffff;
+  --ok: #1d7a3e;
+  --bad: #b3261e;
+  --font: 'DM Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --radius: 14px;
+  --tap: 44px;              /* minimum tap target */
+}

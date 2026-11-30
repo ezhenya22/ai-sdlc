@@ -1,0 +1,18 @@
+/* Layout and components, matching docs/travel/prototype/styles.css. Colors come only from tokens.css. */
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font-family: var(--font); color: var(--ink); background: var(--bg); -webkit-text-size-adjust: 100%; }
+.app { max-width: 420px; min-height: 100dvh; margin: 0 auto; background: var(--card); display: flex; flex-direction: column; }
+.appbar { background: var(--navy); color: #fff; padding: 14px 16px; display: flex; align-items: center; gap: 10px; }
+.appbar h1 { font-size: 18px; margin: 0; flex: 1; }
+.demo-badge { background: var(--yellow); color: var(--navy); font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 99px; }
+main { flex: 1; padding: 16px; }
+.hint { color: var(--muted); font-size: 14px; margin: 0 0 12px; }
+.btn { display: block; width: 100%; min-height: var(--tap); border: 0; border-radius: var(--radius); font: inherit;
+       font-weight: 700; padding: 12px; margin-top: 12px; cursor: pointer; background: var(--blue); color: #fff; text-align: center; text-decoration: none; }
+.btn.secondary { background: var(--bg); color: var(--navy); }
+.notice { border-radius: var(--radius); padding: 12px; margin: 12px 0; font-weight: 600; }
+.notice.ok { background: #e7f4ec; color: var(--ok); }
+.notice.bad { background: #fbe9e8; color: var(--bad); }
+footer { font-size: 11px; color: var(--muted); text-align: center; padding: 8px 16px 12px; background: var(--card); }
+:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }

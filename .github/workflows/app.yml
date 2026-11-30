@@ -1,0 +1,77 @@
+# The app's CI (DEP-02, ADR-005, ADR-009 "ci" and "tests" lines): on every push, type check, Vitest, Playwright with
+# axe at 360 CSS pixels and laptop size, check-sources, trace, npm audit. The skills' checks stay in skills.yml.
+# Database tests and migrations reach the TEST project only (ADR-010); the live project is never touched from CI.
+# Secrets (names only): SUPABASE_TEST_URL, SUPABASE_TEST_PUBLISHABLE_KEY, SUPABASE_TEST_DB_URL.
+name: app
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: app-${{ github.ref }}
+  cancel-in-progress: false   # tests share one test project: never cut a migration in half
+
+jobs:
+  app:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      SUPABASE_TEST_URL: ${{ secrets.SUPABASE_TEST_URL }}
+      SUPABASE_TEST_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_TEST_PUBLISHABLE_KEY }}
+      SUPABASE_TEST_DB_URL: ${{ secrets.SUPABASE_TEST_DB_URL }}
+      VITE_SUPABASE_URL: ${{ secrets.SUPABASE_TEST_URL }}
+      VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_TEST_PUBLISHABLE_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0          # the trace reads every commit that cites a story
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'  # the trace reuses the skills' readers (standard library only)
+
+      - run: npm ci
+
+      - name: Dependencies have no high finding (npm audit)
+        run: npm audit --audit-level=high
+
+      - name: Type check
+        run: npm run typecheck
+
+      - name: Migrations applied to the test project
+        run: npm run migrate:test
+
+      - name: Vitest
+        run: npx vitest run --reporter=default --reporter=json --outputFile=test-results/vitest.json
+
+      - name: Install Chromium for Playwright
+        run: npx playwright install --with-deps chromium
+
+      - name: Playwright with axe, at 360 CSS pixels and laptop size
+        run: npm run e2e
+
+      - name: Every policy rule has its source or the SAMPLE label (check-sources)
+        run: npm run check-sources
+
+      - name: Trace, requirement to commit, N of N (trace)
+        run: npm run trace
+
+      - name: Keep the reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-reports
+          path: |
+            test-results/
+            playwright-report/
+          if-no-files-found: ignore
+          retention-days: 14

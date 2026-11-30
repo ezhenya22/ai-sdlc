@@ -30,3 +30,12 @@ jobs:
             echo "attempt $attempt failed: $out"; sleep 20
           done
           exit 1
+
+      - name: Call keepalive() on the test project (ADR-010)
+        env:
+          TEST_URL: ${{ secrets.SUPABASE_TEST_URL }}
+          TEST_KEY: ${{ secrets.SUPABASE_TEST_PUBLISHABLE_KEY }}
+        run: |
+          if [ -z "$TEST_URL" ]; then echo "test project secrets not set: skipped"; exit 0; fi
+          curl -sS --fail-with-body --max-time 30 -X POST "$TEST_URL/rest/v1/rpc/keepalive" \
+            -H "apikey: $TEST_KEY" -H "Content-Type: application/json" -d '{}'

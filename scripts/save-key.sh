@@ -3,18 +3,20 @@
 # Usage: copy the secret, then run one of:
 #   sh scripts/save-key.sh            Anthropic API key        (sk-ant-…)  -> ANTHROPIC_API_KEY
 #   sh scripts/save-key.sh supabase   Supabase access token    (sbp_…)     -> SUPABASE_ACCESS_TOKEN
+#   sh scripts/save-key.sh testdb     test project's database password      -> SUPABASE_TEST_DB_PASSWORD
 cd "$(dirname "$0")/.." || exit 1
 case "${1:-anthropic}" in
   anthropic) var=ANTHROPIC_API_KEY;    prefix='sk-ant-'; label='an Anthropic key';;
   supabase)  var=SUPABASE_ACCESS_TOKEN; prefix='sbp_';    label='a Supabase access token';;
-  *) echo "Unknown kind '$1'. Use: anthropic | supabase"; exit 1;;
+  testdb)    var=SUPABASE_TEST_DB_PASSWORD; prefix='';   label="the test project's database password";;
+  *) echo "Unknown kind '$1'. Use: anthropic | supabase | testdb"; exit 1;;
 esac
 k="$(pbpaste | tr -d '[:space:]')"
 case "$k" in
   "$prefix"*) ;;
   *) echo "The clipboard doesn't hold $label (it should start with $prefix). Copy it and run this again."; exit 1;;
 esac
-[ ${#k} -ge 30 ] || { echo "That looks too short. Copy the whole value and run this again."; exit 1; }
+[ ${#k} -ge 16 ] || { echo "That looks too short. Copy the whole value and run this again."; exit 1; }
 umask 077
 grep -v "^$var=" .env 2>/dev/null > .env.tmp || true
 printf '%s=%s\n' "$var" "$k" >> .env.tmp && mv .env.tmp .env && chmod 600 .env
