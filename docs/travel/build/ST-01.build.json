@@ -37,6 +37,26 @@
   {
    "sha": "c5f8dcd6e51ddb9296da1c71cf08573c0f628ad2",
    "subject": "ST-01: test reports and screenshots (literal test name)"
+  },
+  {
+   "sha": "3c31815b0ceefb6396d9b7521896251b7029826d",
+   "subject": "ST-01: build record"
+  },
+  {
+   "sha": "037271696a31792f1c7e11748d01e8834a462796",
+   "subject": "ST-01: tests for review round 1: NaN, Infinity and values that round to 0 refused on the server and in the form; infinity dates; large costs stored (RF-02, RF-07, RF-10)"
+  },
+  {
+   "sha": "d74aeb5bffdc2c270e9794d3ca63c3c6b7800ed9",
+   "subject": "ST-01: the server refuses NaN, infinity and values that round to 0, and infinity dates; cost and hours stored to the cent with no upper bound (review J3, J5)"
+  },
+  {
+   "sha": "09ff4e85b8c791476271da5e46fb8ce430c0937e",
+   "subject": "ST-01: the form checks the same rounding as the server (review J3)"
+  },
+  {
+   "sha": "635334d9b3ca5c9b3d6d90b53a444448667dd553",
+   "subject": "ST-01: test reports and screenshots (review round 1 fixes)"
   }
  ],
  "deferred": [],
@@ -45,13 +65,14 @@
   "trip_field_errors",
   "acting_seat"
  ],
- "head": "c5f8dcd6e51ddb9296da1c71cf08573c0f628ad2",
+ "head": "635334d9b3ca5c9b3d6d90b53a444448667dd553",
  "measured": {
-  "minutes": 16,
+  "minutes": 24,
   "tokens": null
  },
  "migrations": [
-  "supabase/migrations/20261130160000_st01_submit_trip.sql"
+  "supabase/migrations/20261130160000_st01_submit_trip.sql",
+  "supabase/migrations/20261130170000_st01_number_and_date_edges.sql"
  ],
  "not_done": [
   "Golden thread: no policy flags yet. ST-04 attaches compute_flags() inside submit_trip (the comment marks the line) and shows the flags on the trip screen, where the prototype #st01-trip already shows them.",
@@ -60,8 +81,9 @@
   "AC-01.1 \"the status the org's rule gives it\": the screen tests run in an approval-required room (every new room starts there); the notice-only case (Cleared to book, with the notice in the history) is tested on the server, because switching the rule is ST-08, outside the slice.",
   "The form checks the same rules before sending, so the server's refusal is reached on screen only if the two disagree; the server half of every row (and NL-16) is tested by requests sent straight to submit_trip.",
   "The org's time zone is shown as \"CT\" (US Central, the demo org's sample setting); a room with another zone would show its zone name.",
-  "Tidied from ST-10's review (J7): PickSeat's doc comment, and the e2e fill helper now reuses fillRoom. ST-10's AC-10.3 test now expects New trip enabled, because this story builds it.",
-  "Minutes are wall clock on the story branch, 1:06 to 1:22 PM PT by the shell clock; tokens are not known."
+  "ST-10's AC-10.3 test now expects New trip enabled, because this story builds the form. ST-10's review tidy-ups (J7: PickSeat's doc comment, the shared fill helper) are not in this story; they go to main as their own ST-10 commit (review J6).",
+  "Review round 1 (J3, J5): the server now refuses NaN, infinity and values that round to 0.00 for cost and hours, and 'infinity' dates. Cost and hours have no upper bound because no rule sets one; any other server error still shows \"Your trip was not sent. Check your connection and submit again.\", words the pack does not fix.",
+  "Minutes are build time on the story branch by the shell clock: 1:06 to 1:22 PM PT, plus about 8 for review round 1; review waits are not counted. Tokens are not known."
  ],
  "pack": "docs/travel/packs/ST-01.pack.json",
  "prd_sha256": "29f8b68c5d09b557b5cd764e9ae64b43904f9f1b57cf2421c27578c6b6f459f0",
@@ -107,6 +129,7 @@
  "tests": [
   "app/e2e/st01-request.spec.ts",
   "app/e2e/st10-join.spec.ts",
+  "app/src/lib/trips.test.ts",
   "app/tests/helpers/trips.ts",
   "app/tests/security/st01-request.test.ts"
  ]
