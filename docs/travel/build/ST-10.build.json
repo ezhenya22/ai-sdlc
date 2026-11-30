@@ -1,0 +1,111 @@
+{
+ "app": "travel",
+ "author": {
+  "agent": "build-story",
+  "session": "d7b85ece-db78-468f-89c2-7b5e0171528b"
+ },
+ "base": "930dfc2ccf4d7d1348658dcc3896a102fe0f50bb",
+ "commits": [
+  {
+   "sha": "59f98d2bf28c613054064ef8a59d01a6c266e3cf",
+   "subject": "ST-10: tests for AC-10.1 to AC-10.7"
+  },
+  {
+   "sha": "bfba7a4ee05e3ea489a3fe7629eaa20ff2470f12",
+   "subject": "ST-10: seat caps on the server (24 a room, 3 a browser); room_status answers full"
+  },
+  {
+   "sha": "bedc2ebd7956d1a58b2b5e92624872be7798ae95",
+   "subject": "ST-10: Continue as, the full-room and rate-limit screens, the persona on arrival; a deleted sign-in is replaced, not trusted"
+  },
+  {
+   "sha": "8a4368d8abed3ef39a1354a1ae1678ad3fc010b1",
+   "subject": "ST-10: database test files run one at a time (a call in one file closed another file's expired room)"
+  },
+  {
+   "sha": "50def9d283a8a048c4e5b487025a99218bc8518f",
+   "subject": "ST-10: phone test devices at scale 1, so screenshots are 360 CSS pixels wide"
+  },
+  {
+   "sha": "e8711af1e78d78e8e4372da7d60970fba7afc0c1",
+   "subject": "ST-10: test reports and screenshots"
+  }
+ ],
+ "deferred": [],
+ "functions": [
+  "take_seat",
+  "room_status"
+ ],
+ "head": "e8711af1e78d78e8e4372da7d60970fba7afc0c1",
+ "measured": {
+  "minutes": 20,
+  "tokens": null
+ },
+ "migrations": [
+  "supabase/migrations/20261130150000_st10_seat_caps.sql"
+ ],
+ "not_done": [
+  "Owner's decision (2026-11-30, \"continue_as: OK\"): ST-10 builds a minimal \"Continue as\" (this browser's seats in the room that no open window uses, newest first, one Web Lock per window) so AC-10.7 is tested in full. ST-18 keeps reload, the installed app, AC-18.2's return after closing the window, and the 4th-window message of AC-18.7 as a criterion of its own (the message is built here and shown, but its test is ST-18's).",
+  "When the browser holds seats that can be continued, \"Take a new seat\" shows the Traveler and Manager buttons directly under it, instead of the prototype's single \"Take a new seat\" button (#st18-continue), so AC-10.4's second window is offered both seats in one tap; no ADR records this.",
+  "AC-10.6 (NL-10): the limit is Supabase's own setting. The test makes Supabase's sign-in answer 429 and checks the screen, no seat and no room; a second test reads the live project's settings read back on 2026-11-29 (30 per hour). Nobody hit the real limit of the live project.",
+  "AC-10.1: the phone 'scan' is the QR image decoded by jsQR in the test and opened in a phone-sized browser; a real camera scan from a shared video screen is the dry-run scan test (2026-12-06).",
+  "Tests written first that already passed before any ST-10 code, because ST-11 built the join path: AC-10.1, AC-10.2, AC-10.4 NL-18 and NL-17 on screen, AC-10.5, and the server cases AC-10.3, AC-10.4 NL-17, AC-10.5, AC-10.6 NL-10, AC-10.7 NL-18. They prove ST-10's criteria all the same.",
+  "Web Locks decide which seats are open in another window; a browser without them treats every seat as free (ADR-007 leaves the supported-browser line to the owner, confirm by 2026-12-02).",
+  "The test project's guest sign-in limit was raised by the owner (2026-11-30) after the tests used up 300 an hour; a full test run makes about 90 guests.",
+  "Carried from ST-11's review (J5): signIn() now checks a kept sign-in with the server and replaces a deleted one; it has a test, but no criterion of its own.",
+  "Database test files now run one at a time (vitest.config.ts), because a call in one file closed another file's expired room.",
+  "Minutes are wall clock on the story branch, 12:34 to 12:54 PM PT by the shell clock, including about 8 minutes blocked on the test project's sign-in limit; tokens are not known."
+ ],
+ "pack": "docs/travel/packs/ST-10.pack.json",
+ "prd_sha256": "29f8b68c5d09b557b5cd764e9ae64b43904f9f1b57cf2421c27578c6b6f459f0",
+ "reports": [
+  "docs/travel/build/ST-10/vitest.json",
+  "docs/travel/build/ST-10/playwright.json"
+ ],
+ "schema": "build-story/1",
+ "screens": [
+  {
+   "adr": null,
+   "prototype": "docs/travel/prototype/index.html#st10-scan",
+   "screen": "Pick a seat, phone opened from the QR code",
+   "screenshot": "docs/travel/build/ST-10/st10-scan-360.png"
+  },
+  {
+   "adr": null,
+   "prototype": "docs/travel/prototype/index.html#st10-window2",
+   "screen": "Pick a seat, second window of the same browser",
+   "screenshot": "docs/travel/build/ST-10/st10-window2-360.png"
+  },
+  {
+   "adr": null,
+   "prototype": "docs/travel/prototype/index.html#st10-persona",
+   "screen": "First screen with the persona",
+   "screenshot": "docs/travel/build/ST-10/st10-persona-360.png"
+  },
+  {
+   "adr": null,
+   "prototype": "docs/travel/prototype/index.html#st10-closed",
+   "screen": "Room closed or never existed",
+   "screenshot": "docs/travel/build/ST-10/st10-closed-360.png"
+  },
+  {
+   "adr": null,
+   "prototype": "docs/travel/prototype/index.html#st10-limit",
+   "screen": "Too many people joined",
+   "screenshot": "docs/travel/build/ST-10/st10-limit-360.png"
+  },
+  {
+   "adr": null,
+   "prototype": "docs/travel/prototype/index.html#st10-full",
+   "screen": "Room full, with Continue as",
+   "screenshot": "docs/travel/build/ST-10/st10-full-360.png"
+  }
+ ],
+ "status": "ready for review",
+ "story": "ST-10",
+ "tests": [
+  "app/e2e/st10-join.spec.ts",
+  "app/tests/helpers/supabase.ts",
+  "app/tests/security/st10-join.test.ts"
+ ]
+}
