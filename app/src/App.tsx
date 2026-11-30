@@ -8,7 +8,7 @@ type View =
   | { kind: 'error'; message: string }
   | { kind: 'closed'; expired: boolean }
   | { kind: 'limited' }
-  | { kind: 'pick'; code: string; busy: boolean; continueAs: Seat[]; canTake: boolean; refusal: string | null }
+  | { kind: 'pick'; code: string; busy: boolean; heldInRoom: number; continueAs: Seat[]; canTake: boolean; refusal: string | null }
   | { kind: 'seat'; seat: Seat; justSeated?: boolean };
 
 const roomFromUrl = () => new URLSearchParams(location.search).get('r')?.toUpperCase() ?? null;
@@ -34,7 +34,7 @@ export function App() {
     const continueAs = held.filter((s) => !open.has(s.seat_id));
     const canTake = !full && held.length < 3;
     const why = refusal ?? (full ? FULL : !canTake && continueAs.length === 0 ? THREE_OPEN : null);
-    return { kind: 'pick', code, busy: false, continueAs, canTake, refusal: why };
+    return { kind: 'pick', code, busy: false, heldInRoom: held.length, continueAs, canTake, refusal: why };
   };
 
   const start = useCallback(async () => {
@@ -76,8 +76,12 @@ export function App() {
     } catch (e) {
       const code = (e as Error).message;
       if (code === 'room_closed') return setView({ kind: 'closed', expired: false });
-      if (code === 'room_full' || code === 'seat_limit') return setView(await offer(view.code, code === 'room_full', sayError(code)));
-      setView({ kind: 'error', message: sayError(code) });
+      try {
+        if (code === 'room_full' || code === 'seat_limit') return setView(await offer(view.code, code === 'room_full', sayError(code)));
+        setView({ kind: 'error', message: sayError(code) });
+      } catch (again) {
+        setView({ kind: 'error', message: sayError((again as Error).message) });   // the re-read failed too: say so
+      }
     }
   };
 
@@ -90,7 +94,7 @@ export function App() {
   else if (view.kind === 'error') body = <p className="msg bad" role="alert">{view.message}</p>;
   else if (view.kind === 'closed') body = <Closed expired={view.expired} onOpenOwn={openOwn} />;
   else if (view.kind === 'limited') body = <Limited />;
-  else if (view.kind === 'pick') body = <PickSeat code={view.code} busy={view.busy} continueAs={view.continueAs} canTake={view.canTake}
+  else if (view.kind === 'pick') body = <PickSeat code={view.code} busy={view.busy} heldInRoom={view.heldInRoom} continueAs={view.continueAs} canTake={view.canTake}
     refusal={view.refusal} onPick={pick} onContinue={resume} />;
   else if (screen === 'invite') body = view.seat.role === 'org_leader' ? <Invite seat={view.seat} onBack={() => go('')} /> : <Refused seat={view.seat} onBack={() => go('')} />;
   else if (view.seat.role === 'org_leader') body = <OrgHome seat={view.seat} onInvite={() => go('invite')} />;

@@ -71,16 +71,22 @@ export function Invite({ seat, onBack }: { seat: Seat; onBack: () => void }) {
 /** Seat choice in a room (prototype #st11-guest, #st10-scan, #st10-window2, #st10-full; "Continue as" as in #st18-continue).
  *  continueAs: this browser's seats here that no open window uses, newest first. canTake: fewer than 3 held (NL-18)
  *  and the room is not full (NL-17). refusal: the full room or the 3-seat message. AC-10.3, AC-10.4, AC-10.7, AC-11.3. */
-export function PickSeat({ code, continueAs, canTake, refusal, busy, onPick, onContinue }: {
-  code: string; continueAs: Seat[]; canTake: boolean; refusal: string | null; busy: boolean;
+/** The seat line above the choice: what this window has, and what this browser holds in the room (all its seats). */
+function pickSeatLine(refused: boolean, heldInRoom: number): string {
+  const holds = heldInRoom === 1 ? 'one seat' : `${heldInRoom} seats`;
+  if (refused) return heldInRoom ? `No new seat · this browser holds ${holds} here` : 'No seat';
+  return heldInRoom ? 'This window has no seat yet · same device' : 'No seat yet · joined by link';
+}
+
+export function PickSeat({ code, heldInRoom, continueAs, canTake, refusal, busy, onPick, onContinue }: {
+  code: string; heldInRoom: number; continueAs: Seat[]; canTake: boolean; refusal: string | null; busy: boolean;
   onPick: (r: 'traveler' | 'manager') => void; onContinue: (s: Seat) => void;
 }) {
   const held = continueAs.length;
   return (
     <section aria-labelledby="h-pick">
       <h2 id="h-pick">{refusal ? 'Room link' : 'Pick a seat'}</h2>
-      <p className="seatline">{refusal ? (held ? `No new seat · this browser holds ${held === 1 ? 'one seat' : `${held} seats`} here` : 'No seat')
-        : held ? 'This window has no seat yet · same device' : 'No seat yet · joined by link'}</p>
+      <p className="seatline">{pickSeatLine(!!refusal, heldInRoom)}</p>
       <RoomCode code={code} />
       {refusal && <p className="msg bad" role="alert">{refusal}</p>}
       {held > 0 && <>
@@ -94,6 +100,7 @@ export function PickSeat({ code, continueAs, canTake, refusal, busy, onPick, onC
         <button className="btn" disabled={busy} onClick={() => onPick('traveler')}>Traveler</button>
         <button className="btn" disabled={busy} onClick={() => onPick('manager')}>Manager</button>
         <p className="hint">You get an invented demo name. No sign-up, no name, email or phone number.</p>
+        <p className="hint">Nothing to install, no app store, no sign-up.</p>
         <p className="msg">Only Traveler and Manager. The org-leader seat belongs to the guest who opened the room.</p>
       </>}
     </section>
@@ -134,6 +141,10 @@ export function SeatHome({ seat, justSeated }: { seat: Seat; justSeated: boolean
       <SeatLine seat={seat} />
       {justSeated && <p className="msg" role="status">You are {seat.persona}, {ROLE_NAME[seat.role]}.</p>}
       <RoomCode code={seat.code} />
+      {seat.role === 'traveler' && <>
+        <p className="msg">No trips yet.</p>
+        <button className="btn" aria-disabled="true" onClick={(e) => e.preventDefault()}>New trip</button>
+      </>}
     </section>
   );
 }
