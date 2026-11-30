@@ -16,3 +16,16 @@ main { flex: 1; padding: 16px; }
 .notice.bad { background: #fbe9e8; color: var(--bad); }
 footer { font-size: 11px; color: var(--muted); text-align: center; padding: 8px 16px 12px; background: var(--card); }
 :focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+
+/* ST-11 screens (docs/travel/prototype/styles.css). */
+main h2 { font-size: 20px; margin: 4px 0 12px; }
+.seatline { font-size: 13px; color: var(--muted); margin: -4px 0 12px; }
+.card { border: 1px solid var(--line); border-radius: var(--radius); padding: 12px; margin: 0 0 12px; background: var(--card); }
+.sec { font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); margin: 16px 0 8px; }
+.msg { border: 2px solid var(--navy); border-radius: var(--radius); padding: 12px; font-weight: 700; margin: 0 0 12px; }
+.msg.bad { border-color: var(--bad); color: var(--bad); }
+.msg.bad::before { content: "⚠ "; }
+.code { font-family: ui-monospace, Menlo, monospace; letter-spacing: .08em; font-weight: 700; overflow-wrap: anywhere; }
+.qr { width: 220px; height: 220px; margin: 8px auto; background: #fff; }
+.qr svg { width: 100%; height: 100%; display: block; }
+.link { user-select: all; }
