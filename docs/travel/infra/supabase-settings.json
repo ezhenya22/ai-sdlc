@@ -1,0 +1,23 @@
+{
+  "read_on": "2026-11-29",
+  "how": "Supabase Management API GET /v1/projects/{ref} and /v1/projects/{ref}/config/auth, non-secret fields only, written by script",
+  "project": {
+    "id": "nmbvqcwzulhdktzhcpbf",
+    "name": "ai-sdlc",
+    "region": "us-east-2",
+    "status": "ACTIVE_HEALTHY",
+    "created_at": "2026-11-23T16:55:11.853795Z"
+  },
+  "auth": {
+    "external_anonymous_users_enabled": true,
+    "rate_limit_anonymous_users": 30,
+    "rate_limit_token_refresh": 150,
+    "rate_limit_verify": 30,
+    "security_captcha_enabled": false,
+    "site_url": "https://eugenetarasov.com/ai-sdlc/app/",
+    "uri_allow_list": "https://eugenetarasov.com/ai-sdlc/**,http://localhost:5173/**",
+    "jwt_exp": 3600,
+    "sessions_timebox": 0,
+    "sessions_inactivity_timeout": 0
+  }
+}

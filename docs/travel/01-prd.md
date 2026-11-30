@@ -1,7 +1,7 @@
 ---
 doc_type: prd
 app: travel
-version: 5
+version: 6
 status: approved
 owner: Eugene Tarasov (product owner)
 brief: docs/travel/00-brief.md
@@ -9,6 +9,10 @@ sources:
   - docs/travel/00-brief.md
   - docs/travel/gates/G1.md
   - docs/travel/adr/ADR-000-risk-spike-before-framing.md
+  - docs/travel/adr/ADR-003-model-claude-haiku-extraction-only.md
+  - docs/travel/adr/ADR-007-rooms-and-seats.md
+  - docs/travel/adr/ADR-008-join-qr-link-installable-app.md
+  - docs/travel/adr/ADR-009-architecture-and-infra-readiness.md
   - https://one.walmart.com/content/dam/gts-spark/home/company/policies/policies-documents/travel/Global-Travel-and-Expenses-Guidelines.pdf
   - https://www.w3.org/TR/WCAG22/
 ---
@@ -16,8 +20,8 @@ sources:
 # Business travel requests: product requirements
 
 **What binds the build:** Requirements, "Who may do what", "How each is computed" with its worked examples (WE),
-"What a change or a cancel does" with its notes (CC), Rules and limits, User stories, Non-functional requirements and
-Terms. The other sections explain them. If two places disagree, the document has a defect: stop and ask.
+"What a change or a cancel does" with its notes (CC), Rules and limits, User stories, Non-functional requirements,
+Terms and Open questions. The other sections explain them. If two places disagree, the document has a defect: stop and ask.
 
 **How to cite it:** every requirement, story, criterion, table row and open question has an id. A test's name starts
 with the criterion it proves and, when that criterion points at a table, the row: `AC-01.2 RF-05 end date before start`.
@@ -199,6 +203,7 @@ There is no draft status: nothing is saved until the traveler submits.
 | CC-06 | Declined | Either | Refused. The trip offers "Revise and submit again" instead (ST-02) | Refused |
 | CC-07 | Cancelled | Either | Refused | Refused |
 | CC-08 | Any status, once the start date has passed | Either | Refused, with "This trip has started. It can't be changed here." | As the row for its status |
+| CC-09 | A trip with a confirmation in its history, cancelled under CC-01 to CC-05 | Either | No effect on a change | Also shows "Cancel the booking at the agency too" |
 
 - After every accepted change the history shows the old values, the new values and the reason.
 - After every accepted cancel the manager sees the cancellation and its reason within 2 seconds, and the trip's
@@ -208,8 +213,8 @@ There is no draft status: nothing is saved until the traveler submits.
   confirmation is no longer marked "Replaced", and the history shows "Change declined" with the manager's reason. The
   decline still counts in M-01. For M-02, M-03 and the short-notice flag (PF-05) a declined change is set aside: the
   trip's latest submission is again the one it was last cleared on.
-- **A cancel of a trip that has a confirmation in its history,** in any status, also shows "Cancel the booking at the
-  agency too".
+- **A cancel of a trip that has a confirmation in its history** also shows "Cancel the booking at the agency too"
+  (CC-09). It applies only to a cancel that is accepted; CC-06 and CC-07 still refuse.
 
 ## Requirements
 
@@ -236,8 +241,8 @@ There is no draft status: nothing is saved until the traveler submits.
 **Three notes on this table**
 
 - **How REQ-10 is met in the walkthrough** is the owner's decision of 2026-11-23: the join link is shown as a QR code
-  on the shared screen and as a short link in the chat, and the app can be added to the home screen. The Stage 3
-  decision record lists the options considered.
+  on the shared screen and as a short link in the chat, and the app can be added to the home screen. ADR-008 lists
+  the options considered.
 - **REQ-12 was a Should in the first draft.** The owner made it a Must on 2026-11-28: the Cancelled status and the
   trip history depend on it, and the brief puts changes and cancellations in scope.
 - **A decline needs a reason; an approval does not.** A required reason on every approval would slow the decision
@@ -263,7 +268,7 @@ change or a cancel does (How it works).
 | RF-07 | Estimated cost | A number above 0, in US dollars | "Enter a cost above 0" |
 | RF-08 | Travel class | One of Economy, Premium economy, Business (a sample list; the guidelines name only Business class) | "Needed to submit" |
 | RF-09 | Longest flight segment, in hours | Required when the class is Business | "Needed for Business class" |
-| RF-10 | Longest flight segment, in hours | A number above 0 | "Enter hours above 0" |
+| RF-10 | Longest flight segment, in hours | When given: a number above 0 | "Enter hours above 0" |
 | RF-11 | Is there a cost saving? | Answered when the class is Business | "Needed for Business class" |
 | RF-12 | Travel or lodging for a non-US government official? | Answered yes or no | "Needed to submit" |
 
@@ -305,13 +310,15 @@ this table is right and the criterion has a defect.
 | NL-07 | The "Not live" notice appears | After 30 seconds without a live connection | Owner's number, 2026-11-28, to be measured in the build (Q-14) |
 | NL-08 | The first screen shows its first action | Within 3 seconds on a phone over cellular | Owner's number, 2026-11-28, to be measured in the build (Q-14) |
 | NL-09 | A room closes | 30 days after it was opened | Owner's number, 2026-11-28 |
-| NL-10 | New guests | 30 per hour | Owner's setting, 2026-11-23, made during the risk spike; confirmed or changed in the Stage 3 security checklist (Q-12) |
+| NL-10 | New guests | 30 per hour per network address | Owner's setting, 2026-11-23, made during the risk spike; Supabase counts it per network address. Enough for a panel joining at once (ADR-009, answering Q-12) |
 | NL-11 | Smallest screen | 360 CSS pixels wide | Owner's number, 2026-11-28 |
-| NL-12 | Model spend | $20 a month | The brief, Constraints |
+| NL-12 | Model spend | $20 a month | The brief, Constraints. At the caps NL-02 to NL-05 the worst month is $4.65 on Claude Haiku 5.5 (ADR-003, answering Q-11) |
 | NL-13 | Short-notice threshold | 14 days | SAMPLE: configurable, not Walmart policy (Q-10) |
 | NL-14 | Business-class threshold | Longest segment over 9 hours | Guidelines, section "Air Travel" |
 | NL-15 | A save is abandoned when the server does not answer | confirm — Eugene Tarasov, by 2026-12-02 | To be set and measured in the build (Q-14) |
-| NL-16 | Longest free-text entry (business reason, decline reason, change and cancel reasons, comment, destination, booking reference) | confirm — Eugene Tarasov, by 2026-11-29 | To be set in the Stage 3 security checklist (Q-18) |
+| NL-16 | Longest free-text entry (business reason, approval and decline reasons, change and cancel reasons, comment, destination, booking reference) | 500 characters, counted as Unicode characters the same way in the app and on the server | Stage 3 security checklist (ADR-009, answering Q-18) |
+| NL-17 | Seats in a room | 24: the org-leader seat and 23 Traveler or Manager seats | Stage 3 decision on rooms (ADR-007, answering Q-13) |
+| NL-18 | Seats one browser holds in a room | 3, one per window | Stage 3 decision on rooms (ADR-007, answering Q-13) |
 
 ## User stories
 
@@ -349,6 +356,7 @@ Acceptance criteria:
 
 - **AC-01.1** **Given** I hold a Traveler seat and every field meets its rules (RF-01 to RF-12), **When** I submit, **Then** the trip appears in my list with the status the org's rule gives it, and its history shows "Submitted" with my persona and the time.
 - **AC-01.2** **Given** one or more fields break a rule (RF-01 to RF-12), **When** I submit, **Then** each such field shows the message of the rule it breaks, a field that meets its rules shows none, and no trip is created.
+- **AC-01.3** **Given** any free-text field that NL-16 lists (destination and business reason here; the approval or decline reason in ST-03, the booking reference in ST-07, the change reason in ST-13, the comment in ST-17, the cancel reason in ST-19) holds more than 500 characters (NL-16), **When** I save, **Then** that field shows "Use 500 characters or fewer" and nothing is saved, and the same entry sent straight to the server is refused with the same words.
 
 ### ST-02 — Know whether I wait or can book
 
@@ -369,6 +377,8 @@ Acceptance criteria:
 **As a** manager, **I want** to approve or decline a request with my reason on record, **so that** the traveler is not left waiting and the decision can be found later.
 
 Requirement: REQ-03 · Must
+
+Free text: the 500-character limit of NL-16 applies, as ST-01 states it.
 
 Acceptance criteria:
 
@@ -428,6 +438,8 @@ Acceptance criteria:
 
 Requirement: REQ-07 · Must
 
+Free text: the 500-character limit of NL-16 applies, as ST-01 states it.
+
 Acceptance criteria:
 
 - **AC-07.1** **Given** my trip is "Cleared to book" and every field meets its rules (CF-01 to CF-04), **When** I record the confirmation, **Then** the status becomes "Booked" and the history shows "Booked" with the reference, the date, the total and my persona.
@@ -470,16 +482,15 @@ Acceptance criteria:
 
 Requirement: REQ-10 · Must
 
-Depends on: Q-12, Q-13
-
 Acceptance criteria:
 
 - **AC-10.1** **Given** a room's QR code is on a shared screen, **When** I scan it with a phone camera, **Then** the app opens in the phone's browser in that room and asks me to pick a seat, with no sign-up and no app store.
 - **AC-10.2** **Given** a room's short link, **When** I open it on a laptop, **Then** the app opens in that same room and asks me to pick a seat.
 - **AC-10.3** **Given** I have opened a room, **When** I pick the Traveler or the Manager seat, **Then** I get an invented persona that no other guest in the room holds, I am not asked for a name, an email or a phone number, and I land on that seat's first screen.
-- **AC-10.4** **Given** I hold a seat in one window, **When** I open the room link in a second window on the same device, **Then** I am offered the Traveler and Manager seats, and each window keeps its own seat and persona.
+- **AC-10.4** **Given** I hold a seat in one window, this browser holds fewer than 3 seats in the room (NL-18) and fewer than 24 of the room's seats are taken (NL-17), **When** I open the room link in a second window on the same device, **Then** I am offered the Traveler and Manager seats, and each window keeps its own seat and persona.
 - **AC-10.5** **Given** a link to a room that has closed or never existed, **When** I open it, **Then** I see "This room has closed" and no trip, persona or other room.
 - **AC-10.6** **Given** the limit of 30 new guests for this hour (NL-10) is used up, **When** I open a room link or the app with no room link, **Then** I see "Too many people joined in the last hour. Try again in a few minutes.", no seat is taken, no room is created, and guests who already hold a seat keep working.
+- **AC-10.7** **Given** a room's 24 seats are all taken (NL-17), **When** I open its link in a browser that holds none of them, open it in a second window of a browser that holds one of them, or choose "Take a new seat" in a browser that holds fewer than 3 (NL-18), **Then** I see "This room is full. Ask the person who invited you to open a new room.", no seat is taken, nothing is created, and "Continue as" still lists what AC-18.2 and AC-18.7 give.
 
 ### ST-11 — Open a room and invite others
 
@@ -500,8 +511,6 @@ Acceptance criteria:
 
 Requirement: REQ-11 · Must
 
-Depends on: Q-11
-
 Acceptance criteria:
 
 - **AC-12.1** **Given** I have made fewer than 10 model calls in the current UTC day (NL-02) and all guests together fewer than 200 (NL-03), **When** I ask the assistant to read my text, **Then** the call is made and both counts rise by one on the server.
@@ -516,6 +525,10 @@ Acceptance criteria:
 **As a** traveler, **I want** to change a trip with the reason on record, **so that** the record stays true when plans move.
 
 Requirement: REQ-12 · Must
+
+Free text: the 500-character limit of NL-16 applies, as ST-01 states it.
+
+Held until: CR-01 (see "Known defect, held on purpose" under Open questions). ST-13 is built only after CR-01 changes its criterion on a declined change.
 
 Acceptance criteria:
 
@@ -576,6 +589,8 @@ Acceptance criteria:
 
 Requirement: REQ-16 · Could
 
+Free text: the 500-character limit of NL-16 applies, as ST-01 states it.
+
 Acceptance criteria:
 
 - **AC-17.1** **Given** a notice is in my list in a notice-only org, **When** I add a comment to it, **Then** the traveler sees the comment within 2 seconds (NL-01) and the trip stays "Cleared to book".
@@ -597,6 +612,7 @@ Acceptance criteria:
 - **AC-18.4** **Given** a phone browser that can install web apps and I have joined a room, **When** I look for a way to install the app, **Then** I am offered "Add to Home Screen", which opens the browser's own prompt where it has one and shows the written steps where it does not, and if I decline the app keeps working in the browser.
 - **AC-18.5** **Given** I added the app to my home screen from a room, **When** I open it from the home screen, **Then** it opens that same room and offers "Continue as" with my persona, and no new room is created.
 - **AC-18.6** **Given** I open the room link in a browser that holds none of my seats (another device, or cleared site data), **When** the app opens, **Then** no "Continue as" is offered, I pick a seat and get a new persona, and my earlier persona's trips stay in the room and in the manager's list but I cannot open them.
+- **AC-18.7** **Given** this browser holds more than one seat in the room, **When** I open the room link in a new window, **Then** "Continue as" lists each seat it holds that no open window is using, with its role and persona, newest first, and offers "Take a new seat" only while it holds fewer than 3 (NL-18); when all 3 are open in other windows I see "This browser already holds 3 seats in this room. Use one of its windows."
 
 ### ST-19 — Cancel a trip
 
@@ -604,9 +620,11 @@ Acceptance criteria:
 
 Requirement: REQ-12 · Must
 
+Free text: the 500-character limit of NL-16 applies, as ST-01 states it.
+
 Acceptance criteria:
 
-- **AC-19.1** **Given** my trip is "Waiting for manager", "Cleared to book" or "Booked" (CC-01 to CC-05), **When** I cancel it and give a business reason, **Then** the result is that row's "A cancel" cell, the manager sees the cancellation and the reason within 2 seconds (NL-01), and the trip's record stays readable.
+- **AC-19.1** **Given** my trip is "Waiting for manager", "Cleared to book" or "Booked" (CC-01 to CC-05), **When** I cancel it and give a business reason, **Then** the result is that row's "A cancel" cell, plus CC-09 when the trip has a confirmation in its history, the manager sees the cancellation and the reason within 2 seconds (NL-01), and the trip's record stays readable.
 - **AC-19.2** **Given** my trip is "Declined" or "Cancelled" (CC-06, CC-07), **When** I try to cancel it, **Then** the request is refused and nothing changes.
 - **AC-19.3** **Given** I cancel a trip, **When** I give no business reason, **Then** I see "Add the business reason" and nothing changes.
 
@@ -618,10 +636,10 @@ Requirement: REQ-17 · Must
 
 Acceptance criteria:
 
-- **AC-20.1** **Given** my seat's cell in a row of "Who may do what" (PM-01 to PM-20) says "no", **When** I use the app's screens, **Then** that action is not offered, and a link opened directly to a screen for it shows "Your seat can't do this" and none of the data.
+- **AC-20.1** **Given** my seat's cell in a row of "Who may do what" (PM-01 to PM-20) says "no", **When** I use the app's screens, **Then** that action is not offered, and a link opened directly to a screen for it shows "Your seat can't do this" and none of the data. A seeded trip opened from a Traveler seat is another traveler's trip: AC-20.2 applies and the message is "You can't open this trip".
 - **AC-20.2** **Given** my seat's cell says "own" and the trip belongs to another traveler, **When** I try that action, **Then** the request is refused, nothing changes, and for a read I see "You can't open this trip" and none of its details.
-- **AC-20.3** **Given** my seat's cell says "yes", "own" or "team" and the trip or record is within that reach, **When** I do that action, **Then** the request is not refused on account of my seat, and its result is the one the action's own story gives (a refusal for another reason still applies: the trip's status in AC-03.5, AC-07.4, AC-13.2 or AC-19.2, or a cap in AC-12.2).
-- **AC-20.4** **Given** my seat's cell in a row of "Who may do what" (PM-01 to PM-20) says "no", **When** a request for that action is sent straight to the server, **Then** the request is refused, nothing changes and none of the data is returned.
+- **AC-20.3** **Given** my seat's cell says "yes", "own" or "team" and the trip or record is within that reach, **When** I do that action, **Then** the request is not refused on account of my seat, and its result is the one the action's own story gives (a refusal for another reason still applies, for example: a decision already made in AC-03.4, the trip's status in AC-03.5, AC-03.6, AC-07.4, AC-13.2 or AC-19.2, a stale screen in AC-03.7, or a cap or a text limit in AC-12.2, AC-12.3 or AC-12.6).
+- **AC-20.4** **Given** my seat's cell in a row of "Who may do what" (PM-01 to PM-20) says "no" and the action sends a request to the server, **When** that request is sent straight to the server, **Then** the request is refused, nothing changes and none of the data is returned. PM-17 for a Manager and PM-20 for a Traveler or a Manager send no request: they are screens built from data the seat may already read, so AC-20.1 alone covers them.
 
 ### ST-21 — Know when my screen is not live
 
@@ -653,14 +671,14 @@ Acceptance criteria:
     - How long decision records are kept in real use is the brief's open item (Q-16).
 - **Security:** the server decides, never the screen.
     - Every read and write is checked on the server against the room and the seat ("Who may do what").
-    - Nothing can be read without joining a room, and the room link is the only key: its code is random and cannot
-      be guessed (Q-13).
+    - Nothing can be read without joining a room, and the room link is the only key: its code is 16 characters from
+      a 32-letter alphabet, about 80 bits, made at random by the server, so it cannot be guessed (ADR-007).
     - No secret reaches the browser.
     - The model caps (NL-02, NL-03) are enforced on the server. "Per guest" means per guest sign-in; a new sign-in
       gets a new count, which is why the total exists. When the total is used up the assistant rests for every room
       until the next UTC day, and every form still works by hand.
-    - New guests are rate-limited (NL-10).
-    - A free-text entry longer than NL-16 is refused on the server.
+    - New guests are rate-limited per network address (NL-10).
+    - A free-text entry longer than NL-16 is refused on the server (AC-01.3).
 - **Reliability:** the same request sent twice, by a double tap or a retry after a lost reply, makes one record and
   one history entry.
 - **Brand:** Walmart palette colors as design tokens only. No Walmart logo, wordmark or Spark. DM Sans as the
@@ -681,7 +699,7 @@ The brief holds assumptions A-01 to A-08. This document adds three, each an open
 | Risk | What this document does about it |
 |---|---|
 | A flag is read as a decision | Flags never block; the hand-off summary says which approvals the app does not give (ST-06) |
-| A guest can't join during the walkthrough because the new-guest limit is used up | A clear message (ST-10); the limit is checked in Stage 3 (Q-12) |
+| A guest can't join during the walkthrough because the new-guest limit is used up, or the room is full | A clear message (ST-10); the sign-in limit counts per network address, so a panel joining at once fits it (ADR-009); one room holds 10 panelists on two devices each (NL-17, Q-20) |
 | A screen goes stale and nobody notices | The "Not live" notice (ST-21) |
 | The model is slow, wrong or capped | Every form works by hand; the traveler confirms every field (ST-12, ST-14) |
 | A closed window loses a seat | "Continue as" on the same device (ST-18) |
@@ -696,7 +714,13 @@ Dependencies are on the owner's own schedule; if the walkthrough is set sooner, 
 A story that says "Depends on: Q-nn" can change with that answer. Until the answer comes, the story is built exactly
 as written here, and an answer that changes it comes in as a change to this document (after gate G4, as a change
 request). Nobody fills a gap by guessing. Only a value that "Numbers and limits" still shows as an open confirm waits
-for its answer: NL-15 in AC-21.4, and NL-16.
+for its answer: NL-15 in AC-21.4.
+
+**Known defect, held on purpose (owner's decision, 2026-11-29).** One rare sequence reads wrong: a Booked trip is
+changed and the change approved, then changed again and that change declined; AC-13.7 and the note under "What a
+change or a cancel does" would un-mark the confirmation the approved change had replaced. It is condition C5 #1 of gate
+G2. It is fixed after gate G4 as the first change request, CR-01, with a test named for the sequence. ST-13 is built
+after CR-01; no other story depends on it. A build agent does not stop on it: it is known and owned.
 
 **For the panel**
 
@@ -717,14 +741,21 @@ for its answer: NL-15 in AC-21.4, and NL-16.
 
 | Id | Question | Owner | Answer by |
 |---|---|---|---|
-| Q-11 | Do the model caps and text limits (NL-02 to NL-05) keep the worst month under $20 (NL-12) at the current price list? | Eugene Tarasov, in the Stage 3 tool decision | 2026-11-29 |
-| Q-12 | Is the limit of 30 new guests per hour (NL-10) counted per network address or for the whole app, and is it enough for a panel that joins at once? | Eugene Tarasov, in the Stage 3 security checklist | 2026-11-29 |
-| Q-13 | Rooms: how long is the random code in a room link; how many seats does a room hold and what does the next guest see; does a seat survive from the browser into the installed app on iPhone and Android; and when a device holds more than one seat, which seats does "Continue as" offer? | Eugene Tarasov, in the Stage 3 decision on rooms | 2026-11-29 |
+| Q-13 | Does a seat survive from the browser into the installed app on iPhone and Android? Measured on the owner's iPhone and one Android phone; if a phone does not keep it, AC-18.5 comes back as a change. (Its other three parts are answered below.) | Eugene Tarasov, in the Stage 5 build | 2026-12-02 |
+| Q-20 | How many panelists join, and on how many devices each? Up to 10 on two devices each fit one room (NL-17); more needs a second room or a higher NL-17 | Eugene Tarasov, relayed from the panel's coordinator | 2026-12-04 |
 | Q-14 | Are 8, 30 and 3 seconds (NL-06, NL-07, NL-08) right once measured, what is the save time limit (NL-15), and on which phone and network are they measured? | Eugene Tarasov, in the Stage 5 build | 2026-12-02 |
 | Q-15 | By when is M-01 judged: 30 days after MVP 1 is in use? (the brief's open item) | Eugene Tarasov | 2026-12-04 |
 | Q-16 | How long are decision records kept in real use? (the brief's open item) | Eugene Tarasov | 2026-12-04 |
 | Q-17 | May this public repo quote the scenario sentence, and in which wording? | Eugene Tarasov | 2026-12-04 |
-| Q-18 | What is the longest free-text entry the server accepts (NL-16)? | Eugene Tarasov, in the Stage 3 security checklist | 2026-11-29 |
+
+**Answered in Stage 3 (2026-11-29)**
+
+| Id | Question | Owner | Answered on | Answer |
+|---|---|---|---|---|
+| Q-11 | Do the model caps and text limits (NL-02 to NL-05) keep the worst month under $20 (NL-12) at the current price list? | Eugene Tarasov, in the Stage 3 tool decision | 2026-11-29 | Yes: $4.65 at the caps on Claude Haiku 5.5, if the model id is pinned, output is capped at 400 tokens, the instructions stay under 1,500 tokens and a call is counted before it is sent with retries off (ADR-003) |
+| Q-12 | Is the limit of 30 new guests per hour (NL-10) counted per network address or for the whole app, and is it enough for a panel that joins at once? | Eugene Tarasov, in the Stage 3 security checklist | 2026-11-29 | Per network address; yes, enough: even with every panelist behind one address on a phone and a laptop, a panel of up to 15 fits the burst of 30 (ADR-009). The room is the tighter bound: its 24 seats (NL-17), less the owner's three windows, hold 10 panelists on two devices each (ADR-007). Panel size: Q-20 |
+| Q-18 | What is the longest free-text entry the server accepts (NL-16)? | Eugene Tarasov, in the Stage 3 security checklist | 2026-11-29 | 500 characters; a longer entry shows "Use 500 characters or fewer" (NL-16, AC-01.3, ADR-009) |
+| Q-19 | Q-13's other three parts: the room code, the seats in a room and the next guest, and "Continue as" on a device with several seats | Eugene Tarasov, in the Stage 3 decision on rooms | 2026-11-29 | 16 characters (about 80 bits); 24 seats, then "This room is full …" (NL-17, AC-10.7); a browser holds 3 seats and "Continue as" lists the ones no open window uses (NL-18, AC-18.7). ADR-007 |
 
 ## Dependencies
 
@@ -737,8 +768,8 @@ for its answer: NL-15 in AC-21.4, and NL-16.
   needed 2026-11-30.
 - **The recorded model answers** that ST-14 and ST-15 replay, so those tests don't depend on a live model: owed by the
   builder, needed 2026-12-02.
-- **The tool decision** that checks the model caps and text limits against the $20 monthly limit (Q-11): owed by the
-  product owner, needed 2026-11-29.
+- **The tool decision** that checks the model caps and text limits against the $20 monthly limit (Q-11): done
+  2026-11-29 in ADR-003.
 - **The guidelines PDF** stays public and unchanged, and its fingerprint is checked again at release: owed by the
   product owner, needed 2026-12-03.
 - **A scan test,** in which the room's QR code is read from a video-call screen share by a second device: owed by the
@@ -768,7 +799,7 @@ for its answer: NL-15 in AC-21.4, and NL-16.
 | Submission | One pass of a trip through the org's rule: the first submit, a resubmit after a decline, or a change to a "Cleared to book" or "Booked" trip. Its date is the day the traveler made it, in the org's time zone. A change to a trip that is still "Waiting for manager" is not a new submission |
 | Room | One demo space with its own org, team, seeded history and trips. Nothing in a room is visible outside it |
 | Guest | A person using the app without an account |
-| Seat | Traveler, Manager or Org leader. A seat belongs to a window, so one device can hold up to three seats in three windows |
+| Seat | Traveler, Manager or Org leader. A seat belongs to a window; one browser holds up to 3 seats in a room (NL-18), one per window |
 | Persona | The invented name that comes with a seat. No two guests in a room hold the same one |
 | The org's time zone | Fixed per room by the seed. The demo org uses US Central time, a sample setting (owner's decision, 2026-11-28). "Today", "in the past" and "in the future" mean the date in that zone. The one exception is the model-call cap, whose day is the UTC day |
 | Seeded history | Demo trips with fixed dates that exist when a room opens, every one labeled "Demo data" |

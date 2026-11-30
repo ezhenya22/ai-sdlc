@@ -1,0 +1,602 @@
+{
+ "schema": "review-doc/1",
+ "document": "docs/travel/adr",
+ "doc_type": "adr",
+ "version": null,
+ "reviewed_on": "2026-11-29",
+ "status": "Ready",
+ "counts": {
+  "Fix": 0,
+  "Check": 0,
+  "Note": 0
+ },
+ "coverage": null,
+ "judgments": {
+  "criteria": 90,
+  "answered": 90,
+  "missing": [],
+  "rejected": [],
+  "passed": [
+   {
+    "id": "J1",
+    "unit": "ADR-000",
+    "quote": "The riskiest unknowns surface last, when they're most expensive",
+    "file": "docs/travel/adr/ADR-000-risk-spike-before-framing.md"
+   },
+   {
+    "id": "J2",
+    "unit": "ADR-000",
+    "quote": "only B retires the three lead-time risks before Day 7 and keeps the live proof the panel asked for",
+    "file": "docs/travel/adr/ADR-000-risk-spike-before-framing.md"
+   },
+   {
+    "id": "J3",
+    "unit": "ADR-000",
+    "quote": "Run a one-day risk spike before Stage 1. Its only output is evidence",
+    "file": "docs/travel/adr/ADR-000-risk-spike-before-framing.md"
+   },
+   {
+    "id": "J4",
+    "unit": "ADR-000",
+    "quote": "Door: two-way. The spike is throwaway; nothing in it is assumed by the PRD.",
+    "file": "docs/travel/adr/ADR-000-risk-spike-before-framing.md"
+   },
+   {
+    "id": "J5",
+    "unit": "ADR-000",
+    "quote": "Harder: the spike's tools (Supabase, GitHub Pages, the domain) reach Stage 3 already measured",
+    "file": "docs/travel/adr/ADR-000-risk-spike-before-framing.md"
+   },
+   {
+    "id": "J6",
+    "unit": "ADR-000",
+    "quote": "5 of 5 messages delivered, 0.1–0.8 s from send to arrival",
+    "file": "docs/travel/adr/ADR-000-risk-spike-before-framing.md"
+   },
+   {
+    "id": "J7",
+    "unit": "ADR-000",
+    "quote": "kind: decision",
+    "file": "docs/travel/adr/ADR-000-risk-spike-before-framing.md"
+   },
+   {
+    "id": "J8",
+    "unit": "ADR-000",
+    "quote": "The architecture is decided in Stage 3 by",
+    "file": "docs/travel/adr/ADR-000-risk-spike-before-framing.md"
+   },
+   {
+    "id": "J9",
+    "unit": "ADR-000",
+    "quote": "is not in the PRD and does not bind the build",
+    "file": "docs/travel/adr/ADR-000-risk-spike-before-framing.md"
+   },
+   {
+    "id": "J1",
+    "unit": "ADR-001",
+    "quote": "An IDE coding agent that reads rules files from the repo (the common default on coding teams)",
+    "file": "docs/travel/adr/ADR-001-agent-harness-claude-code-skills.md"
+   },
+   {
+    "id": "J2",
+    "unit": "ADR-001",
+    "quote": "a maker never grades its own work (a fresh-context reviewer)",
+    "file": "docs/travel/adr/ADR-001-agent-harness-claude-code-skills.md"
+   },
+   {
+    "id": "J3",
+    "unit": "ADR-001",
+    "quote": "it is the only option that already does all four jobs with no new code",
+    "file": "docs/travel/adr/ADR-001-agent-harness-claude-code-skills.md"
+   },
+   {
+    "id": "J4",
+    "unit": "ADR-001",
+    "quote": "Door: two-way. The checkers are plain Python and the instructions are Markdown",
+    "file": "docs/travel/adr/ADR-001-agent-harness-claude-code-skills.md"
+   },
+   {
+    "id": "J5",
+    "unit": "ADR-001",
+    "quote": "Harder: a person must be at the terminal.",
+    "file": "docs/travel/adr/ADR-001-agent-harness-claude-code-skills.md"
+   },
+   {
+    "id": "J6",
+    "unit": "ADR-001",
+    "quote": "self-tests ran 481 of 481 checks on 2026-11-29",
+    "file": "docs/travel/adr/ADR-001-agent-harness-claude-code-skills.md"
+   },
+   {
+    "id": "J7",
+    "unit": "ADR-001",
+    "quote": "Run each stage with the owner: interview in short batches",
+    "file": "docs/travel/adr/ADR-001-agent-harness-claude-code-skills.md"
+   },
+   {
+    "id": "J8",
+    "unit": "ADR-001",
+    "quote": "kind: tool-choice",
+    "file": "docs/travel/adr/ADR-001-agent-harness-claude-code-skills.md"
+   },
+   {
+    "id": "J9",
+    "unit": "ADR-001",
+    "quote": "it serves the process, not a requirement of the app",
+    "file": "docs/travel/adr/ADR-001-agent-harness-claude-code-skills.md"
+   },
+   {
+    "id": "J1",
+    "unit": "ADR-002",
+    "quote": "Firebase: Firestore with security rules, anonymous auth, listeners (the common default for realtime with guests)",
+    "file": "docs/travel/adr/ADR-002-backend-supabase.md"
+   },
+   {
+    "id": "J2",
+    "unit": "ADR-002",
+    "quote": "Model cap and key on the server (REQ-11)",
+    "file": "docs/travel/adr/ADR-002-backend-supabase.md"
+   },
+   {
+    "id": "J3",
+    "unit": "ADR-002",
+    "quote": "the only option already measured against NL-01 and attacked for REQ-17",
+    "file": "docs/travel/adr/ADR-002-backend-supabase.md"
+   },
+   {
+    "id": "J4",
+    "unit": "ADR-002",
+    "quote": "Door: one-way from the first Stage 5 story.",
+    "file": "docs/travel/adr/ADR-002-backend-supabase.md"
+   },
+   {
+    "id": "J5",
+    "unit": "ADR-002",
+    "quote": "Harder: the rules live in SQL as well as in the app",
+    "file": "docs/travel/adr/ADR-002-backend-supabase.md"
+   },
+   {
+    "id": "J6",
+    "unit": "ADR-002",
+    "quote": "200 concurrent realtime connections and 100 messages per second",
+    "file": "docs/travel/adr/ADR-002-backend-supabase.md"
+   },
+   {
+    "id": "J7",
+    "unit": "ADR-002",
+    "quote": "Hold every trip, seat and history entry; decide on the server what each seat may read or write",
+    "file": "docs/travel/adr/ADR-002-backend-supabase.md"
+   },
+   {
+    "id": "J8",
+    "unit": "ADR-002",
+    "quote": "kind: tool-choice",
+    "file": "docs/travel/adr/ADR-002-backend-supabase.md"
+   },
+   {
+    "id": "J9",
+    "unit": "ADR-002",
+    "quote": "REQ-17 — every table has a row-level security policy keyed on the room and the seat.",
+    "file": "docs/travel/adr/ADR-002-backend-supabase.md"
+   },
+   {
+    "id": "J1",
+    "unit": "ADR-003",
+    "quote": "it is a fair alternative this record does not price",
+    "file": "docs/travel/adr/ADR-003-model-claude-haiku-extraction-only.md"
+   },
+   {
+    "id": "J2",
+    "unit": "ADR-003",
+    "quote": "Worst month at the caps (NL-12: $20)",
+    "file": "docs/travel/adr/ADR-003-model-claude-haiku-extraction-only.md"
+   },
+   {
+    "id": "J3",
+    "unit": "ADR-003",
+    "quote": "at the caps its worst month is $4.65, so the answer to Q-11 is yes",
+    "file": "docs/travel/adr/ADR-003-model-claude-haiku-extraction-only.md"
+   },
+   {
+    "id": "J4",
+    "unit": "ADR-003",
+    "quote": "Door: two-way. The model is one pinned id in one Edge Function",
+    "file": "docs/travel/adr/ADR-003-model-claude-haiku-extraction-only.md"
+   },
+   {
+    "id": "J5",
+    "unit": "ADR-003",
+    "quote": "Harder: how well Haiku 5.5 reads a real agency reply is not measured",
+    "file": "docs/travel/adr/ADR-003-model-claude-haiku-extraction-only.md"
+   },
+   {
+    "id": "J6",
+    "unit": "ADR-003",
+    "quote": "$0.10 per million input tokens, $0.50 per million output tokens (Haiku 5.5, prompts up to 100,000 tokens)",
+    "file": "docs/travel/adr/ADR-003-model-claude-haiku-extraction-only.md"
+   },
+   {
+    "id": "J7",
+    "unit": "ADR-003",
+    "quote": "Turn one typed sentence into destination, dates, reason and cost",
+    "file": "docs/travel/adr/ADR-003-model-claude-haiku-extraction-only.md"
+   },
+   {
+    "id": "J8",
+    "unit": "ADR-003",
+    "quote": "kind: tool-choice",
+    "file": "docs/travel/adr/ADR-003-model-claude-haiku-extraction-only.md"
+   },
+   {
+    "id": "J9",
+    "unit": "ADR-003",
+    "quote": "REQ-11 — the four conditions above make the cap a hard bound on spend, not only on calls.",
+    "file": "docs/travel/adr/ADR-003-model-claude-haiku-extraction-only.md"
+   },
+   {
+    "id": "J1",
+    "unit": "ADR-004",
+    "quote": "GitHub Pages with Astro for the site (considered 2026-11-28)",
+    "file": "docs/travel/adr/ADR-004-hosting-github-pages-generated-pages.md"
+   },
+   {
+    "id": "J2",
+    "unit": "ADR-004",
+    "quote": "Preview of a change before it is live",
+    "file": "docs/travel/adr/ADR-004-hosting-github-pages-generated-pages.md"
+   },
+   {
+    "id": "J3",
+    "unit": "ADR-004",
+    "quote": "one script is enough to turn files that already exist into pages, and the address and certificate are already proven",
+    "file": "docs/travel/adr/ADR-004-hosting-github-pages-generated-pages.md"
+   },
+   {
+    "id": "J4",
+    "unit": "ADR-004",
+    "quote": "The host can change without changing the address",
+    "file": "docs/travel/adr/ADR-004-hosting-github-pages-generated-pages.md"
+   },
+   {
+    "id": "J5",
+    "unit": "ADR-004",
+    "quote": "Harder: no preview address per change.",
+    "file": "docs/travel/adr/ADR-004-hosting-github-pages-generated-pages.md"
+   },
+   {
+    "id": "J6",
+    "unit": "ADR-004",
+    "quote": "a soft bandwidth limit of 100 GB per month",
+    "file": "docs/travel/adr/ADR-004-hosting-github-pages-generated-pages.md"
+   },
+   {
+    "id": "J7",
+    "unit": "ADR-004",
+    "quote": "the previews are the one thing Pages lacks, but they need a second account",
+    "file": "docs/travel/adr/ADR-004-hosting-github-pages-generated-pages.md"
+   },
+   {
+    "id": "J8",
+    "unit": "ADR-004",
+    "quote": "kind: tool-choice",
+    "file": "docs/travel/adr/ADR-004-hosting-github-pages-generated-pages.md"
+   },
+   {
+    "id": "J9",
+    "unit": "ADR-004",
+    "quote": "REQ-10 — the app opens from a QR code or a link at a fixed HTTPS address, with no app store.",
+    "file": "docs/travel/adr/ADR-004-hosting-github-pages-generated-pages.md"
+   },
+   {
+    "id": "J1",
+    "unit": "ADR-005",
+    "quote": "B. Jest + Cypress + axe (`cypress-axe`), the long-standing default",
+    "file": "docs/travel/adr/ADR-005-test-stack-vitest-playwright-axe.md"
+   },
+   {
+    "id": "J2",
+    "unit": "ADR-005",
+    "quote": "Pure rules and server attacks without a browser (WE-01 to WE-11, PF-01 to PF-05, AC-20.4, AC-12.4)",
+    "file": "docs/travel/adr/ADR-005-test-stack-vitest-playwright-axe.md"
+   },
+   {
+    "id": "J3",
+    "unit": "ADR-005",
+    "quote": "against C it is the only option that tests the WE and PF rows and the server attacks without driving a screen",
+    "file": "docs/travel/adr/ADR-005-test-stack-vitest-playwright-axe.md"
+   },
+   {
+    "id": "J4",
+    "unit": "ADR-005",
+    "quote": "Tests are named by criterion id; the ids and the cases move to any runner.",
+    "file": "docs/travel/adr/ADR-005-test-stack-vitest-playwright-axe.md"
+   },
+   {
+    "id": "J5",
+    "unit": "ADR-005",
+    "quote": "Harder: server attacks run against the hosted project (no Docker here)",
+    "file": "docs/travel/adr/ADR-005-test-stack-vitest-playwright-axe.md"
+   },
+   {
+    "id": "J6",
+    "unit": "ADR-005",
+    "quote": "Claude's estimate; basis: the size of the change, no measured run yet.",
+    "file": "docs/travel/adr/ADR-005-test-stack-vitest-playwright-axe.md"
+   },
+   {
+    "id": "J7",
+    "unit": "ADR-005",
+    "quote": "B, Jest + Cypress: well known, but a test can't hold two screens at once",
+    "file": "docs/travel/adr/ADR-005-test-stack-vitest-playwright-axe.md"
+   },
+   {
+    "id": "J8",
+    "unit": "ADR-005",
+    "quote": "kind: tool-choice",
+    "file": "docs/travel/adr/ADR-005-test-stack-vitest-playwright-axe.md"
+   },
+   {
+    "id": "J9",
+    "unit": "ADR-005",
+    "quote": "keyboard and screen-reader checks stay a UAT step by a person",
+    "file": "docs/travel/adr/ADR-005-test-stack-vitest-playwright-axe.md"
+   },
+   {
+    "id": "J1",
+    "unit": "ADR-006",
+    "quote": "D. The same `policy/rules.yaml` and check script; flags computed in TypeScript inside a submit Edge Function",
+    "file": "docs/travel/adr/ADR-006-policy-rules-as-sourced-data.md"
+   },
+   {
+    "id": "J2",
+    "unit": "ADR-006",
+    "quote": "Exact words and section on every flag (REQ-04)",
+    "file": "docs/travel/adr/ADR-006-policy-rules-as-sourced-data.md"
+   },
+   {
+    "id": "J3",
+    "unit": "ADR-006",
+    "quote": "Yes: the submit is a database function like every other action",
+    "file": "docs/travel/adr/ADR-006-policy-rules-as-sourced-data.md"
+   },
+   {
+    "id": "J4",
+    "unit": "ADR-006",
+    "quote": "The rules file is the source; the database rows are generated from it",
+    "file": "docs/travel/adr/ADR-006-policy-rules-as-sourced-data.md"
+   },
+   {
+    "id": "J5",
+    "unit": "ADR-006",
+    "quote": "Harder: the flag logic is in SQL, so PF tests run against the hosted database (ADR-005) rather than in memory.",
+    "file": "docs/travel/adr/ADR-006-policy-rules-as-sourced-data.md"
+   },
+   {
+    "id": "J6",
+    "unit": "ADR-006",
+    "quote": "and its threshold (9 hours, NL-14; 14 days, NL-13)",
+    "file": "docs/travel/adr/ADR-006-policy-rules-as-sourced-data.md"
+   },
+   {
+    "id": "J7",
+    "unit": "ADR-006",
+    "quote": "kind: decision",
+    "file": "docs/travel/adr/ADR-006-policy-rules-as-sourced-data.md"
+   },
+   {
+    "id": "J8",
+    "unit": "ADR-006",
+    "quote": "kind: decision version: 1",
+    "file": "docs/travel/adr/ADR-006-policy-rules-as-sourced-data.md"
+   },
+   {
+    "id": "J9",
+    "unit": "ADR-006",
+    "quote": "the 14-day sample (NL-13) is a value in the same file, labeled SAMPLE",
+    "file": "docs/travel/adr/ADR-006-policy-rules-as-sourced-data.md"
+   },
+   {
+    "id": "J1",
+    "unit": "ADR-007",
+    "quote": "D. The room's database UUID in the link (about 122 bits); seats as in A",
+    "file": "docs/travel/adr/ADR-007-rooms-and-seats.md"
+   },
+   {
+    "id": "J2",
+    "unit": "ADR-007",
+    "quote": "Seat reaches the installed app (AC-18.5)",
+    "file": "docs/travel/adr/ADR-007-rooms-and-seats.md"
+   },
+   {
+    "id": "J3",
+    "unit": "ADR-007",
+    "quote": "A over D: the same answers, with a shorter link and a sparser QR code for the scan from a shared screen",
+    "file": "docs/travel/adr/ADR-007-rooms-and-seats.md"
+   },
+   {
+    "id": "J4",
+    "unit": "ADR-007",
+    "quote": "Room codes are inside every link, QR code and room already handed out",
+    "file": "docs/travel/adr/ADR-007-rooms-and-seats.md"
+   },
+   {
+    "id": "J5",
+    "unit": "ADR-007",
+    "quote": "Harder: the installed-app question is answered only by a test on real phones",
+    "file": "docs/travel/adr/ADR-007-rooms-and-seats.md"
+   },
+   {
+    "id": "J6",
+    "unit": "ADR-007",
+    "quote": "(panel size: confirm — Eugene Tarasov, by 2026-12-04; PRD Q-20)",
+    "file": "docs/travel/adr/ADR-007-rooms-and-seats.md"
+   },
+   {
+    "id": "J7",
+    "unit": "ADR-007",
+    "quote": "kind: decision",
+    "file": "docs/travel/adr/ADR-007-rooms-and-seats.md"
+   },
+   {
+    "id": "J8",
+    "unit": "ADR-007",
+    "quote": "kind: decision version: 1",
+    "file": "docs/travel/adr/ADR-007-rooms-and-seats.md"
+   },
+   {
+    "id": "J9",
+    "unit": "ADR-007",
+    "quote": "this record does not decide what a browser without them does; whether MVP 1 states supported browsers goes back to the PRD as a change",
+    "file": "docs/travel/adr/ADR-007-rooms-and-seats.md"
+   },
+   {
+    "id": "J1",
+    "unit": "ADR-008",
+    "quote": "B. One address for everyone plus a short room code typed on a join screen (the common quiz-game pattern)",
+    "file": "docs/travel/adr/ADR-008-join-qr-link-installable-app.md"
+   },
+   {
+    "id": "J2",
+    "unit": "ADR-008",
+    "quote": "One step from a shared screen, on a phone",
+    "file": "docs/travel/adr/ADR-008-join-qr-link-installable-app.md"
+   },
+   {
+    "id": "J3",
+    "unit": "ADR-008",
+    "quote": "is the only option where no guest types anything, which is where the spike failed",
+    "file": "docs/travel/adr/ADR-008-join-qr-link-installable-app.md"
+   },
+   {
+    "id": "J4",
+    "unit": "ADR-008",
+    "quote": "Both ways in open the same link; dropping one costs nothing to the other.",
+    "file": "docs/travel/adr/ADR-008-join-qr-link-installable-app.md"
+   },
+   {
+    "id": "J5",
+    "unit": "ADR-008",
+    "quote": "Harder: the QR code must be readable from a shared video screen",
+    "file": "docs/travel/adr/ADR-008-join-qr-link-installable-app.md"
+   },
+   {
+    "id": "J6",
+    "unit": "ADR-008",
+    "quote": "about 15 minutes of agent time to add or remove a join screen and its test",
+    "file": "docs/travel/adr/ADR-008-join-qr-link-installable-app.md"
+   },
+   {
+    "id": "J7",
+    "unit": "ADR-008",
+    "quote": "kind: decision",
+    "file": "docs/travel/adr/ADR-008-join-qr-link-installable-app.md"
+   },
+   {
+    "id": "J8",
+    "unit": "ADR-008",
+    "quote": "kind: decision version: 1",
+    "file": "docs/travel/adr/ADR-008-join-qr-link-installable-app.md"
+   },
+   {
+    "id": "J9",
+    "unit": "ADR-008",
+    "quote": "the invite screen shows the QR code and the short link, as AC-11.2 says",
+    "file": "docs/travel/adr/ADR-008-join-qr-link-installable-app.md"
+   },
+   {
+    "id": "J1",
+    "unit": "ADR-009",
+    "quote": "B. The app writes tables directly, guarded by row-level security policies only",
+    "file": "docs/travel/adr/ADR-009-architecture-and-infra-readiness.md"
+   },
+   {
+    "id": "J2",
+    "unit": "ADR-009",
+    "quote": "Races: first decision stands, stale screen refused (AC-03.4, AC-03.7)",
+    "file": "docs/travel/adr/ADR-009-architecture-and-infra-readiness.md"
+   },
+   {
+    "id": "J3",
+    "unit": "ADR-009",
+    "quote": "only a function inside the transaction can check the seat, the status and the version the screen saw at once",
+    "file": "docs/travel/adr/ADR-009-architecture-and-infra-readiness.md"
+   },
+   {
+    "id": "J4",
+    "unit": "ADR-009",
+    "quote": "Door: one-way from the first Stage 5 story.",
+    "file": "docs/travel/adr/ADR-009-architecture-and-infra-readiness.md"
+   },
+   {
+    "id": "J5",
+    "unit": "ADR-009",
+    "quote": "Harder: business rules are written in SQL; the reviewer of each story reads SQL as well as TypeScript.",
+    "file": "docs/travel/adr/ADR-009-architecture-and-infra-readiness.md"
+   },
+   {
+    "id": "J6",
+    "unit": "ADR-009",
+    "quote": "a panel of up to 15 makes 30 sign-ins, the burst limit",
+    "file": "docs/travel/adr/ADR-009-architecture-and-infra-readiness.md"
+   },
+   {
+    "id": "J7",
+    "unit": "ADR-009",
+    "quote": "kind: architecture",
+    "file": "docs/travel/adr/ADR-009-architecture-and-infra-readiness.md"
+   },
+   {
+    "id": "J8",
+    "unit": "ADR-009",
+    "quote": "Supabase project in us-east-2 (East US, Ohio), read back from the Management API",
+    "file": "docs/travel/adr/ADR-009-architecture-and-infra-readiness.md"
+   },
+   {
+    "id": "J9",
+    "unit": "ADR-009",
+    "quote": "This record decides how the limit is enforced, not that it exists.",
+    "file": "docs/travel/adr/ADR-009-architecture-and-infra-readiness.md"
+   }
+  ]
+ },
+ "since_last_run": {
+  "new": 0,
+  "resolved": 0
+ },
+ "findings": [],
+ "rule_pass": {
+  "checker": "log-decision/tools/check_adr.py",
+  "exit": 0,
+  "schema": "log-decision/1",
+  "status": "Rules pass"
+ },
+ "summary": "10 ADRs",
+ "artifact_files": [
+  "docs/travel/adr/ADR-000-risk-spike-before-framing.md",
+  "docs/travel/adr/ADR-001-agent-harness-claude-code-skills.md",
+  "docs/travel/adr/ADR-002-backend-supabase.md",
+  "docs/travel/adr/ADR-003-model-claude-haiku-extraction-only.md",
+  "docs/travel/adr/ADR-004-hosting-github-pages-generated-pages.md",
+  "docs/travel/adr/ADR-005-test-stack-vitest-playwright-axe.md",
+  "docs/travel/adr/ADR-006-policy-rules-as-sourced-data.md",
+  "docs/travel/adr/ADR-007-rooms-and-seats.md",
+  "docs/travel/adr/ADR-008-join-qr-link-installable-app.md",
+  "docs/travel/adr/ADR-009-architecture-and-infra-readiness.md"
+ ],
+ "units": {
+  "name": "ADRs",
+  "count": 10,
+  "ids": [
+   "ADR-000",
+   "ADR-001",
+   "ADR-002",
+   "ADR-003",
+   "ADR-004",
+   "ADR-005",
+   "ADR-006",
+   "ADR-007",
+   "ADR-008",
+   "ADR-009"
+  ]
+ }
+}

@@ -1,20 +1,8 @@
-# Review: docs/travel/01-prd.md (v5)
+# Review: docs/travel/01-prd.md (v6)
 
-**Status: Ready** · Fix 0 · Check 3 · Note 0 · reviewed 2026-11-29
+**Status: Ready** · Fix 0 · Check 0 · Note 0 · reviewed 2026-11-29
 
 Coverage: 17 of 17 requirements have a story · 21 stories.
-Judgment criteria answered: 8 of 8.
-Since last run: 3 new, 7 resolved.
-
-## Check (3)
-
-- **J3 · Acceptance criteria are testable by someone who wasn't in the room** — When a Booked trip's first change was approved and a second change is then declined, the trip returns to "Cleared to book" on the first change's values, yet this clause (and the same words in the note under "What a change or a cancel does") also un-marks the confirmation that the approved change replaced, so the record shows a live confirmation on a trip that is not Booked and a tester cannot tell which result is meant; in the same sentence "the status and values of its last cleared submission" does not say outright that a Booked trip is Booked again (WE-11 does).
-  > the history shows "Change declined" with the reason, and an earlier confirmation is no longer marked "Replaced".
-  Suggested: A proposal for the owner. `- **AC-13.7** **Given** I changed a trip that was "Cleared to book" or "Booked" and it is "Waiting for manager", **When** the manager declines the change with a reason, **Then** the trip shows the status it had before the declined submission ("Cleared to book" or "Booked") and the values of its last cleared submission, the history shows "Change declined" with the reason, and a confirmation that this submission marked "Replaced" is no longer marked so.` In the note under "What a change or a cancel does": `the trip returns to the status it had before the declined submission ("Cleared to book" or "Booked") and to the values of its last cleared submission (also when it was changed again while it waited), a confirmation that this submission marked "Replaced" is no longer marked so (one replaced by an earlier, accepted change stays "Replaced"), and the history shows "Change declined" with the manager's reason.`
-- **J4 · The unhappy paths are covered** — The over-length refusal has no acceptance criterion, no message for the person and no row in the field tables, NL-16 names no unit and leaves out the approval reason of AC-03.1, and none of the stories with a free-text field (ST-01, ST-03, ST-07, ST-13, ST-17, ST-19) says "Depends on: Q-18", so the value the open-questions rule tells the builder to wait for has no criterion to name a test after and no story that waits for it.
-  > A free-text entry longer than NL-16 is refused on the server.
-  Suggested: A proposal for the owner (the message wording is his call). In "Numbers and limits": `| NL-16 | Longest free-text entry, in characters, one limit for every free-text field (destination, business reason, approval reason, decline reason, change and cancel reasons, comment, booking reference) | confirm — Eugene Tarasov, by 2026-11-29 | To be set in the Stage 3 security checklist (Q-18) |` Under ST-01 add `Depends on: Q-18` and `- **AC-01.3** **Given** a free-text entry in any form (a request, a reason, a comment or a booking reference) is longer than the limit in NL-16, **When** I save it from the screen or by a request sent straight to the server, **Then** nothing is saved and the field shows "Too long. Shorten it and try again."` In the rule at the top of "Open questions": `NL-15 in AC-21.4, and NL-16 in AC-01.3.` Where the criterion sits (ST-01, or one row in each field table) is the maker's call.
-- **J5 · Roles and permissions are explicit** — A Traveler seat that opens a seeded trip by link falls under PM-13 ("no", so this criterion's "Your seat can't do this") and under PM-01 ("own", so AC-20.2's "You can't open this trip") at once, and the link clause has nothing to test for PM-15 (no screen edits a record) or PM-16 (a link into another room is a join under AC-10.2), so a build agent that obeys "stop and ask" has to ask which message wins.
-  > **Then** that action is not offered, and a link opened directly to a screen for it shows "Your seat can't do this" and none of the data.
-  Suggested: A proposal for the owner (which message a seeded trip shows is his call). `- **AC-20.1** **Given** my seat's cell in a row of "Who may do what" (PM-01 to PM-20) says "no", **When** I use the app's screens, **Then** that action is not offered, and where the action has a screen of its own a link opened directly to it shows "Your seat can't do this" and none of the data. For a Traveler seat a seeded trip is another traveler's trip and follows AC-20.2; a link into another room follows AC-10.2 or AC-10.5.`
+Judgment criteria answered: 9 of 9.
+Since last run: 0 new, 3 resolved.
 

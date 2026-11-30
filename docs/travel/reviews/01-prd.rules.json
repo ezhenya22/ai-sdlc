@@ -2,7 +2,7 @@
  "schema": "review-doc/1",
  "document": "docs/travel/01-prd.md",
  "doc_type": "prd",
- "version": "5",
+ "version": "6",
  "reviewed_on": "2026-11-29",
  "status": "Rules pass",
  "counts": {
@@ -13,7 +13,9 @@
  "coverage": {
   "requirements": 17,
   "stories": 21,
-  "covered": 17
+  "covered": 17,
+  "criteria": 97,
+  "stories_over_limit": []
  },
  "judgments": null,
  "since_last_run": null,

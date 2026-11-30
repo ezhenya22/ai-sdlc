@@ -91,6 +91,10 @@ date, or `n/a` with the reason written as a sentence in the Plan cell.
 
 - **Never guess.** A price, limit, region, owner or date nobody has given becomes `confirm — <who>, by <YYYY-MM-DD>`.
   A cost to reverse is an estimate and says whose.
+- **Size work at this lifecycle's measured pace, not a person's typing pace** (owner's correction, 2026-11-29: "why do
+  some parts day or weeks to do, what is going on?" and "does it really take you half a day to build?"). A cost to
+  reverse or a set-up effort is given as agent time, tokens where known, and owner time, and names its basis: a
+  measured run in `metrics/run_metrics.json` or a skill build time. A size with no measured basis is a `confirm —`.
 - Never mark a readiness line `done` without a file that proves it. A design note is not evidence that row-level
   security works; a test that tries the attack is.
 - Never write an option you would not defend, to make the chosen one look better.

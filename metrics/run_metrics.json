@@ -248,5 +248,38 @@
   "fix_final": 2,
   "human_edits": 0,
   "tokens": null
+ },
+ {
+  "date": "2026-11-29",
+  "stage": "3a Decide",
+  "skill": "log-decision",
+  "title": "Ten decision records (ADR-000 to ADR-009), two review rounds to Ready",
+  "minutes": 35,
+  "fix_first": 8,
+  "fix_final": 0,
+  "human_edits": 2,
+  "tokens": 411000
+ },
+ {
+  "date": "2026-11-29",
+  "stage": "3a Decide",
+  "skill": "write-prd-v6",
+  "title": "PRD v6: the Stage 3 answers written in, C5 closed with one item held, approved",
+  "minutes": 20,
+  "fix_first": 2,
+  "fix_final": 0,
+  "human_edits": 0,
+  "tokens": 195000
+ },
+ {
+  "date": "2026-11-29",
+  "stage": "3a Decide",
+  "skill": "gate-G2-addendum-2",
+  "title": "G2 addendum 2: PRD v6 approved on the owner's words",
+  "minutes": 5,
+  "fix_first": 0,
+  "fix_final": 0,
+  "human_edits": 0,
+  "tokens": null
  }
 ]
