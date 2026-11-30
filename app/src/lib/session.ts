@@ -28,7 +28,8 @@ function keepOpenedRoom(s: Seat) {
   localStorage.setItem(OPENED_ROOM, JSON.stringify({ seat_id: s.seat_id, code: s.code }));
 }
 
-export async function roomStatus(code: string): Promise<'open' | 'closed'> {
+/** 'expired': this call closed the room (30 days, NL-09); 'closed': closed earlier, or never existed. */
+export async function roomStatus(code: string): Promise<'open' | 'closed' | 'expired'> {
   const { data, error } = await supabase().rpc('room_status', { p_code: code });
   if (error) throw error;
   return data;

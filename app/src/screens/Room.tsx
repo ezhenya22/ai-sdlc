@@ -83,11 +83,13 @@ export function PickSeat({ code, onPick, busy }: { code: string; onPick: (r: 'tr
   );
 }
 
-/** A room link that reached 30 days, or never existed (prototype #st11-closed), AC-11.4. */
-export function Closed({ onOpenOwn }: { onOpenOwn: () => void }) {
+/** A room link that reached 30 days just now (prototype #st11-closed, AC-11.4), or closed earlier or never existed
+ *  (prototype #st10-closed). */
+export function Closed({ expired, onOpenOwn }: { expired: boolean; onOpenOwn: () => void }) {
   return (
     <section aria-labelledby="h-closed">
       <h2 id="h-closed">Room link</h2>
+      <p className="seatline">{expired ? 'No seat · a room opened 30 days ago' : 'No seat'}</p>
       <p className="msg bad">This room has closed</p>
       <p className="hint">A room closes 30 days after it opens, and its trips, personas and history are deleted.</p>
       <button className="btn" onClick={onOpenOwn}>Open my own room</button>
