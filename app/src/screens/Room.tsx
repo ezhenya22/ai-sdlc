@@ -68,17 +68,46 @@ export function Invite({ seat, onBack }: { seat: Seat; onBack: () => void }) {
   );
 }
 
-/** Seat choice for a guest who joined by link (prototype #st11-guest), AC-11.3. */
-export function PickSeat({ code, onPick, busy }: { code: string; onPick: (r: 'traveler' | 'manager') => void; busy: boolean }) {
+/** Seat choice in a room (prototype #st11-guest, #st10-scan, #st10-window2, #st10-full; "Continue as" as in #st18-continue).
+ *  continueAs: this browser's seats here that no open window uses, newest first. canTake: fewer than 3 held (NL-18)
+ *  and the room is not full (NL-17). refusal: the full room or the 3-seat message. AC-10.3, AC-10.4, AC-10.7, AC-11.3. */
+export function PickSeat({ code, continueAs, canTake, refusal, busy, onPick, onContinue }: {
+  code: string; continueAs: Seat[]; canTake: boolean; refusal: string | null; busy: boolean;
+  onPick: (r: 'traveler' | 'manager') => void; onContinue: (s: Seat) => void;
+}) {
+  const held = continueAs.length;
   return (
     <section aria-labelledby="h-pick">
-      <h2 id="h-pick">Pick a seat</h2>
-      <p className="seatline">No seat yet · joined by link</p>
+      <h2 id="h-pick">{refusal ? 'Room link' : 'Pick a seat'}</h2>
+      <p className="seatline">{refusal ? (held ? `No new seat · this browser holds ${held === 1 ? 'one seat' : `${held} seats`} here` : 'No seat')
+        : held ? 'This window has no seat yet · same device' : 'No seat yet · joined by link'}</p>
       <RoomCode code={code} />
-      <button className="btn" disabled={busy} onClick={() => onPick('traveler')}>Traveler</button>
-      <button className="btn" disabled={busy} onClick={() => onPick('manager')}>Manager</button>
-      <p className="hint">You get an invented demo name. No sign-up, no name, email or phone number.</p>
-      <p className="msg">Only Traveler and Manager. The org-leader seat belongs to the guest who opened the room.</p>
+      {refusal && <p className="msg bad" role="alert">{refusal}</p>}
+      {held > 0 && <>
+        <p className="sec">Continue as</p>
+        {continueAs.map((s) => (
+          <button key={s.seat_id} className="btn" disabled={busy} onClick={() => onContinue(s)}>{ROLE_NAME[s.role]} · {s.persona}</button>
+        ))}
+      </>}
+      {canTake && <>
+        {held > 0 && <p className="sec">Take a new seat</p>}
+        <button className="btn" disabled={busy} onClick={() => onPick('traveler')}>Traveler</button>
+        <button className="btn" disabled={busy} onClick={() => onPick('manager')}>Manager</button>
+        <p className="hint">You get an invented demo name. No sign-up, no name, email or phone number.</p>
+        <p className="msg">Only Traveler and Manager. The org-leader seat belongs to the guest who opened the room.</p>
+      </>}
+    </section>
+  );
+}
+
+/** Supabase refused a new guest sign-in: 30 an hour per network address (prototype #st10-limit), AC-10.6. */
+export function Limited() {
+  return (
+    <section aria-labelledby="h-limit">
+      <h2 id="h-limit">Room link</h2>
+      <p className="seatline">No seat</p>
+      <p className="msg bad" role="alert">Too many people joined in the last hour. Try again in a few minutes.</p>
+      <p className="hint">No seat is taken and no room is created. Guests who already hold a seat keep working.</p>
     </section>
   );
 }
@@ -97,12 +126,13 @@ export function Closed({ expired, onOpenOwn }: { expired: boolean; onOpenOwn: ()
   );
 }
 
-/** A Traveler or Manager seat's first screen. ST-10 and ST-01 fill it in. */
-export function SeatHome({ seat }: { seat: Seat }) {
+/** A Traveler or Manager seat's first screen (prototype #st10-persona), AC-10.3. ST-01 adds the trips. */
+export function SeatHome({ seat, justSeated }: { seat: Seat; justSeated: boolean }) {
   return (
     <section aria-labelledby="h-seat">
       <h2 id="h-seat">{seat.role === 'manager' ? 'Team trips' : 'My trips'}</h2>
       <SeatLine seat={seat} />
+      {justSeated && <p className="msg" role="status">You are {seat.persona}, {ROLE_NAME[seat.role]}.</p>}
       <RoomCode code={seat.code} />
     </section>
   );

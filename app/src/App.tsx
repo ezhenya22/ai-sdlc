@@ -1,14 +1,15 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Footer } from './Footer';
-import { Closed, Invite, OrgHome, PickSeat, Refused, SeatHome } from './screens/Room';
-import { loadSeat, openedRoom, openRoom, ROOM_CODE, roomStatus, sayError, signIn, takeSeat, windowSeat, type Seat } from './lib/session';
+import { Closed, Invite, Limited, OrgHome, PickSeat, Refused, SeatHome } from './screens/Room';
+import { browserSeats, FULL, holdSeat, keepWindowSeat, loadSeat, openedRoom, openRoom, ROOM_CODE, roomStatus, sayError, seatsOpenElsewhere, signIn, takeSeat, THREE_OPEN, windowSeat, type Seat } from './lib/session';
 
 type View =
   | { kind: 'loading' }
   | { kind: 'error'; message: string }
   | { kind: 'closed'; expired: boolean }
-  | { kind: 'pick'; code: string; busy: boolean }
-  | { kind: 'seat'; seat: Seat };
+  | { kind: 'limited' }
+  | { kind: 'pick'; code: string; busy: boolean; continueAs: Seat[]; canTake: boolean; refusal: string | null }
+  | { kind: 'seat'; seat: Seat; justSeated?: boolean };
 
 const roomFromUrl = () => new URLSearchParams(location.search).get('r')?.toUpperCase() ?? null;
 const screenFromHash = () => (typeof location === 'undefined' ? '' : location.hash.replace(/^#/, ''));
@@ -26,6 +27,16 @@ export function App() {
 
   const go = (s: string) => { location.hash = s; setScreen(s); };
 
+  /** What a window with no seat in this room is offered (AC-10.4, AC-10.7; "Continue as" per ADR-007). */
+  const offer = async (code: string, full: boolean, refusal: string | null = null): Promise<View> => {
+    const held = await browserSeats(code);
+    const open = await seatsOpenElsewhere();
+    const continueAs = held.filter((s) => !open.has(s.seat_id));
+    const canTake = !full && held.length < 3;
+    const why = refusal ?? (full ? FULL : !canTake && continueAs.length === 0 ? THREE_OPEN : null);
+    return { kind: 'pick', code, busy: false, continueAs, canTake, refusal: why };
+  };
+
   const start = useCallback(async () => {
     try {
       await signIn();
@@ -33,9 +44,9 @@ export function App() {
       const mine = windowSeat();
       if (code) {
         const status = ROOM_CODE.test(code) ? await roomStatus(code) : 'closed';
-        if (status !== 'open') return setView({ kind: 'closed', expired: status === 'expired' });
+        if (status === 'closed' || status === 'expired') return setView({ kind: 'closed', expired: status === 'expired' });
         const seat = mine?.code === code ? await loadSeat(mine.seat_id) : null;
-        return setView(seat ? { kind: 'seat', seat } : { kind: 'pick', code, busy: false });
+        return setView(seat ? { kind: 'seat', seat } : await offer(code, status === 'full'));
       }
       // No room link: this window's seat, else the room this device opened while it is still open (AC-11.1).
       for (const kept of [mine, openedRoom()]) {
@@ -46,9 +57,14 @@ export function App() {
       }
       setView({ kind: 'seat', seat: await openRoom() });
     } catch (e) {
+      if ((e as Error).message === 'rate_limited') return setView({ kind: 'limited' });
       setView({ kind: 'error', message: sayError((e as Error).message) });
     }
   }, []);
+
+  // A window that shows a seat holds its lock, so other windows of this browser don't offer it (ADR-007).
+  const seatId = view.kind === 'seat' ? view.seat.seat_id : null;
+  useEffect(() => { if (seatId) holdSeat(seatId); }, [seatId]);
 
   useEffect(() => { void start(); }, [start]);
 
@@ -56,12 +72,16 @@ export function App() {
     if (view.kind !== 'pick') return;
     setView({ ...view, busy: true });
     try {
-      setView({ kind: 'seat', seat: await takeSeat(view.code, role) });
+      setView({ kind: 'seat', seat: await takeSeat(view.code, role), justSeated: true });
     } catch (e) {
-      if ((e as Error).message === 'room_closed') return setView({ kind: 'closed', expired: false });
-      setView({ kind: 'error', message: sayError((e as Error).message) });
+      const code = (e as Error).message;
+      if (code === 'room_closed') return setView({ kind: 'closed', expired: false });
+      if (code === 'room_full' || code === 'seat_limit') return setView(await offer(view.code, code === 'room_full', sayError(code)));
+      setView({ kind: 'error', message: sayError(code) });
     }
   };
+
+  const resume = (seat: Seat) => { keepWindowSeat(seat); setView({ kind: 'seat', seat }); };
 
   const openOwn = () => { location.href = import.meta.env.BASE_URL; };
 
@@ -69,10 +89,12 @@ export function App() {
   if (view.kind === 'loading') body = <p className="hint" role="status">Opening the room…</p>;
   else if (view.kind === 'error') body = <p className="msg bad" role="alert">{view.message}</p>;
   else if (view.kind === 'closed') body = <Closed expired={view.expired} onOpenOwn={openOwn} />;
-  else if (view.kind === 'pick') body = <PickSeat code={view.code} busy={view.busy} onPick={pick} />;
+  else if (view.kind === 'limited') body = <Limited />;
+  else if (view.kind === 'pick') body = <PickSeat code={view.code} busy={view.busy} continueAs={view.continueAs} canTake={view.canTake}
+    refusal={view.refusal} onPick={pick} onContinue={resume} />;
   else if (screen === 'invite') body = view.seat.role === 'org_leader' ? <Invite seat={view.seat} onBack={() => go('')} /> : <Refused seat={view.seat} onBack={() => go('')} />;
   else if (view.seat.role === 'org_leader') body = <OrgHome seat={view.seat} onInvite={() => go('invite')} />;
-  else body = <SeatHome seat={view.seat} />;
+  else body = <SeatHome seat={view.seat} justSeated={!!view.justSeated} />;
 
   return (
     <div className="app">
