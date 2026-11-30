@@ -30,3 +30,19 @@ export async function admin<T>(fn: (db: pg.Client) => Promise<T>): Promise<T> {
 }
 
 export const ROOM_CODE = /^[0-9A-HJKMNP-TV-Z]{16}$/;   // ADR-007: 16 characters, 0-9 A-Z without I, L, O, U
+
+/** Fills a room with invented seats held by made-up sign-ins until it holds `total` seats (test setup only). */
+export async function fillRoom(code: string, total: number): Promise<void> {
+  await admin((db) => db.query(
+    `insert into public.seats (room_id, user_id, role, persona)
+     select r.id, gen_random_uuid(), 'traveler', n || ' (demo)'
+       from public.rooms r, unnest(public.guest_personas()) as n
+      where r.code = $1 and n || ' (demo)' not in (select persona from public.seats s where s.room_id = r.id)
+      limit greatest(0, $2 - (select count(*) from public.seats s join public.rooms r2 on r2.id = s.room_id where r2.code = $1))`,
+    [code, total]));
+}
+
+export async function seatCount(code: string): Promise<number> {
+  return admin(async (db) => (await db.query(
+    'select count(*)::int as n from public.seats s join public.rooms r on r.id = s.room_id where r.code = $1', [code])).rows[0].n);
+}
