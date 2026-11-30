@@ -1,0 +1,320 @@
+# program/plan.yaml: schema plan-program/1 (see .claude/skills/plan-program/reference/plan_schema.md)
+# Drafted by plan-program on 2026-11-29 from docs/travel/03-mvp-slice.md (build order), ADR-009 (infra readiness),
+# the PRD's Dependencies and Open questions, and the owner's answers. Locked by the product owner at G4 (2026-11-29,
+# docs/travel/gates/G4.md). After G4 every new requirement is a CR with its impact computed by change_impact.py.
+# Owners are roles. A date nobody committed to is an `open: "confirm — <who>, by <date>"`.
+schema: plan-program/1
+program: Travel requests, MVP 1
+product: Business travel request app
+app: travel
+go_live: MS-17
+
+workstreams:
+  - id: WS-01
+    name: Product
+    owner: Product owner
+    time_zone: America/Los_Angeles
+    working_hours: "18:00-23:00"
+    working_days: [Mon, Tue, Wed, Thu, Fri, Sat, Sun]
+  - id: WS-02
+    name: App build (agent sessions)
+    owner: Build lead
+    time_zone: America/Los_Angeles
+    working_hours: "18:00-23:00"
+    working_days: [Mon, Tue, Wed, Thu, Fri, Sat, Sun]
+  - id: WS-03
+    name: Platform operations (CloudOps, DevOps, SecOps)
+    owner: Platform operations lead
+    time_zone: America/Los_Angeles
+    working_hours: "18:00-23:00"
+    working_days: [Mon, Tue, Wed, Thu, Fri, Sat, Sun]
+  - id: WS-04
+    name: UAT
+    owner: UAT helper
+    time_zone: America/Los_Angeles
+    working_hours: "18:00-22:00"
+  - id: WS-05
+    name: Interview panel
+    owner: Panel lead
+    time_zone: America/Chicago   # inferred from the company's head office; accepted by the owner 2026-11-30 (S2). Confirm from the invite.
+    working_hours: "09:00-17:00"
+
+milestones:
+  - id: MS-01
+    title: G4 scope and program plan locked
+    workstream: WS-01
+    owner: Product owner
+    date: 2026-11-30
+    done: 2026-11-29
+    gate: G4
+  - id: MS-02
+    title: "ST-11 accepted: Open a room and invite others"
+    workstream: WS-02
+    owner: Build lead
+    date: 2026-11-30
+    after: [MS-01]
+    stories: [ST-11]
+  - id: MS-03
+    title: "ST-10 accepted: Join from my own device"
+    workstream: WS-02
+    owner: Build lead
+    date: 2026-11-30
+    after: [MS-02]
+    stories: [ST-10]
+  - id: MS-04
+    title: "ST-01 accepted: Request a trip"
+    workstream: WS-02
+    owner: Build lead
+    date: 2026-11-30
+    after: [MS-02, MS-03]
+    stories: [ST-01]
+  - id: MS-14
+    title: Drop decision made from the forecast after 3 merged stories
+    workstream: WS-01
+    owner: Product owner
+    date: 2026-12-01
+    after: [MS-02, MS-03, MS-04]
+  - id: MS-05
+    title: "ST-04 accepted: See policy flags with their source"
+    workstream: WS-02
+    owner: Build lead
+    date: 2026-12-01
+    after: [MS-04]
+    stories: [ST-04]
+  - id: MS-06
+    title: "ST-02 accepted: Know whether I wait or can book"
+    workstream: WS-02
+    owner: Build lead
+    date: 2026-12-01
+    after: [MS-04]
+    stories: [ST-02]
+  - id: MS-07
+    title: "ST-03 accepted: Decide a request"
+    workstream: WS-02
+    owner: Build lead
+    date: 2026-12-01
+    after: [MS-06, MS-05]
+    stories: [ST-03]
+  - id: MS-08
+    title: "ST-06 accepted: Hand the cleared trip to the agency"
+    workstream: WS-02
+    owner: Build lead
+    date: 2026-12-02
+    after: [MS-07]
+    stories: [ST-06]
+  - id: MS-09
+    title: "ST-07 accepted: Record the agency's confirmation"
+    workstream: WS-02
+    owner: Build lead
+    date: 2026-12-02
+    after: [MS-08, MS-13]
+    stories: [ST-07]
+  - id: MS-10
+    title: "ST-20 accepted: Be refused what my seat may not do"
+    workstream: WS-02
+    owner: Build lead
+    date: 2026-12-02
+    after: [MS-03, MS-07, MS-08, MS-09, MS-13]
+    stories: [ST-20]
+  - id: MS-11
+    title: "ST-18 accepted: Come back to my seat"
+    workstream: WS-02
+    owner: Build lead
+    date: 2026-12-02
+    after: [MS-03, MS-14]
+    stories: [ST-18]
+  - id: MS-12
+    title: "ST-05 accepted: Follow my trip without asking"
+    workstream: WS-02
+    owner: Build lead
+    date: 2026-12-02
+    after: [MS-06, MS-07, MS-14]
+    stories: [ST-05]
+  - id: MS-13
+    title: "ST-09 accepted: See my org's numbers"
+    workstream: WS-02
+    owner: Build lead
+    date: 2026-12-02
+    after: [MS-07]
+    stories: [ST-09]
+  - id: MS-15
+    title: UAT pass (one step per AC, run by a non-builder, plus one end-to-end pass)
+    workstream: WS-04
+    owner: UAT helper
+    date: 2026-12-03
+    after: [MS-09, MS-10, MS-11, MS-12, MS-13]
+  - id: MS-16
+    title: G5 go / no-go
+    workstream: WS-01
+    owner: Product owner
+    date: 2026-12-03
+    after: [MS-15, MS-22]
+    gate: G5
+  - id: MS-17
+    title: MVP 1 live at eugenetarasov.com/ai-sdlc on demo data
+    workstream: WS-03
+    owner: Platform operations lead
+    date: 2026-12-03
+    after: [MS-16]
+  - id: MS-18
+    title: QR code scanned from a video-call screen share by a second device (dry run 1)
+    workstream: WS-01
+    owner: Product owner
+    date: 2026-12-06
+    after: [MS-17]
+  - id: MS-19
+    title: Offline org-report snapshot and a recorded full pass exist as fallbacks (dry run 2)
+    workstream: WS-01
+    owner: Product owner
+    date: 2026-12-07
+    after: [MS-18]
+  - id: MS-20
+    title: Panel walkthrough held at the confirmed timeslot
+    workstream: WS-05
+    owner: Panel lead
+    open: "confirm — Panel lead, by 2026-12-04"
+    after: [MS-19]
+  - id: MS-21
+    title: M-01 shown to the panel from the live room's org report
+    workstream: WS-01
+    owner: Product owner
+    open: "confirm — Product owner, by 2026-12-04"
+    after: [MS-20]
+  - id: MS-22
+    title: Rollout written (05-rollout.md, pilot and rollback, go / no-go thresholds) with 0 Fix
+    workstream: WS-01
+    owner: Product owner
+    date: 2026-12-02
+    after: [MS-14]
+
+dependencies:
+  - id: DEP-01
+    from: WS-01
+    owed_to: WS-02
+    what: The Stage 5 skills build-story, review-code and release-gate, each with its checker and passing self-tests
+    need: 2026-11-30
+    promise: 2026-11-30
+    status: promised
+    blocks: [MS-02]
+  - id: DEP-02
+    from: WS-03
+    owed_to: WS-02
+    what: CI on every push (type check, vitest, Playwright with axe, check-sources, trace) and the test config at 360 CSS pixels and laptop size (ADR-009 lines ci and tests)
+    need: 2026-11-30
+    promise: 2026-11-30
+    status: promised
+    blocks: [MS-02]
+  - id: DEP-03
+    from: WS-03
+    owed_to: WS-02
+    what: The secrets check and the dependency scan block a merge in CI (ADR-009 lines secrets and dependency-scan)
+    need: 2026-12-03
+    promise: 2026-12-01
+    status: promised
+    blocks: [MS-16]
+  - id: DEP-04
+    from: WS-03
+    owed_to: WS-02
+    what: The row-level-security attack test (every "no" cell of PM-01 to PM-20 sent straight to the server is refused)
+    need: 2026-12-02
+    promise: 2026-12-02
+    status: promised
+    blocks: [MS-10]
+  - id: DEP-05
+    from: WS-03
+    owed_to: WS-04
+    what: The caps test (guests per network address, 24 seats a room, 500-character text) run at the room's maximum, 24 seats (NL-17)
+    need: 2026-12-03
+    promise: 2026-12-02
+    status: promised
+    blocks: [MS-15]
+  - id: DEP-06
+    from: WS-03
+    owed_to: WS-01
+    what: The deploy workflow publishes the app and the generated site to eugenetarasov.com/ai-sdlc (ADR-009 hosting)
+    need: 2026-12-03
+    promise: 2026-12-02
+    status: promised
+    blocks: [MS-16]
+  - id: DEP-07
+    from: WS-01
+    owed_to: WS-03
+    what: The model workspace spend limit at or below $20 a month, read back (ADR-009 cost-caps)
+    need: 2026-12-03
+    promise: 2026-12-02
+    status: promised
+    blocks: [MS-16]
+  - id: DEP-08
+    from: WS-03
+    owed_to: WS-01
+    what: The release freeze in the deploy workflow, from 24 hours before the walkthrough (ADR-009 release-freeze)
+    need: 2026-12-03
+    promise: 2026-12-03
+    status: promised
+    blocks: [MS-16, MS-20]
+  - id: DEP-09
+    from: WS-01
+    owed_to: WS-04
+    what: The UAT helper named, a person who did not build the app, with the UAT plan handed over
+    need: 2026-12-01
+    promise: 2026-12-01
+    status: promised
+    blocks: [MS-15]
+  - id: DEP-10
+    from: WS-01
+    owed_to: WS-03
+    what: The panel's size, people and devices (PRD Q-20), confirming the panel fits in one room's 24 seats
+    need: 2026-12-04
+    promise: 2026-12-04
+    status: promised
+    blocks: [MS-20]
+  - id: DEP-11
+    from: WS-01
+    owed_to: WS-02
+    what: The installed-app test on an iPhone and one Android phone (PRD Q-13), so ST-18 knows what AC-18.5 can promise
+    need: 2026-12-02
+    promise: 2026-12-02
+    status: promised
+    blocks: [MS-11]
+  - id: DEP-12
+    from: WS-04
+    owed_to: WS-02
+    what: The seed's M-01, M-02 and M-03 values, worked out by hand and checked by someone other than the builder (G1 condition C1)
+    need: 2026-12-01
+    promise: 2026-12-01
+    status: promised
+    blocks: [MS-13]
+  - id: DEP-13
+    from: WS-05
+    owed_to: WS-01
+    what: The walkthrough timeslot
+    need: 2026-12-04
+    promise: "confirm — Panel lead (via the recruiter), by 2026-12-04"
+    status: open
+    blocks: [MS-20]
+
+  - id: DEP-14
+    from: WS-01
+    owed_to: WS-03
+    what: The guidelines PDF still public and unchanged, its fingerprint checked again at release (PRD Dependencies)
+    need: 2026-12-03
+    promise: 2026-12-03
+    status: promised
+    blocks: [MS-16]
+
+change_requests:
+  - id: CR-01
+    title: "Fix the declined-change defect (G2 condition C6) and build ST-13 Change a trip in MVP 1: AC-13.7 keeps the confirmation an approved change replaced marked 'Replaced' when a later change is declined, with a test named for the sequence (Booked, change approved, second change declined)"
+    raised_by: Product owner
+    raised: 2026-11-30
+    status: proposed
+    changes:
+      - new_milestone:
+          id: MS-23
+          title: "ST-13 accepted: Change a trip (with the CR-01 criterion)"
+          workstream: WS-02
+          owner: Build lead
+          days: 1    # one story's slot in this plan's own pacing; the measured forecast at MS-14 replaces it
+          after: [MS-09]
+          stories: [ST-13]
+        before: [MS-15]

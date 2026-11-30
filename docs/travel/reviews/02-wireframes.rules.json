@@ -2,7 +2,7 @@
  "schema": "review-doc/1",
  "document": "docs/travel/02-wireframes.md",
  "doc_type": "wireframes",
- "version": "3",
+ "version": "4",
  "reviewed_on": "2026-11-29",
  "status": "Rules pass",
  "counts": {
@@ -14,8 +14,8 @@
   "stories": 21,
   "covered": 21,
   "frames": 21,
-  "acs": 97,
-  "shown": 86,
+  "acs": 99,
+  "shown": 88,
   "not_shown": 11,
   "unaccounted": 0,
   "prd_problems": 0
@@ -29,7 +29,7 @@
   "schema": "draw-wireframes/1",
   "status": "Rules pass"
  },
- "summary": "21 frames · stories with a frame 21 of 21 · AC shown 86 of 97",
+ "summary": "21 frames · stories with a frame 21 of 21 · AC shown 88 of 99",
  "artifact_files": [
   "docs/travel/02-wireframes.md",
   "docs/travel/wireframes/ST-01-request-a-trip.html",

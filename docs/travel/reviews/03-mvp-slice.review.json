@@ -1,0 +1,168 @@
+{
+ "schema": "review-doc/1",
+ "document": "docs/travel/03-mvp-slice.md",
+ "doc_type": "mvp-slice",
+ "version": "2",
+ "reviewed_on": "2026-11-30",
+ "status": "Ready",
+ "counts": {
+  "Fix": 0,
+  "Check": 5,
+  "Note": 0
+ },
+ "coverage": {
+  "stories": 21,
+  "in": 12,
+  "out": 9,
+  "must": 13,
+  "must_in": 10,
+  "acs_in": 61,
+  "uat_covered": 61,
+  "cycle": false,
+  "cycle_path": [],
+  "must_out": 3,
+  "must_partial": 1,
+  "g3": "passed"
+ },
+ "judgments": {
+  "criteria": 9,
+  "answered": 9,
+  "missing": [],
+  "rejected": [],
+  "passed": [
+   {
+    "id": "J1",
+    "unit": null,
+    "quote": "ST-09 never drops: G1 condition C1 needs M-01 computed",
+    "file": "docs/travel/03-mvp-slice.md"
+   },
+   {
+    "id": "J2",
+    "unit": null,
+    "quote": "every step a guest takes on the request, approve, book path",
+    "file": "docs/travel/03-mvp-slice.md"
+   },
+   {
+    "id": "J3",
+    "unit": null,
+    "quote": "ST-13 joins MVP 1 as a 13th story and the CR amends this slice",
+    "file": "docs/travel/03-mvp-slice.md"
+   },
+   {
+    "id": "J4",
+    "unit": null,
+    "quote": "AC-04.3's test is written with ST-04 and passes when ST-03 merges",
+    "file": "docs/travel/03-mvp-slice.md"
+   },
+   {
+    "id": "J5",
+    "unit": null,
+    "quote": "a larger panel shares seats on the presenter's screen instead of opening a second room",
+    "file": "docs/travel/03-mvp-slice.md"
+   },
+   {
+    "id": "J6",
+    "unit": null,
+    "quote": "holds a 360 CSS pixel screenshot of each new screen beside the prototype screen it matches",
+    "file": "docs/travel/03-mvp-slice.md"
+   },
+   {
+    "id": "J8",
+    "unit": null,
+    "quote": "Rows PM-03, PM-07, PM-08, PM-10, PM-11, PM-14, PM-15, PM-16 and PM-18 have no screen in MVP 1",
+    "file": "docs/travel/03-mvp-slice.md"
+   },
+   {
+    "id": "J9",
+    "unit": null,
+    "quote": "Engineers are never asked to absorb it silently.",
+    "file": "docs/travel/03-mvp-slice.md"
+   }
+  ]
+ },
+ "since_last_run": {
+  "new": 2,
+  "resolved": 8
+ },
+ "findings": [
+  {
+   "id": "f7d6b50e",
+   "rule": "S03",
+   "grade": "Check",
+   "where": "REQ-05",
+   "message": "Must REQ-05 is only partly in MVP 1: ST-21 waits for \"Release 2\".",
+   "suggested": "Not a defect: the owner signs each Must that waits at G4, and the G4 record lists it with its reason.",
+   "quote": null,
+   "source": "rule"
+  },
+  {
+   "id": "be1210ae",
+   "rule": "S03",
+   "grade": "Check",
+   "where": "REQ-08",
+   "message": "Must REQ-08 is out of MVP 1: ST-08 waits for \"Release 2\".",
+   "suggested": "Not a defect: the owner signs each Must that waits at G4, and the G4 record lists it with its reason.",
+   "quote": null,
+   "source": "rule"
+  },
+  {
+   "id": "7d5a45eb",
+   "rule": "S03",
+   "grade": "Check",
+   "where": "REQ-11",
+   "message": "Must REQ-11 is out of MVP 1: ST-12 waits for \"Release 2, with ST-14\".",
+   "suggested": "Not a defect: the owner signs each Must that waits at G4, and the G4 record lists it with its reason.",
+   "quote": null,
+   "source": "rule"
+  },
+  {
+   "id": "3c36cb57",
+   "rule": "S03",
+   "grade": "Check",
+   "where": "REQ-12",
+   "message": "Must REQ-12 is out of MVP 1: ST-13, ST-19 wait for \"CR-01 after G4: if the owner accepts its computed impact, ST-13 joins MVP 1 as a\".",
+   "suggested": "Not a defect: the owner signs each Must that waits at G4, and the G4 record lists it with its reason.",
+   "quote": null,
+   "source": "rule"
+  },
+  {
+   "id": "352a2654",
+   "rule": "J7",
+   "grade": "Check",
+   "where": "G5 can be decided from the release criteria",
+   "message": "The new fallback line covers only the end-to-end pass. If no UAT helper is named by 2026-12-02, the 61 per-criterion UAT steps that the first release criterion requires \"run by a non-builder\" have no runner. The fallback runner is the product owner, who also holds the Build lead role (WS-02) under Roles, and the line gives no reason why his run is still an independent check. So G5 would be decided on a criterion that cannot be met as written.",
+   "suggested": "- If no UAT helper is named by 2026-12-02, the product owner runs every UAT step and the end-to-end pass. Because he also holds the Build lead role (WS-02), the waiver of the non-builder rule is recorded in the G5 record with this reason and shown on the program board, and the fresh-context review-code records stand as the independent check (owner's decision, 2026-11-30).",
+   "quote": "the product owner runs the end-to-end pass and the waiver of the",
+   "source": "judgment",
+   "file": "docs/travel/03-mvp-slice.md"
+  }
+ ],
+ "rule_pass": {
+  "checker": "slice-mvp/tools/check_slice.py",
+  "exit": 0,
+  "schema": "check-slice/1",
+  "status": "Rules pass"
+ },
+ "summary": "12 stories in · Must in 10 of 13 · UAT 61 of 61",
+ "artifact_files": [
+  "docs/travel/03-mvp-slice.md"
+ ],
+ "units": {
+  "name": "stories in",
+  "count": 12,
+  "ids": [
+   "ST-11",
+   "ST-10",
+   "ST-18",
+   "ST-01",
+   "ST-04",
+   "ST-02",
+   "ST-03",
+   "ST-06",
+   "ST-07",
+   "ST-20",
+   "ST-05",
+   "ST-09"
+  ]
+ }
+}

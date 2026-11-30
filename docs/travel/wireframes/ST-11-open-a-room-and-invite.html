@@ -75,8 +75,8 @@
       </div>
     </section>
 
-    <section class="state" data-ac="AC-11.2" aria-label="State 2: Invite: the room's QR code and short link">
-      <h2>2 · Invite: the room's QR code and short link <span class="ac">AC-11.2</span></h2>
+    <section class="state" data-ac="AC-11.2" aria-label="State 2: Invite: the room's QR code, short link and Copy link">
+      <h2>2 · Invite: the room's QR code, short link and Copy link <span class="ac">AC-11.2</span></h2>
       <div class="phone">
         <div class="bar"><span>‹ Org</span></div>
         <p class="seat">Org leader seat · Morgan (demo)</p>
@@ -85,8 +85,9 @@
         <div class="qr" role="img" aria-label="QR code for this room">QR code</div>
         <p class="lbl">Short link</p>
         <div class="box code" style="font-size:13px;overflow-wrap:anywhere">https://eugenetarasov.com/ai-sdlc/app/?r=7KQ2M9XA4P3DR8TN</div>
+        <div class="btns"><span class="btn" role="button">Copy link</span></div>
       </div>
-      <p class="anno">Phones scan the QR code; laptops click the link pasted in the chat. Both open this same room.</p>
+      <p class="anno">Phones scan the QR code; laptops click the link pasted in the chat. Both open this same room. Only the org-leader seat is offered this screen; the opener's own Traveler or Manager windows are not (PM-20, ST-20).</p>
     </section>
 
     <section class="state" data-ac="AC-11.3" aria-label="State 3: A guest who joined by link: no org-leader seat offered">
@@ -111,6 +112,36 @@
         <span class="btn" role="button">Open my own room</span>
       </div>
       <p class="anno">Opened 2026-10-30; it closed 30 days later and its trips, personas and history were deleted. Nothing of it is shown.</p>
+    </section>
+    <section class="state" data-ac="AC-11.5" aria-label="State 5: Copy link: copied">
+      <h2>5 · Copy link: copied <span class="ac">AC-11.5</span></h2>
+      <div class="phone">
+        <div class="bar"><span>‹ Org</span></div>
+        <p class="seat">Org leader seat · Morgan (demo)</p>
+        <p class="sec">Invite to this room</p>
+        <p class="seat">Demo room <span class="code">7KQ2 M9XA 4P3D R8TN</span></p>
+        <div class="qr" role="img" aria-label="QR code for this room">QR code</div>
+        <p class="lbl">Short link</p>
+        <div class="box code" style="font-size:13px;overflow-wrap:anywhere">https://eugenetarasov.com/ai-sdlc/app/?r=7KQ2M9XA4P3DR8TN</div>
+        <p class="msg" role="status">Copied</p>
+        <div class="btns"><span class="btn" role="button">Copy link</span></div>
+      </div>
+      <p class="anno">The clipboard holds the short link shown above, the same one the QR code carries.</p>
+    </section>
+    <section class="state" data-ac="AC-11.6" aria-label="State 6: The browser refuses the copy">
+      <h2>6 · The browser refuses the copy <span class="ac">AC-11.6</span></h2>
+      <div class="phone">
+        <div class="bar"><span>‹ Org</span></div>
+        <p class="seat">Org leader seat · Morgan (demo)</p>
+        <p class="sec">Invite to this room</p>
+        <p class="seat">Demo room <span class="code">7KQ2 M9XA 4P3D R8TN</span></p>
+        <div class="qr" role="img" aria-label="QR code for this room">QR code</div>
+        <p class="lbl">Short link</p>
+        <div class="box code" style="font-size:13px;overflow-wrap:anywhere">https://eugenetarasov.com/ai-sdlc/app/?r=7KQ2M9XA4P3DR8TN</div>
+        <p class="msg" role="alert">Couldn't copy. Select the text and copy it by hand.</p>
+        <div class="btns"><span class="btn" role="button">Copy link</span></div>
+      </div>
+      <p class="anno">The short link stays on the screen, ready to select and copy by hand.</p>
     </section>
 
   </div>

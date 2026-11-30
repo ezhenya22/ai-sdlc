@@ -1,13 +1,14 @@
 ---
 doc_type: prd
 app: travel
-version: 6
+version: 7
 status: approved
 owner: Eugene Tarasov (product owner)
 brief: docs/travel/00-brief.md
 sources:
   - docs/travel/00-brief.md
   - docs/travel/gates/G1.md
+  - docs/travel/gates/G3.md
   - docs/travel/adr/ADR-000-risk-spike-before-framing.md
   - docs/travel/adr/ADR-003-model-claude-haiku-extraction-only.md
   - docs/travel/adr/ADR-007-rooms-and-seats.md
@@ -122,7 +123,7 @@ traveler in the room. **yes:** allowed. **no:** refused.
 | PM-17 | Read or copy a trip's hand-off summary | own | no | no |
 | PM-18 | Ask the assistant to read typed or pasted text | yes | no | no |
 | PM-19 | Ask for the demo agency reply | own | no | no |
-| PM-20 | Open the invite screen (QR code and short link) | no | no | yes |
+| PM-20 | Open the invite screen (QR code, short link and "Copy link") | no | no | yes |
 
 - **Decided from a Manager seat, never from the seat that submitted.** Every Manager seat in a room manages every
   traveler in that room. With company sign-in the decider is the traveler's direct manager (A-02).
@@ -428,7 +429,7 @@ Acceptance criteria:
 
 - **AC-06.1** **Given** my trip is "Cleared to book" or "Booked", **When** I open it, **Then** I see a hand-off summary with my persona, destination, dates, business reason, travel class, estimated cost, how it was cleared and when ("Approved by" with the manager's persona and the time, or "Notice sent to manager" with the time), every policy flag on the trip with its exact words, and the line "Booking happens at the approved agency or booking tool, not here".
 - **AC-06.2** **Given** my trip carries the government-official flag (PF-04), **When** I open the hand-off summary, **Then** the summary carries the line "Additional approvals may be required. This app does not give them."
-- **AC-06.3** **Given** my trip is "Cleared to book", **When** I choose "Copy summary", **Then** the clipboard holds the same text as the summary on the screen and I see "Copied".
+- **AC-06.3** **Given** my trip is "Cleared to book" or "Booked", **When** I choose "Copy summary", **Then** the clipboard holds the same text as the summary on the screen and I see "Copied".
 - **AC-06.4** **Given** the browser refuses the copy, **When** I choose "Copy summary", **Then** I see "Couldn't copy. Select the text and copy it by hand." and the summary stays on the screen.
 - **AC-06.5** **Given** my trip is "Waiting for manager", "Declined" or "Cancelled", **When** I open it, **Then** no hand-off summary is offered.
 
@@ -501,9 +502,11 @@ Requirement: REQ-10 · Must
 Acceptance criteria:
 
 - **AC-11.1** **Given** I open the app with no room link and this device has opened no room that is still open, **When** it loads, **Then** a new room is created with its own seeded demo history, I hold its org-leader seat and the org's rule is "approval required".
-- **AC-11.2** **Given** I opened a room, **When** I choose to invite others, **Then** I see the room's QR code and its short link, and both open this same room.
+- **AC-11.2** **Given** I opened a room and hold its org-leader seat in this window, **When** I choose to invite others, **Then** I see the room's QR code, its short link and "Copy link", and both the code and the link open this same room. From a Traveler or Manager seat, including the opener's own other windows, the invite screen is not offered (PM-20).
 - **AC-11.3** **Given** a guest joined my room by link, **When** they pick a seat or ask for the org-leader seat directly, **Then** the org-leader seat is not offered and the direct request is refused.
 - **AC-11.4** **Given** a room was opened 30 days ago (NL-09), **When** anyone opens its link, **Then** they see "This room has closed" and the room's trips, personas and history have been deleted.
+- **AC-11.5** **Given** I see the room's short link on the invite screen, **When** I choose "Copy link", **Then** the clipboard holds that short link and I see "Copied".
+- **AC-11.6** **Given** the browser refuses the copy, **When** I choose "Copy link", **Then** I see "Couldn't copy. Select the text and copy it by hand." and the short link stays on the screen.
 
 ### ST-12 — Keep model spend capped
 
@@ -719,7 +722,7 @@ for its answer: NL-15 in AC-21.4.
 **Known defect, held on purpose (owner's decision, 2026-11-29).** One rare sequence reads wrong: a Booked trip is
 changed and the change approved, then changed again and that change declined; AC-13.7 and the note under "What a
 change or a cancel does" would un-mark the confirmation the approved change had replaced. It is condition C5 #1 of gate
-G2. It is fixed after gate G4 as the first change request, CR-01, with a test named for the sequence. ST-13 is built
+G2 (carried as C6). It is fixed after gate G4 as the first change request, CR-01, with a test named for the sequence. ST-13 is built
 after CR-01; no other story depends on it. A build agent does not stop on it: it is known and owned.
 
 **For the panel**

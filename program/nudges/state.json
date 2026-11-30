@@ -1,0 +1,47 @@
+{
+ "roles": {
+  "Build lead": {
+   "items": {
+    "MS-02": "2026-11-30|open",
+    "MS-03": "2026-11-30|open",
+    "MS-04": "2026-11-30|open",
+    "MS-05": "2026-12-01|open",
+    "MS-06": "2026-12-01|open",
+    "MS-07": "2026-12-01|open",
+    "MS-08": "2026-12-02|open",
+    "MS-09": "2026-12-02|open"
+   },
+   "last_drafted": "2026-11-30"
+  },
+  "Panel lead": {
+   "items": {},
+   "last_drafted": null
+  },
+  "Platform operations lead": {
+   "items": {
+    "DEP-02": "2026-11-30|2026-11-30|promised",
+    "DEP-03": "2026-12-03|2026-12-01|promised",
+    "DEP-04": "2026-12-02|2026-12-02|promised",
+    "DEP-05": "2026-12-03|2026-12-02|promised",
+    "DEP-06": "2026-12-03|2026-12-02|promised"
+   },
+   "last_drafted": "2026-11-30"
+  },
+  "Product owner": {
+   "items": {
+    "DEP-01": "2026-11-30|2026-11-30|promised",
+    "DEP-07": "2026-12-03|2026-12-02|promised",
+    "DEP-09": "2026-12-02|2026-12-02|promised",
+    "DEP-11": "2026-12-02|2026-12-02|promised",
+    "MS-01": "2026-11-30|open",
+    "MS-14": "2026-12-01|open"
+   },
+   "last_drafted": "2026-11-30"
+  },
+  "UAT helper": {
+   "items": {},
+   "last_drafted": null
+  }
+ },
+ "schema": "run-program/nudges-state/1"
+}

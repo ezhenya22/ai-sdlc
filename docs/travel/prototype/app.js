@@ -18,10 +18,24 @@
     window.scrollTo(0, 0);
   }
 
+  // A control with data-copy-from="<element id>" copies that element's text to this device's clipboard (nothing is
+  // sent anywhere), then shows data-goto on success or data-fail when the browser refuses (AC-11.5, AC-11.6).
+  function copyThen(el) {
+    var ok = el.getAttribute('data-goto');
+    var fail = el.getAttribute('data-fail') || ok;
+    var node = document.getElementById(el.getAttribute('data-copy-from'));
+    function go(id) { location.hash = id; }
+    try {
+      if (!node || !navigator.clipboard || !navigator.clipboard.writeText) { go(fail); return; }
+      navigator.clipboard.writeText(node.textContent.trim()).then(function () { go(ok); }, function () { go(fail); });
+    } catch (err) { go(fail); }
+  }
+
   document.addEventListener('click', function (e) {
     var el = e.target.closest('[data-goto]');
     if (!el) return;
     e.preventDefault();
+    if (el.hasAttribute('data-copy-from')) { copyThen(el); return; }
     location.hash = el.getAttribute('data-goto');
   });
   window.addEventListener('hashchange', function () { show(location.hash.slice(1)); });

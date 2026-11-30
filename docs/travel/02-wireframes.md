@@ -1,7 +1,7 @@
 ---
 doc_type: wireframes
 app: travel
-version: 3
+version: 4
 status: approved
 owner: Eugene Tarasov (product owner)
 prd: docs/travel/01-prd.md
@@ -15,9 +15,11 @@ sources:
 
 # Business travel requests: wireframes
 
+2026-11-29: G3 condition C2 (PRD v7: AC-11.2, AC-11.5, AC-11.6, AC-06.3; G3 decisions G4 and G5)
+
 ## Summary
 21 stories, 21 frames, one per story, each a set of phone states at 390 x 844 in grayscale and the system font. Every
-acceptance criterion of PRD v6 is drawn or listed as not drawn with its reason; the table below is counted by the
+acceptance criterion of PRD v7 is drawn or listed as not drawn with its reason; the table below is counted by the
 script from the frames' own tags. Look first at ST-04 (the golden thread: each policy flag with the guideline's own
 words), then at the refusal and error states in ST-03, ST-10, ST-18 and ST-20, then at the Design notes: they list
 every choice the frames make that the PRD does not, for the owner to accept or change at G3. Lo-fi on purpose: these
@@ -37,7 +39,7 @@ settle content and flow, not visual design.
 | ST-08 Set my org's rule | [ST-08-set-my-org-rule.html](wireframes/ST-08-set-my-org-rule.html) | AC-08.1, AC-08.2, AC-08.3, AC-08.4 | — |
 | ST-09 See my org's numbers | [ST-09-see-my-org-numbers.html](wireframes/ST-09-see-my-org-numbers.html) | AC-09.1, AC-09.2, AC-09.3, AC-09.4, AC-09.5 | AC-09.6: It is a release check with no screen; the check compares the computed M-01, M-02 and M-03 with the values recorded next to the seed and names the measure that differs, in the terminal. |
 | ST-10 Join from my own device | [ST-10-join-from-my-own-device.html](wireframes/ST-10-join-from-my-own-device.html) | AC-10.1, AC-10.2, AC-10.3, AC-10.4, AC-10.5, AC-10.6, AC-10.7 | — |
-| ST-11 Open a room and invite others | [ST-11-open-a-room-and-invite.html](wireframes/ST-11-open-a-room-and-invite.html) | AC-11.1, AC-11.2, AC-11.3, AC-11.4 | — |
+| ST-11 Open a room and invite others | [ST-11-open-a-room-and-invite.html](wireframes/ST-11-open-a-room-and-invite.html) | AC-11.1, AC-11.2, AC-11.3, AC-11.4, AC-11.5, AC-11.6 | — |
 | ST-12 Keep model spend capped | [ST-12-keep-model-spend-capped.html](wireframes/ST-12-keep-model-spend-capped.html) | AC-12.1, AC-12.2, AC-12.3, AC-12.6 | AC-12.4: A request sent straight to the server bypasses every screen; the refusal is a server rule a test proves.; AC-12.5: The reset at the start of a UTC day is a clock rule a test proves; the screen is the same as state 1. |
 | ST-13 Change a trip | [ST-13-change-a-trip.html](wireframes/ST-13-change-a-trip.html) | AC-13.1, AC-13.2, AC-13.3, AC-13.4, AC-13.5, AC-13.6, AC-13.7 | — |
 | ST-14 Describe my trip in a sentence | [ST-14-describe-trip-in-a-sentence.html](wireframes/ST-14-describe-trip-in-a-sentence.html) | AC-14.1, AC-14.2, AC-14.3, AC-14.4 | AC-14.5: It is an equality between two paths (assistant-filled and hand-typed) that a test proves; the flags themselves look as in the ST-04 frame.; AC-14.6: What the request to the model contains is a server-side fact a test proves by inspecting the request; no screen shows it. |
@@ -49,7 +51,7 @@ settle content and flow, not visual design.
 | ST-20 Be refused what my seat may not do | [ST-20-be-refused-what-my-seat-may-not-do.html](wireframes/ST-20-be-refused-what-my-seat-may-not-do.html) | AC-20.1, AC-20.2, AC-20.3 | AC-20.4: A request sent straight to the server bypasses every screen, so there is nothing to draw; server tests send each PM row that says "no" and prove it is refused, nothing changes and no data comes back. |
 | ST-21 Know when my screen is not live | [ST-21-screen-not-live.html](wireframes/ST-21-screen-not-live.html) | AC-21.1, AC-21.2, AC-21.4 | AC-21.3: A drop shorter than 30 seconds shows nothing on purpose; the screen is the ordinary list of state 3, and the timing is proved by a test. |
 
-Stories with a frame: 21 of 21 · AC shown: 86 of 97 · not shown with a reason: 11 · unaccounted: 0
+Stories with a frame: 21 of 21 · AC shown: 88 of 99 · not shown with a reason: 11 · unaccounted: 0
 <!-- coverage:end -->
 
 ## Frames
@@ -66,7 +68,7 @@ Stories with a frame: 21 of 21 · AC shown: 86 of 97 · not shown with a reason:
 - Frame: `wireframes/ST-02-wait-or-book.html`
 - State 1 (AC-02.1): the traveler's list shows "Waiting for manager".
 - State 2 (AC-02.1): the manager's "Team trips" list with the trip under "Waiting for manager (1)"; the 2-second timing (NL-01) is a test.
-- State 3 (AC-02.2): notice only: "Cleared to book" at once; history "Notice sent to manager · 2026-11-29 10:02 CT".
+- State 3 (AC-02.2): notice only: "Cleared to book" at once; history "Notice sent to manager · Avery (demo) · 2026-11-29 10:02 CT".
 - State 4 (AC-02.2): the notice under "Notices (1)" in the manager's list.
 - State 5 (AC-02.3): "Waiting for your manager", and no hand-off summary.
 - State 6 (no tag): a declined trip with its reason and "Revise and submit again".
@@ -98,18 +100,18 @@ Stories with a frame: 21 of 21 · AC shown: 86 of 97 · not shown with a reason:
 - Frame: `wireframes/ST-05-follow-my-trip.html`
 - State 1 (no tag): the traveler has the waiting trip open.
 - State 2 (AC-05.1): the same screen after the manager declines: new status and reason, no reload (timing NL-01 is a test).
-- State 3 (AC-05.2): a Phoenix trip in an approval-required org: submitted, declined, resubmitted, approved, booked (DEMO-KX7P2Q, booked date, total), changed (old → new dates, reason), confirmation replaced, approved, booked (DEMO-KX9R4T).
-- State 4 (AC-05.2): a Toronto trip in a notice-only org: submitted, notice sent, commented, changed (old → new dates, reason), notice sent, cancelled.
-- State 5 (AC-05.2): a Chicago trip with "Change declined". Together the three list all 11 event kinds, oldest first, each with a persona and a time ("Notice sent to manager" carries a time only: open question).
+- State 3 (AC-05.2): Avery's Phoenix trip (2027-01-06 to 2027-01-08, now "Cancelled"), the same trip as the prototype's `#st05-hist-a`, history top: submitted, declined, resubmitted, approved, booked (DEMO-KX7P2Q, booked date, total), changed (old → new dates, reason, while the rule was "notice only"), confirmation replaced.
+- State 4 (AC-05.2): the same history scrolled: notice sent, commented, booked (DEMO-KX9R4T), changed (class, reason), confirmation replaced, change declined, cancelled. Together the two list all 11 event kinds on one trip, oldest first, each with a persona and a time ("Notice sent to manager" carries the persona of the traveler whose submit or change sent it, G3 decision G4).
 
 ### ST-06 — Hand the cleared trip to the agency
 - Frame: `wireframes/ST-06-hand-off-to-agency.html`
 - State 1 (AC-06.1): the canonical London trip's hand-off summary, top: Avery (demo), London, 2026-12-08 to 2026-12-11, "Supplier review", Business, $4,200, "Approved by Jordan (demo) · 2026-11-29 10:15 CT", then the Business class and Government official flags with their exact words.
 - State 2 (AC-06.1): the same summary scrolled: the Short notice flag, "Additional approvals may be required. This app does not give them." (AC-06.2) and "Booking happens at the approved agency or booking tool, not here", with "Copy summary".
-- State 3 (AC-06.2): a notice-cleared Montreal trip ("Notice sent to manager · 2026-11-29 10:02 CT") with the government-official flag and the AC-06.2 line.
+- State 3 (AC-06.2): a notice-cleared Montreal trip ("Notice sent to manager · Avery (demo) · 2026-11-29 10:25 CT", "Non-US government official: Yes") with the government-official flag and the AC-06.2 line.
 - State 4 (AC-06.3): after "Copy summary": "Copied".
 - State 5 (AC-06.4): "Couldn't copy. Select the text and copy it by hand."; the summary stays.
 - State 6 (AC-06.5): a waiting trip with no hand-off summary; Declined and Cancelled are the same.
+- State 7 (AC-06.3): the London trip after it is Booked: the same summary, "Copy summary", "Copied".
 
 ### ST-07 — Record the agency's confirmation
 - Frame: `wireframes/ST-07-record-confirmation.html`
@@ -165,11 +167,13 @@ Stories with a frame: 21 of 21 · AC shown: 86 of 97 · not shown with a reason:
 - Frame: `wireframes/ST-11-open-a-room-and-invite.html`
 - State 1 (AC-11.1): the app opened with no room link: a new room with its seeded history, the org-leader seat
   (Morgan (demo)) and the rule "Approval required" with its SAMPLE label; buttons Org report, Rule log, Invite.
-- State 2 (AC-11.2): Invite: the room code, a QR code placeholder and the short link; both open this same room. No
-  "Copy link" button (not in AC-11.2).
+- State 2 (AC-11.2): Invite: the room code, a QR code placeholder, the short link and "Copy link"; both the code and
+  the link open this same room. Offered to the org-leader seat only (PM-20).
 - State 3 (AC-11.3): a guest who joined by link sees only Traveler and Manager; the direct request for the org-leader
   seat is refused on the server.
 - State 4 (AC-11.4): a room opened 30 days ago: "This room has closed"; its trips, personas and history are deleted.
+- State 5 (AC-11.5): after "Copy link": "Copied"; the clipboard holds the short link.
+- State 6 (AC-11.6): "Couldn't copy. Select the text and copy it by hand."; the short link stays on the screen.
 
 ### ST-12 — Keep model spend capped
 - Frame: `wireframes/ST-12-keep-model-spend-capped.html`
@@ -193,7 +197,7 @@ Stories with a frame: 21 of 21 · AC shown: 86 of 97 · not shown with a reason:
 - State 8 (AC-13.4): "End date is before the start date"; nothing changes.
 - State 9 (AC-13.5): a Seattle trip (history from "Submitted") changed from Economy to Business: the manager sees the Business class flag the new values give.
 - State 10 (AC-13.6): London re-cleared 2026-12-01, new confirmation DEMO-M4V8C with booked date 2026-11-30 and total $4,350: "Booked before it was cleared".
-- State 11 (AC-13.7): "Change declined" with the reason; values back to the last cleared submission; DEMO-7Q4K2 no longer "Replaced", shown "in force".
+- State 11 (AC-13.7): "Change declined" with the reason; values back to the last cleared submission; DEMO-7Q4K2 no longer "Replaced" and shown with no label (G3 decision G5).
 
 ### ST-14 — Describe my trip in a sentence
 - Frame: `wireframes/ST-14-describe-trip-in-a-sentence.html`
@@ -219,7 +223,7 @@ Stories with a frame: 21 of 21 · AC shown: 86 of 97 · not shown with a reason:
 ### ST-17 — Comment on a notice
 - Frame: `wireframes/ST-17-comment-on-a-notice.html`
 - State 1 (untagged, context): the manager opens a notice (trip row "Estimated cost, in US dollars" $820) in a notice-only org (rule line "notice only · SAMPLE: configurable, not Walmart policy"), types a comment; no Approve or Decline is offered.
-- State 2 (AC-17.1): the history reads "Submitted · Avery (demo) · 2026-11-29 09:40 CT", "Notice sent to manager · 2026-11-29 09:40 CT", then "Commented · Jordan (demo) · 2026-11-29 10:15 CT" with the comment; the status stays "Cleared to book".
+- State 2 (AC-17.1): the history reads "Submitted · Avery (demo) · 2026-11-29 09:40 CT", "Notice sent to manager · Avery (demo) · 2026-11-29 09:40 CT", then "Commented · Jordan (demo) · 2026-11-29 10:15 CT" with the comment; the status stays "Cleared to book".
 - State 3 (AC-17.2): an empty comment: "Write a comment first"; nothing is sent.
 
 ### ST-18 — Come back to my seat
@@ -285,10 +289,10 @@ Stories with a frame: 21 of 21 · AC shown: 86 of 97 · not shown with a reason:
 - A decided trip opened from a Manager seat shows no Approve or Decline, and a trip that isn't "Cleared to book" has no "Record the confirmation". The PRD names no message for these refusals, so AC-03.5 and AC-07.4 are not drawn: their screens are drawn untagged, and the server refusal is a test.
 - AC-03.6: Approve is shown disabled (dashed) rather than hidden, so the manager can see why only Decline is open.
 - Declined trips show a status card "Declined by Jordan (demo) · 2026-11-29 10:15 CT" with "Reason: …". The words "Declined by" are the frame's own; the PRD says only that the traveler "sees my reason on the trip".
-- The history runs oldest first, numbered. An accepted change shows old → new values and the reason. A Booked entry shows the reference, booked date, total and persona. "Notice sent to manager" carries a time but no persona, because the app sends it (open question).
-- "Confirmation replaced" is its own history entry, and the confirmation row carries a "Replaced" label (the PRD names both, AC-05.2 and CC-04/CC-05). When a declined change un-marks it, the row shows "in force". The PRD names no label for that case; for the owner.
+- The history runs oldest first, numbered. An accepted change shows old → new values and the reason. A Booked entry shows the reference, booked date, total and persona. "Notice sent to manager" carries the persona of the traveler whose submit or change sent it (owner, G3 decision G4); a list row that already starts with the traveler's persona does not repeat it.
+- "Confirmation replaced" is its own history entry, and the confirmation row carries a "Replaced" label (the PRD names both, AC-05.2 and CC-04/CC-05). When a declined change un-marks it, the label simply goes away and the row shows no label (owner, G3 decision G5).
 - Every booking reference carries the DEMO- prefix, including those typed by hand, so none can be mistaken for a real record.
-- The hand-off summary is a section of the trip screen. On the canonical London trip it runs past one screen, so it is drawn as two states (top, then scrolled), with "Copy summary" at the bottom. "Copy summary" is drawn on "Cleared to book" (AC-06.3); whether a "Booked" trip also offers copying is open.
+- The hand-off summary is a section of the trip screen. On the canonical London trip it runs past one screen, so it is drawn as two states (top, then scrolled), with "Copy summary" at the bottom. "Copy summary" is drawn on "Cleared to book" and on "Booked" (AC-06.3, PRD v7; G3 decision G7).
 - The demo agency reply button reads "Get the demo agency reply" (PM-19 says "Ask for the demo agency reply"). The reply fills the three fields and the traveler then taps "Record the confirmation"; the PRD says only "which I can record".
 - A change reason field is labeled "Business reason for the change", because AC-13.3's message is "Add the business reason".
 - The trip screens in this group leave out the org-rule line with its SAMPLE label (AC-08.3, drawn in ST-08) to save space; every trip screen in the prototype carries it.
@@ -325,8 +329,8 @@ Stories with a frame: 21 of 21 · AC shown: 86 of 97 · not shown with a reason:
   the message but no next step.
 - Invite screen (ADR-008 asks this wireframe to propose anything beyond the QR code and the short link): adds the room
   code as a label. The QR code is a placeholder box.
-- A "Copy link" button is proposed (ADR-008 invites it) but not drawn; it goes to write-prd as a change to AC-11.2 with
-  its own "Copied" / copy-refused messages, and is drawn only once the PRD carries it.
+- "Copy link" sits at the bottom of the Invite screen (ADR-008 invited it; G3 decision G3, PRD v7 AC-11.2), with
+  "Copied" (AC-11.5) and "Couldn't copy. Select the text and copy it by hand." (AC-11.6) above it.
 - New room: a status line "Your demo room is ready, with its seeded demo history." (not in the PRD).
 - "Add to Home Screen" is offered on the seat's first screen as a card "Open this room in one tap next time" with
   "Add to Home Screen" and "Not now"; iPhone steps "Tap Share in Safari. Tap Add to Home Screen." Where and when the
@@ -349,7 +353,7 @@ Stories with a frame: 21 of 21 · AC shown: 86 of 97 · not shown with a reason:
 - The London trip is the canonical one in ST-15, ST-19 and ST-21 (submitted 2026-11-29 10:02 CT, approved by Jordan 10:15 CT, booked DEMO-7Q4K2 at 11:40 CT, total $4,200).
 
 ## Open questions
-All six were answered by the owner at gate G3 on 2026-11-29, each as proposed; the answers and what they change are in `docs/travel/gates/G3.md`. Two of them change the PRD (v7, before G4) and are drawn only after it.
+All six were answered by the owner at gate G3 on 2026-11-29, each as proposed; the answers and what they change are in `docs/travel/gates/G3.md`. Two of them changed the PRD (v7: AC-11.2, AC-11.5, AC-11.6, AC-06.3); the frames draw them (G3 condition C2).
 
 | Question | Owner | Answer by |
 |---|---|---|

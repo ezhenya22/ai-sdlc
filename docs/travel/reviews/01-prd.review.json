@@ -2,7 +2,7 @@
  "schema": "review-doc/1",
  "document": "docs/travel/01-prd.md",
  "doc_type": "prd",
- "version": "6",
+ "version": "7",
  "reviewed_on": "2026-11-29",
  "status": "Ready",
  "counts": {
@@ -14,7 +14,7 @@
   "requirements": 17,
   "stories": 21,
   "covered": 17,
-  "criteria": 97,
+  "criteria": 99,
   "stories_over_limit": []
  },
  "judgments": {
@@ -25,7 +25,7 @@
  },
  "since_last_run": {
   "new": 0,
-  "resolved": 3
+  "resolved": 2
  },
  "findings": []
 }

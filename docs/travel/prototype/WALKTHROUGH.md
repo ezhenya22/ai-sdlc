@@ -1,7 +1,7 @@
 ---
 doc_type: prototype
 app: travel
-version: 1
+version: 2
 status: approved
 owner: Eugene Tarasov (product owner)
 prd: docs/travel/01-prd.md
@@ -14,6 +14,8 @@ sources:
 ---
 
 # Business travel requests: prototype walkthrough (G3)
+
+2026-11-29: G3 condition C2 (PRD v7: AC-11.2, AC-11.5, AC-11.6, AC-06.3; G3 decisions G4 and G5)
 
 ## How to run it
 Open `docs/travel/prototype/index.html` in a browser at phone width, or on a phone at
@@ -75,7 +77,7 @@ Story: ST-02 · Kind: happy · Shows: AC-02.1, AC-02.3
 Story: ST-02 · Kind: happy · Shows: AC-02.2
 1. `#t-home` — Tap "New trip".
 2. `#st01-form` — Tap "Prototype: a separate trip, Montreal, submitted after the rule became notice only".
-3. `#st02-notice` — The separate Montreal trip, under the rule line "notice only": "Cleared to book" at once; the history shows "Notice sent to manager · 2026-11-29 10:25 CT". Tap "Manager" in the bottom bar.
+3. `#st02-notice` — The separate Montreal trip, under the rule line "notice only": "Cleared to book" at once; the history shows "Notice sent to manager · Avery (demo) · 2026-11-29 10:25 CT". Tap "Manager" in the bottom bar.
 4. `#m-home` — The Montreal notice sits under "Notices (2)".
 
 ### Path 6 — ST-02 a separate Boston trip: declined, revised and submitted again
@@ -137,12 +139,12 @@ Story: ST-05 · Kind: happy · Shows: AC-05.1, AC-05.2
 2. `#st02-waiting` — Tap "Prototype: the manager declines now".
 3. `#st03-declined-t` — The same trip now shows "Declined" and the reason, without a reload (the app does it within 2 seconds). Tap "‹ My trips".
 4. `#t-home` — Tap the separate Phoenix trip, "Phoenix · Cancelled".
-5. `#st05-hist-a` — One trip that lists every kind of event, oldest first, each with a persona and a time: submitted, declined, resubmitted, approved, booked, changed, confirmation replaced, notice sent, commented, change declined, cancelled.
+5. `#st05-hist-a` — One trip that lists every kind of event, oldest first, each with a persona and a time: submitted, declined, resubmitted, approved, booked, changed, confirmation replaced, notice sent, commented, change declined, cancelled. "Notice sent to manager" carries Avery's persona: her change sent it.
 
 ### Path 15 — ST-06 a separate Montreal trip, cleared by notice
 Story: ST-06 · Kind: happy · Shows: AC-06.1, AC-06.2, AC-06.3
 1. `#t-home` — Tap the separate Montreal trip, "Montreal · 2027-01-18 to 2027-01-20 · Cleared to book".
-2. `#st06-notice` — Rule line "notice only". The hand-off summary: persona, destination, dates, business reason, travel class, estimated cost, "Notice sent to manager · 2026-11-29 10:25 CT", the government-official flag with its words, "Additional approvals may be required. This app does not give them." and "Booking happens at the approved agency or booking tool, not here". Tap "Copy summary".
+2. `#st06-notice` — Rule line "notice only". The hand-off summary: persona, destination, dates, business reason, travel class, estimated cost, "Notice sent to manager · Avery (demo) · 2026-11-29 10:25 CT", the government-official flag with its words, "Additional approvals may be required. This app does not give them." and "Booking happens at the approved agency or booking tool, not here". Tap "Copy summary".
 3. `#st06-notice-copied` — "Copied" above the same summary.
 
 ### Path 16 — ST-06 no summary while waiting, and the copy fails
@@ -153,19 +155,24 @@ Story: ST-06 · Kind: failure · Shows: AC-06.4, AC-06.5
 4. `#st06-notice` — Tap "Prototype: the browser refuses the copy".
 5. `#st06-notice-copyfail` — "Couldn't copy. Select the text and copy it by hand."; the summary stays on the screen.
 
-### Path 17 — ST-07 record the confirmation the agency sent
+### Path 17 — ST-06 a Booked trip keeps Copy summary
+Story: ST-06 · Kind: happy · Shows: AC-06.1, AC-06.3
+1. `#st07-booked` — The Booked London trip (end of the golden path, or from the Map): its hand-off summary stays on the trip, with "Copy summary". Tap "Copy summary".
+2. `#st06-booked-copied` — "Copied" above the same summary; the trip stays "Booked".
+
+### Path 18 — ST-07 record the confirmation the agency sent
 Story: ST-07 · Kind: happy · Shows: AC-07.1, AC-07.5
 1. `#st06-handoff` — The approved London trip's hand-off summary (golden path step 8, or from the Map). Tap "Record the agency's confirmation".
 2. `#st07-form` — The three fields are empty: the traveler types them from the agency's reply or pastes the reply (ST-15). Tap "Get the demo agency reply".
 3. `#st07-demo` — "Demo data: not a real booking", reference DEMO-7Q4K2, booked date 2026-11-29 (today), total $4,200 (the estimated cost). Tap "Record the confirmation".
 4. `#st07-booked` — "Booked"; the history shows "Booked · Avery (demo) · 2026-11-29 11:40 CT · Reference DEMO-7Q4K2 · booked date 2026-11-29 · total $4,200".
 
-### Path 18 — ST-07 no confirmation on a trip that is not cleared
+### Path 19 — ST-07 no confirmation on a trip that is not cleared
 Story: ST-07 · Kind: failure · Shows: AC-07.4
 1. `#t-home` — Tap "London · Waiting for manager".
 2. `#st02-waiting` — No "Record the confirmation" on a trip that is not "Cleared to book"; a confirmation sent to the server is refused and the status does not change (a server test).
 
-### Path 19 — ST-07 mistakes, an empty booked date, and a separate early booking
+### Path 20 — ST-07 mistakes, an empty booked date, and a separate early booking
 Story: ST-07 · Kind: failure · Shows: AC-07.2, AC-07.3
 1. `#st06-handoff` — The approved London trip's hand-off summary (from the Map). Tap "Record the agency's confirmation".
 2. `#st07-form` — Tap "Prototype: record with mistakes".
@@ -175,20 +182,20 @@ Story: ST-07 · Kind: failure · Shows: AC-07.2, AC-07.3
 6. `#st07-form` — Tap "Prototype: a separate Austin trip, booked before it was cleared".
 7. `#st07-early` — The separate Austin trip: "Booked before it was cleared"; it counts against M-02 in the org report.
 
-### Path 20 — ST-08 Switch the org to notice only
+### Path 21 — ST-08 Switch the org to notice only
 Story: ST-08 · Kind: happy · Shows: AC-08.1, AC-08.2, AC-08.4
 1. `#o-home` — Tap "Notice only", then "Save rule".
 2. `#st08-saved` — You see "Rule saved. The next trip submitted is "Cleared to book" at once." and the rule log entry "Approval required → Notice only · Morgan (demo) · 2026-11-29 10:15 CT". Tap "Simulate: switch to the Manager seat".
 3. `#st08-waiting` — Team trips at 10:15: London, Toronto, Shenzhen, Nashville and Dallas stay under "Waiting for manager (5)", each marked "Submitted when approval was required". Tap "Rule log".
 4. `#st08-log` — The Manager's rule log, oldest first: "Room opened with Approval required · Morgan (demo) · 2026-11-29 09:58 CT", then "Approval required → Notice only · Morgan (demo) · 2026-11-29 10:15 CT", then "Notice only → Approval required · Morgan (demo) · 2026-11-29 10:28 CT", with the SAMPLE label.
 
-### Path 21 — ST-08 The traveler sees the rule a change would follow
+### Path 22 — ST-08 The traveler sees the rule a change would follow
 Story: ST-08 · Kind: happy · Shows: AC-08.3
 1. `#st08-saved` — Tap "Simulate: switch to the Manager seat".
 2. `#st08-waiting` — Tap "Simulate: switch to Avery's Traveler seat".
 3. `#st08-trav` — Avery's waiting trip shows the current rule "Notice only" with "SAMPLE: configurable, not Walmart policy" and "Submitted when approval was required".
 
-### Path 22 — ST-09 Read the org report
+### Path 23 — ST-09 Read the org report
 Story: ST-09 · Kind: happy · Shows: AC-09.1, AC-09.2, AC-09.3, AC-09.4, AC-09.5
 1. `#o-home` — Tap "Org report".
 2. `#st09-report` — M-01, M-02 and M-03 with their targets, the number of decisions and requests waiting (0: every seeded request is already decided), each labeled "Demo data". The `#` values are placeholders until the seed exists. Tap "Simulate: a manager approves a live request".
@@ -200,7 +207,7 @@ Story: ST-09 · Kind: happy · Shows: AC-09.1, AC-09.2, AC-09.3, AC-09.4, AC-09.
 8. `#st09-report` — Tap "Simulate: switch to the Manager seat".
 9. `#st09-seeded` — The seeded trip "Sam (demo) · Kansas City" carries the label "Demo data" in the Manager's list.
 
-### Path 23 — ST-10 Join the room from a second phone
+### Path 24 — ST-10 Join the room from a second phone
 Story: ST-10 · Kind: happy · Shows: AC-10.1, AC-10.3, AC-10.4
 1. `#st11-invite` — On the Invite screen, tap "Simulate: a second phone scans this QR".
 2. `#st10-scan` — The room opens in the phone's browser: "Pick a seat" with Traveler and Manager only, no sign-up and no app store. Tap "Traveler".
@@ -210,13 +217,13 @@ Story: ST-10 · Kind: happy · Shows: AC-10.1, AC-10.3, AC-10.4
 6. `#st10-persona2` — "You are Quinn (demo), Traveler." Window 1 keeps its own seat and persona. Tap "Go to My trips".
 7. `#st10-mytrips2` — Quinn's My trips: "No trips yet."
 
-### Path 24 — ST-10 Join from a laptop by the chat link
+### Path 25 — ST-10 Join from a laptop by the chat link
 Story: ST-10 · Kind: happy · Shows: AC-10.2
 1. `#st11-invite` — Tap "Simulate: a laptop opens the link from the chat".
 2. `#st10-laptop` — The same room (same code) opens and asks you to pick a seat. Tap "Traveler".
 3. `#st10-persona` — You see "You are Taylor (demo), Traveler."
 
-### Path 25 — ST-10 Joining goes wrong
+### Path 26 — ST-10 Joining goes wrong
 Story: ST-10 · Kind: failure · Shows: AC-10.5, AC-10.6, AC-10.7
 1. `#o-home` — Under "Simulate (prototype only)", tap "When joining goes wrong (ST-10, ST-11)".
 2. `#st10-refusals` — Tap "Simulate: a room that closed or never existed".
@@ -227,24 +234,28 @@ Story: ST-10 · Kind: failure · Shows: AC-10.5, AC-10.6, AC-10.7
 7. `#st10-refusals` — Tap "Simulate: all 24 seats are taken".
 8. `#st10-full` — You see "This room is full. Ask the person who invited you to open a new room." and "Continue as" still lists Traveler · Avery (demo).
 
-### Path 26 — ST-11 Open a room and invite a second phone
-Story: ST-11 · Kind: happy · Shows: AC-11.1, AC-11.2
+### Path 27 — ST-11 Open a room and invite a second phone
+Story: ST-11 · Kind: happy · Shows: AC-11.1, AC-11.2, AC-11.5
 1. `#o-home` — You hold the org-leader seat (Morgan (demo)) of a new room: "Your demo room is ready, with its seeded demo history." and the rule "Approval required" with "SAMPLE: configurable, not Walmart policy". Tap "Invite".
-2. `#st11-invite` — You see the room code `7KQ2 M9XA 4P3D R8TN`, the QR code placeholder and the short link; both open this same room.
+2. `#st11-invite` — You see the room code `7KQ2 M9XA 4P3D R8TN`, the QR code placeholder, the short link and "Copy link"; both the code and the link open this same room. Tap "Copy link".
+3. `#st11-copied` — "Copied": the short link is now on this device's clipboard (the prototype really copies it; nothing leaves the device). If the browser refuses, the prototype opens `#st11-copyfail` instead (Path 28).
 
-### Path 27 — ST-11 A guest can't take the org-leader seat, and a room closes after 30 days
-Story: ST-11 · Kind: failure · Shows: AC-11.3, AC-11.4
+### Path 28 — ST-11 A guest can't take the org-leader seat, a room closes after 30 days, and the copy is refused
+Story: ST-11 · Kind: failure · Shows: AC-11.3, AC-11.4, AC-11.6
 1. `#st10-refusals` — Tap "Simulate: a guest who joined by link asks for the org-leader seat".
 2. `#st11-guest` — Only Traveler and Manager are offered: "Only Traveler and Manager. The org-leader seat belongs to the guest who opened the room." Tap "Simulate: back to the joining cases" (the bottom bar is the prototype's seat switch; a guest has no org-leader seat, so use "Map" there, not "Org leader").
 3. `#st10-refusals` — Tap "Simulate: a room opened 30 days ago".
-4. `#st11-closed` — You see "This room has closed"; its trips, personas and history were deleted.
+4. `#st11-closed` — You see "This room has closed"; its trips, personas and history were deleted. Tap "Open my own room".
+5. `#o-home` — Morgan's Org screen. Tap "Invite".
+6. `#st11-invite` — Tap "Prototype: the browser refuses the copy".
+7. `#st11-copyfail` — You see "Couldn't copy. Select the text and copy it by hand."; the short link stays on the screen.
 
-### Path 28 — ST-12 Under the caps the call is made
+### Path 29 — ST-12 Under the caps the call is made
 Story: ST-12 · Kind: happy · Shows: AC-12.1, AC-12.5
 1. `#st14-ask` — Tap "Ask the assistant".
 2. `#st14-filled` — The call is made and the fields are filled. The prototype note says both server counts rose by one, and that on a new UTC day the count starts from 0 and the call is made the same way.
 
-### Path 29 — ST-12 The assistant is resting, or the text is out of bounds
+### Path 30 — ST-12 The assistant is resting, or the text is out of bounds
 Story: ST-12 · Kind: failure · Shows: AC-12.2, AC-12.3, AC-12.6
 1. `#st14-ask` — Tap "Simulate: Avery has used 10 calls today (UTC)".
 2. `#st12-resting` — You see "The assistant is resting. Fill the form by hand." and the typed sentence is still there. Tap "Back to the new trip form".
@@ -253,12 +264,12 @@ Story: ST-12 · Kind: failure · Shows: AC-12.2, AC-12.3, AC-12.6
 5. `#st14-ask` — Tap "Simulate: ask with an empty sentence".
 6. `#st12-empty` — You see "Use 1 to 500 characters"; no call is made and no count rises.
 
-### Path 30 — ST-12 A pasted reply over 4,000 characters
+### Path 31 — ST-12 A pasted reply over 4,000 characters
 Story: ST-12 · Kind: failure · Shows: AC-12.6
 1. `#st15-paste` — On Avery's cleared London trip (a different screen from the New trip form), tap "Simulate: paste a reply over 4,000 characters".
 2. `#st12-paste-long` — You see "Use 1 to 4,000 characters"; no call is made.
 
-### Path 31 — ST-13 change a Booked trip, and the manager approves the change
+### Path 32 — ST-13 change a Booked trip, and the manager approves the change
 Story: ST-13 · Kind: happy · Shows: AC-13.1, AC-13.6
 1. `#st07-booked` — The Booked London trip (end of the golden path, or from the Map). Tap "Change trip".
 2. `#st13-form` — New dates 2026-12-09 to 2026-12-12, with the business reason "Supplier review moved by a day". Tap "Save change".
@@ -266,12 +277,12 @@ Story: ST-13 · Kind: happy · Shows: AC-13.1, AC-13.6
 4. `#st13-recleared` — "Cleared to book" again; a new confirmation DEMO-M4V8C with booked date 2026-11-30. Tap "Record the confirmation".
 5. `#st13-rebooked` — "Booked" with "Booked before it was cleared", because 2026-11-30 is before the clearance on 2026-12-01.
 
-### Path 32 — ST-13 the flags follow the new values
+### Path 33 — ST-13 the flags follow the new values
 Story: ST-13 · Kind: happy · Shows: AC-13.5
 1. `#m-home` — Tap the separate Seattle trip, "Avery (demo) · Seattle · changed to Business class".
 2. `#st13-flags` — The history shows "Submitted", then "Class: Economy → Business" with the reason, and the trip now carries the "Business class" flag that the new values give.
 
-### Path 33 — ST-13 the other rows of the change table, and a declined change
+### Path 34 — ST-13 the other rows of the change table, and a declined change
 Story: ST-13 · Kind: happy · Shows: AC-13.1, AC-13.7
 1. `#st07-booked` — The Booked London trip. Tap "Change trip".
 2. `#st13-form` — Tap "Prototype: the same change if the org rule were notice only".
@@ -280,9 +291,9 @@ Story: ST-13 · Kind: happy · Shows: AC-13.1, AC-13.7
 5. `#st13-cc02` — The separate Atlanta trip is back to "Waiting for manager", with the old cost, the new cost and the reason. Tap "‹ Change London".
 6. `#st13-form` — Back on London, tap "Save change".
 7. `#st13-cc04` — Tap "Prototype: the manager declines the change".
-8. `#st13-declined` — "Change declined" with the reason; the trip is back to its last cleared values and shows "Confirmation DEMO-7Q4K2 in force", no longer "Replaced".
+8. `#st13-declined` — "Change declined" with the reason; the trip is back to its last cleared values and shows confirmation DEMO-7Q4K2 with no label, no longer "Replaced".
 
-### Path 34 — ST-13 a trip that has started, or was declined, can't be changed
+### Path 35 — ST-13 a trip that has started, or was declined, can't be changed
 Story: ST-13 · Kind: failure · Shows: AC-13.2
 1. `#t-home` — Tap the separate Dallas trip, "Dallas · 2026-11-27 to 2026-11-28".
 2. `#st13-dallas` — Tap "Change trip".
@@ -290,7 +301,7 @@ Story: ST-13 · Kind: failure · Shows: AC-13.2
 4. `#t-home` — Tap the separate Boston trip, "Boston · Declined".
 5. `#st02-declined` — No "Change trip": a declined trip offers "Revise and submit again" instead.
 
-### Path 35 — ST-13 a change with no reason or a broken value
+### Path 36 — ST-13 a change with no reason or a broken value
 Story: ST-13 · Kind: failure · Shows: AC-13.3, AC-13.4
 1. `#st07-booked` — The Booked London trip. Tap "Change trip".
 2. `#st13-form` — Tap "Prototype: save with no reason".
@@ -298,34 +309,34 @@ Story: ST-13 · Kind: failure · Shows: AC-13.3, AC-13.4
 4. `#st13-form` — Tap "Prototype: end date before the start date".
 5. `#st13-badvalue` — "End date is before the start date"; nothing changes.
 
-### Path 36 — ST-14 The assistant fills the form from a sentence
+### Path 37 — ST-14 The assistant fills the form from a sentence
 Story: ST-14 · Kind: happy · Shows: AC-14.1, AC-14.5
 1. `#st14-ask` — On the New trip form, the sentence "Bentonville, Dec 8 to 10, supplier review, about $900" is typed. Tap "Ask the assistant".
 2. `#st14-filled` — Destination "Bentonville", start 2026-12-08, end 2026-12-10, business reason "supplier review" and cost 900 are filled, each marked "Check this". Nothing is submitted. Tap "Prototype shortcut: show all five confirmed".
 3. `#st14-confirmed` — All five fields read "✓ Confirmed". Tap "Submit".
 4. `#st14-submitted` — The trip is "Waiting for manager" and shows the short-notice flag, the same flag the same values give when typed by hand.
 
-### Path 37 — ST-14 Submit before confirming
+### Path 38 — ST-14 Submit before confirming
 Story: ST-14 · Kind: failure · Shows: AC-14.2
 1. `#st14-ask` — Tap "Ask the assistant".
 2. `#st14-filled` — Tap "Submit" without confirming every field.
 3. `#st14-unconfirmed` — You see "Confirm the highlighted fields"; no trip is created and two fields still say "Check this".
 
-### Path 38 — ST-14 The sentence names no cost, or the model fails
+### Path 39 — ST-14 The sentence names no cost, or the model fails
 Story: ST-14 · Kind: failure · Shows: AC-14.3, AC-14.4
 1. `#st14-ask` — Tap "Simulate: the sentence names no cost".
 2. `#st14-nocost` — The estimated-cost field is empty and says "Not found in your sentence". Tap "Back to the new trip form".
 3. `#st14-ask` — Tap "Simulate: the model errors or takes over 8 seconds".
 4. `#st14-error` — You see "The assistant couldn't read that. Fill the form by hand."; the sentence is still there and the fields are empty for typing.
 
-### Path 39 — ST-15 The assistant reads the agency's reply
+### Path 40 — ST-15 The assistant reads the agency's reply
 Story: ST-15 · Kind: happy · Shows: AC-15.1
 1. `#st15-paste` — The demo agency reply is pasted. Tap "Ask the assistant".
 2. `#st15-filled` — Booking reference DEMO-7Q4K2, booked date 2026-11-29 and total 4,200 are filled, each marked "Check this"; nothing is recorded yet. Tap "Prototype shortcut: show all three confirmed".
 3. `#st15-confirmed` — All three read "✓ Confirmed". Tap "Record the confirmation".
 4. `#st15-recorded` — The trip is "Booked" and the history shows the reference, date and total.
 
-### Path 40 — ST-15 The reply lacks a reference, the model fails, or a field is unconfirmed
+### Path 41 — ST-15 The reply lacks a reference, the model fails, or a field is unconfirmed
 Story: ST-15 · Kind: failure · Shows: AC-15.2, AC-15.3, AC-15.4
 1. `#st15-paste` — Tap "Simulate: a reply with no booking reference".
 2. `#st15-noref` — The reference field is empty and says "Not found in the reply". Tap "Back".
@@ -335,25 +346,25 @@ Story: ST-15 · Kind: failure · Shows: AC-15.2, AC-15.3, AC-15.4
 6. `#st15-filled` — Tap "Record the confirmation" before confirming every field.
 7. `#st15-unconfirmed` — You see "Confirm the highlighted fields"; the status stays "Cleared to book".
 
-### Path 41 — ST-16 A booking that cost more than the estimate
+### Path 42 — ST-16 A booking that cost more than the estimate
 Story: ST-16 · Kind: happy · Shows: AC-16.1, AC-16.2
 1. `#m-home` — From the Manager seat (Jordan (demo)), under "Decided", tap "Avery (demo) · Chicago · ⚑ Booked total above the estimate".
 2. `#st16-over` — Avery's Chicago trip was cleared at $900 and booked at $1,050. You see "Booked total is above the cleared estimate" with "SAMPLE: configurable, not Walmart policy"; the trip stays "Booked". Tap "Compare: the same trip booked at $900".
 3. `#st16-equal` — The same trip booked at $900: "No policy flags".
 
-### Path 42 — ST-17 The manager comments on a notice
+### Path 43 — ST-17 The manager comments on a notice
 Story: ST-17 · Kind: happy · Shows: AC-17.1
 1. `#m-home` — From the Manager seat, in the notice-only window (10:15 to 10:28 CT), under "Notices", tap "Avery (demo) · Denver · Notice sent to manager · 2026-11-29 10:20 CT".
-2. `#st17-notice` — Avery's Denver trip: "Submitted" and "Notice sent to manager" at 10:20 CT, and no Approve or Decline. The comment is typed. Tap "Send comment".
+2. `#st17-notice` — Avery's Denver trip: "Submitted" and "Notice sent to manager", each with Avery (demo) and 10:20 CT, and no Approve or Decline. The comment is typed. Tap "Send comment".
 3. `#st17-sent` — Now on Avery's screen: the history shows "Commented · Jordan (demo) · 2026-11-29 10:26 CT" with the comment; the trip stays "Cleared to book" and still shows its hand-off summary.
 
-### Path 43 — ST-17 An empty comment
+### Path 44 — ST-17 An empty comment
 Story: ST-17 · Kind: failure · Shows: AC-17.2
 1. `#m-home` — Under "Notices", tap "Avery (demo) · Denver · Notice sent to manager · 2026-11-29 10:20 CT".
 2. `#st17-notice` — Tap "Simulate: send an empty comment".
 3. `#st17-empty` — You see "Write a comment first"; nothing is sent.
 
-### Path 44 — ST-18 Come back to my seat
+### Path 45 — ST-18 Come back to my seat
 Story: ST-18 · Kind: happy · Shows: AC-18.1, AC-18.2, AC-18.3, AC-18.4, AC-18.5, AC-18.6
 1. `#o-home` — Tap "Come back to my seat (ST-18)".
 2. `#st18-start` — Tap "Simulate: reload the page".
@@ -368,7 +379,7 @@ Story: ST-18 · Kind: happy · Shows: AC-18.1, AC-18.2, AC-18.3, AC-18.4, AC-18.
 11. `#st18-install` — "Add to Home Screen" and "Not now", with the written iPhone steps. Tap "Add to Home Screen".
 12. `#st18-icon` — Opened from the icon: the same room and "Continue as Traveler · Avery (demo)", no new room.
 
-### Path 45 — ST-18 Another device and a browser with several seats
+### Path 46 — ST-18 Another device and a browser with several seats
 Story: ST-18 · Kind: failure · Shows: AC-18.6, AC-18.7
 1. `#st18-start` — Tap "Simulate: open the link on another device".
 2. `#st18-other` — No "Continue as"; "Pick a seat". Tap "Traveler".
@@ -378,20 +389,20 @@ Story: ST-18 · Kind: failure · Shows: AC-18.6, AC-18.7
 6. `#st18-start` — Tap "Simulate: all 3 seats are open in other windows".
 7. `#st18-three` — "This browser already holds 3 seats in this room. Use one of its windows."
 
-### Path 46 — ST-19 Cancel a Booked trip
+### Path 47 — ST-19 Cancel a Booked trip
 Story: ST-19 · Kind: happy · Shows: AC-19.1
 1. `#st19-cancel` — Avery's Booked London trip (an alternative ending of the golden thread). The reason "Supplier review moved to January" is typed. Tap "Cancel the trip".
 2. `#st19-cancelled` — The trip is "Cancelled", you see "Cancel the booking at the agency too", and the history ends with "Cancelled · Avery (demo)" and the reason. Tap "Switch: see the manager's screen".
 3. `#st19-manager` — Jordan (demo) sees the same London trip's cancellation and its reason; the record stays readable.
 
-### Path 47 — ST-19 Cancel refused
+### Path 48 — ST-19 Cancel refused
 Story: ST-19 · Kind: failure · Shows: AC-19.2, AC-19.3
 1. `#st19-cancel` — On the London trip, tap "Simulate: cancel with no reason".
 2. `#st19-noreason` — You see "Add the business reason"; the trip stays "Booked". Tap "Back".
 3. `#st19-cancel` — Tap "Open a different trip: Avery's declined Boston trip (no cancel offered)".
 4. `#st19-declined` — A different trip: Avery's Boston trip (2026-12-15 to 2026-12-17), declined by Jordan (demo) with "Combine it with the January visit". It offers no "Cancel the trip"; nothing changes.
 
-### Path 48 — ST-20 A seat is refused what it may not do
+### Path 49 — ST-20 A seat is refused what it may not do
 Story: ST-20 · Kind: failure · Shows: AC-20.1, AC-20.2, AC-20.3
 1. `#o-home` — Tap "What a seat may not do (ST-20)".
 2. `#st20-start` — Tap "Simulate: a Traveler opens a link to the org report".
@@ -403,23 +414,23 @@ Story: ST-20 · Kind: failure · Shows: AC-20.1, AC-20.2, AC-20.3
 8. `#st20-start` — Tap "Simulate: a Manager reads a traveler's trip".
 9. `#st20-team-trip` — Riley's Shenzhen trip is shown to the Manager seat with the org rule line and Approve and Decline open: within its reach, so not refused.
 
-### Path 49 — ST-21 A short drop shows nothing
+### Path 50 — ST-21 A short drop shows nothing
 Story: ST-21 · Kind: happy · Shows: AC-21.3
 1. `#st16-over` — Tap "Simulate: Casey (demo)'s connection drops for 10 seconds". This moves to Casey (demo)'s Team trips.
 2. `#st21-blip` — No notice was shown; the list shows the current status without a reload.
 
-### Path 50 — ST-21 The screen goes stale and comes back
+### Path 51 — ST-21 The screen goes stale and comes back
 Story: ST-21 · Kind: failure · Shows: AC-21.2
 1. `#st16-over` — Tap "Simulate: Casey (demo)'s Team trips loses the live connection for 30 seconds". This moves to a different seat: Casey (demo), a second manager.
 2. `#st21-notlive` — Casey's Team trips shows "Not live. Reconnecting." above "Waiting for manager (7)", the same rows as the Manager list. Tap "Simulate: the connection comes back".
 3. `#st21-back` — The notice is gone and Avery's London trip has moved under "Decided" with Jordan's approval, without a reload.
 
-### Path 51 — ST-21 Offline on submit
+### Path 52 — ST-21 Offline on submit
 Story: ST-21 · Kind: failure · Shows: AC-21.1
 1. `#st14-ask` — On Avery's New trip form, tap "Simulate: you are offline and tap Submit".
 2. `#st21-offline` — A different trip is typed (Phoenix). You see "You're offline. Nothing is saved until you're back."; what was typed stays and nothing is sent later without a new tap.
 
-### Path 52 — ST-21 A save that fails, then one retry
+### Path 53 — ST-21 A save that fails, then one retry
 Story: ST-21 · Kind: failure · Shows: AC-21.4
 1. `#st16-over` — Tap "Simulate: Casey (demo)'s Team trips loses the live connection for 30 seconds".
 2. `#st21-notlive` — Tap "Simulate: the connection comes back".
@@ -432,7 +443,8 @@ Story: ST-21 · Kind: failure · Shows: AC-21.4
 - The 10 Stage 3 ADRs (ADR-000 to ADR-009) are approved at this gate: approve them as written, or name the one to reopen.
 - The Open questions of `02-wireframes.md` (each with a proposed answer at the gate): a "Copy link" button on the
   Invite screen; a persona on "Notice sent to manager"; "Copy summary" on a Booked trip; "Open a new room" next to
-  "Continue as" (AC-18.3); whether the traveler also sees the booked-total flag (AC-16.1).
+  "Continue as" (AC-18.3); whether the traveler also sees the booked-total flag (AC-16.1). All answered at G3 as
+  proposed; the first three are built (G3 condition C2, PRD v7).
 - Every Design note in `02-wireframes.md` is a choice the PRD does not make: accept them as a set, or name the ones to change.
 - Does the walkthrough order (map first, golden thread as path 1) work for the panel, or should the app open on a seat screen?
 
