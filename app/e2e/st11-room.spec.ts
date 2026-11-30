@@ -1,6 +1,8 @@
 import { test, expect, checkA11y } from './fixtures';
 import type { Page, TestInfo } from '@playwright/test';
 import pg from 'pg';
+import jsQR from 'jsqr';
+import { PNG } from 'pngjs';
 
 // ST-11 on screen, at 360 CSS pixels and laptop size. Names start with their AC id (sdlc/ids.md).
 // SHOTS=<folder> saves a 360 CSS pixel screenshot of each screen (build-story step 7), from the phone project only.
@@ -40,7 +42,9 @@ test.describe('ST-11 Open a room and invite others', () => {
     expect(href).toContain(`?r=${code}`);
     const qr = page.getByRole('img', { name: /QR code for this room's link/ });
     await expect(qr).toBeVisible();
-    expect(await qr.getAttribute('data-qr-text')).toBe(href);       // the code encodes exactly the short link
+    const png = PNG.sync.read(await qr.screenshot());                 // decode the QR image itself, as a phone would
+    const decoded = jsQR(new Uint8ClampedArray(png.data), png.width, png.height);
+    expect(decoded?.data).toBe(href);
     await expect(page.getByRole('button', { name: 'Copy link' })).toBeVisible();
     await shot(page, info, 'st11-invite');
     await checkA11y(page);
@@ -64,8 +68,11 @@ test.describe('ST-11 Open a room and invite others', () => {
       await expect(w.getByRole('button', { name: 'Invite' })).toHaveCount(0);
       await w.goto(`./?r=${code}#invite`);
       await expect(w.getByText("Your seat can't do this")).toBeVisible({ timeout: 15000 });
-      await expect(w.getByTestId('short-link')).toHaveCount(0);
       if (role === 'Traveler') await shot(w, info, 'st20-refused-invite');
+      await expect(w.getByTestId('short-link')).toHaveCount(0);
+      await expect(w.getByRole('img', { name: /QR code/ })).toHaveCount(0);
+      await w.getByRole('button', { name: role === 'Traveler' ? 'Back to My trips' : 'Back to Team trips' }).click();
+      await expect(w.getByRole('heading', { name: role === 'Traveler' ? 'My trips' : 'Team trips' })).toBeVisible();
       await w.close();
     }
   });
