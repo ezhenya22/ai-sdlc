@@ -79,6 +79,10 @@ test.describe('ST-10 Join from my own device', () => {
       const persona = line.replace(`${role} seat · `, '');
       expect(persona).toMatch(/^[A-Z][a-z]+ \(demo\)$/);
       await expect(p.getByText(`You are ${persona}, ${role}.`)).toBeVisible();
+      if (role === 'Traveler') {                                       // a new guest's list starts empty (#st10-mytrips)
+        await expect(p.getByText('No trips yet.')).toBeVisible();
+        await expect(p.getByRole('button', { name: 'New trip' })).toHaveAttribute('aria-disabled', 'true');
+      }
       await noPersonalFields(p);
       names.push(persona);
       if (role === 'Traveler') await shot(p, info, 'st10-persona');
@@ -142,21 +146,22 @@ test.describe('ST-10 Join from my own device', () => {
     await s.getByRole('button', { name: 'Traveler' }).click();
     const mine = (await s.getByText(/^Traveler seat · /).textContent())!;
     const before = await seats(code);
-    const rooms = (await sql<{ n: number }>('select count(*)::int as n from public.rooms'))[0].n;
 
     for (const target of [link(info, code), info.project.use.baseURL!]) {   // a room link, and the app with no link
       const ctx = await newDevice(browser, true);
       await ctx.route('**/auth/v1/signup*', (r) => r.fulfill({ status: 429, contentType: 'application/json',
         body: JSON.stringify({ code: 429, error_code: 'over_request_rate_limit', msg: 'Request rate limit reached' }) }));
+      const writes: string[] = [];                                   // no room or seat can exist without one of these
+      await ctx.route('**/rest/v1/rpc/**', (r) => { writes.push(new URL(r.request().url()).pathname); return r.continue(); });
       const p = await ctx.newPage();
       await p.goto(target);
       await expect(p.getByText('Too many people joined in the last hour. Try again in a few minutes.')).toBeVisible({ timeout: 15000 });
+      expect(writes.filter((w) => /open_room|take_seat/.test(w))).toEqual([]);
       await expect(p.getByRole('button', { name: 'Traveler' })).toHaveCount(0);
       if (target !== info.project.use.baseURL) await shot(p, info, 'st10-limit');
       await ctx.close();
     }
     expect(await seats(code)).toBe(before);
-    expect((await sql<{ n: number }>('select count(*)::int as n from public.rooms'))[0].n).toBeLessThanOrEqual(rooms + 1);
     await s.reload();
     await expect(s.getByText(mine)).toBeVisible({ timeout: 15000 });
     await seated.close();
