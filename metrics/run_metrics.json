@@ -490,5 +490,18 @@
   "human_edits": 0,
   "defects_caught": 9,
   "tokens": 484564
+ },
+ {
+  "date": "2026-11-30",
+  "stage": "5 Build",
+  "skill": "build-story",
+  "story": "ST-10",
+  "title": "ST-10 built: join from my own device (2 rounds, merged)",
+  "minutes": 26,
+  "fix_first": 0,
+  "fix_final": 0,
+  "human_edits": 0,
+  "defects_caught": 7,
+  "tokens": null
  }
 ]
