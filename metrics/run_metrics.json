@@ -464,5 +464,18 @@
   "fix_final": 0,
   "human_edits": 0,
   "tokens": 5500000
+ },
+ {
+  "date": "2026-11-30",
+  "stage": "5 Build",
+  "skill": "build-story",
+  "story": "ST-11",
+  "title": "ST-11 built: open a room and invite others (3 rounds, merged)",
+  "minutes": 18,
+  "fix_first": 0,
+  "fix_final": 0,
+  "human_edits": 0,
+  "defects_caught": 7,
+  "tokens": null
  }
 ]
