@@ -31,7 +31,7 @@ async function noPersonalFields(page: Page) {
   await expect(page.locator('input:not([type=hidden]), textarea, select')).toHaveCount(0);
 }
 async function newDevice(browser: Browser, phone: boolean) {
-  return browser.newContext(phone ? { ...devices['Pixel 7'], viewport: { width: 360, height: 740 } } : { viewport: { width: 1280, height: 800 } });
+  return browser.newContext(phone ? { ...devices['Pixel 7'], viewport: { width: 360, height: 740 }, deviceScaleFactor: 1 } : { viewport: { width: 1280, height: 800 } });
 }
 
 test.describe('ST-10 Join from my own device', () => {
