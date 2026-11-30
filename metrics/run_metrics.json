@@ -477,5 +477,18 @@
   "human_edits": 0,
   "defects_caught": 7,
   "tokens": null
+ },
+ {
+  "date": "2026-11-30",
+  "stage": "5 Build",
+  "skill": "review-code",
+  "story": "ST-11",
+  "title": "ST-11 reviewed: Ready after 3 rounds (round 1 read twice, independently)",
+  "minutes": 13,
+  "fix_first": 2,
+  "fix_final": 0,
+  "human_edits": 0,
+  "defects_caught": 9,
+  "tokens": 484564
  }
 ]
