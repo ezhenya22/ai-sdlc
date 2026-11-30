@@ -1,0 +1,93 @@
+import { supabase } from './supabase';
+
+// ST-01: request a trip. The server (submit_trip) decides every rule; the form checks the same rules first so the
+// traveler sees every message at once without a round trip. The messages are the PRD's own ("Request fields", NL-16).
+export type TripInput = {
+  destination: string | null; start_date: string | null; end_date: string | null; business_reason: string | null;
+  estimated_cost: number | null; travel_class: string | null; longest_segment_hours: number | null;
+  cost_saving: boolean | null; gov_official: boolean | null;
+};
+export type FieldErrors = Partial<Record<keyof TripInput, string>>;
+export type Trip = { id: string; destination: string; start_date: string; end_date: string; business_reason: string;
+  estimated_cost: number; travel_class: string; longest_segment_hours: number | null; cost_saving: boolean | null;
+  gov_official: boolean; status: string };
+export type TripEvent = { kind: string; persona: string; at: string; reason: string | null };
+
+export const CLASSES = ['Economy', 'Premium economy', 'Business'];
+export const STATUS: Record<string, string> = { waiting: 'Waiting for manager', cleared: 'Cleared to book', declined: 'Declined', booked: 'Booked', cancelled: 'Cancelled' };
+export const EVENT: Record<string, string> = { submitted: 'Submitted', resubmitted: 'Resubmitted', approved: 'Approved', declined: 'Declined', notice_sent: 'Notice sent to manager', booked: 'Booked', cancelled: 'Cancelled' };
+const TZ_LABEL: Record<string, string> = { 'America/Chicago': 'CT' };
+export const ORG_TZ = 'America/Chicago';   // the demo org's sample setting (PRD Terms)
+
+const chars = (s: string) => [...s].length;   // Unicode characters, as the server's char_length (NL-16)
+
+export function today(tz = ORG_TZ): string {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+}
+
+export function fieldErrors(t: TripInput, todayInOrg = today()): FieldErrors {
+  const e: FieldErrors = {};
+  const dest = (t.destination ?? '').trim();
+  const reason = (t.business_reason ?? '').trim();
+  if (chars(t.destination ?? '') > 500) e.destination = 'Use 500 characters or fewer';
+  else if (!dest) e.destination = 'Needed to submit';                                                  // RF-01
+  if (!t.start_date) e.start_date = 'Needed to submit';                                                 // RF-02
+  else if (t.start_date < todayInOrg) e.start_date = 'Start date has passed';                           // RF-03
+  if (!t.end_date) e.end_date = 'Needed to submit';                                                     // RF-04
+  else if (t.start_date && t.end_date < t.start_date) e.end_date = 'End date is before the start date'; // RF-05
+  if (chars(t.business_reason ?? '') > 500) e.business_reason = 'Use 500 characters or fewer';
+  else if (!reason) e.business_reason = 'Add the business reason';                                      // RF-06
+  if (t.estimated_cost == null || !(t.estimated_cost > 0)) e.estimated_cost = 'Enter a cost above 0';   // RF-07
+  if (!t.travel_class || !CLASSES.includes(t.travel_class)) e.travel_class = 'Needed to submit';        // RF-08
+  if (t.travel_class === 'Business' && t.longest_segment_hours == null) e.longest_segment_hours = 'Needed for Business class'; // RF-09
+  else if (t.longest_segment_hours != null && !(t.longest_segment_hours > 0)) e.longest_segment_hours = 'Enter hours above 0'; // RF-10
+  if (t.travel_class === 'Business' && t.cost_saving == null) e.cost_saving = 'Needed for Business class'; // RF-11
+  if (t.gov_official == null) e.gov_official = 'Needed to submit';                                      // RF-12
+  return e;
+}
+
+function requestKey(name: string): string {
+  const kept = sessionStorage.getItem(name);
+  if (kept) return kept;
+  const k = crypto.randomUUID();
+  sessionStorage.setItem(name, k);
+  return k;
+}
+
+/** Submits through the one database function; a refusal comes back as the server's own field messages. */
+export async function submitTrip(seat_id: string, t: TripInput): Promise<{ ok: true; trip_id: string } | { ok: false; errors: FieldErrors }> {
+  const keyName = `travel.request.submit_trip.${seat_id}`;
+  const payload = { ...t, ...(t.travel_class === 'Business' ? {} : { longest_segment_hours: null, cost_saving: null }) };
+  const { data, error } = await supabase().rpc('submit_trip', { p_seat: seat_id, p_request: requestKey(keyName), p_trip: payload });
+  if (error) {
+    if (error.message === 'invalid_fields') return { ok: false, errors: JSON.parse(error.details ?? '{}') };
+    throw new Error(error.message);
+  }
+  sessionStorage.removeItem(keyName);   // the next trip gets a new key; a retry of this one already got its answer
+  return { ok: true, trip_id: data.trip_id };
+}
+
+/** Reads name this window's seat (x-seat); row-level security returns only what that seat may read. */
+export async function myTrips(seat_id: string): Promise<Trip[]> {
+  const { data, error } = await supabase().from('trips').select('*').order('created_at', { ascending: false }).setHeader('x-seat', seat_id);
+  if (error) throw new Error(error.message);
+  return (data ?? []) as Trip[];
+}
+
+export async function tripWithHistory(seat_id: string, id: string): Promise<{ trip: Trip; events: TripEvent[] } | null> {
+  const [t, e] = await Promise.all([
+    supabase().from('trips').select('*').eq('id', id).setHeader('x-seat', seat_id).maybeSingle(),
+    supabase().from('trip_events').select('kind, persona, at, reason').eq('trip_id', id).order('id').setHeader('x-seat', seat_id),
+  ]);
+  if (t.error || e.error) throw new Error((t.error ?? e.error)!.message);
+  return t.data ? { trip: t.data as Trip, events: (e.data ?? []) as TripEvent[] } : null;
+}
+
+/** "2026-11-30 10:02 CT", in the org's time zone. */
+export function orgTime(iso: string, tz = ORG_TZ): string {
+  const d = new Date(iso);
+  const date = new Intl.DateTimeFormat('en-CA', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit' }).format(d);
+  const time = new Intl.DateTimeFormat('en-GB', { timeZone: tz, hour: '2-digit', minute: '2-digit', hour12: false }).format(d);
+  return `${date} ${time} ${TZ_LABEL[tz] ?? tz}`;
+}
+export const money = (n: number) => `$${Number(n).toLocaleString('en-US', { maximumFractionDigits: 2 })}`;

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Footer } from './Footer';
 import { Closed, Invite, Limited, OrgHome, PickSeat, Refused, SeatHome } from './screens/Room';
+import { MyTrips, NewTrip, TripView } from './screens/Trips';
 import { browserSeats, FULL, holdSeat, keepWindowSeat, loadSeat, openedRoom, openRoom, ROOM_CODE, roomStatus, sayError, seatsOpenElsewhere, signIn, takeSeat, THREE_OPEN, windowSeat, type Seat } from './lib/session';
 
 type View =
@@ -72,7 +73,8 @@ export function App() {
     if (view.kind !== 'pick') return;
     setView({ ...view, busy: true });
     try {
-      setView({ kind: 'seat', seat: await takeSeat(view.code, role), justSeated: true });
+      const taken = await takeSeat(view.code, role);
+      setView({ kind: 'seat', seat: (await loadSeat(taken.seat_id)) ?? taken, justSeated: true });   // with the org's rule
     } catch (e) {
       const code = (e as Error).message;
       if (code === 'room_closed') return setView({ kind: 'closed', expired: false });
@@ -98,6 +100,9 @@ export function App() {
     refusal={view.refusal} onPick={pick} onContinue={resume} />;
   else if (screen === 'invite') body = view.seat.role === 'org_leader' ? <Invite seat={view.seat} onBack={() => go('')} /> : <Refused seat={view.seat} onBack={() => go('')} />;
   else if (view.seat.role === 'org_leader') body = <OrgHome seat={view.seat} onInvite={() => go('invite')} />;
+  else if (view.seat.role === 'traveler' && screen === 'new') body = <NewTrip seat={view.seat} onBack={() => go('')} onDone={() => go('')} />;
+  else if (view.seat.role === 'traveler' && screen.startsWith('trip/')) body = <TripView seat={view.seat} id={screen.slice(5)} onBack={() => go('')} />;
+  else if (view.seat.role === 'traveler') body = <MyTrips key={screen} seat={view.seat} justSeated={!!view.justSeated} onNew={() => go('new')} onOpen={(id) => go(`trip/${id}`)} />;
   else body = <SeatHome seat={view.seat} justSeated={!!view.justSeated} />;
 
   return (

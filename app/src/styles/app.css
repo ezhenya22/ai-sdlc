@@ -29,3 +29,26 @@ main h2 { font-size: 20px; margin: 4px 0 12px; }
 .qr { width: 220px; height: 220px; margin: 8px auto; background: #fff; }
 .qr svg { width: 100%; height: 100%; display: block; }
 .link { user-select: all; }
+
+/* ST-01 screens (docs/travel/prototype/styles.css). */
+.ruleline { font-size: 13px; color: var(--muted); border: 1px dashed var(--line); border-radius: 10px; padding: 6px 10px; margin: 0 0 12px; }
+.status { display: inline-block; font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 99px; border: 2px solid var(--navy); color: var(--navy); white-space: nowrap; vertical-align: middle; }
+.kv { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; border-bottom: 1px solid var(--bg); font-size: 14px; }
+.kv span:first-child { color: var(--muted); }
+.kv span:last-child { text-align: right; overflow-wrap: anywhere; min-width: 0; }
+.list { list-style: none; margin: 0; padding: 0; }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: var(--tap);
+       padding: 12px; border: 1px solid var(--line); border-radius: var(--radius); margin-bottom: 8px; background: var(--card);
+       width: 100%; font: inherit; color: inherit; text-align: left; text-decoration: none; }
+.row > span:first-child { min-width: 0; overflow-wrap: anywhere; }
+.tag { font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 99px; background: var(--bg); white-space: normal; text-align: right; }
+.field { margin: 0 0 12px; border: 0; padding: 0; }
+.field label, .field legend { display: block; font-weight: 600; font-size: 14px; margin-bottom: 4px; padding: 0; }
+fieldset.field label.row { font-weight: 400; justify-content: flex-start; margin-bottom: 6px; }
+.field input:not([type=radio]), .field select, .field textarea { width: 100%; min-height: var(--tap); border: 1px solid var(--muted); border-radius: 10px; padding: 10px; font: inherit; background: var(--card); color: var(--ink); }
+.field .help { font-size: 12px; color: var(--muted); margin-top: 3px; }
+.err { color: var(--bad); font-weight: 700; font-size: 14px; border-left: 4px solid var(--bad); padding-left: 8px; margin-top: 4px; }
+.err::before { content: "⚠ "; }
+.hist { margin: 0; padding-left: 20px; font-size: 14px; }
+.hist li { margin-bottom: 6px; }
+main p > a:not(.btn) { display: inline-block; min-height: var(--tap); line-height: var(--tap); color: var(--blue); }
