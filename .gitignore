@@ -16,3 +16,4 @@ walmart_craftdemo.md
 assignment.local.md
 __pycache__/
 *.pyc
+.claude/worktrees/
