@@ -140,4 +140,37 @@ describe('ST-01 Request a trip (server)', () => {
     const { data: hist } = await g.from('trip_events').select('kind').setHeader('x-seat', seat.seat_id);
     expect(hist).toEqual([{ kind: 'submitted' }]);
   });
+
+  // Review round 1 (J3, J5): values only a request sent straight to the server can carry, or that round to 0.
+  test('AC-01.2 RF-07 a cost of NaN, Infinity or one that rounds to 0.00 is refused with "Enter a cost above 0"', async () => {
+    const { g, seat } = await travelerInRoom();
+    for (const cost of ['NaN', 'Infinity', '-Infinity', 0.004]) {
+      const r = await submit(g, seat.seat_id, { ...validTrip(), estimated_cost: cost as unknown as number });
+      expect(fieldErrors(r.error), String(cost)).toEqual({ estimated_cost: 'Enter a cost above 0' });
+    }
+    expect(await trips(seat.seat_id)).toEqual([]);
+  });
+
+  test('AC-01.2 RF-10 flight hours of NaN or that round to 0.00 are refused with "Enter hours above 0"', async () => {
+    const { g, seat } = await travelerInRoom();
+    for (const h of ['NaN', 0.001]) {
+      const r = await submit(g, seat.seat_id, { ...validTrip(), travel_class: 'Business', longest_segment_hours: h as unknown as number, cost_saving: false });
+      expect(fieldErrors(r.error), String(h)).toEqual({ longest_segment_hours: 'Enter hours above 0' });
+    }
+    expect(await trips(seat.seat_id)).toEqual([]);
+  });
+
+  test('AC-01.2 RF-02 a start or end date of "infinity" is not a date: "Needed to submit"', async () => {
+    const { g, seat } = await travelerInRoom();
+    const r = await submit(g, seat.seat_id, { ...validTrip(), start_date: 'infinity', end_date: 'infinity' });
+    expect(fieldErrors(r.error)).toEqual({ start_date: 'Needed to submit', end_date: 'Needed to submit' });
+  });
+
+  test('AC-01.1 RF-07 a large cost and long flight hours, which no rule forbids, are stored as entered, rounded to cents', async () => {
+    const { g, seat } = await travelerInRoom();
+    const r = await submit(g, seat.seat_id, { ...validTrip(), estimated_cost: 12345678901.239, travel_class: 'Business', longest_segment_hours: 1000, cost_saving: true });
+    expect(r.error).toBeNull();
+    const row = await admin(async (db) => (await db.query('select estimated_cost::text c, longest_segment_hours::text h from public.trips where id = $1', [r.data.trip_id])).rows[0]);
+    expect(row).toEqual({ c: '12345678901.24', h: '1000.00' });
+  });
 });

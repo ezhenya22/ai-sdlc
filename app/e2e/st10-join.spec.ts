@@ -3,7 +3,6 @@ import { devices, type Browser, type Page, type TestInfo } from '@playwright/tes
 import pg from 'pg';
 import jsQR from 'jsqr';
 import { PNG } from 'pngjs';
-import { fillRoom as fill } from '../tests/helpers/supabase';
 
 // ST-10 on screen, at 360 CSS pixels and laptop size. Names start with their AC id and row (sdlc/ids.md).
 async function shot(page: Page, info: TestInfo, name: string) {
@@ -16,6 +15,12 @@ async function sql<T = Record<string, unknown>>(q: string, args: unknown[] = [])
 }
 const seats = async (code: string) => (await sql<{ n: number }>(
   'select count(*)::int as n from public.seats s join public.rooms r on r.id = s.room_id where r.code = $1', [code]))[0].n;
+async function fill(code: string, total: number) {
+  await sql(`insert into public.seats (room_id, user_id, role, persona)
+     select r.id, gen_random_uuid(), 'traveler', n || ' (demo)' from public.rooms r, unnest(public.guest_personas()) as n
+      where r.code = $1 and n || ' (demo)' not in (select persona from public.seats s where s.room_id = r.id)
+      limit greatest(0, $2 - (select count(*) from public.seats s join public.rooms r2 on r2.id = s.room_id where r2.code = $1))`, [code, total]);
+}
 async function openRoom(page: Page): Promise<string> {
   await page.goto('./');
   await expect(page.getByText('Org leader seat', { exact: false })).toBeVisible({ timeout: 15000 });
