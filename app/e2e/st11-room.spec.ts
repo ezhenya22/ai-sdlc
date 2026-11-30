@@ -99,7 +99,9 @@ test.describe('ST-11 Open a room and invite others', () => {
     const g = await ctx.newPage();
     await g.goto(`./?r=${code}`);
     await expect(g.getByText('This room has closed')).toBeVisible({ timeout: 15000 });
-    await expect(g.getByText('No seat · a room opened 30 days ago')).toBeVisible();
+    // "No seat · a room opened 30 days ago" when this visit closed it; "No seat" when a concurrent call (the other
+    // width's tests, or the daily keep-alive) closed it first. The server test asserts which status each case returns.
+    await expect(g.getByText(/^No seat( · a room opened 30 days ago)?$/)).toBeVisible();
     await expect(g.getByRole('button', { name: 'Traveler' })).toHaveCount(0);
     await expect(g.getByText(/\(demo\)/)).toHaveCount(0);
     await shot(g, info, 'st11-closed');
