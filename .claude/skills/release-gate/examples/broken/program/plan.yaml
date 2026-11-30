@@ -1,0 +1,28 @@
+# Fixture plan (invented). release-gate reads only workstream names and owners, and change requests.
+schema: plan-program/1
+program: Room booking, MVP 1
+app: rooms
+go_live: MS-04
+
+workstreams:
+  - id: WS-01
+    name: Product
+    owner: Facilities lead
+    time_zone: America/New_York
+  - id: WS-02
+    name: App build
+    owner: Build lead
+    time_zone: America/New_York
+  - id: WS-03
+    name: UAT
+    owner: UAT helper
+    time_zone: America/New_York
+
+milestones:
+  - id: MS-04
+    title: MVP 1 live
+    workstream: WS-01
+    owner: Facilities lead
+    date: 2026-12-04
+
+change_requests: []

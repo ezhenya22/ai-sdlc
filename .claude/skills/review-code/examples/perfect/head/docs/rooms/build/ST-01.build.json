@@ -1,0 +1,50 @@
+{
+ "schema": "build-story/1",
+ "story": "ST-01",
+ "prd_sha256": "@PRD_SHA256@",
+ "pack": "docs/rooms/packs/ST-01.pack.json",
+ "base": "fixture-base",
+ "head": "fixture-head",
+ "commits": [],
+ "tests": [
+  {
+   "file": "app/tests/book.test.ts",
+   "names": [
+    "AC-01.1 RF-01 a room picked books the slot",
+    "AC-01.1 RF-02 a start now or later books the slot",
+    "AC-01.1 RF-04 an end after the start books the slot",
+    "AC-01.1 NL-01 the slot shows within 2 seconds",
+    "AC-01.2 RF-01 no room picked shows \"Pick a room\"",
+    "AC-01.2 RF-02 a start in the past shows \"That time has passed\"",
+    "AC-01.2 RF-04 an end before the start shows \"End is before the start\"",
+    "AC-01.3 NL-02 a booking longer than the limit is refused"
+   ]
+  }
+ ],
+ "functions": [
+  "book_slot"
+ ],
+ "migrations": [
+  "supabase/migrations/001_book_slot.sql"
+ ],
+ "screens": [
+  {
+   "screen": "book",
+   "prototype": "docs/rooms/prototype/index.html#book",
+   "screenshot": "docs/rooms/build/ST-01/book-360.png",
+   "adr": null
+  }
+ ],
+ "reports": [
+  "docs/rooms/build/ST-01/vitest.json"
+ ],
+ "author": {
+  "agent": "build-story",
+  "session": "builder-session-0001"
+ },
+ "not_done": [
+  "AC-01.3 is tested against the limit NL-02, whose value is still \"confirm \u2014 the facilities lead, by 2026-12-02\" (Q-01): the test checks a 29-hour booking is refused, not the final number.",
+  "The 360 CSS pixel screenshot covers the Book screen only; the \"Booked\" refusal screen (slot-taken) belongs to ST-02."
+ ],
+ "status": "ready for review"
+}

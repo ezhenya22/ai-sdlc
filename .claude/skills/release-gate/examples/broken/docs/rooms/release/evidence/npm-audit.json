@@ -1,0 +1,37 @@
+{
+ "auditReportVersion": 2,
+ "vulnerabilities": {
+  "old-parser": {
+   "name": "old-parser",
+   "severity": "high",
+   "isDirect": true,
+   "via": [
+    "x"
+   ],
+   "effects": [],
+   "range": "<3.0.0",
+   "nodes": [
+    "node_modules/old-parser"
+   ],
+   "fixAvailable": true
+  }
+ },
+ "metadata": {
+  "vulnerabilities": {
+   "info": 0,
+   "low": 1,
+   "moderate": 0,
+   "high": 1,
+   "critical": 0,
+   "total": 2
+  },
+  "dependencies": {
+   "prod": 42,
+   "dev": 310,
+   "optional": 12,
+   "peer": 0,
+   "peerOptional": 0,
+   "total": 363
+  }
+ }
+}

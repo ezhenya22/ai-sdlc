@@ -654,6 +654,28 @@ def check(plan, today, gates=None):
                       'it has no float and can never show on the critical path.',
                       f'Put {mid} in the `after:` list of the milestone that waits on it, or take it out of this plan.')
 
+        # PR23 (2026-11-30) work with no time of its own: a dated, unfinished milestone that go-live waits on, that is
+        # not a gate and carries no stories, gets 0 planned days (its date minus its latest predecessor's date, a
+        # dependency's need date included). Work added before it then moves nothing, so a change request reads "no
+        # change" (CR-01 on the travel plan: UAT dated the day DEP-05 was needed). Story milestones are left out:
+        # at agent pace several stories share a day on purpose, and the forecast after the first stories measures them.
+        if not cyclic:
+            try:
+                nodes = build_nodes(plan)
+            except CycleError:
+                nodes = {}
+            for mid in sorted(anc):
+                n, m = nodes.get(mid), ms.get(mid)
+                if not n or not m or n['kind'] != 'MS' or not n['pd'] or n['done'] or n['gate'] or n['stories']:
+                    continue
+                if n['dur'] == 0 and n['preds']:
+                    first = max((p for p in n['preds'] if nodes.get(p, {}).get('pd')),
+                                key=lambda p: nodes[p]['pd'], default=None)
+                    F.add('PR23', 'Check', mid, f'{mid} ({str(m.get("title") or "")[:60]}) has 0 planned days: it is dated '
+                          f'{n["pd"]}, the same day as {first or "its latest predecessor"}. Work added before it moves '
+                          'nothing, so a change request that adds work there reads "no change".',
+                          f'Give {mid} its own time (move its date, or pull the predecessor in), or record why it takes none.')
+
     # PR17 as_of pins the date
     if plan.get('as_of') is not None:
         F.add('PR17', 'Note', 'as_of', f'as_of pins "today" to {plan.get("as_of")}. Fine for a seed or fixture, never in a live plan.',

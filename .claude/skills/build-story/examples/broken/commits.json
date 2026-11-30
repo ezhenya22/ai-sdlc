@@ -1,0 +1,11 @@
+{
+ "_comment": "The broken story branch: built on the perfect base with ST-01's review overridden to \"Needs work\". Each commit plants defects; record_direct means the record is typed by hand, never through write_record.py. @SECRET@ is replaced at run time by a made-up key. Demo data only.",
+ "base_from": ["perfect/base"],
+ "commits": [
+  {"dir": "commits/1-code", "message": "book a room", "with_pack": true},
+  {"dir": "commits/2-tests", "message": "ST-02: tests"},
+  {"dir": "commits/3-edits", "message": "ST-02: the PRD rule was too strict, and the story is reviewed"}
+ ],
+ "record_direct": true,
+ "record_message": "ST-02: build record"
+}

@@ -1,0 +1,10 @@
+[
+ {"id": "J1", "verdict": "pass", "quote": "expect(r).toEqual({ ok: false, message: MESSAGES.past })", "finding": "", "suggested": ""},
+ {"id": "J2", "verdict": "pass", "quote": "past: 'That time has passed',", "finding": "", "suggested": ""},
+ {"id": "J3", "verdict": "pass", "quote": "if p_start < now() then raise exception 'That time has passed'; end if;", "finding": "", "suggested": ""},
+ {"id": "J4", "verdict": "pass", "quote": "on conflict (request_key) do nothing", "finding": "", "suggested": ""},
+ {"id": "J5", "verdict": "pass", "quote": "if (error) return { ok: false as const, message: error.message }", "finding": "", "suggested": ""},
+ {"id": "J6", "verdict": "pass", "quote": "returns bookings language plpgsql security definer as $$", "finding": "The diff adds one table, one function and one screen call; nothing the pack does not ask for.", "suggested": ""},
+ {"id": "J7", "verdict": "pass", "quote": "// ST-01: book a free room. The server decides (ADR-001); the screen shows the pack's messages word for word.", "finding": "", "suggested": ""},
+ {"id": "J8", "verdict": "pass", "quote": "The 360 CSS pixel screenshot covers the Book screen only", "finding": "", "suggested": ""}
+]

@@ -1,0 +1,35 @@
+{
+ "_comment": "What check_story.py must report for each fixture, built as a git repository by the self-test (base commit, the story's commits from commits.json, then the build record). Perfect: zero Fix and zero Check. Broken: every rule B01-B13 fires as a Fix at least once; B02 (a skipped test) and B06 (a function a migration adds and the record leaves out) also fire as Checks, and B14 (a Playwright project with no metadata.viewportWidth) is a Check. A rule-only self-check never says done, Ready or merged: \"Rules pass\" or \"Needs work\".",
+ "perfect": {
+  "exit": 0,
+  "status": "Rules pass",
+  "fix": [],
+  "check": [],
+  "trace": "criteria 2 of 2, rows 6 of 6"
+ },
+ "broken": {
+  "exit": 1,
+  "status": "Needs work",
+  "fix": [
+   "B01",
+   "B02",
+   "B03",
+   "B04",
+   "B05",
+   "B06",
+   "B07",
+   "B08",
+   "B09",
+   "B10",
+   "B11",
+   "B12",
+   "B13"
+  ],
+  "check": [
+   "B02",
+   "B06",
+   "B14"
+  ],
+  "trace": "criteria 1 of 2, rows 2 of 6"
+ }
+}

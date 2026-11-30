@@ -1,0 +1,58 @@
+{
+ "results": [
+  {
+   "testEngine": {
+    "name": "axe-core",
+    "version": "4.10.2"
+   },
+   "testRunner": {
+    "name": "axe"
+   },
+   "testEnvironment": {
+    "userAgent": "Mozilla/5.0",
+    "windowWidth": 360,
+    "windowHeight": 740
+   },
+   "timestamp": "2026-12-02T18:00:00.000Z",
+   "url": "http://localhost:4173/app/book",
+   "toolOptions": {
+    "reporter": "v1"
+   },
+   "inapplicable": [],
+   "passes": [
+    {
+     "id": "document-title",
+     "impact": null,
+     "nodes": [
+      {}
+     ]
+    }
+   ],
+   "incomplete": [],
+   "violations": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "tags": [
+      "wcag2aa"
+     ],
+     "description": "Elements must meet minimum color contrast ratio thresholds",
+     "help": "x",
+     "helpUrl": "https://dequeuniversity.com/rules/axe/4.10/color-contrast",
+     "nodes": [
+      {
+       "target": [
+        ".slot"
+       ]
+      },
+      {
+       "target": [
+        ".slot b"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "auditReportVersion": 2,
+ "vulnerabilities": {
+  "tiny-lib": {
+   "name": "tiny-lib",
+   "severity": "low",
+   "isDirect": false,
+   "via": [
+    "x"
+   ],
+   "effects": [],
+   "range": "<1.2.0",
+   "nodes": [
+    "node_modules/tiny-lib"
+   ],
+   "fixAvailable": true
+  }
+ },
+ "metadata": {
+  "vulnerabilities": {
+   "info": 0,
+   "low": 1,
+   "moderate": 0,
+   "high": 0,
+   "critical": 0,
+   "total": 1
+  },
+  "dependencies": {
+   "prod": 42,
+   "dev": 310,
+   "optional": 12,
+   "peer": 0,
+   "peerOptional": 0,
+   "total": 363
+  }
+ }
+}

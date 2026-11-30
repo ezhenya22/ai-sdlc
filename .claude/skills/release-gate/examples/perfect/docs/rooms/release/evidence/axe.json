@@ -1,0 +1,66 @@
+{
+ "results": [
+  {
+   "testEngine": {
+    "name": "axe-core",
+    "version": "4.10.2"
+   },
+   "testRunner": {
+    "name": "axe"
+   },
+   "testEnvironment": {
+    "userAgent": "Mozilla/5.0",
+    "windowWidth": 360,
+    "windowHeight": 740
+   },
+   "timestamp": "2026-12-02T18:00:00.000Z",
+   "url": "http://localhost:4173/app/",
+   "toolOptions": {
+    "reporter": "v1"
+   },
+   "inapplicable": [],
+   "passes": [
+    {
+     "id": "document-title",
+     "impact": null,
+     "nodes": [
+      {}
+     ]
+    }
+   ],
+   "incomplete": [],
+   "violations": []
+  },
+  {
+   "testEngine": {
+    "name": "axe-core",
+    "version": "4.10.2"
+   },
+   "testRunner": {
+    "name": "axe"
+   },
+   "testEnvironment": {
+    "userAgent": "Mozilla/5.0",
+    "windowWidth": 360,
+    "windowHeight": 740
+   },
+   "timestamp": "2026-12-02T18:00:00.000Z",
+   "url": "http://localhost:4173/app/book",
+   "toolOptions": {
+    "reporter": "v1"
+   },
+   "inapplicable": [],
+   "passes": [
+    {
+     "id": "document-title",
+     "impact": null,
+     "nodes": [
+      {}
+     ]
+    }
+   ],
+   "incomplete": [],
+   "violations": []
+  }
+ ]
+}

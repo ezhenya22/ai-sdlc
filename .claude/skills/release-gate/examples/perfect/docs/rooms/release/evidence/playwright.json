@@ -1,0 +1,149 @@
+{
+ "config": {
+  "configFile": "/repo/app/playwright.config.ts",
+  "rootDir": "/repo/app/e2e",
+  "forbidOnly": true,
+  "fullyParallel": false,
+  "globalSetup": null,
+  "globalTeardown": null,
+  "globalTimeout": 0,
+  "grep": {},
+  "grepInvert": null,
+  "maxFailures": 0,
+  "metadata": {},
+  "preserveOutput": "always",
+  "reporter": [
+   [
+    "json",
+    null
+   ]
+  ],
+  "reportSlowTests": {
+   "max": 5,
+   "threshold": 15000
+  },
+  "quiet": false,
+  "projects": [
+   {
+    "outputDir": "/repo/test-results",
+    "repeatEach": 1,
+    "retries": 0,
+    "metadata": {
+     "viewportWidth": 360
+    },
+    "id": "phone-360",
+    "name": "phone-360",
+    "testDir": "/repo/app/e2e",
+    "testIgnore": [],
+    "testMatch": [
+     "**/*.spec.ts"
+    ],
+    "timeout": 30000
+   },
+   {
+    "outputDir": "/repo/test-results",
+    "repeatEach": 1,
+    "retries": 0,
+    "metadata": {
+     "viewportWidth": 1280
+    },
+    "id": "laptop",
+    "name": "laptop",
+    "testDir": "/repo/app/e2e",
+    "testIgnore": [],
+    "testMatch": [
+     "**/*.spec.ts"
+    ],
+    "timeout": 30000
+   }
+  ],
+  "shard": null,
+  "updateSnapshots": "missing",
+  "version": "1.56.0",
+  "workers": 1,
+  "webServer": null
+ },
+ "suites": [
+  {
+   "title": "book.spec.ts",
+   "file": "book.spec.ts",
+   "column": 0,
+   "line": 0,
+   "specs": [],
+   "suites": [
+    {
+     "title": "AC-01.1 book a slot on screen",
+     "file": "book.spec.ts",
+     "line": 4,
+     "column": 6,
+     "specs": [
+      {
+       "title": "the slot shows the lead's name",
+       "ok": true,
+       "tags": [],
+       "tests": [
+        {
+         "timeout": 30000,
+         "annotations": [],
+         "expectedStatus": "passed",
+         "projectId": "phone-360",
+         "projectName": "phone-360",
+         "results": [
+          {
+           "workerIndex": 0,
+           "parallelIndex": 0,
+           "status": "passed",
+           "duration": 812,
+           "errors": [],
+           "stdout": [],
+           "stderr": [],
+           "retry": 0,
+           "startTime": "2026-12-02T18:00:00.000Z",
+           "attachments": []
+          }
+         ],
+         "status": "expected"
+        },
+        {
+         "timeout": 30000,
+         "annotations": [],
+         "expectedStatus": "passed",
+         "projectId": "laptop",
+         "projectName": "laptop",
+         "results": [
+          {
+           "workerIndex": 0,
+           "parallelIndex": 0,
+           "status": "passed",
+           "duration": 812,
+           "errors": [],
+           "stdout": [],
+           "stderr": [],
+           "retry": 0,
+           "startTime": "2026-12-02T18:00:00.000Z",
+           "attachments": []
+          }
+         ],
+         "status": "expected"
+        }
+       ],
+       "id": "a1b2",
+       "file": "book.spec.ts",
+       "line": 5,
+       "column": 7
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "errors": [],
+ "stats": {
+  "startTime": "2026-12-02T18:00:00.000Z",
+  "duration": 2400.5,
+  "expected": 2,
+  "skipped": 0,
+  "unexpected": 0,
+  "flaky": 0
+ }
+}

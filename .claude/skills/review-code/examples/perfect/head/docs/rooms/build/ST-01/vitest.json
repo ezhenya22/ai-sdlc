@@ -1,0 +1,76 @@
+{
+ "numTotalTests": 8,
+ "success": true,
+ "testResults": [
+  {
+   "name": "app/tests/book.test.ts",
+   "status": "passed",
+   "assertionResults": [
+    {
+     "title": "AC-01.1 RF-01 a room picked books the slot",
+     "ancestorTitles": [
+      "ST-01 book a free room"
+     ],
+     "fullName": "ST-01 book a free room AC-01.1 RF-01 a room picked books the slot",
+     "status": "passed"
+    },
+    {
+     "title": "AC-01.1 RF-02 a start now or later books the slot",
+     "ancestorTitles": [
+      "ST-01 book a free room"
+     ],
+     "fullName": "ST-01 book a free room AC-01.1 RF-02 a start now or later books the slot",
+     "status": "passed"
+    },
+    {
+     "title": "AC-01.1 RF-04 an end after the start books the slot",
+     "ancestorTitles": [
+      "ST-01 book a free room"
+     ],
+     "fullName": "ST-01 book a free room AC-01.1 RF-04 an end after the start books the slot",
+     "status": "passed"
+    },
+    {
+     "title": "AC-01.1 NL-01 the slot shows within 2 seconds",
+     "ancestorTitles": [
+      "ST-01 book a free room"
+     ],
+     "fullName": "ST-01 book a free room AC-01.1 NL-01 the slot shows within 2 seconds",
+     "status": "passed"
+    },
+    {
+     "title": "AC-01.2 RF-01 no room picked shows \"Pick a room\"",
+     "ancestorTitles": [
+      "ST-01 book a free room"
+     ],
+     "fullName": "ST-01 book a free room AC-01.2 RF-01 no room picked shows \"Pick a room\"",
+     "status": "passed"
+    },
+    {
+     "title": "AC-01.2 RF-02 a start in the past shows \"That time has passed\"",
+     "ancestorTitles": [
+      "ST-01 book a free room"
+     ],
+     "fullName": "ST-01 book a free room AC-01.2 RF-02 a start in the past shows \"That time has passed\"",
+     "status": "passed"
+    },
+    {
+     "title": "AC-01.2 RF-04 an end before the start shows \"End is before the start\"",
+     "ancestorTitles": [
+      "ST-01 book a free room"
+     ],
+     "fullName": "ST-01 book a free room AC-01.2 RF-04 an end before the start shows \"End is before the start\"",
+     "status": "passed"
+    },
+    {
+     "title": "AC-01.3 NL-02 a booking longer than the limit is refused",
+     "ancestorTitles": [
+      "ST-01 book a free room"
+     ],
+     "fullName": "ST-01 book a free room AC-01.3 NL-02 a booking longer than the limit is refused",
+     "status": "passed"
+    }
+   ]
+  }
+ ]
+}

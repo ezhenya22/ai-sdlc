@@ -46,8 +46,10 @@ command, so a stale board never looks current. A trace input (`--trace`) is opti
    `plan-program` or the owner; this skill never edits the plan.
 2. **Compute.** `critical_path.py`. Read the status line and the path aloud as printed; never round or restate a date.
 3. **Judge (at G4, and when the owner asks).** `--stub`, then read `reference/review_rules.md` in full and answer every
-   J criterion. A `check` or `fix` quotes the plan or the rollout **word for word**, with a one-sentence `finding` and
-   paste-ready `suggested` text. Write the JSON with a script, then merge with `--judgments`. **A rejected judgment is
+   J criterion. **Every verdict, a pass included, quotes** the plan or the rollout **word for word** (12+ characters,
+   2+ words; case and line breaks aside), and a `check` or `fix` adds a one-sentence `finding` and paste-ready
+   `suggested` text. This is review-doc's rule, so one judgment file passes both (2026-11-30, after the same JSON was
+   "accepted by one and 7 of 10 rejected by the other"). Write the JSON with a script, then merge with `--judgments`. **A rejected judgment is
    re-asked, never dropped**, until `rejected` is 0 and nothing is `missing`.
 4. **Change requests.** For every CR that is `proposed` or `approved`, run `change_impact.py CR-nn` and give the owner
    its printed result. The owner decides; `plan-program` applies.
@@ -91,7 +93,7 @@ command, so a stale board never looks current. A trace input (`--trace`) is opti
 
 `tools/program_lib.py` (rules, schedule, attention) · `tools/check_plan.py` · `tools/critical_path.py` ·
 `tools/change_impact.py` · `tools/build_dashboard.py` · `tools/nudges.py` · `tools/check_rollout.py` ·
-`tools/test_run_program.py` · `reference/review_rules.md` (PR01–PR19, RO01–RO08, J1–J10) · `examples/perfect/plan.yaml`,
+`tools/test_run_program.py` · `reference/review_rules.md` (PR01–PR23, RO01–RO08, J1–J10) · `examples/perfect/plan.yaml`,
 `examples/broken/plan.yaml` (each PR rule once), `examples/broken/05-rollout.md` (each RO rule once),
 `examples/records/` (demo gate records, confirms, metrics, a perfect rollout and a slice) ·
 `examples/wave2-seed.yaml` (scale-out seed: DEMO DATA, roles not people) → `examples/wave2-dashboard.html`.

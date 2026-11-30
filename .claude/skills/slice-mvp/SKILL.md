@@ -76,6 +76,8 @@ A first release is often smaller than the PRD's Must list. That is the owner's c
 | The order can be built | S06: one row per in-story with the PRD's title, numbered 1..N, dependencies only on in-stories and built first, no cycle. With a cycle, `--order` and `--uat-stub` exit 1 and name it |
 | Done is checkable | S08: said affirmatively, in the list: tests named by AC id, `review-code` in a fresh context, the trace N of N ("no tests, no review" names nothing); S09–S10: UAT one step per AC, a runner who did not build it, one end-to-end pass with its own runner |
 | Scope is protected after G4 | S11: a new requirement becomes `CR-nn` with computed critical-path impact, and the owner decides |
+| A drop strands nothing | S12: a drop order in the Cut line never drops a story that another never-drop story's criteria or build order name, unless the Cut line names that criterion as amended on the drop (2026-11-30) |
+| One PRD reader | The PRD is read through `_shared/prd.py`; each problem it lists is a Fix here (S03 requirement, S04 story, S10 criterion, S01 anything else), so a slice never passes against a PRD the build tools can't read (2026-11-30, G2 owed item 1) |
 
 ## Honesty rules
 
@@ -95,6 +97,6 @@ A first release is often smaller than the PRD's Must list. That is the owner's c
 ## Files
 
 `assets/mvp_slice_template.md` · `tools/check_slice.py` (`--uat-stub`, `--order`, `--gates`) · `tools/test_check_slice.py` ·
-`reference/review_rules.md` (rules S01–S11 and judgment criteria J1–J9) · `examples/perfect/`, `examples/broken/`
+`reference/review_rules.md` (rules S01–S12 and judgment criteria J1–J9) · `examples/perfect/`, `examples/broken/`
 (each with its PRD, brief and `gates/G3.md`), `examples/expected.json` (fixtures: the meeting-room booking app,
 invented for testing) · `HOWTO.md`.

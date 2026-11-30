@@ -1,0 +1,7 @@
+{
+ "testResults": [{"name": "app/tests/book.test.ts", "assertionResults": [
+  {"ancestorTitles": [], "title": "AC-02.1 BF-01 a room is picked", "status": "failed"},
+  {"ancestorTitles": [], "title": "AC-02.1 BF-02 the slot starts now or later", "status": "passed"},
+  {"ancestorTitles": [], "title": "AC-02.2 BF-01 no room shows \"Pick a room\"", "status": "skipped"}
+ ]}]
+}

@@ -39,14 +39,33 @@ cd = L.cd
 cd.REQUIRED['adr'] = L.REQUIRED          # in memory only: check_common's C02 then knows the ADR sections
 
 
+def _shared(name):
+    """A module of .claude/skills/_shared, loaded by path once (so `python3 -I` works and PrdError is one class)."""
+    key = '_shared_' + name
+    if key not in sys.modules:
+        s = importlib.util.spec_from_file_location(key, os.path.join(HERE, '..', '..', '_shared', name + '.py'))
+        sys.modules[key] = importlib.util.module_from_spec(s); s.loader.exec_module(sys.modules[key])
+    return sys.modules[key]
+
+
+P = _shared('prd')
+
+
 def prd_doc(path, prd):
-    """The PRD an ADR names, read once: None when the file is missing, else its requirement ids, status and type."""
+    """The PRD an ADR names, read once: None when the file is missing, else its requirement ids, status, type and
+    `problems` (the shared reader's, empty for a document that is not a PRD). Read through `_shared/prd.py` since
+    2026-11-30 (G2 owed item 1: this file read the Requirements table with its own regex, so an ADR could pass D07
+    against a PRD the build tools refuse)."""
     p = os.path.join(L.repo_root(path), prd)
     if not os.path.isfile(p):
         return None
-    d = L.read(p)
-    return {'reqs': set(re.findall(r'(?m)^\|\s*(REQ-\d{2})\s*\|', d['sections'].get('Requirements', ''))),
-            'status': d['head'].get('status') or '', 'doc_type': d['head'].get('doc_type') or ''}
+    head, _ = P.read_head(p)
+    doc_type, status = head.get('doc_type') or '', head.get('status') or ''
+    if doc_type != 'prd':
+        return {'reqs': set(), 'status': status, 'doc_type': doc_type, 'problems': []}
+    parsed, problems = P.check_read(p)
+    return {'reqs': set(parsed['requirements']) if parsed else set(), 'status': status, 'doc_type': doc_type,
+            'problems': problems}
 
 
 def prd_reqs(path, prd):
@@ -138,6 +157,10 @@ def check_adr(a, today, F):
         F.add('D07', 'Fix', 'header', f'PRD `{prd}` not found.', 'Fix the `prd:` path.')
     elif pdoc['doc_type'] != 'prd':
         F.add('D07', 'Fix', 'header', f'`prd: {prd}` is a doc_type "{pdoc["doc_type"]}", not a PRD.', 'Point `prd:` at the app\'s `01-prd.md`.')
+    elif pdoc['problems']:
+        F.add('D07', 'Fix', 'header', f'The shared PRD reader (_shared/prd.py) refuses `{prd}` ({len(pdoc["problems"])} '
+              f'problem{"s" if len(pdoc["problems"]) != 1 else ""}; first: {P.problem_text(pdoc["problems"][0])}), so the '
+              f'requirements this ADR serves cannot be checked against it.', 'Fix the PRD with write-prd; review-doc P13 lists every problem.')
     elif ids and pdoc['status'] != 'approved':
         F.add('D07', 'Fix', 'header', f'PRD `{prd}` is status "{pdoc["status"]}", not approved: gate G2 has not passed.',
               'Requirements come first: get the PRD approved. A risk spike cites no REQ id and writes `Lifecycle: <why>`.')

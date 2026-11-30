@@ -5,6 +5,7 @@
 
 spec = {
   "app": "travel", "skill": "write-prd", "stage": "2 Define",
+  "story": "ST-04",                                   # optional: a per-story run (build-story, review-code)
   "title": "PRD v1 drafted",
   "yours":     ["What the person at the gate must do next, in order"],
   "decisions": [{"q": "...", "rec": "...", "overturn": "how to reverse it"}],
@@ -13,10 +14,11 @@ spec = {
   "not_done":  ["What this run did NOT do"],          # required, never empty
   "metrics":   {"minutes": 34, "fix_first": 9, "fix_final": 0, "human_edits": 6, "tokens": null}
 }
-Writes docs/<app>/run-reports/<YYYY-MM-DD>-<skill>.md (same day + skill = overwrite in place, never a _v2)
+Writes docs/<app>/run-reports/<YYYY-MM-DD>-<skill>.md, or <YYYY-MM-DD>-<ST-nn>-<skill>.md when "story" is given, so
+two stories built on one day keep two reports (same day + story + skill = overwrite in place, never a _v2)
 and appends {date, stage, skill, title, ...metrics} to metrics/run_metrics.json.
 """
-import datetime as dt, json, os, sys
+import datetime as dt, json, os, re, sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
 
@@ -30,10 +32,13 @@ def main():
             sys.exit(f'!! "{k}" is required')
     if not spec.get('not_done'):
         sys.exit('!! "not_done" is required and cannot be empty. Something was always left undone: name it.')
+    story = spec.get('story')
+    if story is not None and not (isinstance(story, str) and re.fullmatch(r'ST-\d{2}', story)):
+        sys.exit('!! "story" must be a story id (ST-nn)')
     today = dt.date.today().isoformat()
     d = os.path.join(ROOT, 'docs', spec['app'], 'run-reports')
     os.makedirs(d, exist_ok=True)
-    path = os.path.join(d, f'{today}-{spec["skill"]}.md')
+    path = os.path.join(d, f'{today}-{story}-{spec["skill"]}.md' if story else f'{today}-{spec["skill"]}.md')
     L = [f'# Run report · {spec["skill"]} · {spec["title"]}', '', f'Stage {spec["stage"]} · {today}', '', '## Yours to do', '']
     L += [f'- [ ] {x}' for x in spec['yours']] + ['']
     if spec.get('decisions'):
@@ -48,7 +53,8 @@ def main():
     open(path, 'w', encoding='utf-8').write('\n'.join(L))
     mp = os.path.join(ROOT, 'metrics', 'run_metrics.json')
     m = json.load(open(mp, encoding='utf-8')) if os.path.exists(mp) else []
-    entry = {'date': today, 'stage': spec['stage'], 'skill': spec['skill'], 'title': spec['title'], **(spec.get('metrics') or {})}
+    entry = {'date': today, 'stage': spec['stage'], 'skill': spec['skill'], **({'story': story} if story else {}),
+             'title': spec['title'], **(spec.get('metrics') or {})}
     m.append(entry)
     tmp = mp + '.tmp'
     json.dump(m, open(tmp, 'w', encoding='utf-8'), indent=1, ensure_ascii=False)

@@ -1,0 +1,54 @@
+{
+ "numTotalTests": 6,
+ "success": false,
+ "testResults": [
+  {
+   "name": "app/tests/book.test.ts",
+   "status": "failed",
+   "assertionResults": [
+    {
+     "title": "AC-01.1 RF-01 to RF-04 every field valid books the slot",
+     "ancestorTitles": [],
+     "fullName": "AC-01.1 RF-01 to RF-04 every field valid books the slot",
+     "status": "failed"
+    },
+    {
+     "title": "AC-01.1 NL-01 the slot shows within 2 seconds",
+     "ancestorTitles": [],
+     "fullName": "AC-01.1 NL-01 the slot shows within 2 seconds",
+     "status": "passed"
+    },
+    {
+     "title": "AC-01.2 RF-01 no room picked",
+     "ancestorTitles": [],
+     "fullName": "AC-01.2 RF-01 no room picked",
+     "status": "passed"
+    },
+    {
+     "title": "AC-01.2 RF-02 a start in the past",
+     "ancestorTitles": [],
+     "fullName": "AC-01.2 RF-02 a start in the past",
+     "status": "passed"
+    },
+    {
+     "title": "AC-01.2 RF-04 an end before the start",
+     "ancestorTitles": [],
+     "fullName": "AC-01.2 RF-04 an end before the start",
+     "status": "skipped"
+    },
+    {
+     "title": "AC-02.1 another lead is refused",
+     "ancestorTitles": [],
+     "fullName": "AC-02.1 another lead is refused",
+     "status": "failed"
+    },
+    {
+     "title": "AC-01.3 NL-02 a ghost result with no test",
+     "ancestorTitles": [],
+     "fullName": "AC-01.3 NL-02 a ghost result with no test",
+     "status": "passed"
+    }
+   ]
+  }
+ ]
+}

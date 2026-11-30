@@ -35,7 +35,10 @@ class style of `display: none` / `visibility: hidden`, or sits in `<template>`. 
 counts for nothing, and a tag that lists two ids counts for neither. This is the smallest rule that stops one empty
 element from accounting for a whole story; whether the content is the right content is judgment (J2, J3).
 
-**What the script reads from the PRD.** Stories are the `### ST-nn` blocks under `## User stories`. A story's own
+**What the script reads from the PRD.** The PRD is read through the one shared reader, `_shared/prd.py` (since
+2026-11-30, G2 owed item 1: this skill had its own reader, so it could pass a PRD the build tools refuse). Every problem
+that reader lists is a Fix: a story problem W03, a criterion problem W05, any other W01. Stories are the `### ST-nn`
+blocks under `## User stories`. A story's own
 criteria are the ids that open its bullets (`- **AC-nn.m** …`); an AC id mentioned inside another criterion's text
 ("…gets the AC-01.2 message") is a cross-reference and is not owed a state in this frame. An id the script cannot
 count is a Fix on the PRD, never a smaller denominator: a story heading without a valid `ST-nn` (`### ST-3`), a story

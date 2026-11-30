@@ -1,0 +1,6 @@
+{
+ "schema": "review-code/1",
+ "story": "ST-01",
+ "status": "Ready",
+ "counts": {"fix": 0, "check": 0, "note": 0}
+}

@@ -1,0 +1,8 @@
+{
+ "_comment": "The story branch, oldest first. The self-test commits base/ as the base commit, then each folder below in order (and, before the first, the story pack from story_pack.py), then the build record written by write_record.py. Demo data only.",
+ "commits": [
+  {"dir": "commits/1-tests", "message": "ST-02: tests for AC-02.1 and AC-02.2 (BF-01 to BF-03)", "with_pack": true},
+  {"dir": "commits/2-code", "message": "ST-02: book_room writes the booking in one database function"}
+ ],
+ "record_message": "ST-02: build record"
+}

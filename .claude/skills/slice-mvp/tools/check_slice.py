@@ -11,7 +11,7 @@
 It reads the slice, the PRD its header names and the G3 gate record, and checks what code can decide: G2 and G3 have
 passed, every Must requirement is in or waits with the owner's reason and the wave it moves to, every story is in or
 out exactly once, the build order has no cycle and respects its dependencies, risks have owners, UAT covers every
-acceptance criterion of every in-story. Rule ids are S01–S11 plus the common C01–C04 rules from review-doc. Full rule
+acceptance criterion of every in-story, and a drop order strands nothing that stays (S12). Rule ids are S01–S12 plus the common C01–C04 rules from review-doc. Full rule
 list: ../reference/review_rules.md.
 
 A PRD that yields no requirement, no story or no criterion is a finding or exit 2, never a pass. --order and
@@ -21,7 +21,23 @@ Grades: Fix = the gate sends it back · Check = worth a look. Status: Rules pass
 A rule-only run never says Ready: the judgment criteria are review-doc's job. The script never edits the slice.
 Exit code: 0 Rules pass, 1 Needs work, 2 the slice or its PRD could not be read.
 """
-import argparse, datetime as dt, hashlib, json, os, re, sys
+import argparse, datetime as dt, hashlib, importlib.util, json, os, re, sys
+
+sys.dont_write_bytecode = True
+_HERE = os.path.dirname(os.path.abspath(__file__))
+
+
+def _shared(name):
+    """A module of .claude/skills/_shared, loaded by path once (so `python3 -I` works and PrdError is one class)."""
+    key = '_shared_' + name
+    if key not in sys.modules:
+        spec = importlib.util.spec_from_file_location(key, os.path.join(_HERE, '..', '..', '_shared', name + '.py'))
+        sys.modules[key] = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(sys.modules[key])
+    return sys.modules[key]
+
+
+P = _shared('prd')
 
 REQUIRED = ['Summary', 'Stories in', 'Stories out', 'Cut line', 'Build order', 'Risks', 'Definition of done',
             'Release criteria', 'UAT plan', 'Change control', 'Open questions']
@@ -88,7 +104,7 @@ class Findings:
 
 # ── reading (same header and section rules as review-doc/tools/check_doc.py) ──────────────────────────────────
 def parse(path):
-    raw = open(path, encoding='utf-8').read().replace('\r\n', '\n')
+    raw = open(path, encoding='utf-8-sig').read().replace('\r\n', '\n')
     m = re.match(r'^---\n(.*?)\n---\n', raw, re.S)
     head, body = {}, raw
     if m:
@@ -191,59 +207,42 @@ def fmt_rows(ids):
 
 
 def load_prd_full(path):
-    """The PRD's header, requirements and stories, plus `diag`: everything that looked like a requirement, a story or
-    a criterion and could not be read. A caller that ignores `diag` fails open."""
-    raw, head, sections = parse(path)
-    diag = {'bad_req_ids': [], 'bad_priority': [], 'bad_story_headings': [], 'index_only': [], 'stray_acs': {}}
+    """The PRD's header, requirements and stories, plus `diag`, read through the one PRD reader, `_shared/prd.py`
+    (moved there 2026-11-30, G2 owed item 1: this file had its own reader, so a PRD the shared reader refuses could
+    pass here). `diag` holds what could not be counted: `bad_priority` (a priority that is not Must, Should, Could or
+    Won't), `prd_problems` (every problem the shared reader lists, with the slice rule that owns it: S03 a requirement,
+    S04 a story, S10 a criterion, S01 anything else) and `row_ids` (the PRD's table rows). A caller that ignores
+    `diag` fails open."""
+    prd, probs = P.check_read(path)
+    diag = {'bad_priority': [], 'prd_problems': [], 'stray_acs': {}, 'row_ids': []}
+    for p in probs:
+        kind = P.problem_kind(p)
+        where = str(p.get('where') or '')
+        rule = ('S04' if kind == 'story' else 'S10' if kind == 'criterion'
+                else 'S03' if where.startswith('REQ') or where == 'Requirements' else 'S01')
+        diag['prd_problems'].append((rule, p))
+    if prd is None:
+        return {}, {}, {}, diag
     reqs = {}
-    for r in table(sections.get('Requirements', ''))[0]:
-        cells = [plain(v) for v in r.values()]
-        rid = next((c for c in cells if re.fullmatch(r'REQ-\d{2}', c)), None)       # whatever the id column is called
-        if not rid:
-            if cells and re.match(r'REQ\b|REQ-', cells[0]):
-                diag['bad_req_ids'].append(cells[0])
-            continue
-        pr_raw = plain(col(r, 'priority'))
+    for rid, r in prd['requirements'].items():
+        pr_raw = plain(r.get('priority') or '')
         first = re.match(r"[A-Za-z'’]+", pr_raw)
         pr = PRIORITIES.get(first.group(0).lower().replace('’', "'")) if first else None
         if pr is None:
             diag['bad_priority'].append((rid, pr_raw))
-        reqs[rid] = {'text': col(r, 'requirement'), 'priority': pr or pr_raw}
-    known = []
-    for m in re.finditer(r'(?m)^\s*\|\s*\**([A-Z]{2}-\d{2})\**\s*\|', raw):      # rows of rules tables: RF-05, PF-03, NL-16 …
-        if m.group(1)[:2] not in ROW_ID_NOT and m.group(1) not in known:
-            known.append(m.group(1))
+        reqs[rid] = {'text': r.get('text', ''), 'priority': pr or pr_raw}
     stories = {}
-    blocks = re.split(r'(?m)^###\s+', sections.get('User stories', ''))
-    indexed = re.findall(r'(?m)^\s*\|\s*\**(ST-\d{2})\**\s*\|', blocks[0])
-    for b in blocks[1:]:
-        first_line = b.splitlines()[0] if b.strip() else ''
-        m = re.match(r'(ST-\d{2})(?!\d)\s*[—–:-]?\s*(.*)', first_line)
-        if not m:
-            if re.match(r'ST\b|ST-|Story\b', first_line, re.I):
-                diag['bad_story_headings'].append(first_line.strip())
-            continue
-        sid = m.group(1)
-        cited = re.findall(r'REQ-\d{2}', ' '.join(re.findall(r'Requirement[s]?:\s*([^\n]+)', b)))
-        acs, cur = {}, None
-        for line in b.splitlines()[1:]:
-            am = re.match(r'^\s*(?:\|\s*)?(?:[-*+]\s+|\d+[.)]\s+)?\**(AC-\d{2}\.\d+)(?!\d)\**[:.]?\s*(.*)$', line)
-            if am:                                           # a criterion starts a line; a mention inside a sentence is not one
-                if am.group(1)[3:5] != sid[3:]:
-                    diag['stray_acs'].setdefault(sid, []).append(am.group(1))
-                    cur = None
-                    continue
-                cur = am.group(1)
-                acs.setdefault(cur, am.group(2).strip().rstrip('|').strip())
-            elif cur and line.startswith((' ', '\t')) and line.strip() and not re.match(r'\s*(?:[-*+]|\d+[.)])\s', line):
-                acs[cur] += ' ' + line.strip()               # a wrapped criterion
-            else:
-                cur = None
-        stories[sid] = {'title': m.group(2).strip(), 'reqs': cited, 'acs': acs,
-                        'rows': {a: cited_rows(t, known) for a, t in acs.items()}}
-    diag['index_only'] = [s for s in dict.fromkeys(indexed) if s not in stories]
-    diag['row_ids'] = known
-    return head, reqs, stories, diag
+    for sid, st in prd['stories'].items():
+        acs, rows = {}, {}
+        for c in st['criteria']:
+            if c['id'][3:5] != sid[3:]:
+                diag['stray_acs'].setdefault(sid, []).append(c['id'])
+                continue
+            acs[c['id']] = c['text']
+            rows[c['id']] = list(c.get('rows', []))
+        stories[sid] = {'title': st['title'], 'reqs': list(st['requirements']), 'acs': acs, 'rows': rows}
+    diag['row_ids'] = list(prd['rows'])
+    return prd['head'], reqs, stories, diag
 
 
 def load_prd(path):
@@ -253,7 +252,7 @@ def load_prd(path):
 def read_gate(path):
     """A gate record's latest decision. The record is a two-column table with a `Decision` row; an addendum adds a new
     table, so the last one counts. A `| Decision | … |` line that is a table header is not a decision."""
-    lines = open(path, encoding='utf-8').read().replace('\r\n', '\n').splitlines()
+    lines = open(path, encoding='utf-8-sig').read().replace('\r\n', '\n').splitlines()
     decisions = []
     for i, ln in enumerate(lines):
         m = re.match(r'^\s*\|\s*\**Decision\**\s*\|(.*)\|\s*$', ln)
@@ -454,15 +453,16 @@ def check_slice(path, raw, head, sections, F, gates_dir=None):
     if not reqs:
         F.add('S03', 'Fix', 'PRD', 'No REQ-nn row could be read from the PRD\'s "## Requirements" table, so Must coverage cannot be computed.',
               'The table needs one row per requirement with its REQ-nn id and a Priority column.')
-    for bad in diag['bad_req_ids']:
-        F.add('S03', 'Fix', 'PRD', f'PRD requirement id "{bad}" is not REQ-nn; that row was not read.', 'Fix the id in the PRD (two digits).')
     for rid, pr in diag['bad_priority']:
         F.add('S03', 'Fix', rid, f'{rid} has priority "{pr}" in the PRD, which is not Must, Should or Could; it cannot be counted.',
               'Fix the Priority cell in the PRD.')
-    for h in diag['bad_story_headings']:
-        F.add('S04', 'Fix', 'PRD', f'PRD story heading "{h[:60]}" has no ST-nn id; that story cannot be put in or out.', 'Fix the heading in the PRD: `### ST-nn — Title`.')
-    for sid in diag['index_only']:
-        F.add('S04', 'Fix', sid, f'{sid} is in the PRD\'s story index but has no `### {sid}` block that could be read.', 'Fix the PRD so the index and the story blocks match.')
+    lead = {'S03': 'PRD requirement that cannot be read, so Must coverage cannot be computed: ',
+            'S04': 'PRD story that has no valid ST-nn id or block, so it cannot be put in or out: ',
+            'S10': 'PRD criterion that cannot be read as a criterion of its story: ',
+            'S01': 'The shared PRD reader (_shared/prd.py) refuses the PRD: '}
+    for rule, p in diag['prd_problems']:
+        F.add(rule, 'Fix', str(p.get('where') or 'PRD')[:40], lead[rule] + P.problem_text(p),
+              'Fix the PRD (write-prd), then rerun: the slice is never checked against a PRD the build tools can\'t read.')
     if isinstance(head.get('app'), str) and isinstance(phead.get('app'), str) and head['app'] != phead['app']:
         F.add('S01', 'Fix', 'header', f'The slice is for app "{head["app"]}" but its PRD is for "{phead["app"]}".', 'Point `prd:` at this app\'s PRD.')
     if head.get('status') == 'approved':
@@ -614,6 +614,45 @@ def check_slice(path, raw, head, sections, F, gates_dir=None):
     cyc = find_cycle({s: [d for d in ds if d != s] for s, ds in deps.items()})
     if cyc:
         F.add('S06', 'Fix', 'Build order', f'The build order has a cycle: {" → ".join(cyc)}.', 'Break the cycle: split a story, or drop one dependency and say how.')
+
+    # S12 · a drop order does not strand what stays (2026-11-30, corrections: the maker's drop order "let ST-09 and
+    # ST-05 drop, though ST-07, ST-20 and G1 condition C1 need ST-09"; proposed rule: "list each candidate's in-story
+    # dependents from the criteria text, not only from the build order"). Read only when the Cut line has one:
+    # numbered `1. ST-nn` items in a paragraph that says "drop order", and sentences that say "never drop(s)".
+    cut = sections.get('Cut line', '')
+    para = next((pp for pp in re.split(r'\n\s*\n', cut) if re.search(r'drop order', pp, re.I)), '')
+    drop_list = list(dict.fromkeys(re.findall(r'(?<![\d.])\d+\.\s+\**(ST-\d{2})\b', para)))
+    never = set()
+    for sent in re.split(r'(?<=[.!?])\s+(?=[A-Z*])', re.sub(r'\s+', ' ', cut)):
+        if re.search(r'\bnever\s+drops?\b', sent, re.I):
+            never |= set(re.findall(r'\bST-\d{2}\b', sent))
+    for d in drop_list:
+        if d not in ins:
+            F.add('S12', 'Fix', d, f'{d} is in the drop order but not in Stories in.', 'Only an in-story can drop.')
+            continue
+        if d in never:
+            F.add('S12', 'Fix', d, f'{d} is in the drop order and is also said to never drop.', 'Take it out of one of the two.')
+        n = d[3:]
+        cites = re.compile(rf'\b(?:ST-{n}|AC-{n}\.\d+)\b')
+        later = drop_list[drop_list.index(d) + 1:]
+        for s2 in ins:
+            if s2 == d or s2 not in stories:
+                continue
+            why = [f'its build order depends on {d}'] if d in deps.get(s2, []) else []
+            why += [a for a, t in stories[s2]['acs'].items() if cites.search(t)]
+            for w in why:
+                ac = w if w.startswith('AC-') else None
+                if ac and re.search(rf'\b{re.escape(ac)}\b', cut):
+                    F.add('S12', 'Note', ac, f'{ac} ({s2}) names {d}, which can drop; the Cut line names {ac}, so the drop '
+                          'amends it.', 'Nothing to do: when the drop happens, its change request amends this criterion.')
+                    continue
+                what = f'{ac} names {d}' if ac else f'{s2}: {w}'
+                if s2 in never:
+                    F.add('S12', 'Fix', ac or s2, f'Dropping {d} strands {s2}, which never drops: {what}.',
+                          f'Take {d} out of the drop order, or name {ac or s2} in the Cut line as amended when {d} drops.')
+                else:
+                    F.add('S12', 'Check', ac or s2, f'Dropping {d} strands {s2}{" (it drops later)" if s2 in later else ""}: {what}.',
+                          f'Drop {s2} first, or name {ac or s2} in the Cut line as amended when {d} drops.')
 
     # S07 · risks have an owner
     rrows, _ = table(sections.get('Risks', ''))

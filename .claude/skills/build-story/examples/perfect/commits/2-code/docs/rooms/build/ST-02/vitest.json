@@ -1,0 +1,62 @@
+{
+ "numTotalTests": 6,
+ "numPassedTests": 6,
+ "numFailedTests": 0,
+ "success": true,
+ "testResults": [
+  {
+   "name": "app/tests/book.test.ts",
+   "status": "passed",
+   "assertionResults": [
+    {
+     "ancestorTitles": [
+      "ST-02 Book a free room"
+     ],
+     "title": "AC-02.1 BF-01 a room is picked",
+     "fullName": "ST-02 Book a free room AC-02.1 BF-01 a room is picked",
+     "status": "passed"
+    },
+    {
+     "ancestorTitles": [
+      "ST-02 Book a free room"
+     ],
+     "title": "AC-02.1 BF-02 the slot starts now or later",
+     "fullName": "ST-02 Book a free room AC-02.1 BF-02 the slot starts now or later",
+     "status": "passed"
+    },
+    {
+     "ancestorTitles": [
+      "ST-02 Book a free room"
+     ],
+     "title": "AC-02.1 BF-03 the slot is not held by another lead",
+     "fullName": "ST-02 Book a free room AC-02.1 BF-03 the slot is not held by another lead",
+     "status": "passed"
+    },
+    {
+     "ancestorTitles": [
+      "ST-02 Book a free room"
+     ],
+     "title": "AC-02.2 BF-01 no room shows \"Pick a room\"",
+     "fullName": "ST-02 Book a free room AC-02.2 BF-01 no room shows \"Pick a room\"",
+     "status": "passed"
+    },
+    {
+     "ancestorTitles": [
+      "ST-02 Book a free room"
+     ],
+     "title": "AC-02.2 BF-02 a past slot shows \"That time has passed\"",
+     "fullName": "ST-02 Book a free room AC-02.2 BF-02 a past slot shows \"That time has passed\"",
+     "status": "passed"
+    },
+    {
+     "ancestorTitles": [
+      "ST-02 Book a free room"
+     ],
+     "title": "AC-02.2 BF-03 a held slot shows \"Booked by\"",
+     "fullName": "ST-02 Book a free room AC-02.2 BF-03 a held slot shows \"Booked by\"",
+     "status": "passed"
+    }
+   ]
+  }
+ ]
+}

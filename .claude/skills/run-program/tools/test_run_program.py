@@ -23,6 +23,7 @@ import textwrap
 import traceback
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.dont_write_bytecode = True     # importing the tools must not leave __pycache__ in the skill folder (2026-11-30)
 sys.path.insert(0, HERE)
 import program_lib as P  # noqa: E402
 import build_dashboard as B  # noqa: E402
@@ -99,9 +100,36 @@ def check_judgment_merge_verifies_quotes():
     assert 'J5' in missing and 'J1' in missing and 'J4' not in missing
     tmp = tempfile.mkdtemp()
     jf = os.path.join(tmp, 'j.json')
-    json.dump([{'id': c, 'verdict': 'pass'} for c in crit], open(jf, 'w'))
+    # every pass carries a quote (review-doc's rule, 2026-11-30): one line found in both plans serves the test
+    ptext = open(PERFECT, encoding='utf-8').read()
+    both = next(l.strip() for l in ptext.splitlines()
+                if len(l.strip()) >= 12 and len(l.split()) >= 2 and l.strip() in text)
+    json.dump([{'id': c, 'verdict': 'pass', 'quote': both} for c in crit], open(jf, 'w'))
     assert quiet(CP.main, [PERFECT, '--judgments', jf, '--quiet'])[0] == 0      # Ready
     assert quiet(CP.main, [SEED, '--judgments', jf, '--quiet'])[0] == 1         # PR09 Fix blocks Ready
+    json.dump([{'id': c, 'verdict': 'pass'} for c in crit], open(jf, 'w'))
+    assert quiet(CP.main, [PERFECT, '--judgments', jf, '--quiet'])[0] == 1      # a pass with no quote is rejected
+
+
+@test
+def review_2026_11_30_one_quote_rule_with_review_doc():
+    """check_plan's merge and review-doc's merge read a quote the same way: every verdict quotes, case, line breaks
+    and curly quotes aside, at least 12 characters and 2 words. The same judgment file passes both or neither."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location('_cd_for_test', os.path.join(HERE, '..', '..', 'review-doc', 'tools', 'check_doc.py'))
+    cd = importlib.util.module_from_spec(spec); spec.loader.exec_module(cd)
+    assert (CP.MIN_QUOTE_CHARS, CP.MIN_QUOTE_WORDS) == (cd.MIN_QUOTE_CHARS, cd.MIN_QUOTE_WORDS)
+    for sample in ('Owner:  UAT\n lead', 'It\u2019s \u201cdone\u201d', '  MIXED Case  '):
+        assert CP.norm(sample) == cd.norm(sample), sample
+    text = open(SEED, encoding='utf-8').read()
+    line = next(l.strip() for l in text.splitlines() if len(l.strip()) >= 20 and len(l.split()) >= 3)
+    shouted = line.upper().replace(' ', '\n  ')
+    kept, rejected, _ = CP.merge([{'id': 'J1', 'verdict': 'pass', 'quote': shouted},
+                                  {'id': 'J2', 'verdict': 'pass'},
+                                  {'id': 'J3', 'verdict': 'pass', 'quote': 'twelve chars'[:11] + 'x'}], [text])
+    why = {r['id']: r['reason'] for r in rejected}
+    assert [k['id'] for k in kept] == ['J1'], (kept, why)
+    assert 'every verdict needs a quote' in why['J2'] and ('too short' in why['J3'] or 'not found' in why['J3']), why
 
 
 # ── critical path, change impact, attention ──────────────────────────────────
@@ -498,6 +526,16 @@ def review_c3_days_on_an_open_milestone_move_every_dated_successor():
     code, out = quiet(CI.main, ['CR-01', write(tempfile.mkdtemp(), 'p.yaml', P.yaml.safe_dump(plan, allow_unicode=True)),
                                 '--today', '2027-02-15'])
     assert code == 0 and 'not scored' in out and 'no change' not in out, out
+    # hand-verified 2026-11-29, under test since 2026-11-30: a CR whose changes are null, empty or name nothing that
+    # applies is "not scored", never "no change"
+    plan['milestones'][2].pop('open')
+    plan['milestones'][2]['date'] = '2027-03-10'
+    for none in (None, []):
+        plan['change_requests'][0]['changes'] = none
+        r = CI.impact(plan, D('2027-02-15'), 'CR-01')
+        words = CI.shift_words(r)
+        assert r['scored'] is False and r['go_live_shift_days'] is None and 'names no change that can be applied' in words \
+            and 'no change' not in words.replace('names no change', ''), (none, r, words)
     # work added to a milestone that is done is refused, not silently dropped
     plan['change_requests'][0]['changes'] = [{'milestone': 'MS-01', 'add_days': 3}]
     assert ('PR18', 'CR-01') in rules(plan, '2027-02-15', grade='Fix')
@@ -621,7 +659,9 @@ def review_c5_a_gate_is_passed_only_by_a_dated_approval():
     if os.path.exists(os.path.join(real, 'G1.md')) and os.path.exists(os.path.join(real, 'G2.md')):
         g = P.read_gates(os.path.dirname(real), D('2026-11-29'))
         assert g['G1']['passed'] and g['G1']['date'] == '2026-11-23', g['G1']
-        assert g['G2']['passed'] and g['G2']['date'] == '2026-11-28' and g['G2']['decisions'] == 2, g['G2']
+        # G2: approved 2026-11-28, then three addenda (v5, v6, v7: 2026-11-29); the first approval's date stands
+        assert g['G2']['passed'] and g['G2']['date'] == '2026-11-28' and g['G2']['decisions'] == 4 \
+            and g['G2']['last_decided'] == '2026-11-29', g['G2']
 
 
 @test
@@ -928,7 +968,7 @@ def review_minor_a_judgment_quote_has_a_minimum_length():
     kept, rejected, missing = CP.merge(js, [text])
     assert [k['id'] for k in kept] == ['J3'] and len(kept) == 1
     why = {r['id']: r['reason'] for r in rejected}
-    assert 'minimum is 12' in why['J1'] and 'minimum is 12' in why['J2'] and 'answered twice' in why['J3'], why
+    assert 'too short' in why['J1'] and 'too short' in why['J2'] and 'answered twice' in why['J3'], why
     assert CP.merge({'id': 'J1'}, [text])[1] and CP.merge([None, 5, 'x'], [text])[1]      # wrong shapes are rejected, not raised
 
 
@@ -943,6 +983,37 @@ def review_minor_burndown_labels_do_not_overlap():
     assert actual[2] == 'actual 7 left · today 2027-02-15' and float(actual[1]) < 22       # above the plot, on the today line
     ys = sorted(float(y) for _, y, t in labels if not t.startswith('actual'))
     assert ys[1] - ys[0] >= 12, ys                                                          # one text line apart
+
+
+@test
+def review_2026_11_30_pr23_work_milestone_with_zero_days():
+    """PR23 (Check): a dated, unfinished, non-gate milestone with no stories that go-live waits on and that gets 0
+    planned days (here UAT, dated the day its dependency is needed). Not for a story milestone (stories share days
+    at agent pace), a gate, a done milestone or go-live itself."""
+    plan = mini("""
+        go_live: MS-06
+        milestones:
+          - {id: MS-01, title: G4 locked, workstream: WS-01, owner: Product owner, date: 2027-03-01, done: 2027-03-01, gate: G4}
+          - {id: MS-02, title: ST-01 accepted, workstream: WS-02, owner: Engineering lead, date: 2027-03-02, after: [MS-01], stories: [ST-01]}
+          - {id: MS-03, title: ST-02 accepted, workstream: WS-02, owner: Engineering lead, date: 2027-03-02, after: [MS-02], stories: [ST-02]}
+          - {id: MS-04, title: UAT pass, workstream: WS-01, owner: Product owner, date: 2027-03-03, after: [MS-03]}
+          - {id: MS-05, title: G5 go / no-go, workstream: WS-01, owner: Product owner, date: 2027-03-03, after: [MS-04], gate: G5}
+          - {id: MS-06, title: Live, workstream: WS-03, owner: Cloud operations lead, date: 2027-03-03, after: [MS-05]}
+        dependencies:
+          - {id: DEP-01, from: WS-03, owed_to: WS-01, what: Caps test run, need: 2027-03-03, promise: 2027-03-02, status: promised, blocks: [MS-04]}
+        """)
+    got = [w for r, w in rules(plan, '2027-02-20', grade='Check') if r == 'PR23']
+    assert got == ['MS-04'], got                       # UAT: 0 days after DEP-01's need; MS-03 (stories), MS-05 (gate), MS-06 (go-live) are not flagged
+    msg = [f['message'] for f in P.check(plan, D('2027-02-20')).items if f['rule'] == 'PR23'][0]
+    assert 'DEP-01' in msg and '0 planned days' in msg, msg
+    plan['dependencies'][0]['need'] = '2027-03-02'     # UAT now has a day of its own
+    assert not [w for r, w in rules(plan, '2027-02-20') if r == 'PR23']
+
+
+@test
+def housekeeping_no_pycache_left():
+    """2026-11-30: importing the tools leaves no __pycache__ in run-program/tools (sys.dont_write_bytecode above)."""
+    assert not os.path.isdir(os.path.join(HERE, '__pycache__')), 'run-program/tools/__pycache__ exists'
 
 
 def main():

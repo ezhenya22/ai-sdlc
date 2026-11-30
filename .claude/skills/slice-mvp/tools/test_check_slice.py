@@ -5,7 +5,7 @@ sound inputs the first version failed now pass, and checks the --uat-stub and --
 plan-program read. The "review 2026-11-28" cases are the independent reviewers' repros, reduced (findings B5–B8, B11,
 A8 in logs/raw/2026-11-28-build/review-findings.md).
 Usage: python3 -I tools/test_check_slice.py   (exit 0 = all pass)"""
-import json, os, shutil, subprocess, sys, tempfile
+import json, os, re, shutil, subprocess, sys, tempfile
 sys.dont_write_bytecode = True        # a test leaves no __pycache__ behind
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -280,6 +280,8 @@ def main():
               '| BR-03 | Room | Exists |\n| BR-04 | Length | 8 hours or less |\n\n## User stories\n\n| Story | Title | Role | Requirement | Priority |\n|---|---|---|---|---|\n'
               '| ST-01 | Book a free room | Team lead | REQ-01 | Must |\n| ST-02 | No silent overwrite | Team lead | REQ-02 | Must |\n| ST-03 | Facilities day view | Coordinator | REQ-03 | Should |\n')
     edit(prd, 'Requirement: REQ-01\n', 'Requirement: REQ-01 · Must\n\nDepends on: Q-01\n')
+    # the question it depends on has an id (2026-11-30: the shared PRD reader refuses a "Depends on" with no such question)
+    edit(prd, '| Question | Owner | Answer by |\n|---|---|---|\n| Can facilities', '| Id | Question | Owner | Answer by |\n|---|---|---|---|\n| Q-01 | Can facilities')
     edit(prd, '- **AC-01.1** Given room 4A is free from 10:00 to 11:00, When I book it, Then the slot shows my name.',
               '- **AC-01.1** **Given** room 4A is free and the slot meets BR-01 and BR-04, **When** I book it, **Then** the slot shows my name (AC-03.1 shows the day).')
     edit(prd, '- **AC-01.2** Given I pick a slot in the past, When I try to book it,', '- **AC-01.2** **Given** a value breaks a rule (BR-01 to BR-03), **When** I try to book it,')
@@ -295,6 +297,50 @@ def main():
     lines.append(f'{"PASS" if ok else "FAIL"}  travel-format PRD: --uat-stub cites table rows  {cells}')
     if not ok:
         failures.append(f'travel-format PRD: stub {cells}, row Checks {drop}, exit {code}, {(rep or {}).get("findings")} {p.stderr} {err}')
+
+    # S12 (2026-11-30): a drop order strands nothing that stays, read from the criteria text and the build order
+    CUT = 'only booking and protection move it.\n'
+
+    def s12(name, cut_extra, prd_edit=None):
+        d = fresh(tmp, name)
+        edit(d, CUT, CUT + '\n' + cut_extra + '\n')
+        if prd_edit:
+            edit(sib(d, 'prd'), *prd_edit)
+        code, rep, err = run(d)
+        got = sorted((f['grade'], f['where']) for f in (rep or {}).get('findings', []) if f['rule'] == 'S12')
+        return code, got, rep, err
+
+    A11 = ('When I book it, Then the slot shows my name.', 'When I book it, Then the slot shows my name and ST-02 protects it.')
+    cases_s12 = [
+        ('S12 sound: a drop order nobody else names passes', 'Drop order: 1. ST-02. ST-01 never drops.', None, 0, []),
+        ('S12 a never-drop story whose build order depends on the drop is a Fix', 'Drop order: 1. ST-01. ST-02 never drops.', None, 1,
+         [('Fix', 'ST-02')]),
+        ('S12 a never-drop story whose criterion names the drop is a Fix', 'Drop order: 1. ST-02. ST-01 never drops.', A11, 1,
+         [('Fix', 'AC-01.1')]),
+        ('S12 the same, named in the Cut line as amended on the drop, is a Note', 'Drop order: 1. ST-02, and a drop amends AC-01.1. ST-01 never drops.',
+         A11, 0, [('Note', 'AC-01.1')]),
+        ('S12 a story not said to never drop: a Check', 'Drop order: 1. ST-02.', A11, 0, [('Check', 'AC-01.1')]),
+        ('S12 in the drop order and said to never drop: a Fix', 'Drop order: 1. ST-02. ST-02 never drops.', None, 1, [('Fix', 'ST-02')]),
+    ]
+    for label, cut_extra, pe, want_code, want in cases_s12:
+        code, got, rep, err = s12('s12', cut_extra, pe)
+        ok = code == want_code and got == want
+        lines.append(f'{"PASS" if ok else "FAIL"}  {label:70} exit {code} · {got}')
+        if not ok:
+            failures.append(f'{label}: exit {code} (want {want_code}), S12 {got} (want {want}) {err[-200:]}')
+
+    # hand-verified 2026-11-29, under test since 2026-11-30: an "Answer by" date in Open questions is a calendar date
+    doc = fresh(tmp, 'answerby')
+    t = open(doc, encoding='utf-8').read()
+    m = re.search(r'(?ms)^## Open questions\n.*?\n\|[^\n]*\|\s*(\d{4}-\d{2}-\d{2})\s*\|', t)
+    if m:
+        edit(doc, m.group(0), m.group(0)[:m.start(1) - m.start(0)] + '2026-02-30' + m.group(0)[m.end(1) - m.start(0):])
+    code, rep, err = run(doc)
+    hit = [f for f in (rep or {}).get('findings', []) if f['rule'] == 'C04' and f['grade'] == 'Fix' and 'not a calendar date' in f['message']]
+    ok = bool(m) and bool(hit) and code == 1
+    lines.append(f'{"PASS" if ok else "FAIL"}  Open questions answer-by 2026-02-30 is a C04 Fix   exit {code}')
+    if not ok:
+        failures.append(f'answer-by: anchor {bool(m)}, exit {code}, {(rep or {}).get("findings")} {err}')
 
     # review A8: a date that is not on the calendar is a message and exit 2, never a traceback
     doc = fresh(tmp, 'helpers')
@@ -316,20 +362,25 @@ def main():
     if not ok:
         failures.append(f'--gates: {c1} {c2}')
 
-    # the real travel PRD, when this repo has it at version 5: 17 requirements, 21 stories, 94 criteria
+    # the real travel PRD, any version: read through _shared/prd.py (since 2026-11-30), the slice reader's counts equal
+    # the shared reader's, with no problem; Must count from the requirements themselves
     real = os.path.join(HERE, '..', '..', '..', '..', 'docs', 'travel', '01-prd.md')
-    v5 = os.path.exists(real) and 'version: 5\n' in open(real, encoding='utf-8').read()[:400]
-    if v5:
+    if os.path.exists(real):
         sys.path.insert(0, HERE)
         import check_slice
         _, reqs, st, diag = check_slice.load_prd_full(real)
-        got = (len(reqs), len(st), sum(len(x['acs']) for x in st.values()), sum(1 for r in reqs.values() if r['priority'] == 'Must'))
-        ok = got == (17, 21, 94, 13) and not any(diag[k] for k in ('bad_req_ids', 'bad_priority', 'bad_story_headings', 'index_only', 'stray_acs'))
-        lines.append(f'{"PASS" if ok else "FAIL"}  docs/travel/01-prd.md v5                    {got[0]} requirements ({got[3]} Must) · {got[1]} stories · {got[2]} criteria')
+        sp = check_slice.P.parse_prd(real)
+        got = (len(reqs), len(st), sum(len(x['acs']) for x in st.values()))
+        want = (sp['counts']['requirements'], sp['counts']['stories'], sp['counts']['criteria'])
+        musts = sum(1 for r in sp['requirements'].values() if r['priority'] == 'Must')
+        ok = got == want and all(got) and sum(1 for r in reqs.values() if r['priority'] == 'Must') == musts \
+            and not diag['prd_problems'] and not diag['bad_priority'] and not diag['stray_acs']
+        lines.append(f'{"PASS" if ok else "FAIL"}  docs/travel/01-prd.md v{sp["version"]} through the shared reader   '
+                     f'{got[0]} requirements ({musts} Must) · {got[1]} stories · {got[2]} criteria')
         if not ok:
-            failures.append(f'real PRD v5: {got}, expected (17, 21, 94, 13); {diag}')
+            failures.append(f'real PRD: {got} vs shared {want}; {diag["prd_problems"][:3]} {diag["bad_priority"]} {diag["stray_acs"]}')
     else:
-        print('SKIP  docs/travel/01-prd.md is absent or not version 5: its counts were not checked')
+        print('SKIP  docs/travel/01-prd.md is absent: its counts were not checked')
 
     # no PRD → exit 2
     doc = fresh(tmp, 'noprd')
@@ -338,6 +389,12 @@ def main():
     lines.append(f'{"PASS" if code == 2 else "FAIL"}  no PRD                                      exit {code} (expected 2)')
     if code != 2:
         failures.append(f'no PRD: exit {code}')
+
+    # hand-verified 2026-11-29, under test since 2026-11-30: the suite leaves no __pycache__ in the skill folder
+    left = [d for d in (HERE, os.path.join(HERE, '..', '..', '_shared')) if os.path.isdir(os.path.join(d, '__pycache__'))]
+    lines.append(f'{"PASS" if not left else "FAIL"}  no __pycache__ left in slice-mvp/tools or _shared')
+    if left:
+        failures.append(f'__pycache__ left in {left}')
 
     print('\n'.join(lines))
     shutil.rmtree(tmp)

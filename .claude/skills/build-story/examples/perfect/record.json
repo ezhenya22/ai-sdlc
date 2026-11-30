@@ -1,0 +1,32 @@
+{
+ "_comment": "What the builder prints for write_record.py. base, head, commits, tests, migrations, prd_sha256, schema and status are computed by the writer from git and the pack, never typed.",
+ "story": "ST-02",
+ "app": "rooms",
+ "pack": "docs/rooms/packs/ST-02.pack.json",
+ "functions": [
+  "book_room"
+ ],
+ "screens": [
+  {
+   "screen": "Book a room",
+   "prototype": "docs/rooms/prototype/index.html#book-form",
+   "screenshot": "docs/rooms/build/ST-02/book-form-360.png",
+   "adr": null
+  }
+ ],
+ "reports": [
+  "docs/rooms/build/ST-02/vitest.json"
+ ],
+ "author": {
+  "agent": "build-story",
+  "session": "demo-session-0001"
+ },
+ "measured": {
+  "minutes": 18,
+  "tokens": 41000
+ },
+ "not_done": [
+  "Playwright at 360 CSS pixels was not run for this story: the fixture has no browser.",
+  "Q-01 (longest booking) is open; the build has no length limit, as the PRD says (built as written)."
+ ]
+}

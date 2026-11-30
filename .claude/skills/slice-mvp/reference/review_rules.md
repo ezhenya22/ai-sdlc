@@ -25,6 +25,7 @@ calendar, such as 2026-02-30, is a Fix).
 | S09 | Fix | Release criteria name UAT, one step per acceptance criterion, a runner who did not build it, one end-to-end pass, and the G5 go / no-go owner |
 | S10 | Fix | UAT plan: every AC of every in-story has its own row (one row, one AC) with the step written out; no step for an AC that doesn't exist or belongs to an out-story; every step is run by a role that did not build the story; an `End-to-end pass: … · run by <role>` line whose runner did not build it either. An in-story whose criteria cannot be read from the PRD is a Fix. Check when an AC has more than one step, and when a step does not name the table rows its criterion cites |
 | S11 | Fix | Change control names `CR-nn`, the computed critical-path impact and that the owner decides; every CR row has a `CR-nn` id, an impact and a decision (or a `confirm —` placeholder; "pending" is not a decision) |
+| S12 | Fix | When the Cut line has a drop order (numbered `1. ST-nn` items in a paragraph that says "drop order", and sentences that say "never drop(s)"): no dropped story is out of MVP 1 or also said to never drop, and dropping one strands no story that never drops: no never-drop story's criterion names the dropped story or its criteria (`ST-nn`, `AC-nn.m`), and none depends on it in the build order. **Check** when the stranded story is not said to never drop (or drops later). **Note** when the Cut line names the stranded criterion, so the drop's change request amends it. Added 2026-11-30 after the Stage 4 review: the maker's drop order "let ST-09 and ST-05 drop, though ST-07, ST-20 and G1 condition C1 need ST-09"; the proposed rule was "list each candidate's in-story dependents from the criteria text, not only from the build order". It reads ids, not meaning: a need written without an id still takes a reviewer (J4) |
 
 **Who built the story (S10).** Always a builder: the build skill (`build-story`), Claude, an AI / build / coding agent
 or model, "the builder", "the author", and anyone described as having built or written it. A developer is a builder
@@ -92,7 +93,7 @@ be clear that engineers are never asked to absorb a new requirement silently.
 
 Not done yet, and not done by this skill (it may not edit review-doc). To adopt it:
 1. Add `'mvp-slice': [the required sections above]` to `REQUIRED` in `check_doc.py`, and a `check_mvp_slice()` that
-   calls `check_slice.check_slice(path, raw, head, sections, F)` so rules S01–S11 appear in `reviews/03-mvp-slice.*`.
+   calls `check_slice.check_slice(path, raw, head, sections, F)` so rules S01–S12 appear in `reviews/03-mvp-slice.*`.
    It returns `(stats, stories, ins, build, prd_path)`; `stats['must_waiting']` is the list of Musts that wait. An
    optional sixth argument `gates_dir` names the folder that holds `G3.md` (default: `gates/` beside the slice).
    The C03 and C04 rules here are stricter than `check_doc.py`'s (template leftovers, calendar dates): call

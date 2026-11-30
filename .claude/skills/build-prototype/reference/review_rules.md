@@ -13,7 +13,9 @@ leftover template placeholders) and `C04` (`confirm — <who>, by <YYYY-MM-DD>` 
 (`Tap "<label>"`) included; HTML comments are not read, so a kept template comment is not a finding. `C04` fails a
 confirm-by date that is not on the calendar (`2026-02-30`).
 
-**What the script reads from the PRD.** Stories are the `### ST-nn` blocks under `## User stories`; a story's own
+**What the script reads from the PRD.** The PRD is read through the one shared reader, `_shared/prd.py` (since
+2026-11-30, G2 owed item 1); a story or criterion problem it lists is a PT03 Fix, any other problem a PT01 Fix (the
+prototype must follow a PRD the build tools can read). Stories are the `### ST-nn` blocks under `## User stories`; a story's own
 criteria are the ids that open its bullets (`- **AC-nn.m** …`). An AC id mentioned inside another criterion's text is
 a cross-reference: a path may not claim it. A story or AC id the script cannot count (`### ST-3`, a story in the
 index table with no block, a duplicate, a malformed AC id) is a PT03 Fix on the PRD, never a smaller denominator.

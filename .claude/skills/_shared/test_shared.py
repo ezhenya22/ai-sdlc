@@ -18,8 +18,12 @@ REAL = os.path.join(ROOT, 'docs', 'travel', '01-prd.md')
 # The counts the product owner approved, by PRD version (docs/travel/gates/G2.md). The gate record says "94 table
 # rows with ids": that is 76 rows of the seven rules tables plus the 18 rows of the two question tables.
 # When a new version is approved, add its line here from the gate record; until then this test fails on purpose.
+# v7 (G2 addendum 3, 2026-11-29): 17 requirements, 21 stories and 99 criteria are the gate record's own words; the
+# other counts are those of docs/travel/01-prd.json, regenerated and checked fresh at that addendum.
 REAL_COUNTS = {5: {'requirements': 17, 'stories': 21, 'criteria': 94, 'rows': 76, 'questions': 18, 'measures': 3,
-                   'tables': 7, 'row_citations': 152}}
+                   'tables': 7, 'row_citations': 152},
+               7: {'requirements': 17, 'stories': 21, 'criteria': 99, 'rows': 79, 'questions': 20, 'measures': 3,
+                   'tables': 7, 'row_citations': 160}}
 
 
 def load(name):
@@ -637,6 +641,21 @@ xit('AC-01.1 NL-01 x-prefixed', () => {})
           and by['RF-01 no room']['conditional'] and not by['RF-01 no room']['skipped']
           and [o['name'] for o in odd['only']] == ['AC-02.1 left in'] and by['AC-02.2']['dynamic']
           and len(odd['unreadable']) == 1 and len(odd['tests']) == 8, str(sorted(by)))
+    write('trace/pw/cond.spec.ts', '''import { test } from '@playwright/test'
+test('AC-01.1 NL-01 fails on one browser', async ({ browserName }) => {
+  test.fail(browserName === 'webkit', 'known bug')
+})
+test('AC-01.2 RF-01 skips on one browser', async ({ browserName }) => {
+  test.skip(browserName === 'webkit', 'flaky')
+})
+test('AC-01.3 NL-02 always expected to fail', async () => { test.fail() })
+''')
+    pw = {t['title']: t for t in T.scan_files(os.path.join(tmp, 'trace', 'pw'))['tests']}
+    c, k, a = pw['AC-01.1 NL-01 fails on one browser'], pw['AC-01.2 RF-01 skips on one browser'], pw['AC-01.3 NL-02 always expected to fail']
+    check('R3b Check3 trace  test.fail(cond, …) in a body: inverted and conditional, still counted; test.skip(cond, …) is not '
+          'inverted; a bare test.fail() is inverted and not counted',
+          c.get('inverted') and c['conditional'] and not c['skipped'] and not k.get('inverted') and k['conditional']
+          and a.get('inverted') and bool(a['skipped']), str(sorted(pw)))
     write('trace/py/test_rooms.py', '''import pytest
 def test_a():
     """AC-01.1 NL-01 shows within 2 seconds"""
@@ -739,6 +758,134 @@ def test_no_docstring(): pass
           and res['rows']['total'] == r, T.status_line(res))
     res = T.coverage(real, T.scan_files(os.path.join(tmp, 'trace', 'odd')))
     check('trace  real PRD with almost no tests: not ok', not res['ok'] and res['criteria']['covered'] < c)
+
+    # ── hand-verified fix of 2026-11-29, under test since 2026-11-30: a placeholder row is read, never dropped ──
+    # Only the line right after the header is the separator; "| - | - | - | - |" further down is a row (bad-id), so
+    # a table cannot hide a row behind dashes.
+    bad_path = mini('placeholder', ('| Q-01 | How long may one booking be', '| - | - | - | - |\n| Q-01 | How long may one booking be'))
+    try:
+        P.parse_prd(bad_path)
+        check('placeholder row "| - | - |" in a table body is read as a row (refused), never dropped', False, 'parsed clean')
+    except P.PrdError as e:
+        check('placeholder row "| - | - |" in a table body is read as a row (refused), never dropped',
+              any(p['code'] == 'bad-id' and p['where'] == '-' for p in e.problems), str(e.problems))
+    check('a blank header "| | |" is a header, not a separator (RX_SEP needs a dash)',
+          not P.RX_SEP.match('| | | |') and P.RX_SEP.match('|---|:--|') and P.RX_SEP.match('| - | - |'))
+    # check_read() and problem_kind() (2026-11-30): the checkers' way into the reader
+    prd_ok, probs = P.check_read(bad_path)
+    check('check_read: what can be read, plus every problem; kinds for the checkers',
+          prd_ok is not None and probs and 'problems' not in prd_ok
+          and P.problem_kind({'code': 'story-heading', 'where': 'x'}) == 'story'
+          and P.problem_kind({'code': 'duplicate-id', 'where': 'AC-01.1'}) == 'criterion'
+          and P.problem_kind({'code': 'unknown-id', 'where': 'AC-01.1'}) == 'other'
+          and P.check_read(os.path.join(tmp, 'nope.md'))[0] is None)
+    req_head = mini('reqhead', ('| Id | Requirement | Priority | Traces to |', '| REQ | Requirement | Priority | Traces to |'))
+    check('a Requirements table whose id column is headed "REQ" is read (slice-mvp reading, kept 2026-11-30)',
+          P.parse_prd(req_head)['counts']['requirements'] == P.parse_prd(mini('reqhead0'))['counts']['requirements'])
+
+    # ── test reports (test_report.py): the evidence that tests pass ─────────
+    R, S = load('test_report'), load('secret_scan')
+    vit = {'testResults': [{'name': 'app/tests/flags.test.ts', 'assertionResults': [
+        {'title': 'AC-04.1 PF-01 to PF-05 each flag shows its quote', 'ancestorTitles': [], 'status': 'passed'},
+        {'title': 'no flag when only PF-03 fires', 'ancestorTitles': ['AC-04.2 PF-03'], 'status': 'passed'},
+        {'title': 'AC-04.3 history keeps the flags', 'ancestorTitles': ['ST-04'], 'status': 'failed'},
+        {'title': 'AC-04.4 a rule with no source fails the build', 'ancestorTitles': [], 'status': 'pending'}]}]}
+    vp = write('reports/vitest.json', json.dumps(vit))
+    rs = R.load(vp)
+    check('report  vitest: four results, statuses normalized',
+          [r['status'] for r in rs] == ['passed', 'passed', 'failed', 'skipped'] and rs[0]['format'] == 'vitest')
+    check('report  vitest: a describe block that opens with an AC id gives the criterion and its row',
+          rs[1]['ac'] == 'AC-04.2' and rs[1]['rows'] == ['PF-03'], str(rs[1]))
+    bc = R.by_criterion(real, rs, ['ST-04'])
+    check('report  by criterion: passed, failed, skipped only; not ok',
+          bc['criteria'] == {'AC-04.1': 'passed', 'AC-04.2': 'passed', 'AC-04.3': 'failed', 'AC-04.4': 'skipped only'}
+          and not bc['ok'], str(bc['criteria']))
+    check('report  a row range in a passing name passes each row it spans',
+          all(bc['rows'][f'AC-04.1 {r}'] == 'passed' for r in ('PF-01', 'PF-02', 'PF-04', 'PF-05'))
+          and bc['rows']['AC-04.2 PF-03'] == 'passed', str(bc['rows']))
+    vit2 = {'testResults': [{'name': 'f.test.ts', 'assertionResults': [
+        {'title': 'AC-04.1 PF-01 business class', 'ancestorTitles': [], 'status': 'passed'}]}]}
+    bc2 = R.by_criterion(real, R.load(write('reports/v2.json', json.dumps(vit2))), ['ST-04'])
+    check('report  a criterion whose rows are not all tested: the missing rows read "no result"',
+          bc2['criteria']['AC-04.1'] == 'passed' and bc2['rows']['AC-04.1 PF-02'] == 'no result'
+          and bc2['criteria']['AC-04.3'] == 'no result' and not bc2['ok'])
+    pw = {'config': {}, 'suites': [{'title': 'flags.spec.ts', 'file': 'flags.spec.ts', 'specs': [], 'suites': [
+        {'title': 'AC-04.1 PF-01', 'file': 'flags.spec.ts', 'suites': [], 'specs': [
+            {'title': 'shows the quote', 'file': 'flags.spec.ts', 'tests': [
+                {'projectName': 'phone-360', 'status': 'flaky'}, {'projectName': 'laptop', 'status': 'unexpected'}]}]}]}]}
+    rs = R.load(write('reports/pw.json', json.dumps(pw)))
+    check('report  playwright: one result per project, the file suite is not a describe, flaky passes, unexpected fails',
+          [(r['ac'], r['rows'], r['project'], r['status']) for r in rs]
+          == [('AC-04.1', ['PF-01'], 'phone-360', 'passed'), ('AC-04.1', ['PF-01'], 'laptop', 'failed')], str(rs))
+    ju = ('<testsuites><testsuite name="db"><testcase classname="db" name="AC-03.4 first decision stands"/>'
+          '<testcase name="AC-03.5 refused"><failure message="x"/></testcase>'
+          '<testcase name="AC-03.6 later"><skipped/></testcase></testsuite></testsuites>')
+    rs = R.load(write('reports/db.xml', ju))
+    check('report  junit: passed, failed, skipped', [r['status'] for r in rs] == ['passed', 'failed', 'skipped'])
+    rc, _, err = cli('test_report.py', write('reports/odd.json', '{"results": []}'))
+    check('report  an unknown format exits 2 and says so', rc == 2 and 'unknown report format' in err)
+    rc, out, _ = cli('test_report.py', vp, "--prd", REAL, '--stories', 'ST-04')
+    check('report  CLI with --prd: exit 1 and the failing criterion named', rc == 1 and 'failed' in out and 'AC-04.3' in out)
+    rc, _, _ = cli('test_report.py', write('reports/ok.json', json.dumps(vit2)))
+    check('report  CLI without --prd: no failed result exits 0', rc == 0)
+
+    broke = {'success': False, 'numFailedTestSuites': 1, 'testResults': [
+        {'name': 'app/tests/a.test.ts', 'status': 'failed', 'message': 'SyntaxError: Unexpected token', 'assertionResults': []},
+        {'name': 'app/tests/b.test.ts', 'status': 'passed', 'assertionResults': [
+            {'title': 'AC-04.1 PF-01 ok', 'ancestorTitles': [], 'status': 'passed'}]}]}
+    rs = R.load(write('reports/broke.json', json.dumps(broke)))
+    check('report  vitest: a test file that failed to load is a failed run error (review F8)',
+          R.summary(rs)['counts']['failed'] == 1 and R.summary(rs)['run_errors'] and 'SyntaxError' in R.summary(rs)['run_errors'][0])
+    only_flag = {'success': False, 'testResults': []}
+    check('report  vitest: success false with nothing listed is still a failure',
+          R.summary(R.load(write('reports/flag.json', json.dumps(only_flag))))['counts']['failed'] == 1)
+    pw_err = {'config': {}, 'suites': [], 'errors': [{'message': 'Error: config failed to load'}], 'stats': {'unexpected': 0}}
+    check('report  playwright: a top-level error is a failed run error',
+          R.summary(R.load(write('reports/pwe.json', json.dumps(pw_err))))['counts']['failed'] == 1)
+    ju_err = '<testsuite name="db" errors="1" failures="0"><testcase name="AC-03.4 ok"/></testsuite>'
+    check('report  junit: a suite that counts an error it does not list is a failed run error',
+          R.summary(R.load(write('reports/je.xml', ju_err)))['counts']['failed'] == 1)
+    check('report  flaky results pass and are listed', R.summary(R.load(write('reports/pw2.json', json.dumps(pw))))['flaky'] == ['AC-04.1 PF-01 > shows the quote [phone-360]'],
+          str(R.summary(R.load(os.path.join(tmp, 'reports/pw2.json')))['flaky']))
+
+    bad_shapes = [('vitest', {'testResults': 'x'}), ('vitest', {'testResults': [None]}),
+                  ('vitest', {'testResults': [{'assertionResults': [{'title': None, 'status': 'passed'}]}]}),
+                  ('playwright', {'config': {'projects': 'x'}, 'suites': 5}),
+                  ('vitest', {'testResults': [{'name': 'a', 'assertionResults': {}}]})]
+    bad = []
+    for i, (fmt, d) in enumerate(bad_shapes):
+        try:
+            R.load(write(f'reports/shape{i}.json', json.dumps(d)))
+            bad.append(f'{fmt} {i}: no error')
+        except R.ReportError:
+            pass
+        except Exception as e:
+            bad.append(f'{fmt} {i}: crashed with {type(e).__name__}')
+    check('report  a wrongly shaped report is a ReportError, never a crash (release-gate review C4)', not bad, str(bad))
+
+    # ── secret patterns (secret_scan.py) ─────────────────────────────────────
+    import base64 as _b64
+    def jwt(role):
+        enc = lambda d: _b64.urlsafe_b64encode(json.dumps(d).encode()).decode().rstrip('=')
+        return enc({'alg': 'HS256', 'typ': 'JWT'}) + '.' + enc({'iss': 'supabase', 'role': role}) + '.' + 'sig' * 8
+    key = 'sk-' + 'ant-' + 'api03-' + 'Q' * 40
+    hits = S.scan_text(f'const k = "{key}"\nconst anon = "{jwt("anon")}"\nconst svc = "{jwt("service_role")}"\n', 'a.ts')
+    check('secrets  a model key and a service-role JWT are hits; the anon JWT is not',
+          [(h['pattern'], h['line']) for h in hits] == [('anthropic-api-key', 1), ('supabase-service-role-jwt', 3)], str(hits))
+    check('secrets  a hit never carries the secret', all(key not in json.dumps(h) and len(h['preview']) <= 5 for h in hits))
+    diff = f'--- a/x.ts\n+++ b/x.ts\n@@ -1,2 +1,3 @@\n keep\n-const old = "{key}"\n+const k = process.env.KEY\n+const bad = "{key}"\n'
+    hits = S.scan_diff(diff)
+    check('secrets  a diff: only added lines, with the new line number', [(h['file'], h['line']) for h in hits] == [('x.ts', 3)], str(hits))
+    diff2 = f'--- a/n.md\n+++ b/n.md\n@@ -1,1 +1,2 @@\n keep\n+++ {key}\n'
+    hits = S.scan_diff(diff2)
+    check('secrets  an added line that starts with "++ " is scanned, not read as a header (review N2)',
+          [(h['file'], h['line']) for h in hits] == [('n.md', 2)], str(hits))
+    write('sec/.env', f'ANTHROPIC_API_KEY={key}\n')
+    write('sec/app/main.ts', 'export const SERVICE_ROLE_KEY = process.env.SERVICE_ROLE_KEY\n')
+    rc, out, _ = cli('secret_scan.py', os.path.join(tmp, 'sec'))
+    check('secrets  a folder walk skips .env and an env lookup: exit 0', rc == 0, out)
+    rc, out, _ = cli('secret_scan.py', os.path.join(tmp, 'sec', '.env'))
+    check('secrets  a .env named directly is scanned: exit 1, value not printed', rc == 1 and key not in out, out)
 
     # ── housekeeping ─────────────────────────────────────────────────────────
     check('no __pycache__ left in _shared', not os.path.exists(os.path.join(HERE, '__pycache__')))

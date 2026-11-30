@@ -1,0 +1,42 @@
+{
+ "_comment": "A record typed by hand (never through write_record.py): wrong schema, status done, no commits, empty not_done, a screen with a missing prototype screen and a screenshot not at 360, the wrong author, no measured time, and a deferral the slice does not name (B13).",
+ "schema": "build-story/0",
+ "story": "ST-02",
+ "app": "rooms",
+ "pack": "docs/rooms/packs/ST-02.pack.json",
+ "prd_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+ "base": "@base",
+ "head": "HEAD",
+ "commits": [],
+ "tests": [
+  "app/tests/book.test.ts"
+ ],
+ "functions": [
+  "cancel_booking"
+ ],
+ "migrations": [
+  "supabase/migrations/0002_book_room.sql"
+ ],
+ "screens": [
+  {
+   "screen": "Book a room",
+   "prototype": "docs/rooms/prototype/index.html#nowhere",
+   "screenshot": "docs/rooms/build/ST-02/book.png",
+   "adr": null
+  }
+ ],
+ "reports": [
+  "docs/rooms/build/ST-02/vitest.json"
+ ],
+ "author": {
+  "agent": "claude"
+ },
+ "not_done": [],
+ "status": "done",
+ "deferred": [
+  {
+   "ac": "AC-02.2",
+   "closes_with": "ST-03"
+  }
+ ]
+}

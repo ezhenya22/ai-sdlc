@@ -2,8 +2,8 @@
 
 Two layers, the same split as `review-doc`. **Rules** are decided by code (`tools/check_plan.py` for
 `program/plan.yaml`, `tools/check_rollout.py` for `docs/<app>/05-rollout.md`); the same file and date always give the
-same findings. **Judgment criteria** (J1…J10) cover what code can't decide; the model answers them, and every check or
-fix must quote the plan or the rollout word for word, which `check_plan.py --judgments` verifies.
+same findings. **Judgment criteria** (J1…J10) cover what code can't decide; the model answers them, and every verdict,
+a pass included, must quote the plan or the rollout word for word, which `check_plan.py --judgments` verifies.
 
 Grades: **Fix** = the gate sends it back · **Check** = worth a look before the gate · **Note** = for information.
 G4 needs 0 Fix on the plan; G5 needs 0 Fix on the rollout.
@@ -31,6 +31,10 @@ G4 needs 0 Fix on the plan; G5 needs 0 Fix on the rollout.
 | PR17 | Note | `as_of` is set | Fine in a seed or fixture; a live plan uses the real date |
 | PR18 | Fix | A change request lacks title, `raised_by`, `raised` date, a known status or a valid `changes` list | Its impact can't be computed |
 | PR19 | Check | A CR is approved, applied or rejected with no `decided_by` and `decided` date | A decision with no decider can't be traced to the owner's words |
+| PR20 | Fix | A done, resolved, decided or gate date sits after today (the plan or a gate record under `docs/<app>/gates/`) | Nothing is finished in the future; a date like that is a typo or a wish |
+| PR21 | Check | A milestone that go-live does not wait on and that does not come after go-live | It has no float and can never show on the critical path |
+| PR22 | Fix | A field has the wrong shape (a list where one value belongs, a mapping where a date belongs) | The tools ignored the value; the plan says less than it seems to |
+| PR23 | Check | A dated, unfinished milestone that go-live waits on, that is not a gate and lists no stories, has 0 planned days (its date minus its latest predecessor's date, a dependency's need date included). Story milestones are not counted: at agent pace several stories share a day on purpose | Work added before it moves nothing, so a change request reads "no change". Added 2026-11-30 after CR-01: "CR-01 adds a 1-day story before UAT and change_impact prints no go-live change, because the plan gives UAT 0 days" |
 
 ## Rollout rules (RO) — `check_rollout.py`
 
@@ -47,9 +51,14 @@ G4 needs 0 Fix on the plan; G5 needs 0 Fix on the rollout.
 
 ## Judgment criteria
 
-Verdicts: **pass** (no quote needed), **check** or **fix** (needs `quote` copied word for word from the plan or the
-rollout, at least 12 characters so it points at one place, a one-sentence `finding`, and paste-ready `suggested` text).
+Verdicts: **pass**, **check** or **fix**. Every verdict needs a `quote` copied word for word from the plan or the
+rollout (case, line breaks and curly quotes aside), at least 12 characters and 2 words so it points at one place: for
+a pass, the passage it rests on. A check or fix also needs a one-sentence `finding` and paste-ready `suggested` text.
 Each criterion is answered once. Judge the plan, never the product bet.
+
+*Rule since 2026-11-30, the same as review-doc's.* Before, a pass needed no quote here and an exact match, while
+review-doc's program type asked a quote on every verdict: "The same reviewer JSON was accepted by one and 7 of 10
+rejected by the other" (sdlc/corrections.jsonl, Stage 4). One rule now, so one judgment file passes both or neither.
 
 ### J1 · Every team that owes work has a workstream
 Fix when a team the plan relies on appears only inside a dependency's text or not at all (for example, the ADRs need

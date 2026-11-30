@@ -131,7 +131,10 @@ def regressions(record):
         probes = {'.': 'is a folder', 'perfect': 'is a folder', '/etc/hosts': 'outside the repo',
                   '../' * 12 + 'etc/hosts': 'outside the repo', A1: 'is this ADR itself',
                   'perfect/evidence/empty.txt': 'is an empty file', 'perfect/evidence/nope.txt': 'does not exist',
-                  'https://example.com/run/1': 'is a URL'}
+                  'https://example.com/run/1': 'is a URL',
+                  # hand-verified 2026-11-29, under test since 2026-11-30: a decision record is not proof of itself
+                  'perfect/adr/ADR-002-test-stack.md': 'is another decision record or the decision index',
+                  'perfect/adr/README.md': 'is another decision record or the decision index'}
         got = []
         for ev, why in probes.items():
             k = Case().all_done().row('row-level-security', f'| SecOps | row-level-security | Tested by attack | done | {ev} | Dana Example | — |')
@@ -227,6 +230,8 @@ def regressions(record):
         skills = c.path('skills')
         shutil.copytree(HERE, os.path.join(skills, 'log-decision', 'tools'), ignore=shutil.ignore_patterns('__pycache__'))
         shutil.copytree(os.path.join(HERE, '..', 'assets'), os.path.join(skills, 'log-decision', 'assets'))
+        # check_adr.py reads the PRD through _shared/prd.py (2026-11-30): the copy needs it beside the skills
+        shutil.copytree(os.path.join(HERE, '..', '..', '_shared'), os.path.join(skills, '_shared'), ignore=shutil.ignore_patterns('__pycache__'))
         real = os.path.normpath(os.path.join(HERE, '..', '..', 'review-doc', 'tools', 'check_doc.py'))
         c.write('skills/review-doc/tools/check_doc.py',
                 'import datetime as dt, importlib.util, re, sys\n'
@@ -300,6 +305,16 @@ def regressions(record):
         code2, rep2 = c.check('perfect/adr/ADR-002-test-stack.md')
         return draft and not has(rep2, 'D07'), f'REQ ids on a draft PRD: D07 {draft} · Lifecycle-only ADR: D07 {has(rep2, "D07")}'
     run('Minor D07: the cited PRD must be approved', d07)
+
+    def d07_shared(c):
+        """2026-11-30 (G2 owed item 1): the PRD is read through _shared/prd.py. One it refuses (a criterion citing a
+        row no table has) is a D07 Fix that names the problem; the perfect PRD is clean."""
+        code0, rep0 = c.check()
+        c.sub('perfect/01-prd.md', '- **AC-01.1** Given room 4A', '- **AC-01.1** Given rule ZQ-07 holds and room 4A')
+        code, rep = c.check()
+        hit = has(rep, 'D07', text='ZQ-07')
+        return clean(rep0) and hit and code == 1, f'perfect: {rep0["status"]} · phantom row: D07 {hit} · exit {code}'
+    run('D07: a PRD the shared reader refuses is a Fix', d07_shared)
 
     def real_prd(c):
         src = os.path.join(REPO, 'docs', 'travel', '01-prd.md')

@@ -42,7 +42,11 @@ JS_SKIP = {'skip', 'todo', 'fixme'}                     # test.skip('…') · it
 JS_ONLY = {'only'}                                      # test.only('…') · describe.only('…')
 JS_CONDITIONAL = {'skipIf', 'runIf'}                    # test.skipIf(cond)('…'): counted, and listed
 JS_TAKES_ARGS_FIRST = {'each', 'for', 'skipIf', 'runIf'}  # test.each(table)('…'): the name is in the second call
-JS_PASS_THROUGH = {'concurrent', 'sequential', 'serial', 'parallel', 'fails', 'failing', 'describe'}
+JS_PASS_THROUGH = {'concurrent', 'sequential', 'serial', 'parallel', 'describe'}
+# test.fails('…') (Vitest) · it.failing('…') (Jest) · test.fail('…') / test.fail() in a body (Playwright): the runner
+# reports "passed" when the body FAILED, so such a test proves the opposite of its criterion. Not counted, like a skip.
+JS_INVERTED = {'fails', 'failing', 'fail'}
+INVERTED_WHY = 'expected to fail (.{mod}): it reports "passed" when the code under test fails, so it proves nothing'
 #   any other member (beforeEach, step, use, extend, configure, info, slow, expect …) is not a test declaration.
 
 # SQL.
@@ -250,7 +254,7 @@ def read_js(text, path):
         mm = _MEMBERS.match(text, end)
         mods = re.findall(r'[A-Za-z_$][\w$]*', mm.group(0))
         j = _js_skip_space(text, mm.end())
-        known = JS_SKIP | JS_ONLY | JS_CONDITIONAL | JS_TAKES_ARGS_FIRST | JS_PASS_THROUGH
+        known = JS_SKIP | JS_ONLY | JS_CONDITIONAL | JS_TAKES_ARGS_FIRST | JS_PASS_THROUGH | JS_INVERTED
         if j >= n or text[j] not in '(`' or any(x not in known for x in mods):
             last, i = 'a', end
             continue
@@ -264,6 +268,7 @@ def read_js(text, path):
         skip = next((x for x in mods if x in JS_SKIP), '') or ('skip' if base.startswith('x') else '')
         is_only = bool(set(mods) & JS_ONLY) or base in ('fit', 'fdescribe')
         cond = bool(set(mods) & JS_CONDITIONAL)
+        inv = next((x for x in mods if x in JS_INVERTED), '')
         a = _js_skip_space(text, j + 1)
         line = line_of(i)
         if a < n and text[a] in '\'"`':
@@ -272,7 +277,10 @@ def read_js(text, path):
             parents = [(b['title'], b['skip']) for b in stack if b['kind'] == 'describe']
             if kind == 'test':
                 why = {'skip': 'skipped (.skip)', 'todo': 'not written (.todo)', 'fixme': 'skipped (.fixme)'}.get(skip, '')
+                if inv and not why:
+                    why = INVERTED_WHY.format(mod=inv)
                 e = entry(path, line, 'typescript', title, parents, why, is_only, cond, dynamic)
+                e['inverted'] = bool(inv)
                 tests.append(e)
                 stack.append({'kind': 'test', 'title': title, 'depth': depth, 'skip': bool(skip), 'entry': e})
             else:
@@ -280,14 +288,20 @@ def read_js(text, path):
             if is_only:
                 only.append({'file': path, 'line': line, 'name': title, 'what': f'{base}.{".".join(mods)}'
                              if mods else base})
-        elif kind == 'test' and skip in ('skip', 'fixme'):
+        elif kind == 'test' and (skip in ('skip', 'fixme') or inv):
             inside = next((b for b in reversed(stack) if b['kind'] == 'test'), None)
-            if inside:                                         # Playwright: test.skip() inside a test body
+            if inside:                                         # Playwright: test.skip() / test.fail() inside a test body
                 if a < n and text[a] == ')':
-                    inside['entry']['skipped'] = inside['entry']['skipped'] or f'skips itself (test.{skip}() on line {line})'
+                    if inv:
+                        inside['entry']['skipped'] = inside['entry']['skipped'] or INVERTED_WHY.format(mod=inv)
+                        inside['entry']['inverted'] = True
+                    else:
+                        inside['entry']['skipped'] = inside['entry']['skipped'] or f'skips itself (test.{skip}() on line {line})'
                 else:
                     inside['entry']['conditional'] = True
-        elif not (kind == 'test' and skip):
+                    if inv:                                    # test.fail(cond, …): expected to fail when cond holds, and
+                        inside['entry']['inverted'] = True     # a report can't say which run that was: never proof
+        elif not (kind == 'test' and (skip or inv)):
             unreadable.append({'file': path, 'line': line,
                                'why': f'the name given to {base}(…) is not a string literal, so it can\'t be read'})
         last, i = 'a', j                                       # go on at the '(' so the depth is counted
@@ -439,7 +453,9 @@ def coverage(prd, found, stories=None):
             skipped.append(ref(t, why=t['skipped']))
             continue
         if t['conditional']:
-            conditional.append(ref(t, why='runs only under a condition (skipIf, runIf, or test.skip(condition))'))
+            conditional.append(ref(t, why='expected to fail under a condition (test.fail(condition)), so its "passed" '
+                                   'result is not proof' if t.get('inverted') else
+                                   'runs only under a condition (skipIf, runIf, or test.skip(condition))'))
         if t['dynamic']:
             dynamic.append(ref(t, why='the name is built at run time (${…}); only the part before it was read'))
         if len(good) > 1:

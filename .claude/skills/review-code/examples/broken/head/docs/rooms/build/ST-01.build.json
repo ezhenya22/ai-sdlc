@@ -1,0 +1,51 @@
+{
+ "schema": "build-story/0",
+ "story": "ST-01",
+ "prd_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+ "pack": "docs/rooms/packs/ST-01.pack.json",
+ "base": "fixture-base",
+ "head": "fixture-head",
+ "commits": [
+  "deadbeefdeadbeef"
+ ],
+ "tests": [
+  {
+   "file": "app/tests/book.test.ts"
+  }
+ ],
+ "functions": [
+  "book_slot"
+ ],
+ "migrations": [
+  "supabase/migrations/001_book_slot.sql"
+ ],
+ "screens": [
+  {
+   "screen": "book",
+   "prototype": "docs/rooms/prototype/index.html#book",
+   "screenshot": null,
+   "adr": null
+  },
+  {
+   "screen": "calendar",
+   "prototype": "docs/rooms/prototype/index.html#calendar",
+   "screenshot": "docs/rooms/build/ST-01/calendar-360.png",
+   "adr": "ADR-007"
+  },
+  {
+   "screen": "slot-taken",
+   "prototype": "docs/rooms/prototype/index.html",
+   "screenshot": "docs/rooms/build/ST-01/taken-500.png",
+   "adr": null
+  }
+ ],
+ "reports": [
+  "docs/rooms/build/ST-01/vitest.json"
+ ],
+ "author": {
+  "agent": "build-story",
+  "session": "same-session-0001"
+ },
+ "not_done": [],
+ "status": "in progress"
+}

@@ -1,0 +1,8 @@
+{
+ "_comment": "What gate_evidence.py must report for each fixture, run with --app rooms --today 2026-12-03 on a temp copy. Both fixtures are invented mini repos (a room-booking app; Dana Example and Sam Lee are invented), with reports in the shapes the real tools write (vitest JSON, Playwright's JSON reporter, axe-core results, npm audit --json) and build records in build-story/1 shape. gaps = rule ids that must fire at least once as a gap; checks = as a check. The perfect fixture must have no finding at all. The self-test builds every other case as a variant of perfect.",
+ "perfect": {"exit": 0, "status": "Evidence complete", "met_counted": 5,
+             "verdicts": {"RC-1": "met (checked parts)", "RC-2": "met", "RC-3": "met (checked parts)", "RC-4": "met", "RC-5": "met (checked parts)", "RC-6": "not used", "RC-7": "owner decides"}},
+ "broken": {"exit": 1, "gaps": ["G02", "G03", "G04", "G05", "G06", "G07", "G08", "G09", "G10", "G11", "G12", "G13", "G14", "G15", "G16", "G17", "G18", "G20", "G21"], "checks": ["G19"]},
+ "waiver": {"exit": 0, "waived": ["G05", "G06"], "verdicts": {"RC-1": "waived", "RC-6": "waived", "RC-7": "owner decides"}},
+ "no-uat": {"exit": 1, "gaps": ["G01"]}
+}

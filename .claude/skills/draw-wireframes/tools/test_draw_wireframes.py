@@ -215,19 +215,23 @@ def main():
     # 7. the PRD reader: a story's own criteria are the ids that open its bullets; the real travel PRD reads clean
     spec = importlib.util.spec_from_file_location('coverage', os.path.join(HERE, 'coverage.py'))
     cv = importlib.util.module_from_spec(spec); spec.loader.exec_module(cv)
-    v5 = os.path.join(tmp, 'v5-prd.md')
-    put(tmp, 'v5-prd.md', '---\ndoc_type: prd\n---\n\n## User stories\n\n| Story | Title | Role | Requirement | Priority |\n|---|---|---|---|---|\n'
-        '| ST-01 | Request | Traveler | REQ-01 | Must |\n| ST-20 | Refused | Guest | REQ-17 | Must |\n\n'
-        '### ST-01 — Request\n\nRequirement: REQ-01 · Must\n\nAcceptance criteria:\n\n'
-        '- **AC-01.1** **Given** every field meets its rules (RF-01 to RF-12), **When** I submit, **Then** the trip appears.\n'
-        '- **AC-01.2** **Given** a field breaks a rule, **When** I submit, **Then** the field shows the message.\n\n'
-        '### ST-20 — Refused\n\nRequirement: REQ-17 · Must\n\nAcceptance criteria:\n\n'
-        '- **AC-20.1** **Given** my seat says "no", **When** I try, **Then** I am refused as in AC-01.2 and AC-07.4.\n\n'
-        '## Open questions\nNL-15 in AC-21.4.\n')
-    st, _, problems = cv.read_prd(v5)
-    ok = {k: v['acs'] for k, v in st.items()} == {'ST-01': ['AC-01.1', 'AC-01.2'], 'ST-20': ['AC-20.1']} and not problems
-    record(ok, 'PRD reader: own criteria only (v5 format)', f'{len(st)} stories · {sum(len(v["acs"]) for v in st.values())} ACs · problems {len(problems)}',
-           f'{st} {problems}')
+    # 7a. (2026-11-30, G2 owed item 1) the reader is _shared/prd.py: same stories and criteria as parse_prd
+    perfect_prd = os.path.join(tmp, 'perfect/01-prd.md')
+    st, _, problems = cv.read_prd(perfect_prd)
+    sp = cv.P.parse_prd(perfect_prd)
+    want = {k: [c['id'] for c in v['criteria']] for k, v in sp['stories'].items()}
+    record({k: v['acs'] for k, v in st.items()} == want and not problems, 'PRD reader is _shared/prd.py: same stories and criteria',
+           f'{len(st)} stories · {sum(len(v["acs"]) for v in st.values())} ACs', f'{st} vs {want} {problems}')
+    # 7b. a PRD the shared reader refuses is a Fix, never a pass: a criterion citing a row no table has (the
+    #     "phantom" kind of defect review-doc let through before 2026-11-29); coverage exits 1 and check_wireframes Fixes
+    d = fresh()
+    sub(d, PRD, '- **AC-03.1** Given', '- **AC-03.1** Given rule ZQ-07 holds and')
+    tool('coverage.py', os.path.join(d, DOC), '--write')
+    c1, o1, _ = tool('coverage.py', os.path.join(d, DOC))
+    code, rep, err = checked(d, False)
+    hit = [f for f in (rep or {}).get('findings', []) if f['rule'] == 'W01' and f['grade'] == 'Fix' and 'ZQ-07' in f['message']]
+    record(c1 == 1 and bool(hit) and code == 1, 'a PRD the shared reader refuses: W01 Fix, coverage exits 1',
+           f'coverage exit {c1} · check exit {code}', f'{o1[-200:]} {(rep or {}).get("findings")}')
     real = os.path.normpath(os.path.join(HERE, '..', '..', '..', '..', 'docs', 'travel', '01-prd.md'))
     if os.path.isfile(real):
         raw = open(real, encoding='utf-8').read()

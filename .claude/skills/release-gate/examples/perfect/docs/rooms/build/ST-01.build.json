@@ -1,0 +1,4 @@
+{"schema": "build-story/1", "story": "ST-01", "app": "rooms", "status": "ready for review",
+ "author": {"agent": "build-story", "session": "demo-session-0001"},
+ "measured": {"minutes": 18, "tokens": 41000}, "deferred": [],
+ "not_done": ["Fixture record: only the fields release-gate reads are filled."]}

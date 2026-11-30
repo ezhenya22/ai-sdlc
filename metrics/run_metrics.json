@@ -420,5 +420,49 @@
   "fix_final": 0,
   "human_edits": 0,
   "tokens": null
+ },
+ {
+  "date": "2026-11-30",
+  "stage": "5a Build skills",
+  "skill": "build-story",
+  "title": "build-story built and reviewed (rules B01-B14)",
+  "minutes": null,
+  "fix_first": 11,
+  "fix_final": 0,
+  "human_edits": 0,
+  "tokens": null
+ },
+ {
+  "date": "2026-11-30",
+  "stage": "5a Build skills",
+  "skill": "review-code",
+  "title": "review-code built and reviewed (rules K01-K28)",
+  "minutes": null,
+  "fix_first": 8,
+  "fix_final": null,
+  "human_edits": 0,
+  "tokens": null
+ },
+ {
+  "date": "2026-11-30",
+  "stage": "5a Build skills",
+  "skill": "release-gate",
+  "title": "release-gate built and reviewed (rules G00-G22)",
+  "minutes": null,
+  "fix_first": 7,
+  "fix_final": null,
+  "human_edits": 0,
+  "tokens": null
+ },
+ {
+  "date": "2026-11-30",
+  "stage": "5a Build skills",
+  "skill": "stage5a-close",
+  "title": "Stage 5a closed: 3 skills built, 5 readers on _shared/prd.py, CI for the skills",
+  "minutes": 198,
+  "fix_first": 26,
+  "fix_final": 0,
+  "human_edits": 0,
+  "tokens": 5500000
  }
 ]

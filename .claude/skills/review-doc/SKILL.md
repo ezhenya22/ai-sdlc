@@ -87,7 +87,10 @@ A rule-only run prints `Rules pass … judgments not run`. A judged run with not
    metric fields, the requirement → story → criterion chain and coverage (N of M), and for the PRD: every table row
    a criterion cites exists and a cited range exists end to end (P09), at most 7 criteria per story (P10, a Check),
    a number written with a citation of "Numbers and limits" equals its row (P11), every cited `Q-nn` exists (P12), and the shared reader `_shared/prd.py` reads the
-   whole PRD (P13: each problem it lists is a Fix, so G2 never passes a PRD the build tools can't read).
+   whole PRD (P13: each problem it lists is a Fix, so G2 never passes a PRD the build tools can't read). Since
+   2026-11-30 P01–P12 also read the PRD through that reader (G2 owed item 1): the old private story reader counted
+   any line carrying an AC id as a criterion, so pointer lines became "five phantom AC-01.3 criteria". An id the
+   reader refuses is a P01 Fix in its words.
 2. **Hand the judging to a fresh-context reviewer** (a new agent, never the session that made the artifact). Brief
    it with exactly this, filled in from the table below:
 

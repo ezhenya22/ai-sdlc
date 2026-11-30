@@ -13,16 +13,33 @@ Frames are the .html / .svg files in the frames folder, named ST-nn-<slug>. Each
   data-not-shown="AC-01.3"      on an element whose text says why that criterion is not drawn: one id per tag
 An AC counts as shown only when its tag sits on a rendered element with visible content: at least 3 different words
 of text that are not ids, or a labeled control. A tag on an empty or hidden element counts for nothing.
-The PRD's stories are its `### ST-nn` blocks under "## User stories"; a story's own criteria are the ids that open
-its bullets (`- **AC-nn.m** ...`), not every AC id its text mentions. A story or AC id the script cannot read is an
-error, never a smaller denominator.
+The PRD is read through the one shared reader, `_shared/prd.py` (since 2026-11-30): its stories are the `### ST-nn`
+blocks under "## User stories"; a story's own criteria are the ids that open its bullets (`- **AC-nn.m** ...`), not
+every AC id its text mentions. Every problem the shared reader lists is an error (W03 story, W05 criterion, W01 any
+other), never a smaller denominator.
 Prints "Stories with a frame: N of M". Deterministic; reads only, except --write.
 Exit code: 0 every story has one frame, every cited id exists in the PRD and belongs to the frame's story, and every
 AC is shown or not shown with a reason · 1 any of those fails (with --check-table: also when the table is stale) ·
 2 an input can't be read.
 """
-import argparse, glob, json, os, re, sys
+import argparse, glob, importlib.util, json, os, re, sys
 from html.parser import HTMLParser
+
+sys.dont_write_bytecode = True
+_HERE = os.path.dirname(os.path.abspath(__file__))
+
+
+def _shared(name):
+    """A module of .claude/skills/_shared, loaded by path once (so `python3 -I` works and PrdError is one class)."""
+    key = '_shared_' + name
+    if key not in sys.modules:
+        spec = importlib.util.spec_from_file_location(key, os.path.join(_HERE, '..', '..', '_shared', name + '.py'))
+        sys.modules[key] = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(sys.modules[key])
+    return sys.modules[key]
+
+
+P = _shared('prd')
 
 START = '<!-- coverage:start (written by .claude/skills/draw-wireframes/tools/coverage.py; do not edit by hand) -->'
 END = '<!-- coverage:end -->'
@@ -36,9 +53,6 @@ CONTROL_LABELS = ('aria-label', 'placeholder', 'value', 'alt', 'title')
 NEVER_RENDERED = {'template', 'script', 'style', 'noscript', 'title', 'head'}
 HIDING_STYLE_RX = re.compile(r'display\s*:\s*none|visibility\s*:\s*hidden|opacity\s*:\s*0(?![.\d])|font-size\s*:\s*0(?![.\d])', re.I)
 # what a PRD story heading and an AC bullet look like, and what a broken one looks like
-STORY_HEAD_RX = re.compile(r'(ST-\d{2})(?![\d.])\s*[—–:-]?\s*(.*)')
-STORY_LIKE_RX = re.compile(r'st[\s_-]*\d', re.I)
-AC_BULLET_RX = re.compile(r'(?m)^[ \t]*(?:[-*+]|\d+[.)])[ \t]+(?:\*\*|__)?[ \t]*(AC(?=[-–.\s]?\d)[-–.\s]?\d[\d.–-]*)', re.I)
 NOT_A_REASON_RX = re.compile(r'(?:to be (?:decided|confirmed|defined|done|drawn)(?: later)?|not (?:yet )?(?:drawn|shown|done|needed)'
                              r'|later|n/?a|none|tbd|todo|tbc|coming soon|see above)[.!]?', re.I)
 
@@ -62,59 +76,27 @@ def repo_root(path):
 
 
 def read_prd(path):
-    """(stories, header, problems). stories = {ST-nn: {'title': str, 'acs': [its own AC ids, in order]}} from the
-    `### ST-nn` blocks under "## User stories". A story's own criteria are the ids that OPEN its bullets
-    (`- **AC-nn.m** ...`); an AC id mentioned inside another criterion's text is a cross-reference, not a criterion.
-    problems = [(rule, where, message)] for every story or AC id the script cannot count: these are errors, so a
-    malformed id never just makes the denominator smaller."""
-    raw = open(path, encoding='utf-8').read()
-    m = re.search(r'(?ms)^##\s+User stories\s*$(.*?)(?=^##\s|\Z)', raw)
-    section = m.group(1) if m else ''
-    parts = re.split(r'(?m)^###\s+', section)
-    stories, problems, seen_ac = {}, [], {}
-    indexed = []                     # ST ids listed in a table before the first story block (the story index)
-    for line in parts[0].splitlines():
-        cells = [c.strip() for c in line.strip().strip('|').split('|')] if line.strip().startswith('|') else []
-        if cells and ST_RX.match(cells[0]):
-            indexed.append(cells[0])
-    for block in parts[1:]:
-        first = block.splitlines()[0].strip() if block.strip() else ''
-        openers = [re.sub(r'[.–-]+$', '', t) for t in AC_BULLET_RX.findall(block)]
-        sm = STORY_HEAD_RX.match(first)
-        if not sm:
-            if STORY_LIKE_RX.match(first) or openers:
-                problems.append(('W03', 'PRD', f'PRD story heading "### {first[:60]}" has no valid story id (ST-nn, two digits): '
-                                               f'the story cannot be counted or given a frame.'))
-            continue
-        sid = sm.group(1)
-        if sid in stories:
-            problems.append(('W03', 'PRD', f'The PRD has two "### {sid}" story blocks; ids are never reused.'))
-            continue
-        acs = []
-        for tok in openers:
-            am = AC_RX.match(tok)
-            if not am:
-                problems.append(('W05', 'PRD', f'{sid}: a criterion opens with "{tok}", which is not a valid id (AC-nn.m): it cannot be counted.'))
-            elif f'ST-{am.group(1)}' != sid:
-                problems.append(('W05', 'PRD', f'{sid}: a criterion opens with {tok}, whose number belongs to ST-{am.group(1)}: it cannot be counted.'))
-            elif tok in seen_ac:
-                problems.append(('W05', 'PRD', f'{tok} opens two criteria in the PRD; ids are never reused.'))
-            else:
-                seen_ac[tok] = sid
-                acs.append(tok)
-        if not openers:
-            problems.append(('W05', 'PRD', f'{sid} has no acceptance criteria the script can read (expected bullets that open with `AC-nn.m`).'))
-        stories[sid] = {'title': sm.group(2).strip(), 'acs': acs}
-    for sid in dict.fromkeys(indexed):
-        if sid not in stories:
-            problems.append(('W03', 'PRD', f'{sid} is in the PRD\'s story index but has no "### {sid}" block: the story cannot be counted.'))
-    return stories, header(raw), problems
-
-
-def parse_prd(path):
-    """{ST-nn: {'title': str, 'acs': [AC ids in order]}} and the PRD header. See read_prd for the problems list."""
-    stories, head, _ = read_prd(path)
-    return stories, head
+    """(stories, header, problems), read through the one PRD reader, `_shared/prd.py` (moved there 2026-11-30, G2
+    owed item 1: this file had its own reader, so a PRD the shared reader refuses could pass here).
+    stories = {ST-nn: {'title': str, 'acs': [its own AC ids, in order]}}: a story's own criteria are the ids that
+    OPEN its bullets; an AC id inside another criterion's text is a cross-reference. A criterion whose number belongs
+    to another story is not counted. problems = [(rule, where, message)] for every problem the shared reader lists:
+    a story problem is W03, a criterion problem W05, any other W01 (the frames must follow a PRD the build tools can
+    read). These are errors, so a malformed id never just makes the denominator smaller."""
+    prd, probs = P.check_read(path)
+    rule = {'story': 'W03', 'criterion': 'W05', 'other': 'W01'}
+    problems = []
+    for p in probs:
+        kind = P.problem_kind(p)
+        lead = {'story': 'PRD story id the script cannot count (no valid story id): ',
+                'criterion': 'PRD criterion that is not a valid id for its story, so it cannot be counted: ',
+                'other': 'The shared PRD reader (_shared/prd.py) refuses the PRD: '}[kind]
+        problems.append((rule[kind], 'PRD', lead + P.problem_text(p)))
+    if prd is None:
+        return {}, {}, problems
+    stories = {sid: {'title': s['title'], 'acs': [c['id'] for c in s['criteria'] if c['id'][3:5] == sid[3:]]}
+               for sid, s in prd['stories'].items()}
+    return stories, prd['head'], problems
 
 
 def words(text):

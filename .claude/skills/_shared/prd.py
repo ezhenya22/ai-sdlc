@@ -326,7 +326,9 @@ def parse_prd(path, strict=True):
             notes = '\n'.join(l for l in subsections[caption]['text'].split('\n')
                               if not l.lstrip().startswith('|')).strip()
             notes = re.sub(r'\n{3,}', '\n\n', notes)
-        if first == 'id':
+        # "| REQ | Requirement |" names the id column too, in the Requirements section only (slice-mvp read it so since
+        # its 2026-11-28 review; kept when its reader moved here, 2026-11-30)
+        if first == 'id' or (first in ('req', 'req id', 'requirement id') and section == 'Requirements'):
             kinds, ids = set(), []
             for ln, cells in body:
                 rid = cells[0]
@@ -793,10 +795,44 @@ def parse_prd(path, strict=True):
     return prd
 
 
+# ── for checkers: read what can be read, and list every problem as a finding (added 2026-11-30) ─────────────
+# The defect this closes (G2 owed item 1, found 2026-11-29): each checker had its own PRD reader, so review-doc and the
+# maker checkers passed PRDs this reader refuses. A checker now reads through check_read() and turns each problem into
+# one of its own findings; problem_kind() says which of its rules owns it.
+STORY_CODES = {'story-heading', 'story-outside-section', 'no-stories', 'index-mismatch'}
+CRITERION_CODES = {'criterion-id', 'criterion-story', 'no-criteria'}
+
+
+def problem_kind(p):
+    """'story', 'criterion' or 'other' for one problem of parse_prd(strict=False)."""
+    code, where = p.get('code', ''), str(p.get('where') or '')
+    if code in STORY_CODES or (code in ('duplicate-id', 'bad-id') and where.startswith('ST')):
+        return 'story'
+    if code in CRITERION_CODES or (code in ('duplicate-id', 'bad-id') and where.startswith('AC')):
+        return 'criterion'
+    return 'other'
+
+
+def problem_text(p):
+    """One line a person can act on: where, what, and the reader's code."""
+    at = f'line {p["line"]}: ' if p.get('line') else ''
+    return f'{at}{p["message"]} [{p["code"]}]'
+
+
+def check_read(path):
+    """(prd, problems) for a checker. prd is parse_prd(strict=False) (its counts are not the PRD's counts when
+    problems is not empty); a file that can't be opened or decoded gives (None, [its problem])."""
+    try:
+        prd = parse_prd(path, strict=False)
+    except PrdError as e:
+        return None, e.problems
+    return prd, prd.pop('problems', [])
+
+
 def read_head(path):
     """(header dict, text) of any lifecycle document; ({}, '') when it can't be read."""
     try:
-        raw = open(path, encoding='utf-8').read()
+        raw = open(path, encoding='utf-8-sig').read()
     except (OSError, UnicodeDecodeError):
         return {}, ''
     return _header(raw.replace('\r\n', '\n').split('\n'))[0], raw

@@ -238,50 +238,6 @@ def _cell(s):
     return re.sub(r'[*`]', '', s or '').strip()
 
 
-def all_table_cells(body):
-    """Every table row in the document as a list of cells (header and separator rows included as they come)."""
-    return [[c.strip() for c in line.strip().strip('|').split('|')]
-            for line in body.splitlines() if line.strip().startswith('|')]
-
-
-def row_ids(body):
-    """Ids of table rows anywhere in the document: a first cell that is exactly `XX-nn` (RF-05, PM-17, NL-16)."""
-    out = set()
-    for cells in all_table_cells(body):
-        m = ROW_ID.fullmatch(_cell(cells[0])) if cells else None
-        if m and m.group(1) not in NOT_ROW_PREFIX:
-            out.add(m.group(0))
-    return out
-
-
-def question_ids(sections):
-    """`Q-nn` ids that are rows of a table under "## Open questions"."""
-    return {_cell(c[0]) for c in all_table_cells(sections.get('Open questions', ''))
-            if c and re.fullmatch(r'Q-\d{2}', _cell(c[0]))}
-
-
-def limits_table(body):
-    """{row id: value cell} of the table under a "Numbers and limits" heading or bold label; {} when there is none."""
-    lines = body.splitlines()
-    for i, line in enumerate(lines):
-        if re.sub(r'[#*_:\s]+', ' ', line).strip().lower() != 'numbers and limits':
-            continue
-        tbl = []
-        for nxt in lines[i + 1:]:
-            s = nxt.strip()
-            if s.startswith('|'):
-                if not re.match(r'^\|[\s:\-|]+\|$', s):
-                    tbl.append([c.strip() for c in s.strip('|').split('|')])
-            elif tbl or s.startswith('#') or re.fullmatch(r'\*\*[^*]+\*\*', s):
-                break
-        if not tbl:
-            return {}
-        head = [_cell(c).lower() for c in tbl[0]]
-        vi = head.index('value') if 'value' in head else 2
-        return {_cell(r[0]): r[vi] for r in tbl[1:] if len(r) > vi and ROW_ID.fullmatch(_cell(r[0]))}
-    return {}
-
-
 def numbers(text):
     """The numbers written in digits in a piece of text, as (Decimal, as written). Ids, dates and `confirm —`
     placeholders are not numbers; neither is a digit glued to a letter (room 4A, 390x844)."""
@@ -295,22 +251,6 @@ def numbers(text):
         except decimal.InvalidOperation:
             pass
     return out
-
-
-def criteria_of(block):
-    """[(AC id, text)] of one story block: a line that carries an AC id starts a criterion (the first id on the line
-    is the criterion's own), and indented lines after it continue it."""
-    out, cur = [], None
-    for line in block.splitlines()[1:]:
-        m = re.search(r'(AC-\d{2}\.\d+)\**\s*(.*)', line)
-        if m:
-            cur = [m.group(1), m.group(2)]
-            out.append(cur)
-        elif cur is not None and line.startswith((' ', '\t')) and line.strip():
-            cur[1] += ' ' + line.strip()
-        else:
-            cur = None
-    return [(a, t) for a, t in out]
 
 
 CLAUSE_EDGE = re.compile(r'\*\*(?:Given|When|Then|And)\*\*|\b(?:Given|When|Then)\b|[,;:]\s|\.\s|\b[A-Z]{2}-\d{2}\b')
@@ -382,9 +322,10 @@ def check_citations(ac, text, rows, limits, F):
                   quote=text.strip()[:160])
 
 
-def check_questions(raw, sections, F):
-    """P12: every `Q-nn` cited anywhere in the PRD is a row under "## Open questions"."""
-    known, first, story = question_ids(sections), {}, None
+def check_questions(raw, sections, F, known):
+    """P12: every `Q-nn` cited anywhere in the PRD is a row under "## Open questions" (`known`: the shared reader's
+    questions)."""
+    first, story = {}, None
     for i, line in enumerate(raw.splitlines(), 1):
         h = re.match(r'^(#{2,3})\s+(.*)$', line)
         if h:
@@ -433,60 +374,65 @@ def check_shared_reader(path, F):
                   'Fix the line so `python3 -I .claude/skills/_shared/prd.py <prd>` exits 0.')
 
 
+P01_CODES = {'bad-id', 'duplicate-id', 'malformed-id', 'story-heading', 'story-outside-section', 'criterion-id',
+             'criterion-story'}
+
+
+def raw_criterion(lines, c):
+    """The criterion's own Markdown text (bold kept), from its line in the file: what follows the AC id, plus the
+    lines that continue the bullet. Quotes and the P09 clause reading need the text as written."""
+    i = c['line'] - 1
+    m = re.search(r'(AC-\d{2}\.\d+)\**\s*(.*)', lines[i]) if 0 <= i < len(lines) else None
+    parts = [m.group(2) if m else c['text']]
+    j = i + 1
+    while j < len(lines) and lines[j].strip() and not re.match(r'^\s*(?:[-*]\s|#|\|)', lines[j]) \
+            and not re.match(r'^\s*(?:[-*]\s+)?\**AC-\d', lines[j]):
+        parts.append(lines[j].strip())
+        j += 1
+    return ' '.join(parts)
+
+
 def check_prd(raw, head, sections, F, path):
-    reqs = {}
-    for r in table_rows(sections.get('Requirements', '')):
-        if not r or not r[0]:
-            continue
-        rid = r[0]
-        if not re.match(r'REQ-\d{2}$', rid):
-            F.add('P01', 'Fix', 'Requirements', f'Requirement id "{rid}" is not `REQ-nn`.', 'Use REQ-01, REQ-02…')
-            continue
-        if rid in reqs:
-            F.add('P01', 'Fix', rid, f'{rid} is used twice.', 'Give each requirement its own id; never reuse one.')
-        reqs[rid] = r
-        prio = r[2] if len(r) > 2 else ''
+    """P01-P12 on what the one PRD reader (_shared/prd.py) reads. Moved onto it 2026-11-30 (G2 owed item 1): this
+    file had its own story reader, and its `criteria_of` counted any line carrying an AC id as a criterion, so
+    pointer lines under five stories became five phantom AC-01.3 criteria (corrections, 2026-11-29). An id the
+    reader refuses is a P01 Fix with the reader's words; every problem is also a P13 Fix (check_shared_reader)."""
+    P = _shared_prd()
+    prd, problems = P.check_read(path)
+    for p in problems:
+        if p.get('code') in P01_CODES:
+            where = str(p.get('where') or (f"line {p['line']}" if p.get('line') else 'PRD'))[:40]
+            msg = p['message'][:1].upper() + p['message'][1:]
+            F.add('P01', 'Fix', where, msg, 'Fix the id: REQ-nn, ST-nn, AC-nn.m with the story\'s number, each used once.')
+    prd = prd or {'requirements': {}, 'stories': {}, 'rows': {}, 'questions': {}, 'tables': {}}
+    lines = raw.replace('\r\n', '\n').split('\n')
+    reqs = prd['requirements']
+    for rid, r in reqs.items():
+        prio = r.get('priority') or ''
         if prio not in ('Must', 'Should', 'Could'):
             F.add('P05', 'Fix', rid, f'{rid} priority "{prio}" is not Must, Should or Could.', 'Set the priority.')
-        if len(r) < 4 or not r[3]:
+        if not r.get('traces'):
             F.add('P05', 'Check', rid, f'{rid} does not trace to the brief.', 'Name the brief item it serves (M-01, a pain point, a constraint).')
-    stories_txt = sections.get('User stories', '')
-    blocks = re.split(r'(?m)^###\s+', stories_txt)[1:]
     sids, covered, per_story = set(), {}, []
-    for b in blocks:
-        head_line = b.splitlines()[0]
-        sm = re.match(r'(ST-\d{2})\b', head_line)
-        if not sm:
-            F.add('P01', 'Fix', head_line[:40], f'Story heading "{head_line[:40]}" has no `ST-nn` id.', 'Start the heading with ST-nn.')
-            continue
-        sid = sm.group(1)
-        if sid in sids:
-            F.add('P01', 'Fix', sid, f'{sid} is used twice.', 'Give each story its own id.')
+    for sid, st in prd['stories'].items():
         sids.add(sid)
-        rm = re.findall(r'Requirement[s]?:\s*([^\n]+)', b)
-        cited = re.findall(r'REQ-\d{2}', ' '.join(rm))
+        cited = st['requirements']
         if not cited:
             F.add('P02', 'Fix', sid, f'{sid} names no requirement.', 'Add a line `Requirement: REQ-nn`.')
         for c in cited:
             if c not in reqs:
                 F.add('P02', 'Fix', sid, f'{sid} cites {c}, which does not exist.', 'Cite an existing requirement or add it.')
             covered.setdefault(c, []).append(sid)
-        acs = re.findall(r'(AC-(\d{2})\.(\d+))\**\s*(.*)', b)
-        if not acs:
+        if not st['criteria']:
             F.add('P04', 'Fix', sid, f'{sid} has no acceptance criteria.', 'Add at least one `AC-nn.m` written as Given … When … Then ….')
-        seen_ac, crits = set(), criteria_of(b)
-        for k, (full, snum, _, text) in enumerate(acs):
-            if k < len(crits) and crits[k][0] == full:
-                text = crits[k][1]          # the whole criterion, when it wraps onto indented lines
-            if f'ST-{snum}' != sid:
-                F.add('P01', 'Fix', full, f'{full} sits under {sid}; its number must match the story.', f'Renumber it AC-{sid[3:]}.x.')
-            if full in seen_ac:
-                F.add('P01', 'Fix', full, f'{full} is used twice.', 'Number criteria .1, .2, .3…')
-            seen_ac.add(full)
+        crits = []
+        for c in st['criteria']:
+            text = raw_criterion(lines, c)
+            crits.append((c['id'], text))
             if not (re.search(r'\bGiven\b', text) and re.search(r'\bWhen\b', text) and re.search(r'\bThen\b', text)):
-                F.add('P04', 'Fix', full, f'{full} is not written as Given … When … Then ….',
+                F.add('P04', 'Fix', c['id'], f'{c["id"]} is not written as Given … When … Then ….',
                       'Rewrite: Given <state>, When <action>, Then <observable result>.', quote=text.strip()[:160])
-        per_story.append((sid, len(seen_ac), crits))
+        per_story.append((sid, len(crits), crits))
     uncovered = sorted(r for r in reqs if r not in covered)
     for r in uncovered:
         F.add('P03', 'Fix', r, f'{r} has no story.', 'Write a story for it, or move it to Non-goals.')
@@ -509,7 +455,13 @@ def check_prd(raw, head, sections, F, path):
             if bh.get('status') != 'approved':
                 F.add('P08', 'Fix', 'header', 'The brief is not approved (gate G1 not passed).', 'Pass G1 before the PRD goes to G2.')
     # P09-P12, after the older rules so their findings keep their place and their ids
-    rows, limits = row_ids(raw), limits_table(raw)
+    rows = set(prd['rows'])
+    lt = prd['tables'].get('Numbers and limits')
+    limits = {}
+    if lt:
+        cols = lt['columns']
+        vcol = next((c for c in cols if c.strip().lower() == 'value'), cols[2] if len(cols) > 2 else None)
+        limits = {rid: prd['rows'][rid]['cells'].get(vcol, '') for rid in lt['rows'] if rid in prd['rows']}
     over = []
     for sid, n, crits in per_story:
         for ac, text in crits:
@@ -518,7 +470,7 @@ def check_prd(raw, head, sections, F, path):
             over.append(sid)
             F.add('P10', 'Check', sid, f'{sid} has {n} acceptance criteria; a story reads in one pass with at most {MAX_CRITERIA}.',
                   'Split the story, or move the cases of one rule into a rules table and cite its rows.')
-    check_questions(raw, sections, F)
+    check_questions(raw, sections, F, set(prd['questions']))
     check_shared_reader(path, F)
     if not reqs:
         F.add('R01', 'Fix', 'Requirements', 'Nothing to review: the PRD has 0 requirements with a `REQ-nn` id.',

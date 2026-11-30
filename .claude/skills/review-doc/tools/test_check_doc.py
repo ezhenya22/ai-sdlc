@@ -237,6 +237,13 @@ def test_prd_rules(tmp):
          '| Id | Question | Owner | Answer by |\n', want_fix=['P13'])
     case('P13 a placeholder row | - | is read, never dropped', '| Q-01 | Can facilities',
          '| - | - | - | - |\n| Q-01 | Can facilities', want_fix=['P13'])
+    # 2026-11-30: the PRD rules read through _shared/prd.py. A pointer line that names another story's criterion is a
+    # cross-reference, not a criterion: the old private reader (criteria_of) made it a phantom AC (P01, P04, P10)
+    rep = case('P01/P04 a pointer line naming AC-01.2 under ST-02 is not a phantom criterion',
+               'Then they see "Booked by Dana" and the booking is refused.\n',
+               'Then they see "Booked by Dana" and the booking is refused.\n\nFree text: AC-01.2 (BF-02).\n',
+               status='Rules pass', none_of=('P01', 'P04', 'P10', 'P13'))
+    record(rep['coverage'].get('criteria') == 4, 'pointer line: still 4 criteria', f'criteria {rep["coverage"].get("criteria")}')
     doc = os.path.join(tmp, 'perfect/p_none.md')
     open(doc, 'w', encoding='utf-8').write(open(prd, encoding='utf-8').read().replace('### ST-', '#### ST-'))
     code, rep, _ = run(doc)
@@ -619,6 +626,10 @@ def main():
     test_quotes_and_units(tmp, cd)
     test_routing_and_failures(tmp, cd, yaml_ok)
     test_rubrics(cd)
+    # hand-verified 2026-11-29, under test since 2026-11-30: the suite leaves no __pycache__ in review-doc or _shared
+    here = os.path.dirname(os.path.abspath(__file__))
+    left = [d for d in (here, os.path.join(here, '..', '..', '_shared')) if os.path.isdir(os.path.join(d, '__pycache__'))]
+    record(not left, 'no __pycache__ left in review-doc/tools or _shared', str(left))
     print('\n'.join(LINES))
     shutil.rmtree(tmp)
     if FAILURES:
