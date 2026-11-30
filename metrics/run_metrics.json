@@ -503,5 +503,18 @@
   "human_edits": 0,
   "defects_caught": 7,
   "tokens": null
+ },
+ {
+  "date": "2026-11-30",
+  "stage": "5 Build",
+  "skill": "review-code",
+  "story": "ST-10",
+  "title": "ST-10 reviewed: Ready after 2 rounds",
+  "minutes": 7,
+  "fix_first": 1,
+  "fix_final": 0,
+  "human_edits": 0,
+  "defects_caught": 8,
+  "tokens": 244511
  }
 ]
