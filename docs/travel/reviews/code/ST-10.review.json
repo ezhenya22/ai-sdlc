@@ -1,0 +1,189 @@
+{
+ "schema": "review-code/1",
+ "story": "ST-10",
+ "app": "travel",
+ "reviewed_on": "2026-11-30",
+ "status": "Ready",
+ "counts": {
+  "fix": 0,
+  "check": 4,
+  "note": 0
+ },
+ "judgments": {
+  "criteria": 8,
+  "total": 8,
+  "answered": 8,
+  "missing": [],
+  "rejected": []
+ },
+ "reviewer": {
+  "session": "1f80f234-db78-4cb3-aa03-530a86bf747f"
+ },
+ "author": {
+  "session": "d7b85ece-db78-468f-89c2-7b5e0171528b"
+ },
+ "base": "930dfc2ccf4d7d1348658dcc3896a102fe0f50bb",
+ "head": "79e6651d9ddb9a7dfe2013a33e552a7d9f4e3baa",
+ "record": "docs/travel/build/ST-10.build.json",
+ "reports": [
+  "docs/travel/build/ST-10/vitest.json",
+  "docs/travel/build/ST-10/playwright.json"
+ ],
+ "trace": {
+  "requirements": [
+   "REQ-10"
+  ],
+  "criteria_with_test": 7,
+  "criteria": 7,
+  "rows_with_test": 5,
+  "rows": 5,
+  "criteria_passing": 7,
+  "rows_passing": 5,
+  "commits_citing": 10,
+  "commits": 10,
+  "deferred": [],
+  "closes_here": [],
+  "ok": true
+ },
+ "files": [
+  "app/e2e/st10-join.spec.ts",
+  "app/src/App.tsx",
+  "app/src/lib/session.ts",
+  "app/src/screens/Room.tsx",
+  "app/tests/helpers/supabase.ts",
+  "app/tests/security/st10-join.test.ts",
+  "docs/travel/build/ST-10.build.json",
+  "docs/travel/build/ST-10.build.md",
+  "docs/travel/build/ST-10/playwright.json",
+  "docs/travel/build/ST-10/st10-closed-360.png",
+  "docs/travel/build/ST-10/st10-full-360.png",
+  "docs/travel/build/ST-10/st10-limit-360.png",
+  "docs/travel/build/ST-10/st10-persona-360.png",
+  "docs/travel/build/ST-10/st10-scan-360.png",
+  "docs/travel/build/ST-10/st10-window2-360.png",
+  "docs/travel/build/ST-10/vitest.json",
+  "docs/travel/packs/ST-10.pack.json",
+  "docs/travel/packs/ST-10.pack.md",
+  "supabase/migrations/20261130150000_st10_seat_caps.sql",
+  "vitest.config.ts"
+ ],
+ "screens": [
+  {
+   "screen": "Pick a seat, phone opened from the QR code",
+   "prototype": "docs/travel/prototype/index.html#st10-scan",
+   "adr": null,
+   "screenshot": "docs/travel/build/ST-10/st10-scan-360.png",
+   "width": 360
+  },
+  {
+   "screen": "Pick a seat, second window of the same browser",
+   "prototype": "docs/travel/prototype/index.html#st10-window2",
+   "adr": null,
+   "screenshot": "docs/travel/build/ST-10/st10-window2-360.png",
+   "width": 360
+  },
+  {
+   "screen": "First screen with the persona",
+   "prototype": "docs/travel/prototype/index.html#st10-persona",
+   "adr": null,
+   "screenshot": "docs/travel/build/ST-10/st10-persona-360.png",
+   "width": 360
+  },
+  {
+   "screen": "Room closed or never existed",
+   "prototype": "docs/travel/prototype/index.html#st10-closed",
+   "adr": null,
+   "screenshot": "docs/travel/build/ST-10/st10-closed-360.png",
+   "width": 360
+  },
+  {
+   "screen": "Too many people joined",
+   "prototype": "docs/travel/prototype/index.html#st10-limit",
+   "adr": null,
+   "screenshot": "docs/travel/build/ST-10/st10-limit-360.png",
+   "width": 360
+  },
+  {
+   "screen": "Room full, with Continue as",
+   "prototype": "docs/travel/prototype/index.html#st10-full",
+   "adr": null,
+   "screenshot": "docs/travel/build/ST-10/st10-full-360.png",
+   "width": 360
+  }
+ ],
+ "not_checked_by_the_script": [
+  "That each \"no\" cell of \"Who may do what\" this story touches is refused by a request sent straight to the server: K23 checks a security test names the row, not what the test does.",
+  "What the screenshots show: a person compares each one with its prototype screen (table above).",
+  "Where the test reports came from: the script reads the reports committed at head (and any given with --reports); it does not prove CI produced them from that commit (K22 only cross-checks their test names against the tests at head).",
+  "Whether each test asserts its criterion's Then: J1."
+ ],
+ "since_last_run": null,
+ "findings": [
+  {
+   "id": "1fc1d3e7",
+   "rule": "J2",
+   "grade": "Check",
+   "where": "The words on screen are the pack's words",
+   "message": "The built first screen merges prototype #st10-persona and #st10-mytrips: it lacks #st10-persona's \"Go to My trips\" action and its hint that nothing was asked, and no ADR covers the difference (not_done names it, but not_done only excuses another story's element); every pack message (\"This room is full…\", \"Too many people joined…\", \"This room has closed\", the 3-seat message) matches word for word.",
+   "suggested": "Either build the prototype's \"You are … / Go to My trips\" step, or record the one-screen arrival (and the seat-line wording) in an ADR or a G3 prototype note the owner approves.",
+   "quote": "{justSeated && <p className=\"msg\" role=\"status\">You are {seat.persona}, {ROLE_NAME[seat.role]}.</p>}",
+   "file": "diff app/src/screens/Room.tsx",
+   "source": "judgment"
+  },
+  {
+   "id": "d25961d4",
+   "rule": "J5",
+   "grade": "Check",
+   "where": "Errors and edge paths are handled",
+   "message": "holdSeat drops both a refused lock (ifAvailable gives null when another window already holds it, e.g. a duplicated tab, which copies sessionStorage and so windowSeat) and a rejected request without a word, so two windows can sit on one seat and Continue as can offer a seat in use; the pack does not name this edge.",
+   "suggested": "When the lock is not obtained, treat the window as having no seat (clear its sessionStorage seat and show Pick a seat / Continue as), and surface a rejected lock request instead of voiding it; add a test that duplicates a window.",
+   "quote": "void navigator.locks?.request(lockName(seat_id), { ifAvailable: true }, (lock) => (lock ? new Promise<void>(() => undefined) : undefined));",
+   "file": "diff app/src/lib/session.ts",
+   "source": "judgment"
+  },
+  {
+   "id": "f94fbb7f",
+   "rule": "J6",
+   "grade": "Check",
+   "where": "Nothing beyond the pack",
+   "message": "The signIn() change (re-check a kept sign-in with getUser and replace a deleted one) and its e2e test fix ST-11 code from ST-11's review; no ST-10 criterion asks for it, so it is a small 'while I was there' change in this story's diff (disclosed in not_done).",
+   "suggested": "Keep it only with the owner's say-so recorded (or in its own commit citing ST-11's review); otherwise build it as ST-11's follow-up, not inside ST-10.",
+   "quote": "/** This browser's guest sign-in. A kept sign-in is checked with the server first: one deleted when its rooms closed",
+   "file": "diff app/src/lib/session.ts",
+   "source": "judgment"
+  },
+  {
+   "id": "de76992b",
+   "rule": "J7",
+   "grade": "Check",
+   "where": "A reviewer can read it",
+   "message": "PickSeat's doc comment now sits above pickSeatLine, so two stacked doc blocks describe one helper and PickSeat has none; and the e2e fill() copies the SQL of the new fillRoom() helper word for word, two places to keep in step.",
+   "suggested": "Move the PickSeat doc block down to PickSeat, and have the e2e spec call one shared fill helper instead of a copied query.",
+   "quote": "/** The seat line above the choice: what this window has, and what this browser holds in the room (all its seats). */",
+   "file": "diff app/src/screens/Room.tsx",
+   "source": "judgment"
+  }
+ ],
+ "passed": [
+  {
+   "id": "J1",
+   "quote": "await expect(w3.getByRole('button', { name: `Traveler · ${persona}` })).toBeVisible();",
+   "file": "diff app/e2e/st10-join.spec.ts"
+  },
+  {
+   "id": "J3",
+   "quote": "if (select count(*) from public.seats where room_id = r.id and user_id = uid) >= 3 then   -- NL-18",
+   "file": "diff supabase/migrations/20261130150000_st10_seat_caps.sql"
+  },
+  {
+   "id": "J4",
+   "quote": "select * into r from public.rooms where code = upper(p_code) for update;          -- one seat decision at a time",
+   "file": "diff supabase/migrations/20261130150000_st10_seat_caps.sql"
+  },
+  {
+   "id": "J8",
+   "quote": "Web Locks decide which seats are open in another window; a browser without them treats every seat as free",
+   "file": "docs/travel/build/ST-10.build.json"
+  }
+ ]
+}
