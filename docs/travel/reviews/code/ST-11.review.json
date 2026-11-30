@@ -1,0 +1,186 @@
+{
+ "schema": "review-code/1",
+ "story": "ST-11",
+ "app": "travel",
+ "reviewed_on": "2026-11-30",
+ "status": "Ready",
+ "counts": {
+  "fix": 0,
+  "check": 1,
+  "note": 0
+ },
+ "judgments": {
+  "criteria": 8,
+  "total": 8,
+  "answered": 8,
+  "missing": [],
+  "rejected": []
+ },
+ "reviewer": {
+  "session": "9d957710-7439-4c88-bd2d-f4c7a0b748c5"
+ },
+ "author": {
+  "session": "d7b85ece-db78-468f-89c2-7b5e0171528b"
+ },
+ "base": "6c81dbadbf704bdf6236c30d7dfd2b00e32a672c",
+ "head": "d6456d553a4354ab5e5698b359f51fb643c0ffa2",
+ "record": "docs/travel/build/ST-11.build.json",
+ "reports": [
+  "docs/travel/build/ST-11/vitest.json",
+  "docs/travel/build/ST-11/playwright.json"
+ ],
+ "trace": {
+  "requirements": [
+   "REQ-10"
+  ],
+  "criteria_with_test": 6,
+  "criteria": 6,
+  "rows_with_test": 2,
+  "rows": 2,
+  "criteria_passing": 6,
+  "rows_passing": 2,
+  "commits_citing": 15,
+  "commits": 15,
+  "deferred": [],
+  "closes_here": [],
+  "ok": true
+ },
+ "files": [
+  "app/e2e/st11-room.spec.ts",
+  "app/src/App.tsx",
+  "app/src/lib/session.ts",
+  "app/src/screens/Room.tsx",
+  "app/src/styles/app.css",
+  "app/tests/helpers/supabase.ts",
+  "app/tests/security/st11-rooms.test.ts",
+  "docs/travel/build/ST-11.build.json",
+  "docs/travel/build/ST-11.build.md",
+  "docs/travel/build/ST-11/o-home-360.png",
+  "docs/travel/build/ST-11/playwright.json",
+  "docs/travel/build/ST-11/st11-closed-360.png",
+  "docs/travel/build/ST-11/st11-copied-360.png",
+  "docs/travel/build/ST-11/st11-copyfail-360.png",
+  "docs/travel/build/ST-11/st11-guest-360.png",
+  "docs/travel/build/ST-11/st11-invite-360.png",
+  "docs/travel/build/ST-11/st20-refused-invite-360.png",
+  "docs/travel/build/ST-11/vitest.json",
+  "docs/travel/packs/ST-11.pack.json",
+  "docs/travel/packs/ST-11.pack.md",
+  "package-lock.json",
+  "package.json",
+  "supabase/migrations/20261130120000_st11_rooms_and_seats.sql",
+  "supabase/migrations/20261130130000_st11_request_keys.sql",
+  "supabase/migrations/20261130140000_st11_keep_caller_sign_in.sql"
+ ],
+ "screens": [
+  {
+   "screen": "Org leader home",
+   "prototype": "docs/travel/prototype/index.html#o-home",
+   "adr": null,
+   "screenshot": "docs/travel/build/ST-11/o-home-360.png",
+   "width": 360
+  },
+  {
+   "screen": "Invite to this room",
+   "prototype": "docs/travel/prototype/index.html#st11-invite",
+   "adr": null,
+   "screenshot": "docs/travel/build/ST-11/st11-invite-360.png",
+   "width": 360
+  },
+  {
+   "screen": "Invite: Copied",
+   "prototype": "docs/travel/prototype/index.html#st11-copied",
+   "adr": null,
+   "screenshot": "docs/travel/build/ST-11/st11-copied-360.png",
+   "width": 360
+  },
+  {
+   "screen": "Invite: copy refused",
+   "prototype": "docs/travel/prototype/index.html#st11-copyfail",
+   "adr": null,
+   "screenshot": "docs/travel/build/ST-11/st11-copyfail-360.png",
+   "width": 360
+  },
+  {
+   "screen": "Pick a seat (joined by link)",
+   "prototype": "docs/travel/prototype/index.html#st11-guest",
+   "adr": null,
+   "screenshot": "docs/travel/build/ST-11/st11-guest-360.png",
+   "width": 360
+  },
+  {
+   "screen": "This room has closed",
+   "prototype": "docs/travel/prototype/index.html#st11-closed",
+   "adr": null,
+   "screenshot": "docs/travel/build/ST-11/st11-closed-360.png",
+   "width": 360
+  },
+  {
+   "screen": "Invite opened from a Traveler seat: refused",
+   "prototype": "docs/travel/prototype/index.html#st20-trav-report",
+   "adr": null,
+   "screenshot": "docs/travel/build/ST-11/st20-refused-invite-360.png",
+   "width": 360
+  }
+ ],
+ "not_checked_by_the_script": [
+  "That each \"no\" cell of \"Who may do what\" this story touches is refused by a request sent straight to the server: K23 checks a security test names the row, not what the test does.",
+  "What the screenshots show: a person compares each one with its prototype screen (table above).",
+  "Where the test reports came from: the script reads the reports committed at head (and any given with --reports); it does not prove CI produced them from that commit (K22 only cross-checks their test names against the tests at head).",
+  "Whether each test asserts its criterion's Then: J1."
+ ],
+ "since_last_run": {
+  "new": 0,
+  "resolved": 0
+ },
+ "findings": [
+  {
+   "id": "894f19d1",
+   "rule": "J5",
+   "grade": "Check",
+   "where": "Errors and edge paths are handled",
+   "message": "close_expired_rooms sweeps every expired room on any caller's call (and the daily keepalive) and deletes the anonymous sign-ins of other guests whose only seats were there, but a deleted guest's access token stays valid until it expires (up to an hour) and signIn() trusts any cached session without checking the user still exists, so a guest active when their room reaches 30 days can open a new room under a deleted sign-in and lose it at the next token refresh (the round-2 fix covers only the caller whose own call closed the room).",
+   "suggested": "Verify the cached session before open_room (supabase.auth.getUser(), signing in again on failure), or have open_room and take_seat refuse a uid with no auth.users row with a code the app answers by signing in again; add a server test where guest B's call closes guest A's room and A then opens a new room with the old token.",
+   "quote": "and u.id is distinct from auth.uid()",
+   "file": "diff supabase/migrations/20261130140000_st11_keep_caller_sign_in.sql",
+   "source": "judgment"
+  }
+ ],
+ "passed": [
+  {
+   "id": "J1",
+   "quote": "const decoded = jsQR(new Uint8ClampedArray(png.data), png.width, png.height);",
+   "file": "diff app/e2e/st11-room.spec.ts"
+  },
+  {
+   "id": "J2",
+   "quote": "Couldn't copy. Select the text and copy it by hand.",
+   "file": "diff app/e2e/st11-room.spec.ts"
+  },
+  {
+   "id": "J3",
+   "quote": "raise exception 'seat_not_offered' using errcode = 'P0001';",
+   "file": "diff supabase/migrations/20261130120000_st11_rooms_and_seats.sql"
+  },
+  {
+   "id": "J4",
+   "quote": "perform pg_advisory_xact_lock(hashtextextended(uid::text || p_request::text, 0));",
+   "file": "diff supabase/migrations/20261130130000_st11_request_keys.sql"
+  },
+  {
+   "id": "J6",
+   "quote": "/** A Traveler or Manager seat's first screen. ST-10 and ST-01 fill it in. */",
+   "file": "diff app/src/screens/Room.tsx"
+  },
+  {
+   "id": "J7",
+   "quote": "-- room_status: AC-11.4. 'open', or 'closed' for a room that reached 30 days (deleted on the spot) or never existed.",
+   "file": "diff supabase/migrations/20261130120000_st11_rooms_and_seats.sql"
+  },
+  {
+   "id": "J8",
+   "quote": "Rooms close lazily (on any room_status or take_seat call) and once a day through keepalive(); there is no other scheduler.",
+   "file": "docs/travel/build/ST-11.build.json"
+  }
+ ]
+}
