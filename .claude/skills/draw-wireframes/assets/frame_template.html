@@ -4,9 +4,13 @@
      Machine-readable tags (read by tools/coverage.py):
        data-story="ST-nn"         once, on <main>
        data-viewport="390x844"    once, on <main> (phone, CSS pixels)
-       data-ac="AC-nn.m ..."      on each phone state that shows those criteria
-       data-not-shown="AC-nn.m"   on a note whose text says why a criterion is not drawn
-     Screen text that an acceptance criterion names (a message, a value) is copied from the AC word for word. -->
+       data-ac="AC-nn.m"          on the element that shows that criterion (a phone state, or the message inside it).
+                                  One id per tag. It counts as shown only when the element is rendered and holds at
+                                  least 3 words of screen text besides ids, or a labeled control.
+       data-not-shown="AC-nn.m"   on a note whose text says why that criterion is not drawn. One id per tag; after
+                                  "AC-nn.m is not drawn" the note needs at least 3 words of reason.
+     Screen text that an acceptance criterion names (a message, a value) is copied from the AC word for word.
+     No links out, no handlers, no embedded pages: a frame draws a control, it does not run one. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">

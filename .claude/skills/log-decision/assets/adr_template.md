@@ -54,8 +54,9 @@ sources:
 | Cost | <price or limit, with its source, or `confirm — <who>, by <YYYY-MM-DD>`> |
 
 <!-- ── kind: architecture only. Delete this section for other kinds. ────────────────────────────────────────
-     Every line: status done (Evidence names a file that exists), planned (Evidence names where the proof will land,
-     plus Owner and By date), or n/a (Plan says why). release-gate runs tools/readiness.py --gate at G5. -->
+     Every line: status done (Evidence names a real file in the repo: not a folder, not empty, not this ADR),
+     planned (Evidence names where the proof will land, plus Owner and By date), or n/a (Plan says why, in a
+     sentence). Keep all 13 lines: release-gate runs tools/readiness.py --gate at G5 and a missing line fails it. -->
 ## Infra readiness
 | Area | Item | Plan | Status | Evidence | Owner | By |
 |---|---|---|---|---|---|---|

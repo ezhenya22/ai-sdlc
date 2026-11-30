@@ -1,7 +1,7 @@
 {
  "schema": "run-program/snapshot/1",
  "built": "2027-02-08",
- "plan_sha1": "8e116fa3bbae",
+ "plan_sha1": "c6022b2a192d",
  "status": "At risk",
  "go_live": {
   "target": "2027-04-12",
@@ -15,7 +15,7 @@
  "milestones": {
   "MS-01": {
    "forecast": "2027-02-12",
-   "done": "2027-02-12",
+   "done": null,
    "open": false
   },
   "MS-02": {
@@ -121,11 +121,12 @@
   "G1": "2027-01-11",
   "G2": "2027-01-22",
   "G3": "2027-02-03",
-  "G4": "2027-02-12"
+  "G4": null
  },
  "attention": [
   "DEP-04:due in 14 days",
-  "DEP-07:no promise"
+  "DEP-07:no promise",
+  "MS-01:due in 14 days"
  ],
  "confirms_open": 3
 }

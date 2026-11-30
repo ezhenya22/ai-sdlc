@@ -4,10 +4,10 @@
 
 ```
 ---
-doc_type: brief            # brief | prd | adr | wireframes | mvp-slice | program | rollout
+doc_type: brief            # brief | prd | adr | wireframes | prototype | mvp-slice | rollout
 app: travel                # folder under docs/
 version: 1                 # bump on every gate resubmission
-status: draft              # draft | in-review | approved
+status: draft              # draft | in-review | approved (an ADR may also be superseded)
 owner: <person who decides at the gate>
 brief: docs/travel/00-brief.md   # prd only: the approved brief it builds on
 sources:                   # every source the content relies on (URL or repo path)
@@ -15,7 +15,21 @@ sources:                   # every source the content relies on (URL or repo pat
 ---
 ```
 
-`review-doc` refuses to review a document without this header.
+Keys a document type adds to the header:
+
+| Type | Extra keys |
+|---|---|
+| `prd` | `brief`: the approved brief it builds on |
+| `adr` | `id`, `title`, `kind` (decision, tool-choice or architecture), `prd`; `approved_on: YYYY-MM-DD` once approved; `superseded_by: ADR-nnn` once superseded |
+| `wireframes` | `prd`, `frames`: the folder that holds one frame file per story |
+| `prototype` | `prd`, `wireframes` |
+| `mvp-slice` | `prd` |
+| `rollout` | none |
+
+The program plan is not a Markdown document: `program/plan.yaml` carries `schema`, `program`, `product`, `app` and
+`go_live`, and `run-program` checks it.
+
+`review-doc` refuses to review a document without this header, and picks the rules and the rubric by `doc_type`.
 
 ## Id formats
 

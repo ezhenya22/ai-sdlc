@@ -64,11 +64,12 @@ QA and the launch team all owe it something, often from other time zones. The ra
   worded "owed to <team>, needed <date>".
 - **Computed, not authored.** `run-program` derives the critical path, slip (days a promise sits after its need) and a
   needs-attention list (overdue · no delivery promise · due in 14 days) from the plan plus the lifecycle's own records:
-  gate files, `confirm — who, by when` items, `metrics/run_metrics.json`, the trace. The burndown counts outcomes
-  (stories accepted, gates passed), never ticket updates.
+  gate files, `confirm — who, by when` items, `metrics/run_metrics.json` and, once Stage 5 has produced one, the trace.
+  The burndown counts outcomes (stories accepted, gates passed), never ticket updates.
 - **Three audiences, one dashboard.** Exec: on track, path to green, decisions needed. Eng lead: what is owed to whom
-  and when, the next 14 days, what is blocked. Owner: gates, open confirms, change requests. Rebuilt on every push and
-  nightly; the board updates silently, nobody is pinged with status.
+  and when, the next 14 days, what is blocked. Owner: gates, open confirms, change requests. One command rebuilds it
+  from the files; the board updates silently, nobody is pinged with status. (Rebuilding on every push is a workflow
+  this repo does not have yet; until it does, the page shows the date it was built.)
 - **Nudges that people don't mute.** Items due in the next 2 working days and resolved dependencies go to the owner as
   one digest, at their local morning, changes only. Caps live in code, the kill switch lives in the sender, and
   nothing sends without the owner's go.

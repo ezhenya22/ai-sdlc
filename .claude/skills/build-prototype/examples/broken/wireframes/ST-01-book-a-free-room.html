@@ -1,0 +1,70 @@
+<!doctype html>
+<!-- draw-wireframes frame (fixture: the meeting-room booking app, invented for testing). Tags: data-story, data-viewport, data-ac. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ST-01 — Book a free room (wireframe)</title>
+<style>
+  :root { --ink: #222222; --mid: #666666; --line: #bbbbbb; --fill: #eeeeee; --paper: #ffffff; --desk: #f4f4f4; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 16px; background: var(--desk); color: var(--ink);
+         font: 15px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  h1 { font-size: 18px; margin: 0 0 4px; }
+  .meta { color: var(--mid); font-size: 13px; margin: 0 0 16px; }
+  .states { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; }
+  .state { width: 390px; }
+  .state > h2 { font-size: 13px; font-weight: 600; margin: 0 0 6px; color: var(--mid); }
+  .phone { width: 390px; height: 844px; border: 2px solid var(--ink); border-radius: 28px; background: var(--paper);
+           padding: 48px 16px 24px; position: relative; overflow: hidden; }
+  .bar { height: 44px; border-bottom: 1px solid var(--line); display: flex; align-items: center; font-weight: 600; margin-bottom: 12px; }
+  .box { border: 1px solid var(--line); border-radius: 8px; padding: 12px; margin-bottom: 12px; }
+  .row { display: flex; justify-content: space-between; border-bottom: 1px solid var(--fill); padding: 10px 0; }
+  .btn { display: block; width: 100%; min-height: 44px; border: 2px solid var(--ink); border-radius: 8px; background: var(--fill);
+         font: inherit; font-weight: 600; text-align: center; padding: 10px; }
+  .btn[aria-disabled="true"] { border-style: dashed; color: var(--mid); }
+  .msg { border: 2px solid var(--ink); border-radius: 8px; padding: 12px; font-weight: 600; margin-bottom: 12px; }
+  .ac { display: inline-block; border: 1px dashed var(--mid); border-radius: 4px; font-size: 11px; padding: 0 4px; color: var(--mid); }
+  .not-shown { width: 390px; border: 1px dashed var(--mid); border-radius: 8px; padding: 12px; color: var(--mid); font-size: 13px; }
+  footer { margin-top: 24px; color: var(--mid); font-size: 12px; }
+</style>
+</head>
+<body>
+<main class="frame" data-story="ST-01" data-viewport="390x844">
+  <h1>ST-01 · Book a free room</h1>
+  <p class="meta">Requirement REQ-01 · lo-fi wireframe, grayscale, not a visual design · demo data only</p>
+  <div class="states">
+
+    <section class="state" data-ac="AC-01.1" aria-label="State 1: booked">
+      <h2>1 · Book a free slot <span class="ac">AC-01.1</span></h2>
+      <div class="phone">
+        <div class="bar">Room 4A · Mon 1 Dec</div>
+        <div class="box">
+          <div class="row"><span>09:00–10:00</span><span>Free</span></div>
+          <div class="row"><span>10:00–11:00</span><span><strong>Dana Example</strong></span></div>
+          <div class="row"><span>11:00–12:00</span><span>Free</span></div>
+          <div class="row"><span>12:00–13:00</span><span>Free</span></div>
+        </div>
+        <p>Signed in as Dana Example. The slot she booked now shows her name.</p>
+      </div>
+    </section>
+
+    <section class="state" data-ac="AC-01.2" aria-label="State 2: past slot">
+      <h2>2 · Pick a slot in the past <span class="ac">AC-01.2</span></h2>
+      <div class="phone">
+        <div class="bar">Room 4A · Mon 1 Dec</div>
+        <div class="msg" role="alert">That time has passed</div>
+        <div class="box">
+          <div class="row"><span>08:00–09:00</span><span>Free (past)</span></div>
+          <div class="row"><span>09:00–10:00</span><span>Free</span></div>
+          <div class="row"><span>10:00–11:00</span><span>Free</span></div>
+        </div>
+        <p>Nothing is booked: every slot keeps its state.</p>
+      </div>
+    </section>
+
+  </div>
+</main>
+<footer>Independent work, not affiliated with Walmart. Lo-fi wireframe for review, not a visual design.</footer>
+</body>
+</html>

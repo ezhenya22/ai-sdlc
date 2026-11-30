@@ -1,5 +1,5 @@
 {
- "_comment": "Rule ids check_adr.py must report (at least once) for each target, with --today 2026-11-28. Perfect targets must have zero Fix findings. A folder target also runs the folder rules (D12) and lists legacy ADRs as a D00 Note. Fixtures: the meeting-room booking app, invented for testing.",
+ "_comment": "Rule ids check_adr.py must report (at least once) for each target, with --today 2026-11-28. Perfect targets must have zero Fix findings. A folder target also runs the folder rules (D12); a file marked legacy on purpose (first line `<!-- legacy-adr: <reason> -->`) is a D00 Note, any other header-less ADR file is a D00 Fix. Fixtures: the meeting-room booking app, invented for testing.",
  "perfect/adr": {"fix": [], "check": [], "note": ["D00"], "status": "Rules pass", "checked": 2},
  "perfect/adr/ADR-001-booking-store.md": {"fix": [], "check": [], "status": "Rules pass", "checked": 1},
  "perfect/adr/ADR-002-test-stack.md": {"fix": [], "check": [], "status": "Rules pass", "checked": 1},

@@ -6,11 +6,16 @@
   check_slice.py docs/<app>/03-mvp-slice.md --uat-stub          print the UAT plan rows, one per AC of every in-story
   check_slice.py docs/<app>/03-mvp-slice.md --order             print the build order as JSON (for plan-program)
   check_slice.py ... --today YYYY-MM-DD                         pin the date (tests)
+  check_slice.py ... --gates DIR                                folder that holds G3.md (default: gates/ beside the slice)
 
-It reads the slice and the PRD its header names, and checks what code can decide: every Must requirement is in or has
-a written reason, every story is in or out exactly once, the build order has no cycle and respects its dependencies,
-risks have owners, UAT covers every acceptance criterion of every in-story. Rule ids are S01–S11 plus the common
-C01–C04 rules from review-doc. Full rule list: ../reference/review_rules.md.
+It reads the slice, the PRD its header names and the G3 gate record, and checks what code can decide: G2 and G3 have
+passed, every Must requirement is in or waits with the owner's reason and the wave it moves to, every story is in or
+out exactly once, the build order has no cycle and respects its dependencies, risks have owners, UAT covers every
+acceptance criterion of every in-story. Rule ids are S01–S11 plus the common C01–C04 rules from review-doc. Full rule
+list: ../reference/review_rules.md.
+
+A PRD that yields no requirement, no story or no criterion is a finding or exit 2, never a pass. --order and
+--uat-stub exit 1 and name the cycle on stderr when the build order has one (there is no order to print).
 
 Grades: Fix = the gate sends it back · Check = worth a look. Status: Rules pass (no Fix) · Needs work (any Fix).
 A rule-only run never says Ready: the judgment criteria are review-doc's job. The script never edits the slice.
@@ -22,11 +27,50 @@ REQUIRED = ['Summary', 'Stories in', 'Stories out', 'Cut line', 'Build order', '
             'Release criteria', 'UAT plan', 'Change control', 'Open questions']
 HEADER_KEYS = ['doc_type', 'app', 'version', 'status', 'owner', 'prd']
 BLANK_RX = re.compile(r'\b(TBD|TODO|TBC|XXX)\b|\?\?\?|\[fill[^\]]*\]|lorem ipsum', re.I)
-PLACEHOLDER_RX = re.compile(r'<[a-z][a-z0-9]*(?:[ -][a-z0-9/]+)+>')       # leftover template text: <app-folder>
+PLACEHOLDER_RX = re.compile(r'<([A-Za-z][^<>|\n]*)>')        # leftover template text: <app-folder>, <person who decides at gate G4>
+MUSTACHE_RX = re.compile(r'\{\{[^{}\n]*\}\}')                 # leftover template text: {{App name}}
+HTML_TAGS = {'a', 'abbr', 'b', 'blockquote', 'br', 'code', 'del', 'details', 'div', 'em', 'h1', 'h2', 'h3', 'h4', 'hr', 'i',
+             'img', 'ins', 'kbd', 'li', 'mark', 'ol', 'p', 'pre', 's', 'small', 'span', 'strong', 'sub', 'summary', 'sup',
+             'table', 'tbody', 'td', 'th', 'thead', 'tr', 'u', 'ul'}
 CONFIRM_RX = re.compile(r'confirm\s*[—–-]\s*(?P<who>[^,\n|]*?)\s*,\s*by\s+(?P<date>[0-9]{4}-[0-9]{2}-[0-9]{2}|[^\s|,.;)]+)', re.I)
 CONFIRM_LOOSE = re.compile(r'\bconfirm\s*[—–-]', re.I)
 NONE_CELL = re.compile(r'^(?:—|–|-|none|n/a|)$', re.I)
-BUILDER_RX = re.compile(r'\b(builder|build-story|claude|the author|author|AI|agent|model)\b', re.I)
+PRIORITIES = {'must': 'Must', 'should': 'Should', 'could': 'Could', "won't": "Won't", 'wont': "Won't"}
+ROW_ID_NOT = {'ST', 'AC', 'WS', 'MS', 'CR'}          # two-letter ids that are not rows of a PRD rules table
+SEP_ROW = re.compile(r'^\s*\|[\s:\-|]+\|\s*$')
+
+# S10 · who counts as a builder. A runner is a role that did not build the story.
+# 1. Words that say "did not build it" are taken out first, so "a non-builder" is never read as "builder".
+NOT_BUILDER_RX = re.compile(
+    r"non-?\s?builders?"
+    r"|\b(?:did|does|do|has|have|had|will)\s*(?:not|n['’]t)\s+(?:build|built|write|written|code|coded|implement|implemented|author|authored)\b"
+    r"(?:\s+(?:any\s+of\s+)?(?:it|this|them|the\s+(?:story|stories|code|app)))?"
+    r"|\b(?:not|never)\s+(?:a|an|the|its|one\s+of\s+the)\s+(?:builders?|authors?|developers?)\b"
+    r"|\bnever\s+(?:built|wrote|coded|implemented)\b(?:\s+(?:it|this|them))?"
+    r"|\b(?:built|wrote|coded|implemented)\s+none\s+of\s+(?:it|this|them|the\s+\w+)\b", re.I)
+# 2. Always a builder, whatever else the cell says: the build skill, an AI build agent, "the builder", "the author",
+#    whoever wrote or built it.
+BUILDER_RX = re.compile(
+    r"\bbuild-story\b|\bclaude\b"
+    r"|\b(?:ai|llm|build|builder|coding|code)\s+(?:agents?|models?|assistants?|bots?)\b"
+    r"|\b(?:the|an)\s+(?:ai|model)\b|^\W*(?:an?\s+|the\s+)?(?:ai|agent|model|builders?|authors?)\W*$"
+    r"|\b(?:that|who|whoever|which)\s+(?:built|wrote|coded|implemented|authored)\b"
+    r"|\b(?:the|its|a|same)\s+builders?\b|\b(?:the|its|same|original|code|story)\s+authors?\b", re.I)
+# 3. A builder unless the cell says they did not build it ("a developer from another team, did not build it").
+BUILD_ROLE_RX = re.compile(r'\b(?:developers?|devs?|programmers?|coders?|implementers?)\b', re.I)
+NOT_BUILDER_WORDS = r"non-builder|did not build|didn't build|not a builder|not the builder|never built|built none"
+
+# S08 · a definition-of-done line counts only when it is affirmative ("no tests from the AC" names nothing).
+NEGATION = r"(?:\b(?:no|not|never|without|none|skip|skips|skipped|skipping|waive|waives|waived|omit|omits|omitted|optional)\b|n['’]t\b)"
+WAIVED = (r"(?:\b(?:not|never)|n['’]t)\s+(?:be\s+)?(?:required|needed|necessary|mandatory|expected|run|written|enforced|checked)\b"
+          r"|\boptional\b|\b(?:may|can|might)\s+be\s+(?:skipped|waived|omitted|dropped)\b|\b(?:is|are)\s+(?:skipped|waived|omitted)\b")
+NOT_DONE_UNTIL = re.compile(r"(?:\b(?:no\s+\w+|nothing)\s+(?:is|are|counts\s+as)\s+|(?:\bnot|\bnever|n['’]t)\s+(?:be\s+|counted\s+as\s+)?)"
+                            r"(?:done|merged|accepted|closed|complete|completed|finished|shipped)\s+(?:until|unless|before|without)\b", re.I)
+# S03 / S05 · a reason is a sentence, not a stock phrase; "comes back" names a wave, a release or a trigger.
+STOCK_REASON = {'out of scope', 'not in scope', 'no time', 'not enough time', 'not now', 'later', 'deferred', 'descoped', 'postponed',
+                'low priority', 'not a priority', 'nice to have', 'not needed', 'backlog', 'cut', 'no capacity', 'next release'}
+STOCK_WHEN = {'later', 'someday', 'future', 'in the future', 'eventually', 'soon', 'backlog', 'next', 'not now', 'unknown'}
+APPROVAL_RX = re.compile(r'^(?:approved|passed|accepted)\b', re.I)      # a gate decision that passes; "Sent back", "Pending" do not
 
 
 # ── findings ─────────────────────────────────────────────────────────────────
@@ -44,7 +88,7 @@ class Findings:
 
 # ── reading (same header and section rules as review-doc/tools/check_doc.py) ──────────────────────────────────
 def parse(path):
-    raw = open(path, encoding='utf-8').read()
+    raw = open(path, encoding='utf-8').read().replace('\r\n', '\n')
     m = re.match(r'^---\n(.*?)\n---\n', raw, re.S)
     head, body = {}, raw
     if m:
@@ -100,24 +144,125 @@ def col(row, *names):
     return ''
 
 
-def load_prd(path):
+def plain(s):
+    return re.sub(r'[*_`]', '', s or '').strip()
+
+
+def as_date(s):
+    """A YYYY-MM-DD string as a date, or None when it is not a calendar date (2026-02-30)."""
+    try:
+        return dt.date.fromisoformat(s) if re.fullmatch(r'\d{4}-\d{2}-\d{2}', s or '') else None
+    except ValueError:
+        return None
+
+
+def cited_rows(text, known):
+    """Row ids of the PRD's rules tables that `text` cites, ranges expanded ("RF-01 to RF-12"), in order, once each."""
+    prefixes = {k[:2] for k in known}
+    out = []
+
+    def add(i):
+        if i not in out:
+            out.append(i)
+
+    for m in re.finditer(r'\b([A-Z]{2})-(\d{2})\b(?!\.\d)(?:\s*(?:to|through|–|—|-)\s*\1-(\d{2})\b(?!\.\d))?', text):
+        px, lo, hi = m.group(1), int(m.group(2)), m.group(3)
+        if px not in prefixes:
+            continue
+        if hi is None:
+            add(f'{px}-{lo:02d}')
+        else:
+            span = [k for k in known if k[:2] == px and lo <= int(k[3:]) <= int(hi)]
+            for k in span or [f'{px}-{lo:02d}', f'{px}-{int(hi):02d}']:
+                add(k)
+    return out
+
+
+def fmt_rows(ids):
+    """RF-01, RF-02, RF-03 → "RF-01 to RF-03"; runs shorter than three stay a list."""
+    out, i = [], 0
+    while i < len(ids):
+        j = i
+        while j + 1 < len(ids) and ids[j + 1][:2] == ids[i][:2] and int(ids[j + 1][3:]) == int(ids[j][3:]) + 1:
+            j += 1
+        out += [f'{ids[i]} to {ids[j]}'] if j - i >= 2 else ids[i:j + 1]
+        i = j + 1
+    return ', '.join(out)
+
+
+def load_prd_full(path):
+    """The PRD's header, requirements and stories, plus `diag`: everything that looked like a requirement, a story or
+    a criterion and could not be read. A caller that ignores `diag` fails open."""
     raw, head, sections = parse(path)
+    diag = {'bad_req_ids': [], 'bad_priority': [], 'bad_story_headings': [], 'index_only': [], 'stray_acs': {}}
     reqs = {}
     for r in table(sections.get('Requirements', ''))[0]:
-        rid = col(r, 'id')
-        if re.match(r'REQ-\d{2}$', rid):
-            reqs[rid] = {'text': col(r, 'requirement'), 'priority': col(r, 'priority')}
-    stories = {}
-    for b in re.split(r'(?m)^###\s+', sections.get('User stories', ''))[1:]:
-        m = re.match(r'(ST-\d{2})\b\s*[—–-]?\s*(.*)', b.splitlines()[0])
-        if not m:
+        cells = [plain(v) for v in r.values()]
+        rid = next((c for c in cells if re.fullmatch(r'REQ-\d{2}', c)), None)       # whatever the id column is called
+        if not rid:
+            if cells and re.match(r'REQ\b|REQ-', cells[0]):
+                diag['bad_req_ids'].append(cells[0])
             continue
+        pr_raw = plain(col(r, 'priority'))
+        first = re.match(r"[A-Za-z'’]+", pr_raw)
+        pr = PRIORITIES.get(first.group(0).lower().replace('’', "'")) if first else None
+        if pr is None:
+            diag['bad_priority'].append((rid, pr_raw))
+        reqs[rid] = {'text': col(r, 'requirement'), 'priority': pr or pr_raw}
+    known = []
+    for m in re.finditer(r'(?m)^\s*\|\s*\**([A-Z]{2}-\d{2})\**\s*\|', raw):      # rows of rules tables: RF-05, PF-03, NL-16 …
+        if m.group(1)[:2] not in ROW_ID_NOT and m.group(1) not in known:
+            known.append(m.group(1))
+    stories = {}
+    blocks = re.split(r'(?m)^###\s+', sections.get('User stories', ''))
+    indexed = re.findall(r'(?m)^\s*\|\s*\**(ST-\d{2})\**\s*\|', blocks[0])
+    for b in blocks[1:]:
+        first_line = b.splitlines()[0] if b.strip() else ''
+        m = re.match(r'(ST-\d{2})(?!\d)\s*[—–:-]?\s*(.*)', first_line)
+        if not m:
+            if re.match(r'ST\b|ST-|Story\b', first_line, re.I):
+                diag['bad_story_headings'].append(first_line.strip())
+            continue
+        sid = m.group(1)
         cited = re.findall(r'REQ-\d{2}', ' '.join(re.findall(r'Requirement[s]?:\s*([^\n]+)', b)))
-        acs = {}
-        for a, text in re.findall(r'(AC-\d{2}\.\d+)\**\s*(.*)', b):
-            acs.setdefault(a, text.strip())
-        stories[m.group(1)] = {'title': m.group(2).strip(), 'reqs': cited, 'acs': acs}
-    return head, reqs, stories
+        acs, cur = {}, None
+        for line in b.splitlines()[1:]:
+            am = re.match(r'^\s*(?:\|\s*)?(?:[-*+]\s+|\d+[.)]\s+)?\**(AC-\d{2}\.\d+)(?!\d)\**[:.]?\s*(.*)$', line)
+            if am:                                           # a criterion starts a line; a mention inside a sentence is not one
+                if am.group(1)[3:5] != sid[3:]:
+                    diag['stray_acs'].setdefault(sid, []).append(am.group(1))
+                    cur = None
+                    continue
+                cur = am.group(1)
+                acs.setdefault(cur, am.group(2).strip().rstrip('|').strip())
+            elif cur and line.startswith((' ', '\t')) and line.strip() and not re.match(r'\s*(?:[-*+]|\d+[.)])\s', line):
+                acs[cur] += ' ' + line.strip()               # a wrapped criterion
+            else:
+                cur = None
+        stories[sid] = {'title': m.group(2).strip(), 'reqs': cited, 'acs': acs,
+                        'rows': {a: cited_rows(t, known) for a, t in acs.items()}}
+    diag['index_only'] = [s for s in dict.fromkeys(indexed) if s not in stories]
+    diag['row_ids'] = known
+    return head, reqs, stories, diag
+
+
+def load_prd(path):
+    return load_prd_full(path)[:3]
+
+
+def read_gate(path):
+    """A gate record's latest decision. The record is a two-column table with a `Decision` row; an addendum adds a new
+    table, so the last one counts. A `| Decision | … |` line that is a table header is not a decision."""
+    lines = open(path, encoding='utf-8').read().replace('\r\n', '\n').splitlines()
+    decisions = []
+    for i, ln in enumerate(lines):
+        m = re.match(r'^\s*\|\s*\**Decision\**\s*\|(.*)\|\s*$', ln)
+        if not m or '|' in m.group(1) or (i + 1 < len(lines) and SEP_ROW.match(lines[i + 1])):
+            continue
+        decisions.append(plain(m.group(1)))
+    decision = decisions[-1] if decisions else None
+    words = any(re.match(r'^\s*>\s*\S', ln) for ln in lines)
+    return {'decision': decision, 'passed': bool(decision and APPROVAL_RX.match(decision)), 'owner_words': words}
 
 
 def repo_root(path):
@@ -141,10 +286,63 @@ def resolve_doc(start, rel):
 
 
 def norm(s):
+    s = s.translate({0x2019: "'", 0x2018: "'", 0x201c: '"', 0x201d: '"', 0x2013: '-', 0x2014: '-'})
     return re.sub(r'\s+', ' ', re.sub(r'[*_`]', '', s)).strip().lower()
 
 
-# ── common rules (same ids and meaning as review-doc) ───────────────────────
+def is_reason(text, confirm_ok=False):
+    """A reason is a sentence: at least four words, and not a stock phrase such as "out of scope" or "no time"."""
+    t = plain(text)
+    if NONE_CELL.match(t) or BLANK_RX.search(t):
+        return False
+    if CONFIRM_RX.search(t):
+        return confirm_ok
+    words = re.findall(r"[A-Za-z0-9][\w'’-]*", t)
+    return len(words) >= 4 and ' '.join(w.lower() for w in words) not in STOCK_REASON
+
+
+def is_when(text):
+    """"Comes back when" names a wave, a release or a trigger; "later" names nothing."""
+    t = plain(text)
+    if NONE_CELL.match(t) or BLANK_RX.search(t):
+        return False
+    return re.sub(r'[^a-z0-9 ]', '', t.lower()).strip() not in STOCK_WHEN
+
+
+def placeholders(clean):
+    """Leftover template text in a line: <person who decides at gate G4>, <label>, {{App name}}. Not HTML, not a link."""
+    out = [m.group(0) for m in MUSTACHE_RX.finditer(clean)]
+    for m in PLACEHOLDER_RX.finditer(clean):
+        inner = m.group(1).strip()
+        tag = re.split(r'[\s/]', inner, maxsplit=1)[0].lower()
+        if '://' in inner or '@' in inner:
+            continue                                    # <https://…>, <name@example.com>
+        if tag in HTML_TAGS and (inner.lower() == tag or '=' in inner or inner.endswith('/')):
+            continue                                    # <br>, <a href="…">, <br/>
+        out.append(m.group(0))
+    return out
+
+
+def is_builder(runner):
+    """True when the runner cell names someone who built the story (rule S10)."""
+    t = plain(runner)
+    says_not = bool(NOT_BUILDER_RX.search(t))
+    rest = NOT_BUILDER_RX.sub(' ', t)
+    return bool(BUILDER_RX.search(rest)) or (bool(BUILD_ROLE_RX.search(rest)) and not says_not)
+
+
+def affirmed(text, rx):
+    """True when `rx` matches in `text` and that match is not negated: no "no / not / never / without …" in the same
+    clause within the three words before it, and no "… are not required / optional / may be skipped" after it."""
+    for m in re.finditer(rx, text):
+        before = re.split(r'[,;:.()]', text[:m.start()])[-1]
+        after = re.split(r'[;.]\s|[;.]$', text[m.end():])[0]
+        if not re.search(NEGATION + r"(?:\W+\w[\w'’-]*){0,3}\W*$", before) and not re.search(WAIVED, after):
+            return True
+    return False
+
+
+# ── common rules (review-doc's ids; C03 also catches template leftovers, C04 dates that are not on the calendar) ──
 def check_common(path, raw, head, sections, today, F):
     for k in HEADER_KEYS:
         if k not in head or head[k] in ('', []):
@@ -156,12 +354,13 @@ def check_common(path, raw, head, sections, today, F):
             F.add('C02', 'Fix', name, f'Section "## {name}" is missing.', f'Add a "## {name}" section.')
         elif not re.sub(r'<!--.*?-->', '', sections[name], flags=re.S).strip():
             F.add('C02', 'Fix', name, f'Section "## {name}" is empty.', 'Fill it, or write `None` and say why.')
-    for i, line in enumerate(raw.splitlines(), 1):
-        if line.startswith('#') or line.strip().startswith('<!--'):
-            continue
+    # HTML comments are guidance, not content: blank them out (keeping line numbers) before looking for leftovers
+    shown = re.sub(r'<!--.*?(?:-->|\Z)', lambda m: re.sub(r'[^\n]', ' ', m.group(0)), raw, flags=re.S)
+    for i, line in enumerate(shown.splitlines(), 1):
         clean = re.sub(r'`[^`]*`', '', line)
-        for m in list(BLANK_RX.finditer(clean)) + list(PLACEHOLDER_RX.finditer(clean)):
-            F.add('C03', 'Fix', f'line {i}', f'"{m.group(0)}" counts as blank.',
+        blanks = [] if line.startswith('#') else [m.group(0) for m in BLANK_RX.finditer(clean)]
+        for found in blanks + placeholders(clean):
+            F.add('C03', 'Fix', f'line {i}', f'"{found}" counts as blank.',
                   'Answer it, or write `confirm — <who>, by <YYYY-MM-DD>`.', quote=line.strip()[:160])
         if not CONFIRM_LOOSE.search(line):
             continue
@@ -176,9 +375,17 @@ def check_common(path, raw, head, sections, today, F):
                       quote=line.strip()[:160])
             if not re.fullmatch(r'\d{4}-\d{2}-\d{2}', date):
                 F.add('C04', 'Fix', f'line {i}', f'Confirm-by date "{date}" is not a date.', 'Use YYYY-MM-DD.')
-            elif dt.date.fromisoformat(date) < today:
+            elif as_date(date) is None:
+                F.add('C04', 'Fix', f'line {i}', f'Confirm-by date "{date}" is not a calendar date.', 'Use a real date, YYYY-MM-DD.',
+                      quote=line.strip()[:160])
+            elif as_date(date) < today:
                 F.add('C04', 'Check', f'line {i}', f'The confirm-by date {date} has passed.', 'Get the answer, or move the date and say why.',
                       quote=line.strip()[:160])
+    # an "Answer by" date in Open questions is a calendar date (2026-02-30 is not)
+    for row in table(sections.get('Open questions', ''))[0]:
+        by = plain(col(row, 'answer by'))
+        if re.fullmatch(r'\d{4}-\d{2}-\d{2}', by) and as_date(by) is None:
+            F.add('C04', 'Fix', 'Open questions', f'Answer-by date "{by}" is not a calendar date.', 'Use a real date, YYYY-MM-DD.')
 
 
 # ── the build-order graph ────────────────────────────────────────────────────
@@ -211,7 +418,7 @@ def find_cycle(edges):
 
 
 # ── slice rules ──────────────────────────────────────────────────────────────
-def check_slice(path, raw, head, sections, F):
+def check_slice(path, raw, head, sections, F, gates_dir=None):
     prd_rel = head.get('prd') if isinstance(head.get('prd'), str) else None
     prd_p = resolve_doc(path, prd_rel) if prd_rel else None
     if not prd_p:
@@ -221,11 +428,43 @@ def check_slice(path, raw, head, sections, F):
         prd_p = fb if os.path.exists(fb) else None
     if not prd_p:
         print('!! no PRD found (header `prd:` or ./01-prd.md): nothing to slice', file=sys.stderr); sys.exit(2)
-    phead, reqs, stories = load_prd(prd_p)
+    phead, reqs, stories, diag = load_prd_full(prd_p)
     if not stories:
         print(f'!! {prd_p} has no ST-nn stories', file=sys.stderr); sys.exit(2)
     if phead.get('status') != 'approved':
         F.add('S01', 'Fix', 'header', 'The PRD is not approved: G2 has not passed.', 'Pass G2 (and G3) before the slice goes to G4.')
+    # S01 · G3 passed: the gate record beside the slice holds a decision that is an approval
+    gate_p = os.path.join(gates_dir or os.path.join(os.path.dirname(os.path.abspath(path)), 'gates'), 'G3.md')
+    g3 = 'no record'
+    if not os.path.exists(gate_p):
+        F.add('S01', 'Fix', 'gates/G3.md', 'Gate G3 has no record (gates/G3.md not found): the prototype walkthrough has not passed.',
+              'Pass G3 first; the owner\'s words and decision go in docs/<app>/gates/G3.md.')
+    else:
+        gate = read_gate(gate_p)
+        g3 = 'passed' if gate['passed'] else 'not passed'
+        if gate['decision'] is None:
+            F.add('S01', 'Fix', 'gates/G3.md', 'The G3 record has no `| Decision | … |` row.', 'Record the owner\'s decision at G3.')
+        elif not gate['passed']:
+            F.add('S01', 'Fix', 'gates/G3.md', f'G3 has not passed: its decision is "{gate["decision"][:80]}".',
+                  'A passed gate\'s decision starts with "Approved". Resolve what G3 sent back before slicing.')
+        elif not gate['owner_words']:
+            F.add('S01', 'Check', 'gates/G3.md', 'The G3 record quotes no words of the owner (no `> "…"` line).',
+                  'A gate is passed by the owner\'s words; add them to the record.')
+    # a PRD part that could not be read is a finding, never a silent zero
+    if not reqs:
+        F.add('S03', 'Fix', 'PRD', 'No REQ-nn row could be read from the PRD\'s "## Requirements" table, so Must coverage cannot be computed.',
+              'The table needs one row per requirement with its REQ-nn id and a Priority column.')
+    for bad in diag['bad_req_ids']:
+        F.add('S03', 'Fix', 'PRD', f'PRD requirement id "{bad}" is not REQ-nn; that row was not read.', 'Fix the id in the PRD (two digits).')
+    for rid, pr in diag['bad_priority']:
+        F.add('S03', 'Fix', rid, f'{rid} has priority "{pr}" in the PRD, which is not Must, Should or Could; it cannot be counted.',
+              'Fix the Priority cell in the PRD.')
+    for h in diag['bad_story_headings']:
+        F.add('S04', 'Fix', 'PRD', f'PRD story heading "{h[:60]}" has no ST-nn id; that story cannot be put in or out.', 'Fix the heading in the PRD: `### ST-nn — Title`.')
+    for sid in diag['index_only']:
+        F.add('S04', 'Fix', sid, f'{sid} is in the PRD\'s story index but has no `### {sid}` block that could be read.', 'Fix the PRD so the index and the story blocks match.')
+    if isinstance(head.get('app'), str) and isinstance(phead.get('app'), str) and head['app'] != phead['app']:
+        F.add('S01', 'Fix', 'header', f'The slice is for app "{head["app"]}" but its PRD is for "{phead["app"]}".', 'Point `prd:` at this app\'s PRD.')
     if head.get('status') == 'approved':
         F.add('S01', 'Check', 'header', 'status is approved: only the owner\'s words at G4 change it.', 'Check docs/<app>/gates/G4.md holds the owner\'s words.')
 
@@ -248,13 +487,16 @@ def check_slice(path, raw, head, sections, F):
                 F.add('S02', 'Fix', sid, f'{sid} is in {label} but not in the PRD.', 'Slice only stories the approved PRD has; a new story is a PRD change.')
                 continue
             title = col(r, 'title')
+            for name, cell in (('title', title), ('requirement', col(r, 'requirement')), ('priority', col(r, 'priority'))):
+                if not plain(cell):
+                    F.add('S02', 'Fix', sid, f'{sid} has no {name} in {label}.', f'Copy the {name} from the PRD.')
             if title and norm(title) != norm(stories[sid]['title']):
                 F.add('S02', 'Check', sid, f'{sid} title "{title}" differs from the PRD ("{stories[sid]["title"]}").', 'Copy the PRD title so readers and tools match.')
             rq = re.findall(r'REQ-\d{2}', col(r, 'requirement'))
             if rq and set(rq) != set(stories[sid]['reqs']):
                 F.add('S02', 'Fix', sid, f'{sid} requirement {", ".join(rq)} differs from the PRD ({", ".join(stories[sid]["reqs"]) or "none"}).',
                       'Copy the requirement from the PRD.')
-            pr = col(r, 'priority')
+            pr = plain(col(r, 'priority'))
             prd_pr = sorted({reqs[q]['priority'] for q in stories[sid]['reqs'] if q in reqs})
             if pr and prd_pr and pr not in prd_pr:
                 F.add('S02', 'Fix', sid, f'{sid} priority "{pr}" differs from the PRD ({", ".join(prd_pr)}).', 'Copy the priority from the PRD; a change is a PRD change.')
@@ -269,37 +511,60 @@ def check_slice(path, raw, head, sections, F):
     if not ins:
         F.add('S04', 'Fix', 'Stories in', 'No story is in MVP 1.', 'Put at least one end-to-end path in.')
 
-    # S05 · every out row has a reason
+    # S05 · every out row has a reason, and a reason is a sentence
     for s, r in outs.items():
         reason = col(r, 'reason')
-        if NONE_CELL.match(reason) or BLANK_RX.search(reason):
+        if NONE_CELL.match(plain(reason)) or BLANK_RX.search(reason):
             F.add('S05', 'Fix', s, f'{s} is out with no reason.', 'Say why it waits (what it costs, what it blocks), in the owner\'s words.')
+        elif not is_reason(reason, confirm_ok=True):
+            F.add('S05', 'Fix', s, f'{s} is out with "{plain(reason)[:40]}", which is not a reason.',
+                  'A reason is a sentence: what waiting costs or unblocks, and who decided.')
         back = col(r, 'comes back', 'back', 'when')
-        if NONE_CELL.match(back):
+        if NONE_CELL.match(plain(back)):
             F.add('S05', 'Check', s, f'{s} does not say when it comes back.', 'Name the release or the trigger (a metric, a date, a decision).')
 
-    # S03 · every Must requirement is in, or each of its stories is out with a reason
+    # S03 · no Must is dropped silently. A Must story may wait, when its Stories out row holds the owner's reason
+    #       (a sentence) and the wave or release it moves to. That is a Check the owner signs at G4, never a Fix.
+    must_out = []
     for rid, rq in reqs.items():
         if rq['priority'] != 'Must':
             continue
         its = [s for s in stories if rid in stories[s]['reqs']]
-        if any(s in ins for s in its):
+        if not its:
+            F.add('S03', 'Fix', rid, f'Must {rid} ({rq["text"][:60]}) has no story in the PRD, so nothing can carry it into MVP 1.',
+                  'That is a PRD defect: give the requirement a story (back through G2).')
             continue
-        reasoned = its and all(s in outs and not NONE_CELL.match(col(outs[s], 'reason')) for s in its)
-        if not reasoned:
-            F.add('S03', 'Fix', rid, f'Must {rid} ({rq["text"][:60]}) is not in MVP 1 and has no written reason.',
-                  'Put one of its stories in, or list each of its stories in Stories out with the reason.')
-        else:
-            F.add('S03', 'Check', rid, f'Must {rid} is out of MVP 1.', 'Say in Cut line why a Must waits; the owner confirms it at G4.')
+        waiting = [s for s in its if s not in ins]
+        if not waiting:
+            continue
+        gaps = 0
+        for s in waiting:
+            row = outs.get(s)
+            why = ('is not in Stories out' if row is None
+                   else 'has no reason that is a sentence' if not is_reason(col(row, 'reason'))
+                   else 'does not name the wave or release it moves to' if not is_when(col(row, 'comes back', 'back', 'when'))
+                   else None)
+            if why:
+                gaps += 1
+                F.add('S03', 'Fix', rid, f'Must {rid} ({rq["text"][:60]}): {s} is not in MVP 1 and {why}.',
+                      f'Put {s} in, or give its Stories out row the owner\'s reason (a sentence) and the wave or release it moves to.')
+        if gaps:
+            continue
+        whole = len(waiting) == len(its)
+        to = '; '.join(dict.fromkeys(plain(col(outs[s], 'comes back', 'back', 'when')) for s in waiting))
+        must_out.append({'req': rid, 'out': waiting, 'in': [s for s in its if s in ins], 'whole': whole,
+                         'reasons': {s: plain(col(outs[s], 'reason')) for s in waiting}, 'moves_to': to})
+        F.add('S03', 'Check', rid, f'Must {rid} is {"out of" if whole else "only partly in"} MVP 1: {", ".join(waiting)} {"waits" if len(waiting) == 1 else "wait"} for "{to[:80]}".',
+              'Not a defect: the owner signs each Must that waits at G4, and the G4 record lists it with its reason.')
 
     # S06 · build order
     rows, header = table(sections.get('Build order', ''))
     for need in ('order', 'st', 'title', 'depends on', 'workstream'):
         if header and need not in header:
             F.add('S06', 'Fix', 'Build order', f'The build-order table has no "{need}" column.', 'Columns: Order | ST | Title | Depends on | Workstream.')
-    order, deps, seen_orders = {}, {}, []
+    order, deps, seen_orders, other_deps = {}, {}, [], {}
     for r in rows:
-        sid, o = col(r, 'st'), col(r, 'order')
+        sid, o = plain(col(r, 'st')), plain(col(r, 'order'))
         if not re.fullmatch(r'ST-\d{2}', sid):
             F.add('S06', 'Fix', 'Build order', f'"{sid}" is not an ST-nn id.', 'One story per row.')
             continue
@@ -310,12 +575,23 @@ def check_slice(path, raw, head, sections, F):
             F.add('S06', 'Fix', sid, f'{sid} appears twice in the build order.', 'List each in-story once.')
         order[sid] = int(o)
         seen_orders.append(int(o))
-        cell = col(r, 'depends on', 'depends')
-        ds = re.findall(r'ST-\d{2}', cell)
-        other = re.sub(r'ST-\d{2}|DEP-\d{2}|ADR-\d{3}|[\s,;]|and', '', cell, flags=re.I)
+        title = col(r, 'title')
+        if sid in stories and not plain(title):
+            F.add('S06', 'Fix', sid, f'{sid} has no title in the build order.', f'Copy the PRD title: "{stories[sid]["title"]}".')
+        elif sid in stories and norm(title) != norm(stories[sid]['title']):
+            F.add('S06', 'Fix', sid, f'{sid} title "{plain(title)}" in the build order differs from the PRD ("{stories[sid]["title"]}").',
+                  'Copy the PRD title. The PRD is the source: --order and plan-program print its title, not this one.')
+        cell = re.sub(r'\([^)]*\)', ' ', plain(col(r, 'depends on', 'depends')))        # "(needs the booking table)" is a note
+        ID = r'\b(?:ST-\d{2}|DEP-\d{2}|ADR-\d{3})(?!\d)'
+        ds = [d for d in re.findall(ID, cell) if d.startswith('ST-')]
+        other_deps[sid] = [d for d in dict.fromkeys(re.findall(ID, cell)) if not d.startswith('ST-')]
+        other = re.sub(ID + r'|[,;]|\band\b', ' ', cell, flags=re.I).strip()
+        for tok in re.findall(r'\b[A-Za-z]{2,3}-\d+\b', other):
+            F.add('S06', 'Fix', sid, f'{sid} depends on "{tok}", which is not an ST-nn, DEP-nn or ADR-nnn id.', 'Write the id in full (ST-01, DEP-03, ADR-002).')
+        other = re.sub(r'\b[A-Za-z]{2,3}-\d+\b', '', other).strip()
         if other and not NONE_CELL.match(other):
-            F.add('S06', 'Check', sid, f'{sid} depends on "{cell}", which is not an id.', 'Name ST-nn (another story), DEP-nn (owed by another team) or ADR-nnn, or write —.')
-        deps[sid] = ds
+            F.add('S06', 'Check', sid, f'{sid} depends on "{other[:60]}", which is not an id.', 'Name ST-nn (another story), DEP-nn (owed by another team) or ADR-nnn, or write —.')
+        deps[sid] = list(dict.fromkeys(ds))
         ws = col(r, 'workstream')
         if not re.search(r'\bWS-\d{2}\b', ws):
             F.add('S06', 'Check', sid, f'{sid} workstream "{ws}" is not a WS-nn id.', 'Name the workstream as WS-nn (plan-program reads it).')
@@ -345,63 +621,104 @@ def check_slice(path, raw, head, sections, F):
     if not rrows:
         F.add('S07', 'Fix', 'Risks', 'No risk row.', 'Add | Risk | Owner | Mitigation | with at least the riskiest unknown.')
     for i, r in enumerate(rrows, 1):
-        if NONE_CELL.match(col(r, 'owner')):
+        if NONE_CELL.match(plain(col(r, 'owner'))) or plain(col(r, 'owner')).lower() in ('someone', 'somebody', 'anyone', 'everyone', 'all', 'we', 'the team', 'team'):
             F.add('S07', 'Fix', f'Risks row {i}', f'Risk "{col(r, "risk")[:50]}" has no owner.', 'Name the person or role who will act on it.')
         if NONE_CELL.match(col(r, 'mitigation')):
             F.add('S07', 'Check', f'Risks row {i}', f'Risk "{col(r, "risk")[:50]}" has no mitigation.', 'Say what lowers it, or the trigger that makes the owner act.')
 
-    # S08 · definition of done
-    dod = sections.get('Definition of done', '').lower()
-    if dod:
-        need = [('tests written from the acceptance criteria, named by AC id', re.search(r'\btest', dod) and re.search(r'\bac\b|ac id|ac-|acceptance criteri', dod)),
-                ('review-code', 'review-code' in dod),
-                ('a fresh reviewer, never the author', re.search(r'fresh|never the author|not the author', dod)),
-                ('the trace (requirement → story → AC → test → commit)', 'trace' in dod)]
+    # S08 · definition of done: each part named affirmatively, in one line of the list
+    dod = re.sub(r'<!--.*?-->', '', sections.get('Definition of done', ''), flags=re.S)
+    if dod.strip():
+        items = []
+        for line in dod.splitlines():
+            if re.match(r'\s*(?:[-*+]|\d+[.)])\s', line) or not items or not line.strip():
+                items.append(line)
+            else:
+                items[-1] += ' ' + line.strip()               # a wrapped bullet
+        items = [NOT_DONE_UNTIL.sub(' requires ', i.lower()) for i in items if i.strip()]   # "not done until …" is a requirement
+        # "tests named by AC": a test word, a naming word and an AC word in one clause (the trace's "AC → test" chain is not one)
+        AC_WORDS = r'(?:\bacs?\b|\bac[- ]ids?\b|\bac-\d|\bac-nn|acceptance criteri\w+)'
+        NAMING = r'\b(?:nam(?:e|ed|es|ing)|cit(?:e|es|ed|ing)|starts?|begins?|carr(?:y|ies)|prefix(?:ed)?|titled|label(?:l?ed)?)\b'
+        NAMED_BY_AC = r'\btests?\b[^.;→]*?' + NAMING + r'[^.;→]*?' + AC_WORDS + r'|' + AC_WORDS + r'[^.;→]*?' + NAMING + r'[^.;→]*?\btests?\b'
+        FRESH = r'\bfresh\b|(?:never|not)\s+(?:by\s+)?(?:the|its)\s+author'
+        need = [('tests written from the acceptance criteria, named by AC id', lambda i: affirmed(i, NAMED_BY_AC)),
+                ('review-code', lambda i: affirmed(i, r'review-code')),
+                ('a fresh reviewer, never the author', lambda i: 'review' in i and affirmed(i, FRESH)),
+                ('the trace reading N of N (requirement → story → AC → test → commit)',
+                 lambda i: affirmed(i, r'\btrace') and re.search(r'\b(?:n|\d+)\s+of\s+(?:n|\d+)\b', i))]
         for what, ok in need:
-            if not ok:
-                F.add('S08', 'Fix', 'Definition of done', f'The definition of done does not name {what}.', f'Add a line for {what}.')
+            if not any(ok(i) for i in items):
+                F.add('S08', 'Fix', 'Definition of done', f'The definition of done does not name {what}.',
+                      f'Add a line that says it affirmatively ("no …" and "not …" name nothing): {what}.')
 
     # S09 · release criteria for G5
     rel = sections.get('Release criteria', '').lower()
     if rel:
-        need = [('UAT', 'uat' in rel), ('one UAT step per acceptance criterion', re.search(r'step per (?:ac\b|acceptance)', rel)),
-                ('a runner who did not build it', re.search(r'non-builder|did not build|didn\'t build|not a builder|never built', rel)),
+        need = [('UAT', 'uat' in rel), ('one UAT step per acceptance criterion', re.search(r'step (?:per|for (?:each|every)) (?:ac\b|acceptance)|(?:each|every) (?:ac\b|acceptance criteri\w+)[^.\n]*\bstep\b', rel)),
+                ('a runner who did not build it', re.search(NOT_BUILDER_WORDS, rel)),
                 ('one end-to-end pass', re.search(r'end[- ]to[- ]end', rel)), ('the G5 go / no-go owner', 'g5' in rel or 'no-go' in rel)]
         for what, ok in need:
             if not ok:
                 F.add('S09', 'Fix', 'Release criteria', f'The release criteria do not name {what}.', f'Add a line for {what}.')
 
-    # S10 · UAT plan: one step per AC of every in-story, run by a non-builder, plus an end-to-end pass
+    # S10 · UAT plan: one step per AC of every in-story, run by someone who did not build it, plus an end-to-end pass
     urows, _ = table(sections.get('UAT plan', ''))
-    seen_ac = {}
+    seen_ac, step_of = {}, {}
     for r in urows:
         ac = col(r, 'ac')
-        acs = re.findall(r'AC-\d{2}\.\d+', ac)
+        acs = list(dict.fromkeys(re.findall(r'AC-\d{2}\.\d+', ac)))
         if not acs:
             continue
+        where = ', '.join(acs)
+        if len(acs) > 1:
+            F.add('S10', 'Fix', where, f'One UAT row covers {len(acs)} criteria ({where}).', 'One step per AC: give each criterion its own row.')
         for a in acs:
             seen_ac[a] = seen_ac.get(a, 0) + 1
+            step_of.setdefault(a, r)
             st = 'ST-' + a[3:5]
             if st not in stories or a not in stories[st]['acs']:
                 F.add('S10', 'Fix', a, f'UAT step for {a}: no such criterion in the PRD.', 'Use the PRD\'s AC ids (check_slice.py --uat-stub prints them).')
             elif st not in ins:
                 F.add('S10', 'Fix', a, f'UAT step for {a}, but {st} is not in MVP 1.', 'Drop the step, or put the story in.')
+        if NONE_CELL.match(plain(col(r, 'what', 'step text', 'does'))):
+            F.add('S10', 'Fix', where, 'The UAT step does not say what the tester does and sees.', 'Write the step: the action, then what must be seen.')
         runner = col(r, 'run by', 'runner', 'tester')
-        if NONE_CELL.match(runner):
-            F.add('S10', 'Fix', ', '.join(acs), 'The UAT step has no runner.', 'Name the role (or person) who did not build it.')
-        elif BUILDER_RX.search(runner) and not CONFIRM_RX.search(runner):
-            F.add('S10', 'Fix', ', '.join(acs), f'UAT runner "{runner}" is a builder.', 'UAT is run by someone who did not build it.')
+        if NONE_CELL.match(plain(runner)):
+            F.add('S10', 'Fix', where, 'The UAT step has no runner.', 'Name the role (or person) who did not build it.')
+        elif not CONFIRM_RX.search(runner) and is_builder(runner):
+            F.add('S10', 'Fix', where, f'UAT runner "{plain(runner)}" built the story.',
+                  'UAT is run by a role that did not build it: never the build agent, the developer or the author.')
     for a, n in seen_ac.items():
         if n > 1:
             F.add('S10', 'Check', a, f'{a} has {n} UAT steps.', 'One step per AC; put variations in the step text.')
     for s in ins:
         if s in stories:
+            if not stories[s]['acs']:
+                F.add('S10', 'Fix', s, f'No acceptance criterion of {s} could be read from the PRD, so UAT cannot cover it.',
+                      'Each criterion starts its own line in the story block: `- **AC-nn.m** Given … When … Then …`.')
+            for a in diag['stray_acs'].get(s, []):
+                F.add('S10', 'Fix', a, f'The PRD lists {a} under {s}; it was not read as a criterion of {s}.', 'Fix the AC id in the PRD.')
             for a in stories[s]['acs']:
                 if a not in seen_ac:
                     F.add('S10', 'Fix', a, f'{a} ({s}) has no UAT step.', 'Add a row (check_slice.py --uat-stub prints them).')
+                    continue
+                cites = stories[s]['rows'].get(a, [])
+                named = cited_rows(' '.join(step_of[a].values()), diag['row_ids'])
+                missing = [x for x in cites if x not in named]
+                if missing:
+                    F.add('S10', 'Check', a, f'The UAT step for {a} does not name {fmt_rows(missing)}, which the criterion cites.',
+                          'Each cited table row is a case the tester runs: name the rows in the step (--uat-stub prints them).')
     uat = sections.get('UAT plan', '')
-    if uat and not re.search(r'(?im)^\s*[-*]?\s*\**end[- ]to[- ]end pass\**\s*:', uat):
+    e2e = re.search(r'(?im)^\s*[-*]?\s*\**end[- ]to[- ]end pass\**\s*:(.*)$', uat)
+    if uat and not e2e:
         F.add('S10', 'Fix', 'UAT plan', 'No end-to-end pass line.', 'Add "End-to-end pass: <stories in order> · run by <role>".')
+    elif e2e:
+        by = re.search(r'\brun\s+by\b\s*:?\s*(.*)$', e2e.group(1), re.I)
+        if not by or NONE_CELL.match(plain(by.group(1))):
+            F.add('S10', 'Fix', 'UAT plan', 'The end-to-end pass has no runner.', 'End the line with "· run by <role who did not build it>".')
+        elif not CONFIRM_RX.search(by.group(1)) and is_builder(by.group(1)):
+            F.add('S10', 'Fix', 'UAT plan', f'End-to-end runner "{plain(by.group(1))}" built the story.',
+                  'The end-to-end pass is run by a role that did not build it.')
 
     # S11 · change control after G4
     cc = sections.get('Change control', '')
@@ -421,7 +738,7 @@ def check_slice(path, raw, head, sections, F):
                 continue
             if NONE_CELL.match(col(r, 'impact', 'critical')):
                 F.add('S11', 'Fix', cid, f'{cid} has no critical-path impact.', 'Paste the impact run-program computed (days, and which milestone moves).')
-            if NONE_CELL.match(col(r, 'decision', 'decided')):
+            if NONE_CELL.match(plain(col(r, 'decision', 'decided'))) or plain(col(r, 'decision', 'decided')).lower().rstrip('.') in ('pending', 'open', 'undecided', 'not decided', 'to be decided'):
                 F.add('S11', 'Fix', cid, f'{cid} has no decision.', 'Write the owner\'s decision and date, or `confirm — <owner>, by <date>`.')
 
     must = [r for r in reqs if reqs[r]['priority'] == 'Must']
@@ -430,9 +747,11 @@ def check_slice(path, raw, head, sections, F):
     stats = {'stories': len(stories), 'in': len([s for s in ins if s in stories]), 'out': len([s for s in outs if s in stories]),
              'must': len(must), 'must_in': len(must_in), 'acs_in': in_acs,
              'uat_covered': len([a for s in ins if s in stories for a in stories[s]['acs'] if a in seen_ac]),
-             'cycle': bool(cyc)}
+             'cycle': bool(cyc), 'cycle_path': cyc or [], 'must_out': len([m for m in must_out if m['whole']]),
+             'must_partial': len([m for m in must_out if not m['whole']]), 'must_waiting': must_out, 'g3': g3}
     build = [{'order': order[s], 'st': s, 'title': stories.get(s, {}).get('title', ''), 'depends_on': deps.get(s, []),
-              'workstream': (re.search(r'WS-\d{2}', col(next(r for r in rows if col(r, 'st') == s), 'workstream')) or [None])[0]}
+              'deps': [d for d in other_deps.get(s, []) if d.startswith('DEP-')], 'adrs': [d for d in other_deps.get(s, []) if d.startswith('ADR-')],
+              'workstream': (re.search(r'WS-\d{2}', col(next(r for r in rows if plain(col(r, 'st')) == s), 'workstream')) or [None])[0]}
              for s in sorted(order, key=order.get)]
     return stats, stories, ins, build, os.path.relpath(prd_p, os.path.dirname(os.path.abspath(path)))
 
@@ -445,22 +764,33 @@ def main():
     ap.add_argument('--uat-stub', action='store_true')
     ap.add_argument('--order', action='store_true')
     ap.add_argument('--quiet', action='store_true')
+    ap.add_argument('--gates', help='folder that holds G3.md (default: gates/ beside the slice)')
     a = ap.parse_args()
     if not os.path.exists(a.slice):
         print(f'!! {a.slice} not found', file=sys.stderr); sys.exit(2)
-    today = dt.date.fromisoformat(a.today) if a.today else dt.date.today()
+    today = as_date(a.today) if a.today else dt.date.today()
+    if today is None:
+        print(f'!! --today "{a.today}" is not a calendar date (YYYY-MM-DD)', file=sys.stderr); sys.exit(2)
     raw, head, sections = parse(a.slice)
     F = Findings()
     check_common(a.slice, raw, head, sections, today, F)
-    stats, stories, ins, build, prd = check_slice(a.slice, raw, head, sections, F)
+    stats, stories, ins, build, prd = check_slice(a.slice, raw, head, sections, F, a.gates)
+    waiting = stats.pop('must_waiting')
+    if (a.uat_stub or a.order) and stats['cycle']:
+        print(f'!! the build order has a cycle: {" → ".join(stats["cycle_path"])}. There is no order to print; break the cycle first.',
+              file=sys.stderr)
+        sys.exit(1)
     if a.uat_stub:
+        # one row per AC of every in-story, in build order; the AC cell also cites the table rows the criterion cites
         print('| Step | AC | What the tester does and sees | Run by |\n|---|---|---|---|')
         n = 0
         built = [b['st'] for b in build]
         for s in built + sorted(x for x in ins if x not in built):     # build order first, so UAT follows the build
             for ac, text in stories.get(s, {}).get('acs', {}).items():
                 n += 1
-                print(f'| {n} | {ac} | {re.sub(r"[*|]", "", text)} | <runner role> |')
+                rows = stories[s]['rows'].get(ac, [])
+                cite = f'{ac} ({fmt_rows(rows)})' if rows else ac
+                print(f'| {n} | {cite} | {re.sub(r"[*|]", "", text)} | <runner role> |')
         return
     if a.order:
         print(json.dumps(build, indent=1, ensure_ascii=False))
@@ -468,7 +798,7 @@ def main():
     counts = {g: sum(1 for f in F.items if f['grade'] == g) for g in ('Fix', 'Check', 'Note')}
     status = 'Needs work' if counts['Fix'] else 'Rules pass'
     out = {'schema': 'check-slice/1', 'slice': a.slice, 'prd': prd, 'checked_on': today.isoformat(), 'status': status,
-           'counts': counts, 'coverage': stats, 'build_order': build, 'findings': F.items}
+           'counts': counts, 'coverage': stats, 'must_out': waiting, 'build_order': build, 'findings': F.items}
     if a.json:
         tmp = a.json + '.tmp'
         json.dump(out, open(tmp, 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
@@ -476,7 +806,9 @@ def main():
     if not a.quiet:
         print(f'{status}: Fix {counts["Fix"]} · Check {counts["Check"]} · stories in {stats["in"]} / out {stats["out"]} of {stats["stories"]}'
               f' · Must in {stats["must_in"]} of {stats["must"]} · UAT {stats["uat_covered"]} of {stats["acs_in"]} ACs'
-              f' · cycle {"yes" if stats["cycle"] else "no"} · judgments not run')
+              f' · cycle {"yes" if stats["cycle"] else "no"} · judgments not run'
+              + (f' · {len(waiting)} Must {"waits" if len(waiting) == 1 else "wait"} (out or partly in): the owner signs at G4' if waiting else '')
+              + ('' if stats['g3'] == 'passed' else f' · G3 {stats["g3"]}'))
         for g in ('Fix', 'Check'):
             for f in F.items:
                 if f['grade'] == g:

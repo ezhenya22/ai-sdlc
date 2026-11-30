@@ -7,9 +7,9 @@ criteria cover what code can't judge. For each one, give a verdict:
 - **check** — worth a second look before the gate.
 - **fix** — the gate should send it back.
 
-Every check or fix **must quote the document word for word** (the script rejects a quote it can't find) and must give
-paste-ready replacement text in `suggested`. Judge the document, never the bet: whether the idea is good is the gate
-owner's call, not the reviewer's.
+Every check or fix **must quote the document word for word** (the script rejects a quote it can't find, and a quote
+shorter than 12 characters or 2 words, which could come from anywhere) and must give paste-ready replacement text in
+`suggested`. Judge the document, never the bet: whether the idea is good is the gate owner's call, not the reviewer's.
 
 ### J1 · The problem is about people, not a missing feature
 Fix when the problem is phrased as the absence of a solution ("there is no app for…"). It must name who struggles, with

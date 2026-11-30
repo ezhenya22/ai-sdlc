@@ -23,7 +23,9 @@ sources:
 | ST-01 |  | REQ-01 | Must |  |
 
 ## Stories out
-<!-- Every PRD story not in MVP 1. A reason for each, in the owner's words. A Must out needs a line in Cut line. -->
+<!-- Every PRD story not in MVP 1. A reason for each, in the owner's words: a sentence, not "no time" or "out of scope".
+     A Must may wait: its row needs the owner's reason and, under "Comes back when", the wave or release it moves to
+     (or confirm — who, by date). The checker lists each Must that waits as a Check; the owner signs them at G4. -->
 | ST | Title | Requirement | Priority | Reason out | Comes back when |
 |---|---|---|---|---|---|
 |  |  |  |  |  |  |
@@ -32,8 +34,9 @@ sources:
 <!-- One paragraph: the rule that splits in from out, so the next "can we add…" has an answer. Name the metric it serves. -->
 
 ## Build order
-<!-- One row per in-story. Depends on: ST-nn (another in-story), DEP-nn (owed by another team) or ADR-nnn, or —.
-     A story is built after everything it depends on. Workstream: WS-nn, as in program/plan.yaml (plan-program reads this table). -->
+<!-- One row per in-story, with the PRD's title. Depends on: ST-nn (another in-story), DEP-nn (owed by another team)
+     or ADR-nnn, or —. A story is built after everything it depends on. Workstream: WS-nn, as in program/plan.yaml
+     (plan-program reads this table). -->
 | Order | ST | Title | Depends on | Workstream |
 |---|---|---|---|---|
 | 1 | ST-01 |  | — | WS-01 |
@@ -58,7 +61,9 @@ sources:
 
 ## UAT plan
 <!-- One row per AC of every in-story. Generate the rows with:
-     python3 .claude/skills/slice-mvp/tools/check_slice.py docs/<app-folder>/03-mvp-slice.md --uat-stub -->
+     python3 .claude/skills/slice-mvp/tools/check_slice.py docs/<app-folder>/03-mvp-slice.md --uat-stub
+     When a criterion cites rows of a rules table, the AC cell cites them too (AC-01.2 (RF-01 to RF-12)): keep them.
+     Run by: a role that did not build it. Never the build agent, a developer or the author. -->
 | Step | AC | What the tester does and sees | Run by |
 |---|---|---|---|
 | 1 | AC-01.1 |  |  |

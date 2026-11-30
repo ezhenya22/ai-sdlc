@@ -4,10 +4,21 @@ The maker's structure self-check, and the rule layer review-doc adopts for doc_t
 It checks structure only; the judgment criteria J1-J9 belong to review-doc, run separately.
 
   check_adr.py docs/<app>/adr/ADR-001-<slug>.md      one ADR (+ the folder rules D12 for its folder)
-  check_adr.py docs/<app>/adr                         every ADR in the folder; legacy files are a Note
+  check_adr.py docs/<app>/adr                         every ADR in the folder
   --today YYYY-MM-DD   pin the date (tests) · --json   machine-readable · --quiet   status line only
 
-Grades: Fix = the gate sends it back · Check = worth a look · Note = for information. Prints; never writes a file.
+Order of operations, every time an ADR changes:
+  1. index_adr.py <adr-dir>      writes README.md (D12 is a Fix until the index matches the files)
+  2. check_adr.py <adr-dir>      this check
+  3. readiness.py <adr-dir>      what is still open; with --gate at G5
+
+A file named like an ADR with no header is checked all the same: one D00 Fix for the header, plus every rule that
+reads the body. It is skipped (D00 Note) only when its first line marks it legacy on purpose, with a reason:
+  <!-- legacy-adr: <one sentence: why this record stays in its old format> -->
+CRLF line ends, a byte-order mark and blank lines before the header are normalized, never a reason to skip.
+
+Grades: Fix = the gate sends it back · Check = worth a look · Note = for information. Prints; never writes into
+the repo.
 Exit code: 0 Rules pass (no Fix), 1 Needs work, 2 the input can't be read.
 """
 import argparse, datetime as dt, importlib.util, json, os, re, sys
@@ -28,32 +39,47 @@ cd = L.cd
 cd.REQUIRED['adr'] = L.REQUIRED          # in memory only: check_common's C02 then knows the ADR sections
 
 
-def prd_reqs(path, prd):
+def prd_doc(path, prd):
+    """The PRD an ADR names, read once: None when the file is missing, else its requirement ids, status and type."""
     p = os.path.join(L.repo_root(path), prd)
-    if not os.path.exists(p):
+    if not os.path.isfile(p):
         return None
-    _, _, _, sec, _ = cd.parse(p)
-    return set(re.findall(r'(?m)^\|\s*(REQ-\d{2})\s*\|', sec.get('Requirements', '')))
+    d = L.read(p)
+    return {'reqs': set(re.findall(r'(?m)^\|\s*(REQ-\d{2})\s*\|', d['sections'].get('Requirements', ''))),
+            'status': d['head'].get('status') or '', 'doc_type': d['head'].get('doc_type') or ''}
+
+
+def prd_reqs(path, prd):
+    d = prd_doc(path, prd)
+    return None if d is None else d['reqs']
 
 
 def check_adr(a, today, F):
+    """The D rules for one ADR. A header-less file (a['headless']) gets every rule that reads the body or the file
+    name; the rules that read the header are covered by its one D00 Fix."""
     path, raw, h, sec = a['path'], a['raw'], a['head'], a['sections']
+    headless = a.get('headless', False)
     name = os.path.basename(path)
     rid, title = h.get('id') or '', h.get('title') or ''
+    if not isinstance(rid, str):
+        rid = ''
     # D01 id, title and file name agree
     fm = L.FILE_RX.match(name)
-    if not L.ID_RX.match(rid if isinstance(rid, str) else ''):
+    if not headless and not L.ID_RX.match(rid):
         F.add('D01', 'Fix', 'header', f'Header `id` "{rid}" is not `ADR-nnn`.', 'Set `id: ADR-nnn` (three digits, never reused).')
     if not fm:
         F.add('D01', 'Fix', name, f'File name "{name}" is not `ADR-nnn-<slug>.md` (lowercase, hyphens).',
               'Rename it, e.g. `ADR-004-booking-store.md`.')
     elif rid and f'ADR-{fm.group(1)}' != rid:
         F.add('D01', 'Fix', name, f'File name says ADR-{fm.group(1)}, header says {rid}.', 'Make them the same id.')
-    if not title or isinstance(title, list):
+    if not headless and (not title or isinstance(title, list)):
         F.add('D01', 'Fix', 'header', 'Header `title` is missing.', 'Add `title:`: the decision in one line, as a statement.')
+    h1 = re.search(r'(?m)^#\s+(ADR-\d+)\b', a['body'])
+    if h1 and L.ID_RX.match(rid) and h1.group(1) != rid:
+        F.add('D01', 'Fix', 'title line', f'The title line says {h1.group(1)}, the header says {rid}.', 'Make them the same id.')
     # D02 kind
     kind = h.get('kind') or ''
-    if kind not in L.KINDS:
+    if not headless and kind not in L.KINDS:
         F.add('D02', 'Fix', 'header', f'Header `kind` "{kind}" is not one of {", ".join(L.KINDS)}.',
               'Pick the kind; tool-choice and architecture ADRs carry an extra section.')
     # D03 options: a tradeoff table
@@ -89,21 +115,32 @@ def check_adr(a, today, F):
     if d not in L.DOORS:
         F.add('D05', 'Fix', 'Door and cost to reverse', f'Door "{d}" is not one-way or two-way.',
               'Write `Door: one-way` (hard to undo) or `Door: two-way` (cheap to undo).')
+    elif all(x in L.door_line(sec) for x in L.DOORS):
+        F.add('D05', 'Fix', 'Door and cost to reverse', 'The `Door:` line names both one-way and two-way.',
+              'Choose one: `Door: one-way` (hard to undo) or `Door: two-way` (cheap to undo).')
     c = L.cost(sec)
     if not c:
         F.add('D06', 'Fix', 'Door and cost to reverse', 'No `Cost to reverse:` line.', 'Add `Cost to reverse: <size> — <what would be redone>`.')
     elif not (L.SIZE_RX.search(c) or cd.CONFIRM_RX.search(c)):
         F.add('D06', 'Fix', 'Door and cost to reverse', f'Cost to reverse "{c[:60]}" has no size.',
-              'Give a size (hours, days, weeks, dollars) and what would be redone, or a `confirm —` placeholder.', quote=c[:160])
+              'Give a size (minutes, hours, days, weeks, dollars) and what would be redone, or a `confirm —` placeholder.', quote=c[:160])
     # D07 requirements served
     ids, lifecycle = L.serves(sec)
     prd = h.get('prd')
-    known = prd_reqs(path, prd) if prd and not isinstance(prd, list) else None
-    if not prd or isinstance(prd, list):
+    pdoc = prd_doc(path, prd) if prd and not isinstance(prd, list) else None
+    known = pdoc['reqs'] if pdoc else None
+    if headless:
+        pass                                  # no header to name a PRD: the D00 Fix covers it
+    elif not prd or isinstance(prd, list):
         if ids:
             F.add('D07', 'Fix', 'header', 'The ADR cites requirements but the header names no PRD.', 'Add `prd: docs/<app>/01-prd.md`.')
-    elif known is None:
+    elif pdoc is None:
         F.add('D07', 'Fix', 'header', f'PRD `{prd}` not found.', 'Fix the `prd:` path.')
+    elif pdoc['doc_type'] != 'prd':
+        F.add('D07', 'Fix', 'header', f'`prd: {prd}` is a doc_type "{pdoc["doc_type"]}", not a PRD.', 'Point `prd:` at the app\'s `01-prd.md`.')
+    elif ids and pdoc['status'] != 'approved':
+        F.add('D07', 'Fix', 'header', f'PRD `{prd}` is status "{pdoc["status"]}", not approved: gate G2 has not passed.',
+              'Requirements come first: get the PRD approved. A risk spike cites no REQ id and writes `Lifecycle: <why>`.')
     if not ids and not lifecycle:
         F.add('D07', 'Fix', 'Requirements served', 'The ADR serves no requirement.',
               'List the REQ ids it serves, or write `Lifecycle: <why it serves the process, not the app>`.')
@@ -131,19 +168,28 @@ def check_adr(a, today, F):
     # D10 architecture: infra readiness
     if kind == 'architecture':
         check_readiness(a, today, F)
+    if headless:
+        return                                # D11 reads the header
     # D11 status
     st = h.get('status') or ''
     if st not in L.STATUSES:
         F.add('D11', 'Fix', 'header', f'Status "{st}" is not one of {", ".join(L.STATUSES)}.', 'Use draft until the owner decides.')
-    if st == 'approved' and not L.DATE_RX.match(str(h.get('approved_on') or '')):
-        F.add('D11', 'Fix', 'header', 'Status is approved but `approved_on` is not a date.',
-              'Only the owner approves: add `approved_on: YYYY-MM-DD` with the owner\'s words in the session, or set status back to draft.')
+    if st == 'approved':
+        on = L.parse_date(str(h.get('approved_on') or ''))
+        if on is None:
+            F.add('D11', 'Fix', 'header', 'Status is approved but `approved_on` is not a date.',
+                  'Only the owner approves: add `approved_on: YYYY-MM-DD` with the owner\'s words in the session, or set status back to draft.')
+        elif on > today:
+            F.add('D11', 'Fix', 'header', f'`approved_on` {on} is in the future.',
+                  'An approval is dated the day the owner gave it; until then the status is draft or in-review.')
     if st == 'superseded':
         sb = str(h.get('superseded_by') or '')
         folder = os.path.dirname(os.path.abspath(path))
         if not L.ID_RX.match(sb) or not any(os.path.basename(p).startswith(sb + '-') for p in L.adr_files(folder)):
             F.add('D11', 'Fix', 'header', f'Superseded, but `superseded_by` "{sb}" is not an ADR in this folder.',
                   'Name the ADR that replaces it.')
+        elif sb == rid:
+            F.add('D11', 'Fix', 'header', f'`superseded_by` {sb} is this ADR itself.', 'Name the ADR that replaces it.')
 
 
 def check_readiness(a, today, F):
@@ -160,7 +206,9 @@ def check_readiness(a, today, F):
     for r in rows:
         area, item, plan, st, ev, owner, by = (r[k] for k in L.READY_COLS)
         where = f'{area}/{item}'
-        if area not in L.READINESS or item not in L.READINESS[area]:
+        j = L.judge_line(r, root, a['path'])       # the same judgment readiness.py --gate uses
+        evp = j['evidence']
+        if not j['known_item']:
             F.add('D10', 'Fix', where, f'"{where}" is not a readiness item.', 'Items: ' + '; '.join(
                 f'{k}: {", ".join(v)}' for k, v in L.READINESS.items()))
             continue
@@ -170,22 +218,31 @@ def check_readiness(a, today, F):
         if st not in L.READY_STATUS:
             F.add('D10', 'Fix', where, f'{where} status "{st}" is not done, planned or n/a.', 'Set the status.')
             continue
-        if not plan or plan in L.NONE_CELL:
-            F.add('D10', 'Fix', where, f'{where} has no plan (for n/a: the reason).', 'Say what will be in place, or why it does not apply.')
-        evp = L.evidence_path(ev)
+        if st == 'n/a' and not j['reason_ok']:
+            F.add('D10', 'Fix', where, f'{where} is n/a, but ' + (
+                f'"{plan[:60]}" is not a reason.' if plan.strip('—–- ') else 'the Plan cell gives no reason.'),
+                  'Say in one sentence why the item does not apply to this design (a fact, at least four words).')
+        elif not j['plan_ok']:
+            F.add('D10', 'Fix', where, f'{where} has no plan.', 'Say what will be in place.')
+        if not j['by_valid']:
+            F.add('D10', 'Fix', where, f'{where}: `By` date {by} is not a calendar date.', 'Set `By` to a real date, YYYY-MM-DD.')
         if st == 'done':
             if not evp:
                 F.add('D10', 'Fix', where, f'{where} is done but names no evidence.', 'Point at the file that proves it (a test, a config, a run log).')
-            elif not os.path.exists(os.path.join(root, evp)):
-                F.add('D10', 'Fix', where, f'{where} is done but its evidence `{evp}` does not exist.', 'Fix the path, or set the status to planned.')
+            elif j['evidence_problem']:
+                F.add('D10', 'Fix', where, f'{where} is done but its evidence `{evp}` {j["evidence_problem"]}.',
+                      'Evidence is an existing, non-empty file inside the repo that is not this ADR. Fix the path, or set the status to planned.')
         if st == 'planned':
             if not evp:
                 F.add('D10', 'Fix', where, f'{where} is planned but names no evidence path.', 'Name where the proof will live, so release-gate can look.')
-            if not owner or owner in L.NONE_CELL:
+            elif j['evidence_problem']:
+                F.add('D10', 'Fix', where, f'{where} is planned but its evidence path `{evp}` {j["evidence_problem"]}.',
+                      'Name a file inside the repo where the proof will live.')
+            if not owner or owner.lower() in L.NONE_CELL:
                 F.add('D10', 'Fix', where, f'{where} is planned with no owner.', 'Name the owner (a role is fine).')
             if not L.DATE_RX.match(by):
                 F.add('D10', 'Fix', where, f'{where} is planned with no due date.', 'Set `By` to YYYY-MM-DD.')
-            elif dt.date.fromisoformat(by) < today:
+            elif j['by'] is not None and j['by'] < today:
                 F.add('D10', 'Check', where, f'{where} was due {by} and is not done.', 'Finish it, or move the date and say why.')
     for area, items in L.READINESS.items():
         for item in items:
@@ -193,22 +250,83 @@ def check_readiness(a, today, F):
                 F.add('D10', 'Fix', 'Infra readiness', f'{area}/{item} is missing.', f'Add a line for {area}/{item} (n/a needs a reason).')
 
 
+INDEX_CMD = 'python3 -I .claude/skills/log-decision/tools/index_adr.py'
+
+
 def check_folder(folder, F):
+    """D12. Every id a file claims counts: the header id, the number in the file name, and (with no header) the id
+    in the title line. So an old file that reuses a number is caught whatever it says inside.
+    Returns the command to run first when the index is missing or stale, else None."""
     files = L.adr_files(folder)
     ids = {}
     for p in files:
         a = L.read(p)
-        i = L.legacy_fields(a['raw'])['id'] if a['legacy'] else (a['head'].get('id') or '')
-        if i:
-            ids.setdefault(i, []).append(os.path.basename(p))
+        name = os.path.basename(p)
+        claimed = set()
+        hid = a['head'].get('id')
+        if isinstance(hid, str) and hid:
+            claimed.add(hid)
+        nm = re.match(r'(?i)^ADR-(\d{3})-', name)
+        if nm:
+            claimed.add('ADR-' + nm.group(1))
+        if a['headless'] and L.legacy_fields(a['raw'])['id']:
+            claimed.add(L.legacy_fields(a['raw'])['id'])
+        for i in claimed:
+            ids.setdefault(i, []).append(name)
     for i, names in sorted(ids.items()):
         if len(names) > 1:
             F.add('D12', 'Fix', 'folder', f'{i} is used by {len(names)} files: {", ".join(names)}.', 'Ids are never shared or reused.')
     rp = os.path.join(folder, 'README.md')
     have = open(rp, encoding='utf-8').read() if os.path.exists(rp) else None
     if have != IX.render(folder):
-        F.add('D12', 'Fix', 'README.md', 'The decision index ' + ('is missing.' if have is None else 'is stale.'),
-              f'Run `index_adr.py {os.path.relpath(folder, L.repo_root(rp))}`; never edit the index by hand.')
+        cmd = f'{INDEX_CMD} {os.path.relpath(folder, L.repo_root(rp))}'
+        F.add('D12', 'Fix', 'README.md', 'The decision index ' + (
+            'is missing: the index is written before this check runs.' if have is None else 'is stale.'),
+              f'Run `{cmd}` first, then this check again; never edit the index by hand.')
+        return cmd
+    return None
+
+
+def common_rules(a, today, F):
+    """review-doc's C01-C05 on one ADR, plus two guards on this side.
+    A confirm-by date that fits YYYY-MM-DD and is not on the calendar (2026-02-30): the shared rule decides when it
+    can. If it raises instead, the date is masked, the shared rule runs again, and the C04 Fix is added here, so
+    the check never ends in a traceback whatever version of check_doc.py is loaded.
+    A header-less file gets no C01 / C05: its D00 Fix covers the header."""
+    orig = a['raw'].splitlines()
+    n0 = len(F.items)
+    args = (a['head'], a['body'], a['sections'], a['order'], 'adr', today, F, a['path'])
+    try:
+        cd.check_common(a['raw'], *args)
+    except ValueError:
+        del F.items[n0:]
+        lines, bad = list(orig), []
+        for i, line in enumerate(lines):
+            for m in cd.CONFIRM_RX.finditer(line):
+                d = m.group('date')
+                if L.DATE_RX.match(d) and L.parse_date(d) is None:
+                    bad.append((i + 1, d))
+                    line = line[:m.start('date')] + '2999-12-31' + line[m.end('date'):]     # same length: spans hold
+            lines[i] = line
+        cd.check_common('\n'.join(lines), *args)
+        touched = {i for i, _ in bad}
+        for f in F.items[n0:]:
+            m = re.fullmatch(r'line (\d+)', f['where'])
+            if m and int(m.group(1)) in touched and f.get('quote'):
+                f['quote'] = orig[int(m.group(1)) - 1].strip()[:160]
+        for i, d in bad:
+            F.add('C04', 'Fix', f'line {i}', f'Confirm-by date "{d}" is not a day in the calendar.', 'Use a real date, YYYY-MM-DD.',
+                  quote=orig[i - 1].strip()[:160])
+    if a.get('headless'):
+        F.items[n0:] = [f for f in F.items[n0:] if f['rule'] not in ('C01', 'C05')]
+    # C03, template leftovers: any `<…>` placeholder in the header, a heading or a section counts as blank
+    seen = {(f['where'], f['message']) for f in F.items[n0:] if f['rule'] == 'C03'}
+    for i, ph in L.placeholders(a['raw']):
+        if any(w == f'line {i}' and ph in msg for w, msg in seen):
+            continue
+        seen.add((f'line {i}', ph))
+        F.add('C03', 'Fix', f'line {i}', f'"{ph}" is template text left unfilled; it counts as blank.',
+              'Replace it with the answer, or write `confirm — <who>, by <YYYY-MM-DD>`.', quote=orig[i - 1].strip()[:160])
 
 
 def run(target, today):
@@ -220,40 +338,54 @@ def run(target, today):
     checked, legacy = [], []
     for p in files:
         a = L.read(p)
+        name = os.path.basename(p)
         if a['legacy']:
-            if single:
-                print(f'!! {os.path.basename(p)} has no doc_type: adr header (written before the template); '
-                      'rewrite it from assets/adr_template.md to check it', file=sys.stderr)
-                sys.exit(2)
-            legacy.append(os.path.basename(p))
-            F.add('D00', 'Note', os.path.basename(p), 'Written before the ADR template; listed in the index, not rule-checked.', None)
+            legacy.append(name)
+            F.add('D00', 'Note', name, f'Marked legacy on purpose ("{a["marker"]}"); listed in the index, not rule-checked.', None)
             continue
-        if a['head'].get('doc_type') != 'adr':
+        if not a['headless'] and a['head'].get('doc_type') != 'adr':
             print(f'!! {p}: doc_type is "{a["head"].get("doc_type")}", expected adr', file=sys.stderr); sys.exit(2)
         n0 = len(F.items)
-        cd.check_common(a['raw'], a['head'], a['body'], a['sections'], a['order'], 'adr', today, F, p)
+        if a['headless']:
+            F.add('D00', 'Fix', 'header', 'No `doc_type: adr` header' + (
+                ', and the legacy marker gives no reason.' if a['marker'] is not None else
+                ': a file named like an ADR is checked as one.'),
+                  'Add the header from assets/adr_template.md (doc_type, app, id, title, kind, version, status, owner, prd, '
+                  'sources). Only a record kept in its old format on purpose starts with '
+                  '`<!-- legacy-adr: <one sentence: why> -->`.')
+        elif a['marker'] is not None:
+            F.add('D00', 'Fix', 'line 1', 'A legacy marker sits on a file that has the ADR header.',
+                  'Remove the `<!-- legacy-adr: … -->` line: this file is checked as an ADR.')
+        common_rules(a, today, F)
         check_adr(a, today, F)
         if not single:
             for f in F.items[n0:]:
-                f['where'] = f'{os.path.basename(p)} · {f["where"]}'
-        checked.append(os.path.basename(p))
-    check_folder(folder, F)
+                f['where'] = f'{name} · {f["where"]}'
+        checked.append(name)
+    run_first = check_folder(folder, F)
     counts = {g: sum(1 for f in F.items if f['grade'] == g) for g in ('Fix', 'Check', 'Note')}
     return {'schema': 'log-decision/1', 'target': os.path.relpath(target, L.repo_root(target)),
             'status': 'Needs work' if counts['Fix'] else 'Rules pass', 'counts': counts,
-            'checked': checked, 'legacy': legacy, 'findings': F.items}
+            'checked': checked, 'legacy': legacy, 'run_first': run_first, 'findings': F.items}
+
+
+def a_date(s):
+    try:
+        return dt.date.fromisoformat(s)
+    except ValueError:
+        raise argparse.ArgumentTypeError(f'"{s}" is not a calendar date (YYYY-MM-DD)')
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('target')
-    ap.add_argument('--today')
+    ap.add_argument('--today', type=a_date)
     ap.add_argument('--json', action='store_true')
     ap.add_argument('--quiet', action='store_true')
     a = ap.parse_args()
     if not os.path.exists(a.target):
         print(f'!! {a.target} not found', file=sys.stderr); sys.exit(2)
-    today = dt.date.fromisoformat(a.today) if a.today else dt.date.today()
+    today = a.today or dt.date.today()
     out = run(a.target, today)
     if a.json:
         print(json.dumps(out, indent=1, ensure_ascii=False))
@@ -267,6 +399,8 @@ def main():
                     print(f'  {g:5} {f["rule"]} · {f["where"]} — {f["message"]}')
                     if f.get('suggested'):
                         print(f'        Suggested: {f["suggested"]}')
+            if out['run_first']:
+                print(f'Run first: {out["run_first"]}   (order: index_adr.py, then check_adr.py, then readiness.py)')
     sys.exit(1 if out['counts']['Fix'] else 0)
 
 

@@ -48,7 +48,8 @@ G4 needs 0 Fix on the plan; G5 needs 0 Fix on the rollout.
 ## Judgment criteria
 
 Verdicts: **pass** (no quote needed), **check** or **fix** (needs `quote` copied word for word from the plan or the
-rollout, a one-sentence `finding`, and paste-ready `suggested` text). Judge the plan, never the product bet.
+rollout, at least 12 characters so it points at one place, a one-sentence `finding`, and paste-ready `suggested` text).
+Each criterion is answered once. Judge the plan, never the product bet.
 
 ### J1 · Every team that owes work has a workstream
 Fix when a team the plan relies on appears only inside a dependency's text or not at all (for example, the ADRs need

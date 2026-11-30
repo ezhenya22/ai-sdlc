@@ -20,7 +20,7 @@ not on color and type. And because each frame is tagged with its ids, coverage i
 
 | File | Contents |
 |---|---|
-| `docs/<app>/wireframes/ST-nn-<slug>.html` | One frame per story: one phone state (390 x 844) per acceptance criterion it shows, tagged `data-story`, `data-viewport`, `data-ac`, and `data-not-shown` (with the reason) for a criterion a screen can't show |
+| `docs/<app>/wireframes/ST-nn-<slug>.html` | One frame per story: one phone state (390 x 844) per acceptance criterion it shows, tagged `data-story`, `data-viewport`, `data-ac` (one id per tag, on the element that shows it), and `data-not-shown` (one id, with the reason) for a criterion a screen can't show |
 | `docs/<app>/02-wireframes.md` | Header per `sdlc/ids.md` (`doc_type: wireframes`, `prd:`, `frames:`, `status: draft`), summary, the coverage table (**written by `tools/coverage.py --write`, never by hand**), one note per frame, design notes, open questions |
 
 ## The flow
@@ -38,8 +38,10 @@ not on color and type. And because each frame is tagged with its ids, coverage i
    A choice the PRD doesn't make goes under **Design notes** for the owner. A fact nobody has becomes
    `confirm — <who>, by <YYYY-MM-DD>` in Open questions.
 3. **Draw the frames** from `assets/frame_template.html`: one file per story named `ST-nn-<slug>.html`, gray tokens
-   only, the system font stack, no images, no scripts, nothing loaded from the web, the repo's footer. Copy every
-   message and value an AC's Then names **word for word**. Demo names only (`Dana Example`, `Lead A`).
+   only (written as hex), the system font stack, no images, no scripts or handlers, no links out, nothing loaded from
+   the web, the repo's footer. Copy every message and value an AC's Then names **word for word**. Demo names only
+   (`Dana Example`, `Lead A`). Tag each criterion on the element that shows it: one id per `data-ac`, and the element
+   needs real screen text (3 words or more) or a labeled control, or the script does not count it as shown.
 4. **Write the doc** from `assets/wireframes_template.md`, then let the script write the table:
    `python3 -I .claude/skills/draw-wireframes/tools/coverage.py docs/<app>/02-wireframes.md --write`.
 5. **Self-check the structure**: `python3 -I .claude/skills/draw-wireframes/tools/check_wireframes.py
@@ -54,10 +56,12 @@ not on color and type. And because each frame is tagged with its ids, coverage i
 | Rule | How |
 |---|---|
 | Every story has a frame, and only one | `coverage.py` exits 1 on a story with no frame or two frames (W03) |
-| Ids are real and in the right place | Tags must cite PRD ids of the frame's own story (W04) |
-| Every criterion is accounted for | Shown, or not shown with a reason; never silently skipped (W05) |
+| Ids are real and in the right place | One id per tag, and it opens a criterion of the frame's own story in the PRD (W04) |
+| Every criterion is accounted for | Shown on an element with visible content, or not shown with a reason; never silently skipped, never an empty tag (W05) |
+| The denominator is the PRD's | A story or AC id the script cannot read is a Fix on the PRD, not a smaller N of M (W03, W05) |
 | Coverage is counted, not claimed | The table is script-written from the tags (W06) |
-| Lo-fi stays lo-fi | Grayscale, system font, phone viewport, static and self-contained (W07–W10) |
+| Lo-fi stays lo-fi | Grayscale, system font, phone viewport, static and self-contained, no links out (W07–W10) |
+| Nothing is left as the template wrote it | `<...>` placeholders, empty list items, labels and table cells are blanks (C03) |
 | Nothing starts before G2 | The PRD must be approved (W01) |
 
 ## Honesty rules
@@ -71,7 +75,9 @@ not on color and type. And because each frame is tagged with its ids, coverage i
 
 - ⛔ Polishing: brand colors, logos, web fonts, icon sets, real photos. That is `build-prototype`'s job, later.
 - ⛔ One frame per screen instead of per story, so coverage can't be traced. States of a story live in its frame.
-- ⛔ Editing the coverage table by hand, or tagging an AC on a state that doesn't show it.
+- ⛔ Editing the coverage table by hand, or tagging an AC on a state that doesn't show it (one tag for a whole
+  story, a tag on an empty or hidden element).
+- ⛔ A not-shown note with no reason ("AC-02.2 is not drawn"). Say why a screen can't show it.
 - ⛔ Adding a feature in a frame (a control for a non-goal). Scope goes back to `write-prd`.
 - ⛔ Reviewing or approving your own frames. Only `review-doc` judges; only the owner decides at G3.
 

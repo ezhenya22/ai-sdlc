@@ -32,7 +32,11 @@ path, the slip and the needs-attention list instead of anyone drawing them by ha
 1. **Read first.** Read the PRD, every ADR, and the slice. Draft milestone skeletons from the build order:
    `python3 .claude/skills/plan-program/tools/slice_to_plan.py docs/<app>/03-mvp-slice.md --start 2 --after MS-01`.
    It prints one milestone per story with `after:` mapped from "Depends on", and placeholders for every owner and
-   date. Never fill a placeholder from your own head.
+   date. Never fill a placeholder from your own head. Titles come from the PRD (the slice header's `prd:` line, or
+   `--prd`); if the slice says something else, the PRD's title is printed and the difference is named. A `DEP-nn` in
+   "Depends on" is printed as a dependency skeleton that blocks the story's milestone, and an `ADR-nnn` as a comment
+   on it. If the build order has a cycle the tool prints nothing, names the cycle and exits 1: send the slice back
+   to `slice-mvp`, never untangle it in the plan.
 2. **Say what you found, then ask in short batches** (3–5 questions, one batch at a time). **Every question carries a
    proposed answer** taken from the documents, so the owner mostly confirms or corrects:
 
@@ -95,4 +99,5 @@ next wave, rollback. Then run `run-program/tools/check_rollout.py` and fix the r
 ## Files
 
 `assets/plan_template.yaml` · `assets/rollout_template.md` · `reference/plan_schema.md` · `tools/slice_to_plan.py` ·
+`tools/test_slice_to_plan.py` ·
 `HOWTO.md` · examples live with the checker (`run-program/examples/`).

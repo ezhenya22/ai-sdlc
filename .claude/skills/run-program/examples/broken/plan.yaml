@@ -1,5 +1,5 @@
 # DEMO DATA — fixture for run-program's tests. The invented meeting-room app again, broken on purpose:
-# each PR rule (PR01–PR19) fires exactly once. The comment on each line says which rule it breaks.
+# each PR rule (PR01–PR22) fires exactly once. The comment on each line says which rule it breaks.
 schema: plan-program/1
 label: "DEMO DATA — fixture"
 # `program:` is missing                                     → PR01
@@ -67,13 +67,14 @@ milestones:
     workstream: WS-01
     owner: Product owner
     date: 2026-07-06
-    after: [MS-05]
+    after: [MS-05, MS-04, MS-08, MS-09, MS-10]              # go-live waits on all of these (so only MS-12 is an orphan)
   - id: MS-07
     title: Second office onboarded
     workstream: WS-99                                       # → PR07
     owner: Product owner
     date: 2026-07-10
     after: [MS-06]
+    stories: {first: ST-04}                                 # a mapping where a list belongs → PR22
   - id: MS-08
     title: Room sensors decision
     workstream: WS-03
@@ -98,6 +99,12 @@ milestones:
     owner: Product owner
     date: 2026-06-15
     after: [MS-10]
+  - id: MS-12
+    title: Lobby screen showing free rooms                  # go-live does not wait on it, nothing after go-live does → PR21
+    workstream: WS-01
+    owner: Product owner
+    date: 2026-06-20
+    after: [MS-01]
 
 dependencies:
   - id: DEP-01
@@ -129,6 +136,15 @@ dependencies:
     need: 2026-06-08
     promise: 2026-06-05
     status: promised                                        # blocks nothing → PR15
+  - id: DEP-05
+    from: WS-03
+    owed_to: WS-01
+    what: Sign-in for the lobby screen
+    need: 2026-06-18
+    promise: 2026-06-17
+    status: resolved
+    resolved: 2026-06-16                                    # resolved after today (2026-06-01) → PR20
+    blocks: [MS-12]
 
 change_requests:
   - id: CR-01

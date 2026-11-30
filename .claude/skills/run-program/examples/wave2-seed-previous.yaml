@@ -1,0 +1,208 @@
+# DEMO DATA — roles, not people.
+# The wave 2 scale-out seed (wave2-seed.yaml) as it stood one week earlier, on 2027-02-08. It exists so that the
+# seed dashboard can show an honest "what changed since the last build": examples/wave2-previous-snapshot.json is
+# the snapshot build_dashboard.py writes from THIS file (the self-test rebuilds it and compares).
+# What had not happened yet on 2027-02-08: G4 (MS-01, passed 2027-02-12), DEP-01 resolved (2027-02-12),
+# CloudOps moving the DEP-05 promise from 2027-02-24 to 2027-03-02, and CR-01 (raised 2027-02-11).
+schema: plan-program/1
+label: "DEMO DATA — roles, not people"
+program: Travel requests, wave 2 (scale-out seed)
+product: Business travel request app
+app: travel-wave2
+as_of: 2027-02-08
+go_live: MS-10
+
+workstreams:
+  - id: WS-01
+    name: Product
+    owner: Product owner
+    time_zone: America/Chicago
+    working_hours: "08:30-17:00"
+  - id: WS-02
+    name: Requests team
+    owner: Requests team engineering lead
+    time_zone: America/Chicago
+    working_hours: "09:00-17:30"
+  - id: WS-03
+    name: Approvals team
+    owner: Approvals team engineering lead
+    time_zone: America/Los_Angeles
+    working_hours: "09:00-17:00"
+  - id: WS-04
+    name: Reporting team
+    owner: Reporting team engineering lead
+    time_zone: Asia/Kolkata
+    working_hours: "10:00-18:30"
+  - id: WS-05
+    name: Integrations team
+    owner: Integrations team engineering lead
+    time_zone: Asia/Kolkata
+    working_hours: "10:00-18:30"
+  - id: WS-06
+    name: CloudOps
+    owner: Cloud operations lead
+    time_zone: America/Los_Angeles
+    working_hours: "08:00-16:30"
+  - id: WS-07
+    name: SecOps
+    owner: Security operations lead
+    time_zone: America/Chicago
+    working_hours: "08:00-16:30"
+  - id: WS-08
+    name: QA / UAT
+    owner: UAT lead
+    time_zone: Asia/Kolkata
+    working_hours: "10:00-18:30"
+  - id: WS-09
+    name: GTM / enablement
+    owner: Enablement lead
+    time_zone: America/Chicago
+    working_hours: "09:00-17:30"
+
+milestones:
+  - id: MS-01
+    title: G4 wave 2 scope and program plan locked
+    workstream: WS-01
+    owner: Product owner
+    date: 2027-02-12
+    gate: G4
+  - id: MS-02
+    title: Per-org approval rules for three new orgs accepted
+    workstream: WS-02
+    owner: Requests team engineering lead
+    date: 2027-03-05
+    after: [MS-01]
+    stories: [ST-21, ST-22]
+  - id: MS-03
+    title: Delegated approval while a manager is away accepted
+    workstream: WS-03
+    owner: Approvals team engineering lead
+    date: 2027-03-05
+    after: [MS-01]
+    stories: [ST-23, ST-24]
+  - id: MS-04
+    title: Org report per region accepted
+    workstream: WS-04
+    owner: Reporting team engineering lead
+    date: 2027-03-12
+    after: [MS-02]
+    stories: [ST-25]
+  - id: MS-05
+    title: Agency handoff per region accepted
+    workstream: WS-05
+    owner: Integrations team engineering lead
+    date: 2027-03-10
+    after: [MS-01]
+    stories: [ST-26]
+  - id: MS-06
+    title: All wave 2 stories accepted
+    workstream: WS-01
+    owner: Product owner
+    date: 2027-03-19
+    after: [MS-02, MS-03, MS-04, MS-05]
+  - id: MS-07
+    title: UAT pass in the three pilot orgs (one step per AC, run by non-builders)
+    workstream: WS-08
+    owner: UAT lead
+    date: 2027-03-31
+    after: [MS-06]
+  - id: MS-08
+    title: Training and comms ready in the three orgs
+    workstream: WS-09
+    owner: Enablement lead
+    date: 2027-03-31
+    after: [MS-01]
+  - id: MS-09
+    title: G5 wave 2 go / no-go
+    workstream: WS-01
+    owner: Product owner
+    date: 2027-04-07
+    after: [MS-07, MS-08]
+    gate: G5
+  - id: MS-10
+    title: Wave 2 go-live in three orgs
+    workstream: WS-01
+    owner: Product owner
+    date: 2027-04-12
+    after: [MS-09]
+  - id: MS-11
+    title: 30-day M-01 readout for wave 2
+    workstream: WS-01
+    owner: Product owner
+    open: "confirm — Product owner, by 2027-03-15"
+    after: [MS-10]
+
+dependencies:
+  - id: DEP-01
+    from: WS-06
+    owed_to: WS-02
+    what: Second-region database and preview environments
+    need: 2027-02-26
+    promise: 2027-02-24
+    status: promised
+    blocks: [MS-02]
+  - id: DEP-02
+    from: WS-07
+    owed_to: WS-02
+    what: Row-level security review of per-org rules
+    need: 2027-03-01
+    promise: 2027-03-01
+    status: promised
+    blocks: [MS-02]
+  - id: DEP-03
+    from: WS-02
+    owed_to: WS-04
+    what: Org id and region on every trip record
+    need: 2027-03-01
+    promise: 2027-02-26
+    status: promised
+    blocks: [MS-04]
+  - id: DEP-04
+    from: WS-03
+    owed_to: WS-02
+    what: Approver lookup contract for a manager who is away
+    need: 2027-02-12
+    promise: 2027-02-12
+    status: promised
+    blocks: [MS-02]
+  - id: DEP-05
+    from: WS-06
+    owed_to: WS-05
+    what: Outbound email relay with a sender per region
+    need: 2027-02-24
+    promise: 2027-02-24
+    status: promised
+    blocks: [MS-05]
+  - id: DEP-06
+    from: WS-06
+    owed_to: WS-08
+    what: Test accounts for the three pilot orgs in both regions
+    need: 2027-03-17
+    promise: 2027-03-15
+    status: promised
+    blocks: [MS-07]
+  - id: DEP-07
+    from: WS-01
+    owed_to: WS-09
+    what: Approved comms copy for each org
+    need: 2027-03-15
+    promise: "confirm — Product owner, by 2027-02-19"
+    status: open
+    blocks: [MS-08]
+  - id: DEP-08
+    from: WS-04
+    owed_to: WS-09
+    what: M-01 baseline per org for the training deck
+    need: 2027-03-22
+    promise: 2027-03-19
+    status: promised
+    blocks: [MS-08]
+  - id: DEP-09
+    from: WS-07
+    owed_to: WS-01
+    what: Dependency scan and threat model sign-off for wave 2
+    need: 2027-04-02
+    promise: 2027-04-02
+    status: promised
+    blocks: [MS-09]
+

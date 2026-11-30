@@ -1,14 +1,18 @@
 #!/usr/bin/env python3
 """run-program checker for program/plan.yaml. Deterministic: same plan and date in, same findings out.
 
-  check_plan.py [program/plan.yaml]                    rule checks PR01–PR19, printed
+  check_plan.py [program/plan.yaml]                    rule checks PR01–PR22, printed
   check_plan.py PLAN --json out.json                   + write the findings as JSON (schema run-program/plan-check/1)
   check_plan.py PLAN --stub                            print the judgment criteria (J1…) for the model to answer
   check_plan.py PLAN --judgments j.json [--rollout R]  + merge judgments; every quote must appear word for word
                                                          in the plan (or the rollout doc), or it is rejected
   check_plan.py PLAN --today YYYY-MM-DD                pin the date (tests)
+  check_plan.py PLAN --repo DIR | --no-records         where docs/<app>/gates/ lives (default: the repo root) |
+                                                         read the plan only
 
 Grades: Fix = the gate sends it back · Check = worth a look · Note = for information.
+A malformed plan never crashes this tool: a wrong shape is a PR22 Fix. The gate records under docs/<app>/gates/ are
+read only for their dates (PR20: nothing is done, resolved, decided or passed after today).
 Exit code: 0 no Fix, 1 any Fix (or a rejected / missing judgment), 2 the plan or judgments could not be read.
 
 Run with PyYAML: uv run --with pyyaml python3 .claude/skills/run-program/tools/check_plan.py
@@ -30,28 +34,40 @@ def criteria():
     return [(m.group(1), m.group(2).strip()) for m in re.finditer(r'^###\s+(J\d+)\s+·\s+(.+)$', text, re.M)]
 
 
+MIN_QUOTE_CHARS = 12      # a quote shorter than this proves nothing ("a" is in every plan); stated in review_rules.md
+
+
 def merge(judgments, texts):
-    """Keep a judgment only if its criterion is known, its verdict is valid and its quote is real."""
+    """Keep a judgment only if its criterion is known, answered once, its verdict is valid and its quote is real."""
     known = dict(criteria())
     kept, rejected, answered = [], [], set()
     corpus = '\n'.join(texts)
+    if not isinstance(judgments, list):
+        return [], [{'id': None, 'reason': 'the judgments file must be a JSON list'}], list(known)
     for j in judgments:
+        if not isinstance(j, dict):
+            rejected.append({'id': None, 'reason': 'a judgment must be a JSON object'})
+            continue
         cid, verdict = j.get('id'), j.get('verdict')
         why = None
-        if cid not in known:
+        if not isinstance(cid, str) or cid not in known:
             why = f'unknown criterion {cid!r}'
+        elif cid in answered:
+            why = f'{cid} is answered twice; one verdict per criterion'
         elif verdict not in ('pass', 'check', 'fix'):
             why = f'verdict {verdict!r} is not pass, check or fix'
         elif verdict != 'pass':
-            q = (j.get('quote') or '').strip()
+            q = j.get('quote').strip() if isinstance(j.get('quote'), str) else ''
             if not q:
                 why = 'a check or fix needs a quote'
+            elif len(q) < MIN_QUOTE_CHARS:
+                why = f'quote is {len(q)} characters; the minimum is {MIN_QUOTE_CHARS}, so it points at one place'
             elif q not in corpus:
                 why = 'quote not found word for word in the plan or rollout'
             elif not (j.get('finding') and j.get('suggested')):
                 why = 'a check or fix needs `finding` and `suggested`'
         if why:
-            rejected.append({'id': cid, 'reason': why})
+            rejected.append({'id': cid if isinstance(cid, str) else None, 'reason': why})
         else:
             kept.append(j)
             answered.add(cid)
@@ -68,6 +84,8 @@ def main(argv=None):
     ap.add_argument('--judgments')
     ap.add_argument('--rollout', help='docs/<app>/05-rollout.md, whose text judgments may also quote')
     ap.add_argument('--quiet', action='store_true')
+    ap.add_argument('--repo', help='root that holds docs/<app>/gates/ (default: the repo root)')
+    ap.add_argument('--no-records', action='store_true', help='read the plan only (no gate records)')
     a = ap.parse_args(argv)
     path = a.plan or os.path.join(P.find_repo(), 'program', 'plan.yaml')
     if a.stub:
@@ -80,9 +98,15 @@ def main(argv=None):
     except Exception as e:  # noqa: BLE001
         print(f'Cannot read {path}: {e}', file=sys.stderr)
         return 2
-    F = P.check(plan, today)
+    gates = None
+    if not a.no_records:
+        clean = P.sanitize(plan)[0]
+        app = str(clean.get('app') or clean.get('product') or '')
+        gates = P.read_gates(os.path.join(os.path.abspath(a.repo or P.find_repo()), 'docs', app), today) if app else {}
+    F = P.check(plan, today, gates)
     report = {'schema': 'run-program/plan-check/1', 'plan': path, 'today': today.isoformat(),
-              'counts': F.counts(), 'findings': F.items, 'slips': P.slips(plan)}
+              'counts': F.counts(), 'findings': F.items, 'slips': P.slips(plan),
+              'gates_read': None if gates is None else sorted(gates)}
     code = 1 if report['counts']['Fix'] else 0
     report['status'] = 'Needs work' if code else 'Rules pass'
     if a.judgments:
@@ -91,7 +115,11 @@ def main(argv=None):
         except Exception as e:  # noqa: BLE001
             print(f'Cannot read judgments {a.judgments}: {e}', file=sys.stderr)
             return 2
-        texts = [text] + ([open(a.rollout, encoding='utf-8').read()] if a.rollout else [])
+        try:
+            texts = [text] + ([open(a.rollout, encoding='utf-8').read()] if a.rollout else [])
+        except OSError as e:
+            print(f'Cannot read rollout {a.rollout}: {e}', file=sys.stderr)
+            return 2
         kept, rejected, missing = merge(js, texts)
         report['judgments'] = {'kept': kept, 'rejected': rejected, 'missing': missing}
         judged_fix = sum(1 for j in kept if j['verdict'] == 'fix')

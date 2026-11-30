@@ -14,9 +14,10 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<!-- One <section class="screen"> per wireframe frame, plus one per visible failure state.
+<!-- One <section class="screen"> per state of a wireframe frame, plus one per visible failure state.
      Every screen: a unique id (kebab-case), data-st="ST-nn" (the story or stories it shows), data-title (app bar text),
-     and data-frame="../wireframes/<file>" when it builds a frame. Navigation: href="#id" or data-goto="id". -->
+     and data-frame="../wireframes/ST-nn-<slug>.html" when it builds a frame (several screens may build one frame).
+     Navigation: href="#id" or data-goto="id", nothing else; every screen must be reachable from the first one. -->
 <div class="app">
   <header class="appbar"><h1>{{App name}}</h1><span class="demo-badge">Demo data</span></header>
   <main>

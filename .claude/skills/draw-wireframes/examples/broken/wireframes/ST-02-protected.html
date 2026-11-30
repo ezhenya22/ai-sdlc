@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Broken on purpose (fixture): desktop viewport, an unknown AC, an AC from another story, a not-shown note with no reason. -->
+<!-- Broken on purpose (fixture): desktop viewport, one tag that names two criteria (an unknown AC and an AC from another story), a not-shown note with no reason. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -9,7 +9,8 @@
 </head>
 <body>
 <main data-story="ST-02" data-viewport="1280x800">
-  <section data-ac="AC-02.1 AC-09.1 AC-01.2"><h2>Room 4A</h2><p>Booked by Dana</p></section>
+  <section data-ac="AC-02.1"><h2>Room 4A</h2><p>Booked by Dana</p></section>
+  <section data-ac="AC-09.1 AC-01.2"><p>The booking is refused.</p></section>
   <p data-not-shown="AC-02.2">Later.</p>
 </main>
 <footer>Independent work, not affiliated with Walmart.</footer>

@@ -41,10 +41,10 @@ cd .claude/skills/run-program && uv run --with pyyaml python3 -I tools/build_das
 `examples/wave2-previous-snapshot.json` is a computed snapshot of the same seed one week earlier (DEP-05 still on time, DEP-01 not yet resolved,
 CR-01 not yet raised), so the seed page can show "what changed since the last build".
 
-**Rebuild on push and nightly.** The host repo gets a GitHub Action (not part of this folder, not created yet) that
-runs `check_plan.py` and `build_dashboard.py` on every push that touches `program/` or `docs/`, and on a nightly
-schedule so dates roll over, then publishes `program/dashboard/`. It does not run `nudges.py --send`; there is nothing
-to send with.
+**No workflow rebuilds the page yet.** It is rebuilt by hand with `build_dashboard.py program/plan.yaml`, and the page
+says so: it shows the date it was built and the command that rebuilds it. A GitHub Action that reruns `check_plan.py`
+and `build_dashboard.py` on every push that touches `program/` or `docs/`, and nightly so dates roll over, is possible
+later; it would never run `nudges.py --send`.
 
 ## 5. Reuse it elsewhere
 Nothing here is specific to travel. To reuse: copy the folder plus `plan-program/`, write a plan to the schema, and

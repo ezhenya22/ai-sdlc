@@ -33,6 +33,10 @@ cd .claude/skills/run-program && uv run --with pyyaml python3 -I tools/test_run_
 |---|---|
 | `program/dashboard/index.html` | One self-contained page, five tabs: 1 Exec (status, path to green, decisions needed, lifecycle progress, outcome burndown) · 2 Eng lead (needs attention, every dependency once as "owed to <team>, needed <date>", next 14 days, blocked) · 3 Owner (gates, open confirms, change requests with computed impact) · 4 Timeline (derived Gantt, critical path highlighted) · 5 Changes and sources (diff against the last build, what was read and NOT read, plan findings) |
 | `program/dashboard/snapshot.json` | What this build saw; the next build diffs against it ("what changed since the last build") |
+
+No workflow rebuilds the page yet: run `build_dashboard.py` by hand. The page shows the date it was built and the
+command, so a stale board never looks current. A trace input (`--trace`) is optional; without one the page says
+"Trace: not built yet".
 | `program/nudges/outbox/<date>/<role>.md` | One digest per owner role, changes only; `state.json` remembers what was drafted |
 | printed / `--json` | Plan findings (`run-program/plan-check/1`), critical path, CR impact, rollout findings |
 

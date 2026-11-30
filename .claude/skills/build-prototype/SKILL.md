@@ -21,7 +21,7 @@ so nobody mistakes it for the product and nothing in it can leak data.
 
 | File | Contents |
 |---|---|
-| `docs/<app>/prototype/index.html` | One `<section class="screen">` per frame, plus one per visible failure state. Each screen has a unique `id`, `data-st="ST-nn"` and, when it builds a frame, `data-frame="../wireframes/<file>"` |
+| `docs/<app>/prototype/index.html` | One `<section class="screen">` per state of a frame, plus one per visible failure state. Each screen has a unique `id`, `data-st="ST-nn"` and, when it builds a frame, `data-frame="../wireframes/ST-nn-<slug>.html"` (the frame `draw-wireframes` wrote for that story; several screens may build one frame) |
 | `styles.css`, `app.js`, `manifest.webmanifest`, `icon.svg` | Copied from `assets/`: tokens, phone layout, a hash router, the installable look. `app.js` makes no network calls |
 | `docs/<app>/prototype/WALKTHROUGH.md` | Header (`doc_type: prototype`, `prd:`, `wireframes:`), how to run it, one path per story (at least one `Kind: failure`), questions for the owner at G3, what is not in the prototype |
 
@@ -42,7 +42,13 @@ so nobody mistakes it for the product and nothing in it can leak data.
 
 4. **Build it.** Copy `assets/` into `docs/<app>/prototype/` and fill in the screens. Rules:
    - Static only: HTML, CSS, JS. No backend, no `fetch`, no CDN, no web fonts from a server. Demo data lives in the page.
-   - Navigation is `href="#screen-id"` or `data-goto="screen-id"`; every target must exist.
+   - Navigation is `href="#screen-id"` or `data-goto="screen-id"`, the two things the router in `app.js` follows;
+     every target must exist, and every screen must be reachable from the first screen by them. No other
+     navigation attribute counts.
+   - The app name (manifest `name` and `short_name`, the page title) says what the app does and never carries the
+     Walmart name. Fill every `{{…}}` in the copied files.
+   - A demo booking reference is labeled ("Confirmation 482-915-3307") or written as `DEMO-7Q4K2M`, so it is not
+     taken for a phone number.
    - Brand: Walmart colors only through the tokens in `styles.css` (`--blue #0053e2`, `--navy #001e60`,
      `--yellow #ffc220`); never a Walmart logo, wordmark or Spark; font stack `"DM Sans", system-ui` (never Everyday
      Sans); every page footer says "Independent work, not affiliated with Walmart."
@@ -63,11 +69,12 @@ so nobody mistakes it for the product and nothing in it can leak data.
 | Rule | How |
 |---|---|
 | Every story has a screen | `data-st` on every screen; PT03 counts N of M from the PRD's own ids |
-| Nothing is a dead end | PT04 resolves every `href`, `src`, `data-goto`, `data-frame` and manifest path |
-| No backend, no leak | PT05 fails any remote URL, `fetch`, XHR, WebSocket or remote CSS import |
-| Demo data only | PT06 fails emails outside `example.com`/`.test` and phone numbers outside 555-01xx |
-| Brand | PT07: palette hexes only as custom-property tokens, DM Sans stack, no Everyday Sans, no logo/Spark names, footer on every page |
-| The gate sees what goes wrong | PT09 needs one path per story and at least one failure path |
+| Nothing is a dead end, nothing is an island | PT04 resolves every `href`, `src`, `data-goto`, `data-frame` and manifest path, and walks the screens as a graph: each one must be reachable from the start screen by navigation the router handles |
+| No backend, no leak | PT05 fails any remote address in an attribute, a style, a script (even as a string fragment) or the manifest, and `fetch`, XHR, WebSocket |
+| Demo data only | PT06 fails emails outside `example.com`/`.test` and phone numbers outside 555-01xx; labeled demo references pass |
+| Brand | PT07: palette hexes only as custom-property tokens, DM Sans stack, no Everyday Sans, no logo/Spark names, no Walmart name in the app name, footer on every page |
+| The gate sees what goes wrong | PT09 needs one path per story and at least one failure path that reaches a screen of its own |
+| Nothing is left as the template wrote it | C03 fails `{{…}}` in any file and `<…>` placeholders in the walkthrough |
 
 ## Honesty rules
 

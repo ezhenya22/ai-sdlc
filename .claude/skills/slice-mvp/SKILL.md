@@ -14,6 +14,8 @@ read.
 
 - `docs/<app>/01-prd.md` with `status: approved` (G2).
 - `docs/<app>/gates/G3.md` with the owner's words from the prototype walkthrough. **If G3 hasn't passed, stop** and say so.
+  `check_slice.py` checks it too (S01): the record's latest `| Decision | … |` row must start with "Approved".
+  "Sent back", "Pending" and a missing record are Fix.
 - `docs/<app>/prototype/WALKTHROUGH.md` (what the owner saw) and the Stage 3 ADRs (what the build relies on).
 
 ## What it produces
@@ -31,29 +33,48 @@ Workstream`) is the hand-off to `plan-program`; `check_slice.py --order` prints 
 
    | Round | Covers | Push back when |
    |---|---|---|
-   | 1 | In and out, the reason for each out, the cut line, which Must (if any) waits | A Must is out with no reason; the slice is a layer ("all the screens", "the database") instead of a path a person can finish; the reason is "no time" for everything |
+   | 1 | In and out, the reason for each out, the cut line, which Musts wait and the wave or release each moves to | A Must is out with no reason or no wave; the slice is a layer ("all the screens", "the database") instead of a path a person can finish; the reason is "no time" for everything |
    | 2 | Build order and dependencies (stories, other teams' `DEP-nn`, ADRs), workstreams, risks and owners, UAT runner, G5 owner | A dependency is "we'll see"; a risk has no owner; UAT is run by whoever built it; a release criterion is an adjective |
 
    "Without an owner it's a worry." "Without a date it's a hope." Unknowns become `confirm — <who>, by <YYYY-MM-DD>`.
-3. **Write the slice.** Copy ST, Title, Requirement and Priority from the PRD exactly (the checker compares them).
-   Order the build so every story comes after what it depends on. Generate the UAT rows with
-   `check_slice.py <slice> --uat-stub` (one per AC of every in-story, in build order), then write each step as what the
-   tester does and sees, and name a runner who did not build it.
+3. **Write the slice.** Copy ST, Title, Requirement and Priority from the PRD exactly, in the story tables and in the
+   build order (the checker compares them; the PRD is the source). Order the build so every story comes after what it
+   depends on; keep `DEP-nn` and `ADR-nnn` in "Depends on", `plan-program` reads them. Generate the UAT rows with
+   `check_slice.py <slice> --uat-stub`: one per AC of every in-story, in build order, and when the criterion cites
+   rows of a rules table the AC cell cites them too (`AC-01.2 (RF-01 to RF-12)`). Keep those row ids: each row is a
+   case the tester runs. Then write each step as what the tester does and sees, and name a runner who did not build it.
 4. **Self-check the structure**: run `python3 .claude/skills/slice-mvp/tools/check_slice.py docs/<app>/03-mvp-slice.md`
-   and fix every Fix finding until it reads `Rules pass`, Must in N of N (or each out with a reason), UAT N of N and
-   `cycle no`. Leave the judgment criteria to `review-doc`.
+   and fix every Fix finding until it reads `Rules pass`, UAT N of N and `cycle no`. "Must in N of M" with M above N
+   is not a failure when every Must that waits is recorded as below. Leave the judgment criteria to `review-doc`.
 5. **Hand off** to `review-doc` (criteria J1–J9 in `reference/review_rules.md`) and to `plan-program`, which reads the
    build order into `program/plan.yaml`. The owner locks scope and plan together at G4. Close with
    `_shared/run_report.py` (minutes, questions asked, stories in/out, Musts out, UAT steps, open `confirm —` items).
+
+## When a Must waits
+
+A first release is often smaller than the PRD's Must list. That is the owner's call, and the slice can pass with it:
+
+- **Where it is recorded.** The story's row in **Stories out**: "Reason out" holds the owner's reason as a sentence
+  (what waiting costs or unblocks, and that the owner decided), and "Comes back when" names the wave or release it
+  moves to (`Wave 2`, `Release 2`, or `confirm — <who>, by <YYYY-MM-DD>` when the wave is not set yet). The Cut line
+  states the rule that put it there.
+- **What the checker does.** Rule S03 reports each Must requirement that is out, or only partly in, as a **Check**:
+  "Must REQ-nn is out of MVP 1: ST-nn waits for Wave 2". A Check does not block `Rules pass`. It becomes a **Fix**
+  only when the row is missing, the reason is not a sentence (`.`, "no time", "out of scope") or no wave is named.
+- **Who signs it.** The owner, at G4. The summary line counts the Musts that wait, `--json` lists them under
+  `must_out` (requirement, stories, reason, where it moves), and the G4 record lists each one under what the owner
+  decided, in the owner's words. Never write the reason for the owner and present it as decided.
 
 ## What it enforces
 
 | Rule | How |
 |---|---|
-| No silent drops | S03: every Must requirement is in, or each of its stories is out with a written reason; S04: every story is in or out, exactly once |
+| The gates before it passed | S01: the PRD is approved (G2) and `gates/G3.md` holds a decision that is an approval |
+| No silent drops | S03: every Must story is in, or out with the owner's reason and the wave it moves to (a Check the owner signs at G4); S04: every story is in or out, exactly once; S05: a reason is a sentence |
+| Nothing is read as zero | A PRD whose requirements, priorities, stories or criteria cannot be read is a Fix (S03, S04, S10) or exit 2, never "0 of 0" |
 | Nothing new sneaks in | S02: every in-story exists in the PRD, with the PRD's requirement and priority |
-| The order can be built | S06: one row per in-story, numbered 1..N, dependencies only on in-stories and built first, no cycle |
-| Done is checkable | S08: tests named by AC id, `review-code` by a fresh agent, the trace; S09–S10: UAT one step per AC, a non-builder runner, one end-to-end pass |
+| The order can be built | S06: one row per in-story with the PRD's title, numbered 1..N, dependencies only on in-stories and built first, no cycle. With a cycle, `--order` and `--uat-stub` exit 1 and name it |
+| Done is checkable | S08: said affirmatively, in the list: tests named by AC id, `review-code` in a fresh context, the trace N of N ("no tests, no review" names nothing); S09–S10: UAT one step per AC, a runner who did not build it, one end-to-end pass with its own runner |
 | Scope is protected after G4 | S11: a new requirement becomes `CR-nn` with computed critical-path impact, and the owner decides |
 
 ## Honesty rules
@@ -73,6 +94,7 @@ Workstream`) is the hand-off to `plan-program`; `check_slice.py --order` prints 
 
 ## Files
 
-`assets/mvp_slice_template.md` · `tools/check_slice.py` (`--uat-stub`, `--order`) · `tools/test_check_slice.py` ·
-`reference/review_rules.md` (rules S01–S11 and judgment criteria J1–J9) · `examples/perfect/`, `examples/broken/`,
-`examples/expected.json` (fixtures: the meeting-room booking app, invented for testing) · `HOWTO.md`.
+`assets/mvp_slice_template.md` · `tools/check_slice.py` (`--uat-stub`, `--order`, `--gates`) · `tools/test_check_slice.py` ·
+`reference/review_rules.md` (rules S01–S11 and judgment criteria J1–J9) · `examples/perfect/`, `examples/broken/`
+(each with its PRD, brief and `gates/G3.md`), `examples/expected.json` (fixtures: the meeting-room booking app,
+invented for testing) · `HOWTO.md`.

@@ -1,11 +1,10 @@
 # Review rules: wireframes (doc_type: wireframes)
 
 What `review-doc` must check for `02-wireframes.md` and its frames. Two layers, as for every document: **rule checks**
-a script decides, then **judgment criteria** the model answers with a word-for-word quote the script verifies. Until
-`review-doc` adopts this type, the rule layer runs from `tools/check_wireframes.py` (coverage from
-`tools/coverage.py`); adopting it means adding `wireframes` to `REQUIRED` in `check_doc.py`, a `check_wireframes()`
-that calls the same rules, and the criteria below as `reference/rubric_wireframes.md` (the `### Jn · title` lines are
-already in the shape `criteria()` reads).
+a script decides, then **judgment criteria** the model answers with a word-for-word quote the script verifies. The
+rule layer is `tools/check_wireframes.py` (coverage from `tools/coverage.py`); `review-doc` runs it as its rule pass
+for this type and reads the JSON it prints. The criteria below are in the shape `review-doc`'s `criteria()` reads
+(`### Jn · title`).
 
 A judgment quote may come from the doc or from a frame's visible text; the merge step must search both (the frames
 folder named in the header), or the reviewer quotes the doc's Frames section, which restates each state.
@@ -13,27 +12,49 @@ folder named in the header), or the reviewer quotes the doc's Frames section, wh
 ## Rule checks (computed)
 
 The common rules apply as to every lifecycle document: **C01** header fields, **C02** required sections, **C03**
-blanks (`TBD` counts as blank), **C04** `confirm — <who>, by <YYYY-MM-DD>` format and expiry, **C05** sources exist.
+blanks, **C04** `confirm — <who>, by <YYYY-MM-DD>` format and expiry, **C05** sources exist.
 Required sections: Summary · Coverage · Frames · Design notes · Open questions. The header also carries
 `prd: docs/<app>/01-prd.md` and `frames: docs/<app>/wireframes`.
 
+For this type, **C03** also counts as blank what the doc template leaves behind: a `<...>` placeholder anywhere
+(header, headings, code spans; an HTML tag name or a link in angle brackets is not one), a list item with nothing in
+it, a label such as `- States:` with nothing after it and no sub-list, and a table row with an empty cell. HTML
+comments are not read. **C04** also fails any `YYYY-MM-DD` that is not a calendar date (`2026-02-30`), in a
+`confirm —` line or an "Answer by" cell: it is a finding, not a crash.
+
 Frame tags (machine-readable, read by `coverage.py`): `data-story="ST-nn"` once on the frame root;
-`data-viewport="WxH"` once on the root; `data-ac="AC-nn.m …"` on each state that shows those criteria;
-`data-not-shown="AC-nn.m"` on an element whose text says why that criterion is not drawn.
+`data-viewport="WxH"` once on the root; `data-ac="AC-nn.m"` on the element that shows that criterion;
+`data-not-shown="AC-nn.m"` on an element whose text says why that criterion is not drawn. **One tag names one
+criterion.**
+
+**What "shown" means (the rule behind "AC shown N of M").** A criterion counts as shown only when its `data-ac` tag
+sits on an element that is rendered and has visible content: at least 3 different words of text that are not ids
+(`AC-`, `ST-`, `REQ-`), or a labeled control (`<input>`, `<select>`, `<textarea>`, `<button>` with an `aria-label`,
+`placeholder` or `value`). Hidden means the element or an ancestor has `hidden`, `aria-hidden="true"`, an inline or
+class style of `display: none` / `visibility: hidden`, or sits in `<template>`. A tag on an empty or hidden element
+counts for nothing, and a tag that lists two ids counts for neither. This is the smallest rule that stops one empty
+element from accounting for a whole story; whether the content is the right content is judgment (J2, J3).
+
+**What the script reads from the PRD.** Stories are the `### ST-nn` blocks under `## User stories`. A story's own
+criteria are the ids that open its bullets (`- **AC-nn.m** …`); an AC id mentioned inside another criterion's text
+("…gets the AC-01.2 message") is a cross-reference and is not owed a state in this frame. An id the script cannot
+count is a Fix on the PRD, never a smaller denominator: a story heading without a valid `ST-nn` (`### ST-3`), a story
+in the index table with no block, a duplicate story block (W03); a bullet that opens with a malformed, duplicate or
+wrong-story AC id, a story with no AC bullets (W05).
 
 | Id | Grade | Rule | How it is computed |
 |---|---|---|---|
 | W01 | Fix | The frames follow an approved PRD | Header `prd:` exists, is `doc_type: prd`, and is `status: approved` (G2 passed) |
 | W02 | Fix | The frames folder exists | Header `frames:` is a folder holding at least one `.html` or `.svg` frame |
-| W03 | Fix | One frame per story | Every `ST-nn` in the PRD has exactly one frame; states of a story live inside its frame. Coverage prints `Stories with a frame: N of M` |
-| W04 | Fix | Every tag cites a real id, on the right frame | Exactly one `data-story` per frame and it is a PRD story; the file is named `ST-nn-<slug>.html` after it; every `data-ac` / `data-not-shown` id exists in the PRD and belongs to that story |
-| W05 | Fix | Every acceptance criterion is accounted for | Each `AC-nn.m` of a story is shown (`data-ac`) or not shown with a reason of at least 3 words (`data-not-shown`), never both |
+| W03 | Fix | One frame per story | Every `ST-nn` in the PRD has exactly one frame; states of a story live inside its frame. Coverage prints `Stories with a frame: N of M`. A PRD story id the script cannot count (see above) is a W03 Fix, and `coverage.py --check-table` exits 1 while any coverage error stands |
+| W04 | Fix | Every tag cites a real id, on the right frame | Exactly one `data-story` per frame and it is a PRD story; the file is named `ST-nn-<slug>.html` after it; every `data-ac` / `data-not-shown` attribute names exactly one id, and that id opens a criterion of that story in the PRD |
+| W05 | Fix | Every acceptance criterion is accounted for | Each `AC-nn.m` of a story is shown (see "What shown means") or not shown with a reason, never both. A reason is at least 3 words left after the opener "AC-nn.m is not drawn": the opener alone, "to be decided" and "later" are not reasons |
 | W06 | Fix | The coverage table is the script's | The block between the coverage markers equals what `coverage.py --write` produces from the frames |
-| W07 | Fix | Grayscale only | Every color in the frame's CSS, inline styles and SVG paint is gray: hex and `rgb()` with equal channels, `hsl()` with 0 saturation, or an achromatic name (black, white, gray, silver…) |
-| W08 | Fix | System font only | No `@font-face`; every `font-family` (and the family in a `font:` shorthand) is from the system stack: system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif, the ui-* and monospace families |
-| W09 | Fix | Phone viewport | `<meta name="viewport">` present; one `data-viewport` with width 320–430 and height 568–932 CSS pixels (default 390x844) |
-| W10 | Fix | Self-contained and static | No `<script>`; no stylesheet link; no `src` / `href` to a remote address; no CSS `@import` or remote `url()` |
-| W11 | Check | The footer is there | A non-empty `<footer>` (this repo: "Independent work, not affiliated with Walmart.") |
+| W07 | Fix | Grayscale only | Every color in a declaration (the text inside `{ }` and in `style` attributes; selectors are not read) and in SVG paint is gray: hex and `rgb()` with equal channels, `hsl()` with 0 saturation, or an achromatic name. Refused whatever their value: `oklch()`, `lab()`, `hwb()`, `color()` and the other color functions, system colors (AccentColor, Highlight…), a coloring `filter`, and any image (`<img>`, `<picture>`, `<image>`, `<video>`, `<canvas>`, CSS `url()`), because a script cannot prove an image is gray |
+| W08 | Fix | System font only | No `@font-face`; every `font-family`, every family in a `font:` shorthand (size as a length or a keyword such as `medium`), every SVG `font-family` attribute and `<font face>` is from the system stack: system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif, the ui-* and monospace families. `var(--x)` is replaced by the custom property's value before the check; a shorthand the parser cannot read fails |
+| W09 | Fix | Phone viewport | `<meta name="viewport">` present (not asked of an `.svg` frame); one `data-viewport` with width 320–430 and height 568–932 CSS pixels (default 390x844); no `width` or `min-width` declared above 430px, whatever the tag says |
+| W10 | Fix | Self-contained and static | No `<script>`, no `on…` handler, no `javascript:` URL, no `<meta http-equiv="refresh">`; no `<iframe>`, `<object>` or `<embed>`; no stylesheet link; no remote address in any attribute (`src`, `href`, `srcset`, `data`…); no CSS `@import` or remote `url()`. **A frame may not link out:** `<a href="https://…">` fails too. A frame draws a link, it does not follow one; a source belongs in `02-wireframes.md` (`sources:` or Design notes) |
+| W11 | Check | The footer is there | The `<footer>` (in an `.svg` frame: the visible text) holds the exact sentence "Independent work, not affiliated with Walmart." |
 | W12 | Check | Every frame is described | Each story with a frame has a `### ST-nn` entry under Frames |
 
 # Judgment criteria: wireframes

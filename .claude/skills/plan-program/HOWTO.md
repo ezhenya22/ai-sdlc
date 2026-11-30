@@ -6,6 +6,7 @@
 | `docs/<app>/01-prd.md` | read | Stories and requirements (approved at G2) |
 | `docs/<app>/adr/*.md` | read | Infra-readiness checklists (CloudOps, DevOps, SecOps) that become dependencies |
 | `docs/<app>/03-mvp-slice.md` | read | Build-order table with columns Order, ST, Title, Depends on, Workstream |
+| The PRD named in the slice header's `prd:` line | read by `slice_to_plan.py` | Story titles (`### ST-nn — Title`): the PRD is the source, the slice's title is only compared |
 | The owner's answers, the owing teams' promises | read (interview) | Owners, dates, promises, go-live |
 | `assets/plan_template.yaml`, `reference/plan_schema.md` | read | Shape and meaning of the plan |
 | `program/plan.yaml` | write | The plan; change requests are added to it after G4 |
@@ -21,7 +22,9 @@ format `confirm — <who>, by <YYYY-MM-DD>` · build-order column names in `tool
 
 ## 4. Files that make it run
 `SKILL.md` · `assets/plan_template.yaml` · `assets/rollout_template.md` · `reference/plan_schema.md` ·
-`tools/slice_to_plan.py` (no dependencies) · the checker `../run-program/tools/check_plan.py` and
+`tools/slice_to_plan.py` (standard library only, imports no other skill; exit 0 printed, 1 a cycle or a repeated
+story so nothing is printed, 2 no slice or no build-order table) · `tools/test_slice_to_plan.py` (reads
+`../slice-mvp/examples/perfect/` as its fixture) · the checker `../run-program/tools/check_plan.py` and
 `check_rollout.py` for the structure self-check (both need PyYAML:
 `uv run --with pyyaml python3 .claude/skills/run-program/tools/check_plan.py`).
 

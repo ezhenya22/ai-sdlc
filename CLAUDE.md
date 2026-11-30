@@ -23,7 +23,7 @@ Walmart craft-demo assignment. Private working notes live in `CLAUDE.local.md` (
 **Program rail (every stage).** The lifecycle is run as a program whose product is the app. `program/plan.yaml` holds
 workstreams (`WS-nn`), milestones (`MS-nn`), dependencies (`DEP-nn`, "owed to <team>, needed <date>") and change
 requests (`CR-nn`). `run-program` computes the critical path, slip and needs-attention list from it and from the
-lifecycle's own records (gates, confirms, metrics, trace), renders one dashboard with three audience views (exec,
+lifecycle's own records (gates, confirms, metrics and, from Stage 5, the trace), renders one dashboard with three audience views (exec,
 eng lead, owner), and drafts owner nudges. Nudge rules: nothing sends without the owner's go (kill switch in the
 sender), one digest per owner, changes only, caps in code; the board updates silently. After G4 every new
 requirement is a change request with its critical-path impact computed. Stage 3 ADRs carry an infra-readiness
@@ -68,5 +68,5 @@ written at Stage 3) · GitHub Pages at eugenetarasov.com/ai-sdlc · Vitest, Play
 viewports), axe.
 
 ## Layout
-`sdlc/` lifecycle docs · `.claude/skills/` the 10 skills (SKILL.md, HOWTO.md, reference/, tools/, examples/) ·
+`sdlc/` lifecycle docs · `.claude/skills/` the 12 skills and `_shared/` tools (SKILL.md, HOWTO.md, reference/, tools/, examples/) ·
 `docs/travel/` artifacts, `docs/shift-swap/` (brief + PRD only: the reuse check) · `program/` plan + dashboard · `policy/` · `app/` · `supabase/` · `site/` · `scripts/` · `metrics/` · `logs/`.

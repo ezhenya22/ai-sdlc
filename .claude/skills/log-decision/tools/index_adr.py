@@ -5,8 +5,12 @@ index by hand: the script writes it, so the index can't drift from the records.
   index_adr.py <adr-dir>            rewrite <adr-dir>/README.md
   index_adr.py <adr-dir> --check    exit 1 if README.md is missing or differs from what the script would write
 
-Deterministic: same files in, same index out (no dates, no clock). An ADR written before the template (no header)
-is listed with what can be read from its bullets and marked legacy.
+Run it first, every time an ADR is added or changed: check_adr.py compares README.md with what this script would
+write (rule D12), so the order is index_adr.py, then check_adr.py, then readiness.py.
+
+Deterministic: same files in, same index out (no dates, no clock). A file with no header is listed with what can be
+read from its bullets: kind `legacy` when its first line marks it legacy on purpose (`<!-- legacy-adr: <why> -->`),
+otherwise kind `no header`, which check_adr.py reports as a Fix. Readiness lines of a superseded ADR are not counted.
 Exit code: 0 written / current, 1 stale (--check), 2 the folder can't be read.
 """
 import argparse, importlib.util, os, re, sys
@@ -29,10 +33,11 @@ def rows(folder):
     for p in L.adr_files(folder):
         a = L.read(p)
         name = os.path.basename(p)
-        if a['legacy']:
+        if a['headless']:
             f = L.legacy_fields(a['raw'])
-            out.append({'id': f['id'] or name[:7], 'file': name, 'title': f['title'], 'kind': 'legacy',
-                        'door': f['door'], 'status': f['status'], 'cost': 'not recorded (written before the ADR template)',
+            out.append({'id': f['id'] or name[:7], 'file': name, 'title': f['title'],
+                        'kind': 'legacy' if a['legacy'] else 'no header', 'door': f['door'], 'status': f['status'],
+                        'cost': 'not recorded (written before the ADR template)' if a['legacy'] else 'not recorded (no header)',
                         'serves': '—', 'open': 0, 'lines': 0})
             continue
         h, sec = a['head'], a['sections']
@@ -41,7 +46,7 @@ def rows(folder):
             status = f'superseded by {h["superseded_by"]}'
         ids, lifecycle = L.serves(sec)
         open_n = lines = 0
-        if h.get('kind') == 'architecture':
+        if h.get('kind') == 'architecture' and h.get('status') != 'superseded':
             _, rr = L.readiness(sec)
             lines = len(rr)
             open_n = sum(1 for r in rr if r['Status'] not in ('done', 'n/a'))
@@ -86,7 +91,7 @@ def main():
     tmp = rp + '.tmp'
     open(tmp, 'w', encoding='utf-8').write(want)
     os.replace(tmp, rp)
-    print(f'wrote {rp} ({want.count(chr(10) + "| [")} decisions)')
+    print(f'wrote {rp} ({want.count(chr(10) + "| [")} decisions) · next: check_adr.py {a.folder}')
 
 
 if __name__ == '__main__':

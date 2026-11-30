@@ -3,16 +3,19 @@
 
   build_dashboard.py [program/plan.yaml] [--repo .] [--out program/dashboard/index.html]
                      [--previous program/dashboard/snapshot.json] [--save-snapshot PATH|none]
-                     [--today YYYY-MM-DD] [--no-records]
+                     [--today YYYY-MM-DD] [--no-records] [--trace PATH]
 
 Tabs: 1 Exec (on track? path to green, decisions needed, lifecycle progress, burndown) · 2 Eng lead (needs
 attention, every dependency once as "owed to <team>, needed <date>", next 14 days, blocked) · 3 Owner (gates,
-open confirms, change requests with computed impact) · 4 Timeline (derived Gantt, critical path highlighted) ·
+open confirms, change requests with computed impact) · 4 Timeline (derived Gantt, critical items highlighted) ·
 5 Changes and sources (diff against the last snapshot, what was read and what was NOT read, plan check).
 
 Every number on the page is computed here from the plan and the lifecycle's own records:
-docs/<app>/gates/G*.md, `confirm — who, by when` lines in docs/<app>/*.md and metrics/run_metrics.json.
+docs/<app>/gates/G*.md, `confirm — who, by when` lines in docs/<app>/*.md, metrics/run_metrics.json and, when one
+is given with --trace, the trace summary (otherwise the page says "trace: not built yet").
+The page shows the state as of `today`: a gate decision or a metrics entry dated after today is not counted.
 The burndown counts outcomes (stories on accepted milestones, gates passed), never ticket updates.
+This tool is run by hand (or by a job the host sets up); no workflow in this repo rebuilds the page yet.
 Nothing is sent; the page is written to disk and nobody is notified.
 """
 import argparse
@@ -28,25 +31,19 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import program_lib as P  # noqa: E402
 import change_impact as CI  # noqa: E402
+import critical_path as CPATH  # noqa: E402
 
-E = html.escape
+def E(value, quote=True):
+    """html.escape for any plan value: a malformed field (None, a date, a list) is shown as text and reported by
+    check_plan.py as a finding; it never crashes the page."""
+    return html.escape('' if value is None else str(value), quote)
 MAX_ROWS = 10      # rows per list before "+N more" (one screen per view)
 
 
 # ── lifecycle records ────────────────────────────────────────────────────────
-def read_gates(app_dir):
-    out = {}
-    for g in P.GATES:
-        f = os.path.join(app_dir, 'gates', f'{g}.md')
-        if not os.path.exists(f):
-            continue
-        t = open(f, encoding='utf-8').read()
-        d = re.search(r'^\|\s*Date\s*\|\s*(\d{4}-\d{2}-\d{2})', t, re.M)
-        dec = re.search(r'^\|\s*Decision\s*\|\s*(.+?)\s*\|\s*$', t, re.M)
-        decision = re.sub(r'[*_`]', '', dec.group(1)).strip() if dec else ''
-        passed = bool(re.search(r'\bapproved\b', decision, re.I)) and not re.search(r'\b(not approved|rejected|declined)\b', decision, re.I)
-        out[g] = {'file': f, 'date': d.group(1) if d else None, 'decision': decision, 'passed': passed}
-    return out
+def read_gates(app_dir, today=None):
+    """Gate records as of today. The parser and the rule for "passed" live in program_lib (parse_gate, gate_state)."""
+    return P.read_gates(app_dir, today)
 
 
 def read_confirms(app_dir, today):
@@ -64,36 +61,114 @@ def read_confirms(app_dir, today):
     return out
 
 
-def read_metrics(path):
+CHECKER_SKILLS = {'review-doc', 'review-code', 'release-gate', 'run-program'}
+MAKER_SKILLS = {'frame-problem', 'write-prd', 'log-decision', 'draw-wireframes', 'build-prototype', 'slice-mvp',
+                'plan-program', 'build-story'}
+
+
+def read_metrics(path, app=None, labeled=False, today=None):
+    """The lifecycle numbers for ONE app, from metrics/run_metrics.json (a list of entries, or {"runs": [...]}).
+
+    Which entries count: an entry whose `app` equals this plan's app. An entry with no `app` counts only for a live
+    plan (one with no `label`); a labeled seed or fixture shows entries labeled for it, or no metrics line at all.
+    Entries dated after today are not counted.
+    Defects caught by checkers = `defects_caught` summed over entries whose skill is a checker (review-doc,
+    review-code, release-gate, run-program). A maker's entry, a gate entry or a spike is never counted.
+    Fix on first drafts = one number per draft: a maker's entry is one draft (its fix_first and fix_final). A stage
+    with no maker entry is one draft per checker skill (the first review's fix_first, the last review's fix_final).
+    A checker's entry is never added on top of its maker's, so no draft is counted twice.
+    """
     if not os.path.exists(path):
         return None
-    data = json.load(open(path, encoding='utf-8'))
-    rows = data if isinstance(data, list) else data.get('runs', [])
+    try:
+        data = json.load(open(path, encoding='utf-8'))
+    except ValueError as e:
+        return {'error': f'not valid JSON ({e})'}
+    rows = data if isinstance(data, list) else data.get('runs', []) if isinstance(data, dict) else []
+    rows = [r for r in rows if isinstance(r, dict)]
     num = lambda v: v if isinstance(v, (int, float)) and not isinstance(v, bool) else 0  # noqa: E731
-    both = [r for r in rows if isinstance(r.get('fix_first'), int) and isinstance(r.get('fix_final'), int)]
-    return {'runs': len(rows), 'minutes': sum(num(r.get('minutes')) for r in rows),
-            'defects': sum(num(r.get('defects_caught', r.get('defects_found'))) for r in rows),
-            'fix_first': sum(r['fix_first'] for r in both), 'fix_final': sum(r['fix_final'] for r in both),
-            'with_fix': len(both), 'stages': sorted({str(r.get('stage')) for r in rows if r.get('stage')})}
+    is_int = lambda v: isinstance(v, int) and not isinstance(v, bool)  # noqa: E731
+    mine = [r for r in rows if r.get('app') == app or (r.get('app') is None and not labeled)]
+    future = [r for r in mine if today and P.as_date(r.get('date')) and P.as_date(r.get('date')) > today]
+    mine = [r for r in mine if r not in future]
+    checkers = [r for r in mine if r.get('skill') in CHECKER_SKILLS]
+    both = lambda r: is_int(r.get('fix_first')) and is_int(r.get('fix_final'))  # noqa: E731
+    drafts = [(r['fix_first'], r['fix_final']) for r in mine if r.get('skill') in MAKER_SKILLS and both(r)]
+    maker_stages = {str(r.get('stage')) for r in mine if r.get('skill') in MAKER_SKILLS and both(r)}
+    groups = {}
+    for r in checkers:
+        if both(r) and str(r.get('stage')) not in maker_stages:
+            groups.setdefault((str(r.get('stage')), r.get('skill')), []).append(r)
+    drafts += [(g[0]['fix_first'], g[-1]['fix_final']) for g in groups.values()]
+    return {'runs': len(mine), 'entries_in_file': len(rows), 'other_app': len(rows) - len(mine) - len(future),
+            'future': len(future), 'minutes': sum(num(r.get('minutes')) for r in mine),
+            'defects': sum(num(r.get('defects_caught')) for r in checkers), 'checker_runs': len(checkers),
+            'fix_first': sum(d[0] for d in drafts), 'fix_final': sum(d[1] for d in drafts),
+            'with_fix': len(drafts), 'drafts': len(drafts),
+            'stages': sorted({str(r.get('stage')) for r in mine if r.get('stage')})}
+
+
+def read_trace(path):
+    """Optional trace summary: a JSON object with whole numbers `covered` and `total` (and optionally `unit`,
+    `built`). Returns None when no file was given or found: the page then says "trace: not built yet"."""
+    if not path or not os.path.exists(path):
+        return None
+    try:
+        d = json.load(open(path, encoding='utf-8'))
+    except ValueError:
+        d = None
+    ok = isinstance(d, dict) and all(isinstance(d.get(k), int) and not isinstance(d.get(k), bool) for k in ('covered', 'total'))
+    if not ok:
+        return {'error': 'found, but it is not a JSON object with whole numbers `covered` and `total`'}
+    return {'covered': d['covered'], 'total': d['total'], 'unit': str(d.get('unit') or 'items'),
+            'built': P.iso(P.as_date(d.get('built')))}
+
+
+def metrics_line(metrics, app, labeled):
+    if metrics is None:
+        return 'metrics/run_metrics.json not read.'
+    if metrics.get('error'):
+        return f'metrics/run_metrics.json: {metrics["error"]}.'
+    if not metrics['runs']:
+        return (f'No metrics entries are labeled for {app}: no metrics line is shown.' if labeled
+                else 'metrics/run_metrics.json has no entries for this app yet.')
+    return (f'{metrics["runs"]} recorded runs · {metrics["minutes"]} minutes · {metrics["defects"]} defects caught by '
+            f'checkers ({metrics["checker_runs"]} checker runs) · Fix on first drafts {metrics["fix_first"]} → after '
+            f'review {metrics["fix_final"]} ({metrics["drafts"]} drafts)')
+
+
+def trace_line(trace):
+    if trace is None:
+        return 'Trace: not built yet.'
+    if trace.get('error'):
+        return f'Trace: {trace["error"]}.'
+    return f'Trace: {trace["covered"]} of {trace["total"]} {trace["unit"]}' + (f' (built {trace["built"]}).' if trace['built'] else '.')
 
 
 # ── computed views ───────────────────────────────────────────────────────────
-def outcomes(plan, res, gates, today):
+def gate_done(g, node, gates, records_read):
+    """When a gate counts as passed, in ONE place: the gate record when records were read (the plan's `done` alone
+    is not the owner's words); the plan's `done` date when they were not read."""
+    if records_read:
+        rec = gates.get(g) or {}
+        return P.as_date(rec.get('date')) if rec.get('passed') else None
+    return node['done'] if node else None
+
+
+def outcomes(plan, res, gates, today, records_read=True):
     """Burndown series over outcomes: stories on milestones (accepted when the milestone is done) and plan gates."""
     nodes, items = res['nodes'], []
     seen = set()
     for n in sorted((n for n in nodes.values() if n['kind'] == 'MS'), key=lambda n: n['id']):
+        fc = n.get('fd') if not (n.get('open') and not n['done']) else None
         for s in n['stories']:
             if s not in seen:
                 seen.add(s)
-                items.append({'id': s, 'planned': n['pd'], 'forecast': n.get('fd') if not n.get('open') else None,
-                              'done': n['done']})
+                items.append({'id': s, 'planned': n['pd'], 'forecast': fc, 'done': n['done']})
         g = n.get('gate')
         if g and g not in seen:
             seen.add(g)
-            rec = gates.get(g) or {}
-            done = P.as_date(rec.get('date')) if rec.get('passed') else n['done']
-            items.append({'id': g, 'planned': n['pd'], 'forecast': n.get('fd') if not n.get('open') else None, 'done': done})
+            items.append({'id': g, 'planned': n['pd'], 'forecast': fc, 'done': gate_done(g, n, gates, records_read)})
     return items
 
 
@@ -112,12 +187,12 @@ def snapshot(plan, text, res, status, gates, confirms, att):
             'plan_sha1': hashlib.sha1(text.encode('utf-8')).hexdigest()[:12], 'status': status,
             'go_live': {k: res['go_live'][k] for k in ('target', 'forecast')},
             'critical_path': res['critical_path'],
-            'milestones': {k: {'forecast': P.iso(v.get('fd')) if not v.get('open') else None, 'done': P.iso(v['done']),
+            'milestones': {k: {'forecast': P.iso(v.get('fd')) if (v['pd'] or v['done']) else None, 'done': P.iso(v['done']),
                                'open': bool(v.get('open'))} for k, v in sorted(nodes.items()) if v['kind'] == 'MS'},
             'dependencies': {k: {'status': v['status'], 'promise': P.iso(v['promise']),
                                  'slip': (v['promise'] - v['pd']).days if v['promise'] and v['pd'] and v['promise'] > v['pd'] else 0}
                              for k, v in sorted(nodes.items()) if v['kind'] == 'DEP'},
-            'change_requests': {c['id']: c.get('status') for c in plan.get('change_requests') or [] if isinstance(c, dict)},
+            'change_requests': {k: c.get('status') for k, c in P.index(plan)[3].items()},
             'gates': {g: (r['date'] if r['passed'] else None) for g, r in sorted(gates.items())},
             'attention': sorted(f'{a["id"]}:{a["category"]}' for a in att),
             'confirms_open': len(confirms)}
@@ -132,9 +207,10 @@ def diff(prev, cur):
     pg, cg = prev.get('go_live', {}), cur['go_live']
     if pg.get('forecast') != cg['forecast']:
         d = (P.as_date(cg['forecast']) - P.as_date(pg['forecast'])).days if pg.get('forecast') and cg['forecast'] else None
-        out.append(f'Go-live forecast {pg.get("forecast")} → {cg["forecast"]}' + (f' ({d:+d} d).' if d is not None else '.'))
+        out.append(f'Go-live forecast {pg.get("forecast") or "no committed date"} → {cg["forecast"] or "no committed date"}'
+                   + (f' ({d:+d} d).' if d is not None else '.'))
     if pg.get('target') != cg['target']:
-        out.append(f'Go-live target {pg.get("target")} → {cg["target"]}.')
+        out.append(f'Go-live target {pg.get("target") or "no committed date"} → {cg["target"] or "no committed date"}.')
     if prev.get('critical_path') != cur['critical_path']:
         out.append(f'Critical path now {" → ".join(cur["critical_path"])}.')
     for k, v in cur['milestones'].items():
@@ -177,7 +253,7 @@ def diff(prev, cur):
 # ── SVG ──────────────────────────────────────────────────────────────────────
 def gantt_svg(plan, res, today):
     ws, ms, deps, _ = P.index(plan)
-    nodes, crit = res['nodes'], set(res['critical_path'])
+    nodes, crit = res['nodes'], set(res['critical'])
     rows = []
     for wid, w in ws.items():
         rows.append(('ws', wid, w))
@@ -187,7 +263,8 @@ def gantt_svg(plan, res, today):
         owed = sorted((n for n in nodes.values() if n['kind'] == 'DEP' and n['from'] == wid),
                       key=lambda n: (n['pd'] or dt.date.max, n['id']))
         rows += [('DEP', n['id'], n) for n in owed]
-    dates = [today] + [d for n in nodes.values() for d in (n['pd'], n.get('fd'), n.get('start_pd'), n.get('promise')) if d]
+    dates = [today] + [d for n in nodes.values() for d in (n['pd'], n.get('fd'), n.get('start_pd'), n.get('promise'),
+                                                         n.get('done'), n.get('resolved')) if d]
     d0, d1 = min(dates) - dt.timedelta(days=3), max(dates) + dt.timedelta(days=4)
     span = max(1, (d1 - d0).days)
     LW, W, RH, TOP = 340, 1220, 19, 30
@@ -210,25 +287,32 @@ def gantt_svg(plan, res, today):
         cy = y + RH / 2
         if kind == 'ws':
             out.append(f'<rect class="wsrow" x="0" y="{y}" width="{W}" height="{RH}"/>'
-                       f'<text class="wslabel" x="6" y="{cy + 4:.1f}">{E(rid)} {E(n.get("name", ""))} · {E(str(n.get("owner")))} · '
+                       f'<text class="wslabel" x="6" y="{cy + 4:.1f}">{E(rid)} {E(str(n.get("name") or ""))} · {E(str(n.get("owner")))} · '
                        f'{E(str(n.get("time_zone")))}</text>')
             continue
         k += 1
         title = n['title'] if len(n['title']) <= 40 else n['title'][:39] + '…'
         cls = ' crit' if rid in crit else ''
+        tag = ' · critical (zero or negative float)' if rid in crit else ''
         out.append(f'<text class="rowlabel{cls}" x="6" y="{cy + 4:.1f}"><tspan class="num">T{k}</tspan> '
                    f'{E(rid)} {E(title)}</text>')
         if kind == 'MS':
-            if n.get('open'):
+            if not n['pd'] and not n['done']:
                 fx = x(n['fd']) if n.get('fd') else LW + 4
                 anchor = 'end' if fx > LW + (W - LW) * 0.55 else 'start'
                 fx = min(fx, W - 6) if anchor == 'end' else fx + 4
-                out.append(f'<text class="opentxt" text-anchor="{anchor}" x="{fx:.1f}" y="{cy + 4:.1f}">no committed date · {E(n["open"])}'
-                           f'<title>{E(rid)}: no committed date; never drawn as one. {E(n["open"])}</title></text>')
+                out.append(f'<text class="opentxt" text-anchor="{anchor}" x="{fx:.1f}" y="{cy + 4:.1f}">no committed date · {E(str(n["open"]))}'
+                           f'<title>{E(rid)}: no committed date; never drawn as one. {E(str(n["open"]))}</title></text>')
+                continue
+            if not n['pd']:                          # done without ever having a committed date: only the done mark
+                b = x(n['done'])
+                out.append(f'<path class="done" d="M{b:.1f},{cy - 6:.1f} l6,6 l-6,6 l-6,-6 z"><title>{E(rid)} {E(n["title"])} · '
+                           f'done {n["done"]} (it never had a committed date)</title></path>'
+                           f'<text class="mark" x="{b + 8:.1f}" y="{cy + 4:.1f}">✓ done {n["done"]}</text>')
                 continue
             a, b = x(n['start_pd'] or n['pd']), x(n['pd'])
             tip = (f'{rid} {n["title"]} · owner {n["owner"]} · planned {n["start_pd"]} → {n["pd"]} · forecast {n.get("fd")}'
-                   + (f' · float {n["float"]} d' if n['float'] is not None else '') + (' · critical path' if rid in crit else '')
+                   + (f' · float {n["float"]} d' if n['float'] is not None else '') + tag
                    + (f' · done {n["done"]}' if n['done'] else ''))
             state = 'done' if n['done'] else ('critbar' if rid in crit else 'bar')
             if b - a < 3:
@@ -249,7 +333,8 @@ def gantt_svg(plan, res, today):
                 continue
             nx = x(need)
             tip = (f'{rid} {n["title"]} · owed to {P.ws_label(ws, n["owed_to"])}, needed {need} · '
-                   f'promise {pr or (n.get("promise_raw") or "none")} · {n["status"]}' + (' · critical path' if rid in crit else ''))
+                   f'promise {pr or (n.get("promise_raw") or "none")} · {n["status"]}'
+                   + (f' · float {n["float"]} d' if n['float'] is not None else '') + tag)
             if n['status'] == 'resolved':
                 rx = x(n['resolved'] or need)
                 out.append(f'<path class="dep-need" d="M{nx:.1f},{cy - 5:.1f} l5,5 l-5,5 l-5,-5 z"><title>{E(tip)}</title></path>'
@@ -272,7 +357,7 @@ def gantt_svg(plan, res, today):
 
 
 def burndown_svg(series, today):
-    W, H, L, B, T, R = 560, 210, 34, 26, 12, 86
+    W, H, L, B, T, R = 560, 220, 34, 26, 22, 86
     pts = [d for s in ('planned', 'forecast', 'actual') for d, _ in series[s]]
     if not pts or not series['total']:
         return '<p class="muted">No outcomes in the plan yet (no stories on milestones, no gates).</p>'
@@ -295,15 +380,26 @@ def burndown_svg(series, today):
                    f'<text class="tick" x="{L - 6}" y="{y(v) + 4:.1f}" text-anchor="end">{v}</text>')
     out.append(f'<text class="tick" x="{L}" y="{H - 8}">{d0}</text><text class="tick" x="{W - R}" y="{H - 8}" text-anchor="end">{d1}</text>')
     out.append(f'<line class="today" x1="{x(today):.1f}" y1="{T}" x2="{x(today):.1f}" y2="{H - B}"/>')
+    gutter = []
     for name, cls in (('planned', 'l-plan'), ('forecast', 'l-fc'), ('actual', 'l-act')):
         s = series[name]
         if not s:
             continue
         out.append(f'<path class="{cls}" d="{step(s)}"/>')
         lx, lv = s[-1]
-        out.append(f'<text class="dl" x="{x(lx) + 5:.1f}" y="{y(lv) + (-4 if name == "forecast" else 10 if name == "planned" else 4):.1f}">{name} {lv}</text>')
+        if name == 'actual':                         # ends at today, mid-chart: its label sits above the today line
+            ax, anchor = (x(lx) + 4, 'start') if x(lx) < W - R - 90 else (x(lx) - 4, 'end')
+            out.append(f'<text class="dl" x="{ax:.1f}" y="{T - 5}" text-anchor="{anchor}">actual {lv} left · today {today}</text>')
+        else:                                        # planned and forecast end at the right: labels in the right gutter
+            gutter.append([y(lv) + 4, f'{name} {lv}'])
         for d, v in s:
             out.append(f'<circle class="hit" cx="{x(d):.1f}" cy="{y(v):.1f}" r="6"><title>{name}: {v} of {tot} outcomes left on {d}</title></circle>')
+    gutter.sort()
+    for i in range(len(gutter) - 2, -1, -1):         # never closer than one text line: push the upper label up
+        if gutter[i + 1][0] - gutter[i][0] < 12:
+            gutter[i][0] = gutter[i + 1][0] - 12
+    for ly, text in gutter:
+        out.append(f'<text class="dl" x="{W - R + 6}" y="{ly:.1f}">{text}</text>')
     out.append('</svg>')
     return '\n'.join(out)
 
@@ -385,57 +481,103 @@ def status_class(s):
     return {'Off track': 's-off', 'At risk': 's-risk', 'On track': 's-on'}.get(s, 's-unk')
 
 
-def render(plan, text, plan_rel, res, today, gates, confirms, metrics, prev, read_log, not_read, check_f, impacts):
+def render(plan, text, plan_rel, res, today, gates, confirms, metrics, prev, read_log, not_read, check_f, impacts,
+           records_read=True, trace=None):
     ws, ms, deps, crs = P.index(plan)
     nodes = res['nodes']
-    status, why = P.go_live_status(res)
+    st = P.program_status(res)                      # the one status; every view below shows this and nothing else
+    status, why = st['status'], st['why']
     ptg = P.path_to_green(res, plan)
     att = P.attention(plan, res, today)
     blk = P.blocked(plan, res, today)
-    oc = outcomes(plan, res, gates, today)
+    oc = outcomes(plan, res, gates, today, records_read)
     bd = burndown_series(oc, today)
     gl = res['go_live']
     snap = snapshot(plan, text, res, status, gates, confirms, att)
     changes = diff(prev, snap)
     label = plan.get('label')
-    gpass = sum(1 for g in gates.values() if g['passed'])
+    gate_ms = {g: next((n for n in sorted(nodes.values(), key=lambda n: n['id'])
+                        if n['kind'] == 'MS' and n.get('gate') == g), None) for g in P.GATES}
+    gdone = {g: gate_done(g, gate_ms[g], gates, records_read) for g in P.GATES}
+    gpass = sum(1 for g in P.GATES if gdone[g])
     cpath = res['critical_path']
+    crit = set(res['critical'])
     cfl = nodes[gl['id']]['float'] if gl['id'] in nodes else None
     cnt = check_f.counts()
 
     # Exec
     shift = gl['shift_days']
     shift_s = '—' if shift is None else ('on target' if shift == 0 else f'{shift:+d} d')
+    if not gl.get('in_plan'):
+        go_kpi = ('Go-live', 'not in the plan', 'the plan names no go-live milestone (PR01)')
+    elif gl.get('done'):
+        go_kpi = ('Go-live', f'done {E(gl["done"])}', f'target {E(gl["target"] or "none")}')
+    elif not gl['target']:                           # an uncommitted date is never drawn as a date
+        late = ' (overdue)' if gl.get('confirm_by') and P.as_date(gl['confirm_by']) < today else ''
+        owes = (f'{gl["confirm_who"]} owes the date by {gl["confirm_by"]}{late}' if gl.get('confirm_who')
+                else f'owner: {gl["owner"]}')
+        go_kpi = ('Go-live', 'no committed date', E(owes))
+    elif gl['uncertain']:
+        go_kpi = ('Go-live forecast', f'{E(gl["forecast"])} or later',
+                  f'target {E(gl["target"])} · {E("at least " + shift_s if shift and shift > 0 else shift_s)} · a floor: open dates on the way')
+    else:
+        go_kpi = ('Go-live forecast', E(gl['forecast']), f'target {E(gl["target"])} · {E(shift_s)}')
+    more = len(res['critical_branches']) + res.get('critical_branches_more', 0)
+    path_sub = (f'float {cfl} d'.replace('-', '−') if cfl is not None else 'float unknown') + \
+        (f' · {more} more critical chain{"s" if more != 1 else ""}' if more else '')
+    path_label = 'Driving chain' if res.get('float_basis') == 'earliest' else 'Critical path'
+    if records_read:
+        gate_sub = 'read from gate records' if gates else 'no gate records found'
+    else:
+        gate_sub = 'from the plan\'s done dates; gate records not read'
     kpis = [('Status', f'<span class="{status_class(status)}">{E(status)}</span>', E(why)),
-            ('Go-live forecast', E(gl['forecast'] or 'open'), f'target {E(gl["target"] or "open")} · {E(shift_s)}'),
-            ('Critical path', f'{len(cpath)} items', (f'float {cfl} d'.replace('-', '−') if cfl is not None else 'float unknown')),
+            go_kpi,
+            (path_label, f'{len(cpath)} items', path_sub),
             ('Outcomes done', f'{bd["done"]} of {bd["total"]}', 'stories accepted + plan gates passed'),
-            ('Gates passed', f'{gpass} of {len(P.GATES)}', 'read from gate records' if gates else 'no gate records read'),
+            ('Gates passed', f'{gpass} of {len(P.GATES)}', gate_sub),
             ('Plan check', f'Fix {cnt["Fix"]} · Check {cnt["Check"]}', 'PR rules, check_plan.py')]
     kpi_html = ''.join(f'<div class="kpi"><span>{E(k)}</span><b>{v}</b><span>{s}</span></div>' for k, v, s in kpis)
     ptg_items = [E(p['text']) for p in ptg]
-    if shift is not None and shift > 0:
-        ptg_items.append(E(f'Or accept go-live on {gl["forecast"]} ({shift:+d} d): a product-owner decision.'))
+    if shift is not None and shift > 0 and not gl.get('done'):
+        later = ' or later' if gl['uncertain'] else ''
+        ptg_items.append(E(f'Or accept go-live on {gl["forecast"]}{later} ({shift:+d} d): a product-owner decision.'))
+    if ptg_items:
+        ptg_empty = ''
+    elif status == 'Unknown':
+        ptg_empty = f'No path to compute: {why}.'
+    elif gl.get('done'):
+        ptg_empty = f'Nothing to recover: go-live was done on {gl["done"]}.'
+    else:
+        ptg_empty = 'Nothing to recover: go-live meets its target.'
     decisions = []
     for c in impacts:
         if c.get('status') in ('proposed', 'approved'):
             s = c['go_live_shift_days']
             moves = ', '.join(m['id'] for m in c['milestones_moved'] if not m['new']) or 'none'
-            decisions.append(E(f'{c["cr"]} {c["title"]} ({c["status"]}): go-live {s:+d} d if applied; milestones that move: {moves}.'
-                               if s is not None else f'{c["cr"]} {c["title"]}: impact unknown (open dates on the path).'))
+            if s is None:
+                decisions.append(E(f'{c["cr"]} {c["title"]} ({c["status"]}): {CI.shift_words(c)} Milestones that move: {moves}.'))
+            else:
+                floor = f' ({c["floor_note"]})' if c.get('floor_note') else ''
+                decisions.append(E(f'{c["cr"]} {c["title"]} ({c["status"]}): go-live {"at least " if floor and s > 0 else ""}{s:+d} d '
+                                   f'if applied{floor}; milestones that move: {moves}.'))
     for sl in P.slips(plan):
-        if sl['id'] in cpath:
+        if sl['id'] in crit:
             d = nodes[sl['id']]
             owner = (ws.get(d['from']) or {}).get('owner')
-            decisions.append(E(f'{sl["id"]} slips {sl["slip_days"]} d and sits on the critical path: ask {owner} to pull it in, '
-                               f'or accept go-live {gl["forecast"]}.'))
+            accept = f'accept go-live {gl["forecast"]}' if gl['forecast'] else 'accept a later go-live'
+            decisions.append(E(f'{sl["id"]} slips {sl["slip_days"]} d and is critical (float {d["float"]} d): ask {owner} '
+                               f'to pull it in, or {accept}.').replace('float -', 'float −'))
     horizon = today + dt.timedelta(days=P.ATTENTION_DAYS)
     plan_confirms = []
     for n in sorted(nodes.values(), key=lambda n: n['id']):
-        raw = n.get('open') if n['kind'] == 'MS' else (n.get('promise_raw') if not n.get('promise') and n['status'] != 'resolved' else None)
+        if n['kind'] == 'MS':
+            raw = n.get('open') if not n['done'] else None
+        else:
+            raw = n.get('promise_raw') if not n.get('promise') and n['status'] != 'resolved' else None
         cp = P.confirm_parts(raw) if isinstance(raw, str) else None
         if cp:
             plan_confirms.append({'id': n['id'], 'who': cp[0], 'date': cp[1], 'text': raw, 'title': n['title']})
+    plan_confirms.sort(key=lambda pc: (pc['date'] or dt.date.max, pc['id']))
     for pc in plan_confirms:
         if pc['date'] and pc['date'] <= horizon:
             decisions.append(E(f'{pc["id"]} {pc["title"]}: {pc["who"]} owes an answer by {pc["date"]}'
@@ -443,21 +585,23 @@ def render(plan, text, plan_rel, res, today, gates, confirms, metrics, prev, rea
     stage_html = ''
     for g in P.GATES:
         rec = gates.get(g)
-        pm = next((n for n in nodes.values() if n['kind'] == 'MS' and n.get('gate') == g), None)
-        if rec and rec['passed']:
-            st, cls = f'passed {rec["date"]}', ' passed'
+        pm = gate_ms[g]
+        if gdone[g] and records_read:
+            st_s, cls = f'passed {rec["date"]}', ' passed'
+        elif gdone[g]:
+            st_s, cls = f'done {gdone[g]} in the plan; record not read', ' passed'
         elif rec:
-            st, cls = 'recorded, not approved', ''
+            st_s, cls = f'not passed: {rec["why_not"]}', ''
         elif pm:
-            st, cls = (f'planned {pm["pd"]}' if pm['pd'] else 'planned, date open'), ''
+            st_s, cls = (f'planned {pm["pd"]}' if pm['pd'] else 'planned, date open'), ''
         else:
-            st, cls = 'no record', ''
-        stage_html += f'<div class="stage{cls}"><b>{g}</b><span class="muted">{E(P.STAGE_OF_GATE[g])}</span><br>{E(st)}</div>'
-    met = (f'{metrics["runs"]} recorded runs · {metrics["minutes"]} minutes · {metrics["defects"]} defects caught by checkers · '
-           f'Fix on first drafts {metrics["fix_first"]} → after review {metrics["fix_final"]} ({metrics["with_fix"]} runs with both)'
-           if metrics else 'metrics/run_metrics.json not read.')
+            st_s, cls = 'no record', ''
+        stage_html += f'<div class="stage{cls}"><b>{g}</b><span class="muted">{E(P.STAGE_OF_GATE[g])}</span><br>{E(st_s)}</div>'
+    met = metrics_line(metrics, plan.get('app') or plan.get('product'), bool(label)) if records_read else \
+        'Lifecycle records not read (--no-records).'
+    met = f'{met.rstrip(".")}. {trace_line(trace)}'
     exec_html = f'''<div class="kpis">{kpi_html}</div>
-<div class="grid2"><div><h2>Path to green</h2>{ol(ptg_items, "E", "Nothing to recover: go-live meets its target.")}
+<div class="grid2"><div><h2>Path to green</h2>{ol(ptg_items, "E", ptg_empty)}
 <h2 style="margin-top:12px">Decisions needed</h2>{ol(decisions, "D", "No decision is waiting.")}</div>
 <div><h2>Lifecycle progress</h2><div class="stages">{stage_html}</div><p class="muted">{E(met)}</p>
 <h2>Burndown: outcomes left</h2>
@@ -471,13 +615,13 @@ def render(plan, text, plan_rel, res, today, gates, confirms, metrics, prev, rea
     for i, n in enumerate(sorted((n for n in nodes.values() if n['kind'] == 'DEP'), key=lambda n: (n['pd'] or dt.date.max, n['id'])), 1):
         slip = (n['promise'] - n['pd']).days if n['promise'] and n['pd'] and n['promise'] > n['pd'] else 0
         prom = str(n['promise']) if n['promise'] else (n.get('promise_raw') or 'none')
-        crit = ' · <b>critical</b>' if n['id'] in cpath else ''
+        crit_s = f' · <b>critical</b> (float {n["float"]} d)'.replace('-', '−') if n['id'] in crit else ''
         what = n['title'] if len(n['title']) <= 44 else n['title'][:43] + '…'
         if not n['promise'] and n.get('promise_raw'):
             cp = P.confirm_parts(n['promise_raw'])
             prom = f'open, by {cp[1]}' if cp else 'none'
         dep_rows += (f'<tr><td><span class="num">L{i}</span></td><td><b>{E(n["id"])}</b> <span title="{E(n["title"])}">{E(what)}</span><br>'
-                     f'<span class="muted">owed to {E(P.ws_label(ws, n["owed_to"]))}, needed {E(str(n["pd"]))} · by {E(P.ws_label(ws, n["from"]))}{crit}</span></td>'
+                     f'<span class="muted">owed to {E(P.ws_label(ws, n["owed_to"]))}, needed {E(str(n["pd"] or "no date"))} · by {E(P.ws_label(ws, n["from"]))}{crit_s}</span></td>'
                      f'<td>{E(prom)}</td><td class="{"bad" if slip else ""}">{slip} d</td><td>{E(n["status"])}</td></tr>')
     agenda = []
     for n in sorted(nodes.values(), key=lambda n: n['id']):
@@ -502,23 +646,35 @@ def render(plan, text, plan_rel, res, today, gates, confirms, metrics, prev, rea
     gate_rows = ''
     for g in P.GATES:
         rec = gates.get(g)
-        pm = next((n for n in nodes.values() if n['kind'] == 'MS' and n.get('gate') == g), None)
-        plan_s = (f'{pm["id"]} planned {pm["pd"]}' + (f', forecast {pm["fd"]}' if pm.get('fd') and pm['fd'] != pm['pd'] else '')
+        pm = gate_ms[g]
+        plan_s = (f'{pm["id"]} planned {pm["pd"]}' + (f', forecast {pm["fd"]}' if pm.get('fd') and pm['fd'] != pm['pd'] and not pm['done'] else '')
+                  + (f', done {pm["done"]}' if pm['done'] else '')
                   if pm and pm['pd'] else (f'{pm["id"]}: {pm["open"]}' if pm else 'not in this plan'))
-        rec_s = (f'{"passed" if rec["passed"] else "not approved"} {rec["date"] or ""} · {rec["decision"][:60]}' if rec else 'no gate record')
+        if not records_read:
+            rec_s = 'gate records not read'
+        elif rec and rec['passed']:
+            again = f' · last decision {rec["last_decided"]}' if rec['last_decided'] != rec['date'] else ''
+            rec_s = f'passed {rec["date"]}{again} · {rec["decision"][:60]}'
+        elif rec:
+            rec_s = f'not passed ({rec["why_not"]})' + (f' · {rec["decision"][:60]}' if rec['decision'] else '')
+        else:
+            rec_s = 'no gate record'
         gate_rows += f'<tr><td><b>{g}</b></td><td>{E(P.STAGE_OF_GATE[g])}</td><td>{E(rec_s)}</td><td>{E(plan_s)}</td></tr>'
-    conf_items = [f'<span class="chip {"c-overdue" if c["date"] < today else "c-due"}">{c["date"]}</span> '
-                  f'<b>{E(c["who"])}</b> · <code>{E(c["file"])}:{c["line"]}</code> {E(c["text"])}'
-                  for c in sorted(confirms, key=lambda c: (c['date'], c['file'], c['line']))]
-    conf_items += [f'<span class="chip {"c-overdue" if pc["date"] < today else "c-due"}">{pc["date"]}</span> '
-                   f'<b>{E(pc["who"])}</b> · <code>plan {E(pc["id"])}</code> {E(pc["title"])}' for pc in plan_confirms]
+    conf_all = [(c['date'], 0, c['file'], c['line'],
+                 f'<span class="chip {"c-overdue" if c["date"] < today else "c-due"}">{c["date"]}</span> '
+                 f'<b>{E(c["who"])}</b> · <code>{E(c["file"])}:{c["line"]}</code> {E(c["text"])}') for c in confirms]
+    conf_all += [(pc['date'] or dt.date.max, 1, pc['id'], 0,
+                  f'<span class="chip {"c-overdue" if pc["date"] and pc["date"] < today else "c-due"}">{pc["date"]}</span> '
+                  f'<b>{E(pc["who"])}</b> · <code>plan {E(pc["id"])}</code> {E(pc["title"])}') for pc in plan_confirms]
+    conf_items = [c[4] for c in sorted(conf_all, key=lambda c: c[:4])]     # one list, oldest date first
     cr_items = []
     for c in impacts:
         s = c['go_live_shift_days']
         moved = ', '.join(f'{m["id"]} {m["days"]:+d} d' if not m['new'] else f'{m["id"]} new' for m in c['milestones_moved']) or 'nothing moves'
         cr_items.append(f'<b>{E(c["cr"])}</b> {E(c["title"])} <span class="chip">{E(str(c["status"]))}</span><br>'
                         f'<span class="muted">raised by {E(str(c["raised_by"]))} on {E(str(c["raised"]))} · computed: go-live '
-                        f'{E(f"{s:+d} d" if s is not None else "unknown")} · {E(moved)}</span>')
+                        f'{E((("at least " if c.get("floor_note") and s > 0 else "") + f"{s:+d} d") if s is not None else CI.shift_words(c))}'
+                        f' · {E(moved)}</span>')
     for cid, c in crs.items():
         if c.get('status') not in ('proposed', 'approved'):
             cr_items.append(f'<b>{E(cid)}</b> {E(str(c.get("title")))} <span class="chip">{E(str(c.get("status")))}</span>'
@@ -528,12 +684,18 @@ def render(plan, text, plan_rel, res, today, gates, confirms, metrics, prev, rea
 <div><h2>Open confirms ({len(conf_items)})</h2>{ol(conf_items, "O", "No open confirm items found.")}</div></div>'''
 
     # Timeline
-    crit_s = ' → '.join(cpath)
+    path_s = ' → '.join(cpath) or 'none'
+    also = '; '.join(' → '.join(b['chain']) + f' (float {b["float_days"]} d{", tied" if b["tied"] else ""})'
+                     for b in res['critical_branches'])
+    if res.get('critical_branches_more'):
+        also += f'; +{res["critical_branches_more"]} more'
+    also_s = f' <b>Also critical</b> (zero or negative float): {E(also)}.'.replace('float -', 'float −') if also else ''
+    head = 'Driving chain' if res.get('float_basis') == 'earliest' else 'Critical path'
     tl_html = f'''<div class="legend"><span><i class="sw" style="background:var(--bar)"></i>milestone: left edge = last predecessor's date, right edge = its date</span>
-<span><i class="sw" style="background:var(--crit);outline:1.5px solid var(--crit-stroke)"></i>critical path</span><span><i class="sw" style="background:var(--done)"></i>done</span>
+<span><i class="sw" style="background:var(--crit);outline:1.5px solid var(--crit-stroke)"></i>critical: zero or negative float</span><span><i class="sw" style="background:var(--done)"></i>done</span>
 <span><i class="sw" style="border:1.5px dashed var(--bad)"></i>forecast past its date</span><span>◇ need date · ● promise · red = slip</span></div>
 {gantt_svg(plan, res, today)}
-<p><b>Critical path</b> (computed): {E(crit_s)} · go-live target {E(str(gl["target"]))}, forecast {E(str(gl["forecast"]))}. Durations are calendar days.</p>'''
+<p><b>{head}</b> (computed): {E(path_s)} · {E(CPATH.go_live_line(gl))}.{also_s} Durations are calendar days.</p>'''
 
     # Changes and sources
     if changes is None:
@@ -544,7 +706,7 @@ def render(plan, text, plan_rel, res, today, gates, confirms, metrics, prev, rea
     fnd = [f'<span class="chip {"c-overdue" if f["grade"] == "Fix" else "c-nopromise" if f["grade"] == "Check" else ""}">{f["grade"]} {f["rule"]}</span> '
            f'<b>{E(f["where"])}</b> {E(f["message"])}' for f in check_f.items]
     src_html = f'''<div class="grid3"><div><h2>What changed since the last build</h2>{ch_html}</div>
-<div><h2>Read</h2>{ol([E(r) for r in read_log], "S", "Nothing read.")}<h2 style="margin-top:12px">NOT read</h2>{ol([E(r) for r in not_read], "X", "—")}</div>
+<div><h2>Read</h2>{ol([E(r) for r in read_log], "S", "Nothing read.")}<h2 style="margin-top:12px">NOT read</h2>{ol([E(r) for r in not_read], "X", "—", cap=14)}</div>
 <div><h2>Plan check (PR rules)</h2>{ol(fnd, "P", "No findings.")}</div></div>'''
 
     tabs = [('Exec', exec_html), ('Eng lead', eng_html), ('Owner', owner_html), ('Timeline', tl_html), ('Changes and sources', src_html)]
@@ -555,12 +717,15 @@ def render(plan, text, plan_rel, res, today, gates, confirms, metrics, prev, rea
     page = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark"><title>{E(title)}</title><style>{CSS}</style></head><body>
 <header><h1>{E(str(plan.get("program")))}</h1><span class="sub">{E(str(plan.get("product")))} · as of {today}</span>
-{f'<span class="label">{E(label)}</span>' if label else ''}<span class="pill {status_class(status)}">{E(status)}</span>
+{f'<span class="label">{E(str(label))}</span>' if label else ''}<span class="pill {status_class(status)}">{E(status)}</span>
 <span class="sub">keys 1–5 switch views · no animation</span></header>
 {radios}<nav class="tabs">{labels}</nav><main>{views}</main>
 <footer><span>Independent work, not affiliated with Walmart.</span><span>Every number on this page is computed by run-program/tools/build_dashboard.py from {E(plan_rel)} and the records under tab 5. It reads no tickets and sends nothing.</span></footer>
 <script>{JS}</script></body></html>'''
     return page, snap
+
+
+REBUILD_CMD = 'uv run --with pyyaml python3 .claude/skills/run-program/tools/build_dashboard.py program/plan.yaml'
 
 
 def main(argv=None):
@@ -572,6 +737,8 @@ def main(argv=None):
     ap.add_argument('--save-snapshot', help='where to write this build\'s snapshot (default: --previous; "none" skips)')
     ap.add_argument('--today')
     ap.add_argument('--no-records', action='store_true', help='read the plan only')
+    ap.add_argument('--trace', help='optional trace summary JSON ({"covered": N, "total": M}); without it the page '
+                    'says "trace: not built yet"')
     a = ap.parse_args(argv)
     repo = os.path.abspath(a.repo or P.find_repo())
     path = os.path.abspath(a.plan or os.path.join(repo, 'program', 'plan.yaml'))
@@ -579,7 +746,8 @@ def main(argv=None):
     prev_path = a.previous or os.path.join(os.path.dirname(out), 'snapshot.json')
     save = a.save_snapshot or prev_path
     try:
-        plan, text = P.load(path)
+        raw, text = P.load(path)
+        plan = P.sanitize(raw)[0]
         today = P.resolve_today(a.today, plan)
         res = P.compute(plan, today)
     except P.CycleError as e:
@@ -589,7 +757,9 @@ def main(argv=None):
         print(f'Cannot read {path}: {e}', file=sys.stderr)
         return 2
     app = str(plan.get('app') or plan.get('product') or '')
-    app_dir = os.path.join(repo, 'docs', app)
+    app_ok = bool(re.match(r'^[A-Za-z0-9][A-Za-z0-9._-]*$', app))     # one folder name under docs/, nothing else
+    app_dir = os.path.join(repo, 'docs', app) if app_ok else os.path.join(repo, 'docs', '_no_app_')
+
     def rel(p):
         """A display path that never shows the machine's folders: relative to --repo, else to the plan's repo."""
         p = os.path.abspath(p)
@@ -598,28 +768,61 @@ def main(argv=None):
                 return os.path.relpath(p, root)
         return os.path.basename(p)
     read_log, not_read = [f'{rel(path)} (plan)'], []
-    gates, confirms, metrics = {}, [], None
+    gates, confirms, metrics, trace = {}, [], None, None
     if a.no_records:
-        not_read.append('Lifecycle records: --no-records was given (gates, confirms, metrics).')
+        not_read.append('Lifecycle records: --no-records was given (gates, confirms, metrics, trace). Gates and '
+                        'outcomes come from the plan\'s done dates only.')
     else:
-        gates = read_gates(app_dir)
+        gates = read_gates(app_dir, today)
         read_log.append(f'docs/{app}/gates/: {len(gates)} gate records ({", ".join(sorted(gates)) or "none"})')
+        for g, rec in sorted(gates.items()):
+            for fd in rec['future']:
+                not_read.append(f'{g}: a decision dated {fd} is after today ({today}) and is not counted (PR20).')
+        for g in P.GATES:                            # the plan and the record must tell the same story
+            pm = next((n for n in sorted(res['nodes'].values(), key=lambda n: n['id'])
+                       if n['kind'] == 'MS' and n.get('gate') == g), None)
+            passed = bool(gates.get(g) and gates[g]['passed'])
+            if pm and pm['done'] and not passed:
+                not_read.append(f'{pm["id"]} is marked done in the plan ({pm["done"]}), but docs/{app}/gates/{g}.md records '
+                                f'no dated approval: {g} is NOT counted as passed.')
+            elif pm and passed and not pm['done']:
+                not_read.append(f'{g} is approved on record ({gates[g]["date"]}), but {pm["id"]} is not marked done in the '
+                                'plan: the gate counts as passed, the milestone still shows as open work.')
         confirms = read_confirms(app_dir, today)
         files = sorted(glob.glob(os.path.join(app_dir, '*.md')))
         read_log.append(f'docs/{app}/*.md: {len(files)} files scanned, {len(confirms)} confirm items')
-        if not os.path.isdir(app_dir):
+        if not app_ok:
+            not_read.append(f'`app` is {app!r}, which is not one folder name under docs/: no records were read.')
+        elif not os.path.isdir(app_dir):
             not_read.append(f'docs/{app}/ does not exist under {rel(repo) or "."}.')
         mp = os.path.join(repo, 'metrics', 'run_metrics.json')
-        metrics = read_metrics(mp)
-        if metrics:
-            read_log.append(f'metrics/run_metrics.json: {metrics["runs"]} entries')
-        else:
+        metrics = read_metrics(mp, app, bool(plan.get('label')), today)
+        if metrics is None:
             not_read.append('metrics/run_metrics.json: not found.')
-    not_read += ['Trace matrix: run-program has no trace input yet, so requirement-to-code coverage is not shown.',
-                 'Tickets, boards, commits and chat: never read; progress counts outcomes only.',
+        elif metrics.get('error'):
+            not_read.append(f'metrics/run_metrics.json: {metrics["error"]}.')
+        else:
+            read_log.append(f'metrics/run_metrics.json: {metrics["runs"]} of {metrics["entries_in_file"]} entries count for {app}')
+            if metrics['other_app']:
+                not_read.append(f'metrics/run_metrics.json: {metrics["other_app"]} entries belong to another app or carry no '
+                                f'`app` label and are not shown' + (' (a labeled plan shows only entries labeled for it).'
+                                                                    if plan.get('label') else '.'))
+            if metrics['future']:
+                not_read.append(f'metrics/run_metrics.json: {metrics["future"]} entries are dated after today ({today}) and are not counted.')
+        trace = read_trace(a.trace)
+        if trace and not trace.get('error'):
+            read_log.append(f'{rel(a.trace)} (trace: {trace["covered"]} of {trace["total"]} {trace["unit"]})')
+        elif trace:
+            not_read.append(f'Trace: {rel(a.trace)} was {trace["error"]}.')
+        else:
+            not_read.append('Trace: not built yet' + (f' ({rel(a.trace)} was not found)' if a.trace else ' (no --trace file was given)')
+                            + '. It exists from Stage 5; until then requirement-to-code coverage is not shown.')
+    not_read += ['Tickets, boards, commits and chat: never read; progress counts outcomes only.',
                  'Calendars and time off: only working days and holidays written in the plan.',
                  f'docs/{app}/reviews/ and sdlc/corrections.jsonl: review findings are not program data.',
-                 'Other docs/<app>/ subfolders (adr/, run-reports/): not scanned for confirms.']
+                 'Other docs/<app>/ subfolders (adr/, run-reports/): not scanned for confirms.',
+                 f'No workflow rebuilds this page: it shows the state as of {today}, the day it was built by hand with '
+                 f'`{REBUILD_CMD}`.']
     impacts = []
     for cid, c in P.index(plan)[3].items():
         if c.get('status') in ('proposed', 'approved'):
@@ -627,13 +830,24 @@ def main(argv=None):
                 r = CI.impact(plan, today, cid)
                 r['raised_by'], r['raised'] = c.get('raised_by'), c.get('raised')
                 impacts.append(r)
+            except P.CycleError as e:
+                not_read.append(f'{cid}: impact not computed (applying it gives a dependency cycle: {e}).')
             except Exception as e:  # noqa: BLE001
-                not_read.append(f'{cid}: impact not computed ({e}).')
-    prev = json.load(open(prev_path, encoding='utf-8')) if os.path.exists(prev_path) else None
+                not_read.append(f'{cid}: impact not computed ({e.args[0] if e.args else e}).')
+    prev = None
+    if os.path.exists(prev_path):
+        try:
+            prev = json.load(open(prev_path, encoding='utf-8'))
+        except ValueError:
+            prev = None
+        if not isinstance(prev, dict):
+            prev = None
+            not_read.append(f'{rel(prev_path)}: the previous snapshot is not valid JSON, so no change list is shown.')
     if prev:
         read_log.append(f'{rel(prev_path)} (previous snapshot, built {prev.get("built")})')
     page, snap = render(plan, text, rel(path), res, today, gates, confirms, metrics, prev, read_log, not_read,
-                        P.check(plan, today), impacts)
+                        P.check(raw, today, None if a.no_records else gates), impacts,
+                        records_read=not a.no_records, trace=trace)
     os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
     with open(out, 'w', encoding='utf-8') as f:
         f.write(page)
@@ -641,8 +855,12 @@ def main(argv=None):
         os.makedirs(os.path.dirname(os.path.abspath(save)), exist_ok=True)
         with open(save, 'w', encoding='utf-8') as f:
             json.dump(snap, f, indent=1, ensure_ascii=False)
-    print(f'Wrote {rel(out)} · {snap["status"]} · go-live {snap["go_live"]["forecast"]} (target {snap["go_live"]["target"]})'
-          + (f' · snapshot {rel(save)}' if save != 'none' else ''))
+    gl = snap['go_live']
+    if gl['forecast']:
+        go_s = f'go-live {gl["forecast"]} (target {gl["target"]})'
+    else:
+        go_s = 'go-live has no committed date' if res['go_live'].get('in_plan') else 'no go-live milestone in the plan'
+    print(f'Wrote {rel(out)} · {snap["status"]} · {go_s}' + (f' · snapshot {rel(save)}' if save != 'none' else ''))
     return 0
 
 

@@ -237,5 +237,16 @@
   "minutes": 20,
   "defects_caught": 0,
   "tokens": null
+ },
+ {
+  "date": "2026-11-29",
+  "stage": "Skill build (between G2 and Stage 3)",
+  "skill": "skill-fixes",
+  "title": "Review findings on the six skills fixed, re-attacked by a fresh reviewer",
+  "minutes": 65,
+  "fix_first": 31,
+  "fix_final": 2,
+  "human_edits": 0,
+  "tokens": null
  }
 ]

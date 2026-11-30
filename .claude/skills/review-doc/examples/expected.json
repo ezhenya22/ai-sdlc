@@ -1,7 +1,17 @@
 {
- "_comment": "Rule ids the checker must report (at least once) for each fixture, with --today 2026-11-23. Perfect fixtures must have zero Fix findings. Rule-only runs say \"Rules pass\", never \"Ready\".",
- "perfect/00-brief.md": {"fix": [], "status": "Rules pass"},
- "perfect/01-prd.md": {"fix": [], "status": "Rules pass", "coverage": "3 of 3"},
+ "_comment": "Rule ids the checker must report (at least once) for each fixture, with --today 2026-11-23. Perfect fixtures must have zero Fix and zero Check findings. Rule-only runs say \"Rules pass\", never \"Ready\". The PRD fixtures also carry the rules approved on 2026-11-28: P09 cited row ids and ranges, P10 at most 7 criteria per story (a Check), P11 inline numbers against \"Numbers and limits\", P12 cited question ids.",
+ "perfect/00-brief.md": {"fix": [], "check": [], "status": "Rules pass"},
+ "perfect/01-prd.md": {"fix": [], "check": [], "status": "Rules pass", "coverage": "3 of 3"},
  "broken/00-brief.md": {"fix": ["C02", "C03", "C04", "B02", "B03"], "check": ["B04"], "status": "Needs work"},
- "broken/01-prd.md": {"fix": ["P01", "P02", "P03", "P04", "P05", "P08"], "check": ["P06", "P07"], "status": "Needs work", "coverage": "1 of 3"}
+ "broken/01-prd.md": {"fix": ["P01", "P02", "P03", "P04", "P05", "P08", "P09", "P11", "P12"], "check": ["P06", "P07", "P09", "P10", "P11"], "status": "Needs work", "coverage": "1 of 3"},
+ "_registry_comment": "Doc types whose rule pass is the maker skill's own checker. Their fixtures stay in the maker's examples/ folder (read-only here; the test copies them to a temp folder). target paths are relative to that folder. prefix = the rule-id prefix the broken fixture must show. record = where the review record lands, relative to the same folder (.rules.* or .review.* is added). units = what the artifact must hold at least one of.",
+ "_registry": {
+  "adr (folder)": {"doc_type": "adr", "maker": "log-decision", "today": "2026-11-28", "perfect": "perfect/adr", "broken": "broken/adr", "prefix": "D", "record": "perfect/reviews/adr", "units": "ADRs", "criteria": 9, "per_unit": true},
+  "adr (one file)": {"doc_type": "adr", "maker": "log-decision", "today": "2026-11-28", "perfect": "perfect/adr/ADR-002-test-stack.md", "broken": "broken/adr/ADR-001-booking-store.md", "prefix": "D", "record": "perfect/reviews/ADR-002-test-stack", "units": "ADR", "criteria": 9, "per_unit": true},
+  "wireframes": {"doc_type": "wireframes", "maker": "draw-wireframes", "today": "2026-11-28", "perfect": "perfect/02-wireframes.md", "broken": "broken/02-wireframes.md", "prefix": "W", "record": "perfect/reviews/02-wireframes", "units": "frames", "criteria": 8},
+  "prototype": {"doc_type": "prototype", "maker": "build-prototype", "today": "2026-11-28", "perfect": "perfect/prototype", "broken": "broken/prototype", "prefix": "PT", "record": "perfect/reviews/prototype", "units": "screens", "criteria": 8},
+  "mvp-slice": {"doc_type": "mvp-slice", "maker": "slice-mvp", "today": "2026-11-28", "perfect": "perfect/03-mvp-slice.md", "broken": "broken/03-mvp-slice.md", "prefix": "S", "record": "perfect/reviews/03-mvp-slice", "units": "stories in", "criteria": 9},
+  "program": {"doc_type": "program", "maker": "run-program", "today": null, "perfect": "perfect/plan.yaml", "broken": "broken/plan.yaml", "prefix": "PR", "record": "perfect/reviews/plan", "units": "milestones", "criteria": 7, "needs": "yaml"},
+  "rollout": {"doc_type": "rollout", "maker": "run-program", "today": "2027-02-15", "perfect": "records/docs/travel-wave2/05-rollout.md", "broken": "broken/05-rollout.md", "prefix": "RO", "record": "records/docs/travel-wave2/reviews/05-rollout", "units": null, "criteria": 3, "needs": "yaml"}
+ }
 }
