@@ -176,12 +176,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 887,
+                  "duration": 1063,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-30T18:46:54.777Z",
+                  "startTime": "2026-11-30T19:01:08.967Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -199,12 +199,12 @@
                   "workerIndex": 4,
                   "parallelIndex": 1,
                   "status": "passed",
-                  "duration": 570,
+                  "duration": 835,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-30T18:46:59.318Z",
+                  "startTime": "2026-11-30T19:01:14.803Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -233,12 +233,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 1,
                   "status": "passed",
-                  "duration": 921,
+                  "duration": 1122,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-30T18:46:54.776Z",
+                  "startTime": "2026-11-30T19:01:08.946Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -253,15 +253,15 @@
               "projectName": "laptop-1280",
               "results": [
                 {
-                  "workerIndex": 4,
-                  "parallelIndex": 1,
+                  "workerIndex": 5,
+                  "parallelIndex": 2,
                   "status": "passed",
-                  "duration": 510,
+                  "duration": 1105,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-30T18:47:00.040Z",
+                  "startTime": "2026-11-30T19:01:16.159Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -290,12 +290,12 @@
                   "workerIndex": 2,
                   "parallelIndex": 2,
                   "status": "passed",
-                  "duration": 887,
+                  "duration": 1090,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-30T18:46:54.751Z",
+                  "startTime": "2026-11-30T19:01:08.965Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -310,15 +310,15 @@
               "projectName": "laptop-1280",
               "results": [
                 {
-                  "workerIndex": 5,
-                  "parallelIndex": 2,
+                  "workerIndex": 6,
+                  "parallelIndex": 3,
                   "status": "passed",
-                  "duration": 555,
+                  "duration": 1035,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-30T18:47:00.535Z",
+                  "startTime": "2026-11-30T19:01:16.257Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -343,7 +343,7 @@
         {
           "title": "ST-11 Open a room and invite others",
           "file": "st11-room.spec.ts",
-          "line": 24,
+          "line": 26,
           "column": 6,
           "specs": [
             {
@@ -362,12 +362,12 @@
                       "workerIndex": 3,
                       "parallelIndex": 3,
                       "status": "passed",
-                      "duration": 1634,
+                      "duration": 1770,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T18:46:54.788Z",
+                      "startTime": "2026-11-30T19:01:09.065Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -382,15 +382,15 @@
                   "projectName": "laptop-1280",
                   "results": [
                     {
-                      "workerIndex": 6,
+                      "workerIndex": 7,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1607,
+                      "duration": 1953,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T18:47:00.699Z",
+                      "startTime": "2026-11-30T19:01:16.824Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -400,7 +400,7 @@
               ],
               "id": "93048d93fb8cc9e90b39-e4e4853c5f24336a7bfe",
               "file": "st11-room.spec.ts",
-              "line": 25,
+              "line": 27,
               "column": 3
             },
             {
@@ -419,12 +419,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2662,
+                      "duration": 3329,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T18:46:56.049Z",
+                      "startTime": "2026-11-30T19:01:10.560Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -439,15 +439,15 @@
                   "projectName": "laptop-1280",
                   "results": [
                     {
-                      "workerIndex": 7,
-                      "parallelIndex": 3,
+                      "workerIndex": 4,
+                      "parallelIndex": 1,
                       "status": "passed",
-                      "duration": 2756,
+                      "duration": 3375,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T18:47:00.760Z",
+                      "startTime": "2026-11-30T19:01:16.120Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -457,7 +457,7 @@
               ],
               "id": "93048d93fb8cc9e90b39-2c8f81025a0381e20b11",
               "file": "st11-room.spec.ts",
-              "line": 34,
+              "line": 36,
               "column": 3
             },
             {
@@ -476,12 +476,12 @@
                       "workerIndex": 2,
                       "parallelIndex": 2,
                       "status": "passed",
-                      "duration": 2420,
+                      "duration": 3040,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T18:46:56.051Z",
+                      "startTime": "2026-11-30T19:01:10.605Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -496,15 +496,15 @@
                   "projectName": "laptop-1280",
                   "results": [
                     {
-                      "workerIndex": 4,
-                      "parallelIndex": 1,
+                      "workerIndex": 5,
+                      "parallelIndex": 2,
                       "status": "passed",
-                      "duration": 2439,
+                      "duration": 2827,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T18:47:00.587Z",
+                      "startTime": "2026-11-30T19:01:17.657Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -514,7 +514,7 @@
               ],
               "id": "93048d93fb8cc9e90b39-b2fb5910a106073e259b",
               "file": "st11-room.spec.ts",
-              "line": 56,
+              "line": 60,
               "column": 3
             },
             {
@@ -533,12 +533,12 @@
                       "workerIndex": 1,
                       "parallelIndex": 1,
                       "status": "passed",
-                      "duration": 2830,
+                      "duration": 3491,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T18:46:56.070Z",
+                      "startTime": "2026-11-30T19:01:10.642Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -553,15 +553,15 @@
                   "projectName": "laptop-1280",
                   "results": [
                     {
-                      "workerIndex": 5,
-                      "parallelIndex": 2,
+                      "workerIndex": 6,
+                      "parallelIndex": 3,
                       "status": "passed",
-                      "duration": 2627,
+                      "duration": 2793,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T18:47:01.241Z",
+                      "startTime": "2026-11-30T19:01:17.735Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -571,7 +571,7 @@
               ],
               "id": "93048d93fb8cc9e90b39-0e532c2ca98d88141ebe",
               "file": "st11-room.spec.ts",
-              "line": 73,
+              "line": 80,
               "column": 3
             },
             {
@@ -590,12 +590,12 @@
                       "workerIndex": 3,
                       "parallelIndex": 3,
                       "status": "passed",
-                      "duration": 3440,
+                      "duration": 4502,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T18:46:56.744Z",
+                      "startTime": "2026-11-30T19:01:11.177Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -610,15 +610,15 @@
                   "projectName": "laptop-1280",
                   "results": [
                     {
-                      "workerIndex": 6,
+                      "workerIndex": 7,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 3175,
+                      "duration": 3348,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T18:47:02.488Z",
+                      "startTime": "2026-11-30T19:01:19.030Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -628,7 +628,7 @@
               ],
               "id": "93048d93fb8cc9e90b39-e3b7b86e08dfa53e22c1",
               "file": "st11-room.spec.ts",
-              "line": 88,
+              "line": 95,
               "column": 3
             },
             {
@@ -647,12 +647,12 @@
                       "workerIndex": 2,
                       "parallelIndex": 2,
                       "status": "passed",
-                      "duration": 1569,
+                      "duration": 1960,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T18:46:58.478Z",
+                      "startTime": "2026-11-30T19:01:13.651Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -670,12 +670,12 @@
                       "workerIndex": 4,
                       "parallelIndex": 1,
                       "status": "passed",
-                      "duration": 1348,
+                      "duration": 1441,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T18:47:03.033Z",
+                      "startTime": "2026-11-30T19:01:19.513Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -685,7 +685,7 @@
               ],
               "id": "93048d93fb8cc9e90b39-693516950fa99d4e8ea4",
               "file": "st11-room.spec.ts",
-              "line": 102,
+              "line": 109,
               "column": 3
             },
             {
@@ -704,12 +704,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1417,
+                      "duration": 1907,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T18:46:58.725Z",
+                      "startTime": "2026-11-30T19:01:13.909Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -724,15 +724,15 @@
                   "projectName": "laptop-1280",
                   "results": [
                     {
-                      "workerIndex": 7,
+                      "workerIndex": 6,
                       "parallelIndex": 3,
                       "status": "passed",
-                      "duration": 1319,
+                      "duration": 1435,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T18:47:03.699Z",
+                      "startTime": "2026-11-30T19:01:20.573Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -742,7 +742,7 @@
               ],
               "id": "93048d93fb8cc9e90b39-f4cf7a32901bef7bb353",
               "file": "st11-room.spec.ts",
-              "line": 113,
+              "line": 120,
               "column": 3
             }
           ]
@@ -752,8 +752,8 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-11-30T18:46:52.264Z",
-    "duration": 13470.017,
+    "startTime": "2026-11-30T19:01:06.163Z",
+    "duration": 16286.888,
     "expected": 20,
     "skipped": 0,
     "unexpected": 0,
