@@ -105,8 +105,8 @@ it keeps every rule in the one place every request passes through.
 | CloudOps | region | Supabase project in us-east-2 (East US, Ohio), read back from the Management API | done | docs/travel/infra/supabase-settings.json | Eugene Tarasov | 2026-11-29 |
 | CloudOps | cost-caps | Supabase stays on the Free plan, which has no bill that can grow; the model workspace's spend limit in the Claude Console is at or below $20 a month, read back by the owner: confirm — Eugene Tarasov, by 2026-12-02 | planned | docs/travel/infra/cost-caps.md | Eugene Tarasov | 2026-12-02 |
 | CloudOps | keep-alive | A daily scheduled workflow writes one heartbeat row so the Free project does not pause after a week | done | .github/workflows/keepalive.yml | Eugene Tarasov | 2026-11-23 |
-| DevOps | ci | On every push: type check, `vitest run`, `npx playwright test` with the axe scan, `scripts/check-sources.ts`, `scripts/trace.ts`, the skills' self-tests | planned | .github/workflows/ci.yml | Eugene Tarasov | 2026-11-30 |
-| DevOps | tests | One test per criterion and table row, named by its id; Playwright at 360 CSS pixels and laptop size, in real time; the trace reports N of N | planned | app/playwright.config.ts | Eugene Tarasov | 2026-11-30 |
+| DevOps | ci | On every push: type check, `vitest run`, `npx playwright test` with the axe scan, `scripts/check-sources.ts`, `scripts/trace.ts` (in `app.yml`), the skills' self-tests (in `skills.yml`) | done | .github/workflows/app.yml | Eugene Tarasov | 2026-11-30 |
+| DevOps | tests | One test per criterion and table row, named by its id; Playwright at 360 CSS pixels and laptop size, in real time; the trace reports N of N | done | app/playwright.config.ts | Eugene Tarasov | 2026-11-30 |
 | DevOps | preview-deploys | GitHub Pages publishes one site per repository and offers no preview address per change, so each change is checked by the CI run and a local preview build before it is merged (ADR-004) | n/a | — | Eugene Tarasov | — |
 | DevOps | release-freeze | No merge to main from 24 hours before the walkthrough except a fix the owner approves in writing; the deploy workflow skips a push in the freeze unless its message carries `freeze-exception:` and a reason | planned | docs/travel/infra/release-freeze.md | Eugene Tarasov | 2026-12-03 |
 | SecOps | row-level-security | Every "no" cell of "Who may do what" (PM-01 to PM-20) sent straight to the server is refused and returns no data; a seat the sign-in does not hold is refused (AC-20.4) | planned | app/tests/security/rls-attack.test.ts | Eugene Tarasov | 2026-12-02 |
@@ -117,3 +117,8 @@ it keeps every rule in the one place every request passes through.
 
 Date change after approval (owner's decision, 2026-11-30, gate G4 answer P1): `ci` and `tests` moved from 2026-12-01 to
 2026-11-30, so CI exists before the first story (ST-11) merges. The decision itself is unchanged.
+
+
+Evidence path and status after approval (owner's decision, 2026-11-30, "ci_file: OK"): the app's CI lives in
+`.github/workflows/app.yml`, not `ci.yml`, beside the skills' own `skills.yml`; the decision is unchanged. `ci` and
+`tests` read done on 2026-11-30: both workflows green on GitHub for the scaffolding (DEP-02) and for ST-11.

@@ -730,9 +730,10 @@ def main():
     real_prd = os.path.join(real_root, 'docs', 'travel', '01-prd.md')
     if os.path.isfile(real_prd) and (os.path.isdir(os.path.join(real_root, '.git'))
                                      or os.path.isfile(os.path.join(real_root, '.git'))):
-        p = sh([sys.executable, '-I', CHECK, real_prd, 'ST-11', '--repo', real_root, '--main', 'HEAD', '--json'], ok=False)
+        # ST-08 waits outside the MVP 1 slice, so it stays unbuilt (ST-11, used here first, was built on 2026-11-30).
+        p = sh([sys.executable, '-I', CHECK, real_prd, 'ST-08', '--repo', real_root, '--main', 'HEAD', '--json'], ok=False)
         rep = json.loads(p.stdout) if p.stdout.startswith('{') else {}
-        check('real PRD, ST-11 before its build: Needs work, every criterion missing a test, no crash',
+        check('real PRD, ST-08 (unbuilt, outside the slice): Needs work, every criterion missing a test, no crash',
               p.returncode == 1 and rep.get('trace', {}).get('criteria', '').startswith('0 of')
               and 'B02' in rules(rep, 'fix') and 'Traceback' not in p.stderr, p.stderr[-300:])
 

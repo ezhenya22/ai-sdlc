@@ -5,7 +5,8 @@ id: ADR-010
 title: Run database tests and CI against a second Supabase project used only for tests
 kind: decision
 version: 1
-status: draft
+status: approved
+approved_on: 2026-11-30
 owner: Eugene Tarasov (product owner)
 prd: docs/travel/01-prd.md
 sources:
