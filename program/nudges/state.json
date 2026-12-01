@@ -9,9 +9,13 @@
     "MS-06": "2026-12-01|open",
     "MS-07": "2026-12-01|open",
     "MS-08": "2026-12-02|open",
-    "MS-09": "2026-12-02|open"
+    "MS-09": "2026-12-02|open",
+    "MS-10": "2026-12-02|open",
+    "MS-11": "2026-12-02|open",
+    "MS-12": "2026-12-02|open",
+    "MS-13": "2026-12-02|open"
    },
-   "last_drafted": "2026-11-30"
+   "last_drafted": "2026-12-01"
   },
   "Panel lead": {
    "items": {},
@@ -23,24 +27,32 @@
     "DEP-03": "2026-12-03|2026-12-01|promised",
     "DEP-04": "2026-12-02|2026-12-02|promised",
     "DEP-05": "2026-12-03|2026-12-02|promised",
-    "DEP-06": "2026-12-03|2026-12-02|promised"
+    "DEP-06": "2026-12-03|2026-12-02|promised",
+    "DEP-08": "2026-12-03|2026-12-03|promised",
+    "MS-17": "2026-12-03|open"
    },
-   "last_drafted": "2026-11-30"
+   "last_drafted": "2026-12-01"
   },
   "Product owner": {
    "items": {
     "DEP-01": "2026-11-30|2026-11-30|promised",
     "DEP-07": "2026-12-03|2026-12-02|promised",
-    "DEP-09": "2026-12-02|2026-12-02|promised",
+    "DEP-09": "2026-12-01|2026-12-01|promised",
     "DEP-11": "2026-12-02|2026-12-02|promised",
+    "DEP-14": "2026-12-03|2026-12-03|promised",
     "MS-01": "2026-11-30|open",
-    "MS-14": "2026-12-01|open"
+    "MS-14": "2026-12-01|open",
+    "MS-16": "2026-12-03|open",
+    "MS-22": "2026-12-02|open"
    },
-   "last_drafted": "2026-11-30"
+   "last_drafted": "2026-12-01"
   },
   "UAT helper": {
-   "items": {},
-   "last_drafted": null
+   "items": {
+    "DEP-12": "2026-12-01|2026-12-01|promised",
+    "MS-15": "2026-12-03|open"
+   },
+   "last_drafted": "2026-12-01"
   }
  },
  "schema": "run-program/nudges-state/1"
