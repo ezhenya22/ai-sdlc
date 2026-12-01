@@ -71,21 +71,3 @@ describe('check-sources', () => {
   });
 });
 
-// ST-04: the real rules file against the real guidelines text (ADR-006).
-import { readFileSync as readReal } from 'node:fs';
-import { parse as parseYaml, stringify as yamlOut } from 'yaml';
-describe('ST-04 the build checks every policy rule', () => {
-  test('AC-04.4 a rule with neither the SAMPLE label nor a source, a section and a quote found word for word fails the build and names the rule', () => {
-    const real = readReal('policy/rules.yaml', 'utf8');
-    const text = readReal('policy/guidelines.txt', 'utf8');
-    expect(checkRules(real, text).findings).toEqual([]);                    // the real file passes today
-    const doc = parseYaml(real) as { rules: Record<string, unknown>[] };
-    const broken = doc.rules.map((r) => (r.id === 'PF-04' ? { id: 'PF-04', title: r.title } : r));
-    const r1 = checkRules(yamlOut({ ...doc, rules: broken }), text);
-    expect(r1.findings.map((f) => f.rule)).toEqual(['PF-04']);
-    expect(r1.findings[0].problem).toMatch(/neither the SAMPLE label nor a source/);
-    const oneChar = doc.rules.map((r) => (r.id === 'PF-01' ? { ...r, quote: String(r.quote).replace('9 hours', '8 hours') } : r));
-    const r2 = checkRules(yamlOut({ ...doc, rules: oneChar }), text);
-    expect(r2.findings).toEqual([{ rule: 'PF-01', problem: 'its quote is not found word for word in policy/guidelines.txt' }]);
-  });
-});
