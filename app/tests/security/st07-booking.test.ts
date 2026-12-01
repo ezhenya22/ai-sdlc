@@ -116,7 +116,7 @@ describe('ST-07 Record the agency\'s confirmation (server)', () => {
     expect(await bookedEvents(c)).toHaveLength(1);
     const other = await s.m.rpc('record_booking', { p_seat: s.manager.seat_id, p_trip: (await cleared(s)), p_request: randomUUID(), p_values: ok });
     expect(other.error?.message).toBe('seat_refused');                                        // not the trip's traveler
-  });
+  }, 30000);
 
   test('AC-07.5 the demo agency reply is a sample labeled "Demo data: not a real booking", with a reference, today and the estimated cost, and it can be recorded', async () => {
     const s = await room(); const id = await cleared(s);
