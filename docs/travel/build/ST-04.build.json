@@ -1,0 +1,142 @@
+{
+ "app": "travel",
+ "author": {
+  "agent": "build-story",
+  "session": "d7b85ece-db78-468f-89c2-7b5e0171528b"
+ },
+ "base": "29307a9ddc41c8ddcb320bf4a5865768a1adbb34",
+ "commits": [
+  {
+   "sha": "5f9e704efcabe04d55a72f01d569e86812ef6a4e",
+   "subject": "ST-04: tests for AC-04.1 to AC-04.4 (PF-01 to PF-05; AC-04.3 written now, closes with ST-03)"
+  },
+  {
+   "sha": "8df47780dc2dd90dd9eabcf8401fb97319100a7e",
+   "subject": "ST-04: tests: a Manager seat now reads the team's trips (PM \"team\"), so ST-01's read test expects it"
+  },
+  {
+   "sha": "315b2288b5c0c3382899a06fe614776af29d6f8f",
+   "subject": "ST-04: the guidelines text with its fingerprint, policy/rules.yaml (PF-01 to PF-05, every quote checked), and the migration generator (ADR-006)"
+  },
+  {
+   "sha": "ecbf8b9e03d3e99abd2361754564e82e065018b5",
+   "subject": "ST-04: compute_flags in the database, kept with the submission by submit_trip; seeded trips flagged; Manager seats read the team's trips"
+  },
+  {
+   "sha": "7378b8d47b1418ec0ac2bdd471dfa634a99c6aaa",
+   "subject": "ST-04: the trip shows its policy flags word for word with the section, for the traveler and the manager"
+  },
+  {
+   "sha": "d94d46dd0b919b8eeabc0e278e412bfd50e578d6",
+   "subject": "ST-04: tests: the Manager window reads this trip among the team's (seeded ones too, PM-13)"
+  },
+  {
+   "sha": "bc8730b815db43ef5ffe6025c7b8bf1dbf90a40d",
+   "subject": "ST-04: tests: PF-04's line comes after the guideline's exact words, as the PRD row and the prototype order them (AC-04.1)"
+  },
+  {
+   "sha": "254e0d4748abe528b55328f6b443428c37856236",
+   "subject": "ST-04: rules carry lines after the quote (PF-04), in the PRD row's order"
+  },
+  {
+   "sha": "1fd25ea9ae291c0c6e89f9870b8259746cd650d0",
+   "subject": "ST-04: policy_rules.after_lines and compute_flags emits it; the regenerated policy_rules migration"
+  },
+  {
+   "sha": "8c69700a7ceff147d0d6cd5770681d6aab566349",
+   "subject": "ST-04: PF-04's line shows after the guideline's exact words"
+  },
+  {
+   "sha": "be4a2e3a3eaa3e7a2c5cb60e685d0fd53494bd17",
+   "subject": "ST-04: test reports and screenshots"
+  }
+ ],
+ "deferred": [
+  {
+   "ac": "AC-04.3",
+   "closes_with": "ST-03"
+  }
+ ],
+ "functions": [
+  "compute_flags",
+  "submit_trip",
+  "flag_seeded",
+  "open_room"
+ ],
+ "head": "be4a2e3a3eaa3e7a2c5cb60e685d0fd53494bd17",
+ "measured": {
+  "minutes": 18,
+  "tokens": null
+ },
+ "migrations": [
+  "supabase/migrations/20261130200000_st04_policy_flags.sql",
+  "supabase/migrations/20261201040821_policy_rules_d58c2100.sql",
+  "supabase/migrations/20261201041000_st04_flag_line_order.sql",
+  "supabase/migrations/20261201041745_policy_rules_e4ec3d00.sql"
+ ],
+ "not_done": [
+  "AC-04.3 (the history keeps the flags at the manager's approval) closes with ST-03, as the slice's Build order note says: its test is written and skipped, and needs ST-03's decide_trip. The flags are already kept in the Submitted history entry, so ST-03's decision entry can copy them.",
+  "policy/guidelines.txt is the text of the public guidelines PDF, extracted by scripts/extract-guidelines.sh with pdftotext; the PDF's SHA-256 (bebd892d…7a74) matches the one read on 2026-11-23. The release re-check of the fingerprint is DEP-14 (2026-12-03), not done here.",
+  "Flag titles (Business class, Government official, Short notice) and the order of lines follow the approved prototype; the PRD rows fix the quoted words, the PF-02 title and the PF-04 and PF-05 lines.",
+  "The manager's trip screen has no Approve, Decline or reason yet (ST-03), and no Team trips list (ST-02): a Manager seat opens a trip by its address (#trip/<id>). The traveler's \"Waiting for your manager\" line is ST-02's (AC-02.3).",
+  "Manager seats now read every trip of their room and their history (PM \"team\", seeded trips too, PM-13): ST-01's read test was updated to expect it. The org leader still reads none.",
+  "The seeded history's trips are flagged when a room opens, on each seeded trip's own submit date; rooms opened before this story keep empty flags on their seeded trips.",
+  "The policy_rules table is written only by the generated migration; the test scripts/gen-policy-migration.test.ts fails when it is older than policy/rules.yaml. A generated migration is stamped with the UTC time, so a hand-written migration of the same story must sort before it (one did not, and was renamed).",
+  "Minutes are wall clock on the story branch, 8:05 to 8:23 PM PT by the shell clock; tokens are not known."
+ ],
+ "pack": "docs/travel/packs/ST-04.pack.json",
+ "prd_sha256": "29f8b68c5d09b557b5cd764e9ae64b43904f9f1b57cf2421c27578c6b6f459f0",
+ "reports": [
+  "docs/travel/build/ST-04/vitest.json",
+  "docs/travel/build/ST-04/playwright.json"
+ ],
+ "schema": "build-story/1",
+ "screens": [
+  {
+   "adr": null,
+   "prototype": "docs/travel/prototype/index.html#st04-trip",
+   "screen": "Manager opens a trip with three flags",
+   "screenshot": "docs/travel/build/ST-04/st04-trip-manager-360.png"
+  },
+  {
+   "adr": null,
+   "prototype": "docs/travel/prototype/index.html#st04-traveler",
+   "screen": "Traveler opens the same trip",
+   "screenshot": "docs/travel/build/ST-04/st04-trip-traveler-360.png"
+  },
+  {
+   "adr": null,
+   "prototype": "docs/travel/prototype/index.html#st04-traveler",
+   "screen": "Traveler: Business class with a cost saving",
+   "screenshot": "docs/travel/build/ST-04/st04-traveler-traveler-360.png"
+  },
+  {
+   "adr": null,
+   "prototype": "docs/travel/prototype/index.html#st04-trip",
+   "screen": "Manager: Business class with a cost saving",
+   "screenshot": "docs/travel/build/ST-04/st04-traveler-manager-360.png"
+  },
+  {
+   "adr": null,
+   "prototype": "docs/travel/prototype/index.html#st04-noflags",
+   "screen": "Manager: no policy flags",
+   "screenshot": "docs/travel/build/ST-04/st04-noflags-manager-360.png"
+  },
+  {
+   "adr": null,
+   "prototype": "docs/travel/prototype/index.html#st04-traveler",
+   "screen": "Traveler: no policy flags",
+   "screenshot": "docs/travel/build/ST-04/st04-noflags-traveler-360.png"
+  }
+ ],
+ "status": "ready for review",
+ "story": "ST-04",
+ "tests": [
+  "app/e2e/st04-flags.spec.ts",
+  "app/tests/helpers/flags.ts",
+  "app/tests/security/st01-request.test.ts",
+  "app/tests/security/st04-flags.test.ts",
+  "scripts/check-sources.test.ts",
+  "scripts/gen-policy-migration.test.ts"
+ ]
+}
