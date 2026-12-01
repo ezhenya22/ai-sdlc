@@ -60,3 +60,8 @@ main p > a:not(.btn) { display: inline-block; min-height: var(--tap); line-heigh
 .flag .src, .flag .ln { display: block; font-size: 13px; }
 .flag .src { color: var(--muted); }
 .noflags { border: 2px dashed var(--line); border-radius: 10px; padding: 10px; font-weight: 600; }
+
+/* ST-03 decision buttons side by side (prototype .btnrow). */
+.btnrow { display: flex; gap: 8px; }
+.btnrow .btn { flex: 1; }
+.btn[aria-disabled="true"] { opacity: .55; cursor: not-allowed; }

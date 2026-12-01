@@ -10,11 +10,11 @@ export type TripInput = {
 export type FieldErrors = Partial<Record<keyof TripInput, string>>;
 export type Trip = { id: string; destination: string; start_date: string; end_date: string; business_reason: string;
   estimated_cost: number; travel_class: string; longest_segment_hours: number | null; cost_saving: boolean | null;
-  gov_official: boolean; status: string; traveler_persona: string; flags: Flag[] };
+  gov_official: boolean; status: string; traveler_persona: string; flags: Flag[]; version: number };
 /** A policy flag as the server computed and kept it (compute_flags, ADR-006): the screens show it, never decide it. */
 export type Flag = { id: string; title: string; lines: string[]; quote: string; after?: string[]; source: string };
-export type TripEvent = { kind: string; persona: string; at: string; reason: string | null };
-export type TeamTrip = Trip & { notice_at: string | null; declined_by: string | null };
+export type TripEvent = { kind: string; persona: string; at: string; reason: string | null; details?: { flags?: Flag[] } | null };
+export type TeamTrip = Trip & { notice_at: string | null; decided: { kind: string; persona: string; at: string } | null };
 
 export const CLASSES = ['Economy', 'Premium economy', 'Business'];
 export const STATUS: Record<string, string> = { waiting: 'Waiting for manager', cleared: 'Cleared to book', declined: 'Declined', booked: 'Booked', cancelled: 'Cancelled' };
@@ -96,7 +96,7 @@ export async function myTrips(seat_id: string): Promise<Trip[]> {
 export async function tripWithHistory(seat_id: string, id: string): Promise<{ trip: Trip; events: TripEvent[] } | null> {
   const [t, e] = await Promise.all([
     supabase().from('trips').select('*').eq('id', id).setHeader('x-seat', seat_id).maybeSingle(),
-    supabase().from('trip_events').select('kind, persona, at, reason').eq('trip_id', id).order('id').setHeader('x-seat', seat_id),
+    supabase().from('trip_events').select('kind, persona, at, reason, details').eq('trip_id', id).order('id').setHeader('x-seat', seat_id),
   ]);
   if (t.error || e.error) throw new Error((t.error ?? e.error)!.message);
   return t.data ? { trip: t.data as Trip, events: (e.data ?? []) as TripEvent[] } : null;
@@ -128,9 +128,29 @@ export async function resubmitTrip(seat_id: string, trip_id: string, t: TripInpu
 export async function teamTrips(seat_id: string): Promise<TeamTrip[]> {
   const [t, e] = await Promise.all([
     supabase().from('trips').select('*').order('submitted_at', { ascending: false }).setHeader('x-seat', seat_id),
-    supabase().from('trip_events').select('trip_id, kind, persona, at').in('kind', ['notice_sent', 'declined']).order('at').setHeader('x-seat', seat_id),
+    supabase().from('trip_events').select('trip_id, kind, persona, at').in('kind', ['notice_sent', 'declined', 'approved']).order('at').setHeader('x-seat', seat_id),
   ]);
   if (t.error || e.error) throw new Error((t.error ?? e.error)!.message);
-  const last = (id: string, kind: string) => (e.data ?? []).filter((x) => x.trip_id === id && x.kind === kind).pop();
-  return ((t.data ?? []) as Trip[]).map((x) => ({ ...x, notice_at: last(x.id, 'notice_sent')?.at ?? null, declined_by: last(x.id, 'declined')?.persona ?? null }));
+  const last = (id: string, kinds: string[]) => (e.data ?? []).filter((x) => x.trip_id === id && kinds.includes(x.kind)).pop();
+  return ((t.data ?? []) as Trip[]).map((x) => {
+    const d = last(x.id, ['approved', 'declined']);
+    return { ...x, notice_at: last(x.id, ['notice_sent'])?.at ?? null, decided: d ? { kind: d.kind, persona: d.persona, at: d.at } : null };
+  });
+}
+
+export type DecideResult = { ok: true } | { ok: false; code: string; detail: Record<string, unknown> | null };
+/** Approve or Decline through decide_trip (ST-03): it checks the seat, the status, the version this screen read and the
+ *  start date on the server, once per request key. */
+export async function decideTrip(seat_id: string, trip: Trip, decision: 'approve' | 'decline', reason: string): Promise<DecideResult> {
+  const keyName = `travel.request.decide_trip.${trip.id}.${trip.version}`;
+  const payload = { decision, reason };
+  const { error } = await supabase().rpc('decide_trip', { p_seat: seat_id, p_trip: trip.id, p_decision: decision,
+    p_reason: reason.trim() ? reason : null, p_version: trip.version, p_request: requestKeyFor(keyName, payload) });
+  if (error) {
+    let detail: Record<string, unknown> | null = null;
+    try { detail = error.details ? JSON.parse(error.details) : null; } catch { detail = null; }
+    return { ok: false, code: error.message, detail };
+  }
+  sessionStorage.removeItem(keyName);
+  return { ok: true };
 }

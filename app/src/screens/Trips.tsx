@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import type { Seat } from '../lib/session';
-import { CLASSES, EVENT, fieldErrors, money, myTrips, orgTime, resubmitTrip, STATUS, submitTrip, teamTrips, tripWithHistory,
+import { CLASSES, decideTrip, EVENT, fieldErrors, money, myTrips, orgTime, resubmitTrip, STATUS, submitTrip, teamTrips, today, tripWithHistory,
   type FieldErrors, type Flag, type TeamTrip, type Trip, type TripEvent, type TripInput } from '../lib/trips';
 import { useRoomSignal } from '../lib/live';
 import { SeatLine } from './Room';
@@ -182,8 +182,9 @@ export function Flags({ flags }: { flags: Flag[] }) {
 export function TripView({ seat, id, onBack, onRevise }: { seat: Seat; id: string; onBack: () => void; onRevise?: () => void }) {
   const [data, setData] = useState<{ trip: Trip; events: TripEvent[] } | null | undefined>(undefined);
   const [failed, setFailed] = useState(false);
+  const [reread, setReread] = useState(0);
   const tick = useRoomSignal(seat.room_id);
-  useEffect(() => { tripWithHistory(seat.seat_id, id).then((x) => { setData(x); setFailed(false); }, () => setFailed(true)); }, [seat.seat_id, id, tick]);
+  useEffect(() => { tripWithHistory(seat.seat_id, id).then((x) => { setData(x); setFailed(false); }, () => setFailed(true)); }, [seat.seat_id, id, tick, reread]);
   const back = <p><a href="#" onClick={(e) => { e.preventDefault(); onBack(); }}>{seat.role === 'manager' ? '‹ Team trips' : '‹ My trips'}</a></p>;
   if (failed) return <section>{back}<p className="msg bad" role="alert">This trip couldn't be loaded. Check your connection and try again.</p></section>;
   if (data === undefined) return <section>{back}<p className="hint" role="status">Loading the trip…</p></section>;
@@ -211,9 +212,15 @@ export function TripView({ seat, id, onBack, onRevise }: { seat: Seat; id: strin
         <div className="kv"><span>Estimated cost, in US dollars</span><span>{money(trip.estimated_cost)}</span></div>
       </div>
       <Flags flags={trip.flags ?? []} />
+      {seat.role === 'manager' && <Decide seat={seat} trip={trip} onDecided={() => setReread((n) => n + 1)} />}
       <p className="sec">History</p>
       <ol className="hist" data-testid="history">
-        {events.map((e, i) => <li key={i}>{EVENT[e.kind] ?? e.kind} · {e.persona} · {orgTime(e.at)}{e.reason ? ` · Reason: ${e.reason}` : ''}</li>)}
+        {events.map((e, i) => (
+          <li key={i}>{EVENT[e.kind] ?? e.kind} · {e.persona} · {orgTime(e.at)}{e.reason ? ` · Reason: ${e.reason}` : ''}
+            {(e.kind === 'approved' || e.kind === 'declined') && (e.details?.flags?.length ?? 0) > 0 &&
+              <span className="ln" data-testid="decision-flags"><br />Flags shown at the decision: {e.details!.flags!.map((f) => f.title).join(' · ')}</span>}
+          </li>
+        ))}
       </ol>
       {seat.role === 'traveler' && trip.status === 'declined' && onRevise && <button className="btn" onClick={onRevise}>Revise and submit again</button>}
     </section>
@@ -232,7 +239,8 @@ export function ReviseTrip({ seat, id, onBack, onDone }: { seat: Seat; id: strin
 const teamLine = (t: TeamTrip) => {
   const flags = t.flags?.length ? ` · ⚑ ${t.flags.length} flag${t.flags.length > 1 ? 's' : ''}` : '';
   if (t.notice_at) return `${t.traveler_persona} · ${t.destination} · Notice sent to manager · ${orgTime(t.notice_at)}`;
-  if (t.status === 'declined' && t.declined_by) return `${t.traveler_persona} · ${t.destination} · Declined by ${t.declined_by}`;
+  if (t.status === 'declined' && t.decided?.kind === 'declined') return `${t.traveler_persona} · ${t.destination} · Declined by ${t.decided.persona}`;
+  if (t.status === 'cleared' && t.decided?.kind === 'approved') return `${t.traveler_persona} · ${t.destination} · Approved by ${t.decided.persona} · ${orgTime(t.decided.at)}`;
   if (t.status === 'waiting') return `${t.traveler_persona} · ${t.destination} · ${t.start_date} · ${money(t.estimated_cost)}${flags}`;
   return `${t.traveler_persona} · ${t.destination}`;
 };
@@ -270,5 +278,59 @@ export function TeamTrips({ seat, justSeated, onOpen }: { seat: Seat; justSeated
         <p className="sec">Decided</p>{list(decided, 'decided')}
       </>}
     </section>
+  );
+}
+
+/** Approve or Decline from a Manager seat (ST-03, prototype #st03-trip). The server decides every rule; this panel
+ *  shows its answer in the PRD's words. A refusal's message stays on screen while the trip is read again. */
+function Decide({ seat, trip, onDecided }: { seat: Seat; trip: Trip; onDecided: () => void }) {
+  const [reason, setReason] = useState('');
+  const [err, setErr] = useState('');
+  const [alert, setAlert] = useState('');
+  const [busy, setBusy] = useState(false);
+  const passed = trip.status === 'waiting' && trip.start_date < today();
+  const act = async (decision: 'approve' | 'decline') => {
+    setErr(''); setAlert('');
+    if (decision === 'approve' && passed) return;                  // aria-disabled: the server refuses it too (AC-03.6)
+    if (decision === 'decline' && !reason.trim()) { setErr('Add a reason for declining'); return; }
+    setBusy(true);
+    try {
+      const r = await decideTrip(seat.seat_id, trip, decision, reason);
+      if (!r.ok) {
+        const d = r.detail ?? {};
+        if (r.code === 'reason_required') setErr('Add a reason for declining');
+        else if (r.code === 'reason_too_long') setErr('Use 500 characters or fewer');
+        else if (r.code === 'already_decided') setAlert(`Already decided · ${d.decision === 'declined' ? 'Declined' : 'Approved'} by ${d.persona} · ${orgTime(String(d.at))}`);
+        else if (r.code === 'trip_changed' || r.code === 'not_waiting') setAlert('This trip changed. Review it again.');
+        else if (r.code === 'start_passed') setAlert('Start date has passed');
+        else if (r.code === 'seat_refused') setAlert("Your seat can't do this");
+        else setAlert('The decision was not sent. Check your connection and try again.');
+      } else {
+        setReason('');
+      }
+      onDecided();                                                 // read the trip again: its status, history, values
+    } catch {
+      setAlert('The decision was not sent. Check your connection and try again.');
+    } finally {
+      setBusy(false);
+    }
+  };
+  return (
+    <>
+      {alert && <p className="msg bad" role="alert">{alert}</p>}
+      {trip.status === 'waiting' && <>
+        {passed && !alert && <p className="msg bad" role="alert">Start date has passed</p>}
+        <div className="field">
+          <label htmlFor="d-reason">Reason (needed to decline, optional to approve)</label>
+          <textarea id="d-reason" rows={3} value={reason} onChange={(e) => setReason(e.target.value)} />
+          <div className="help">Demo: don't enter real personal data</div>
+          {err && <div className="err" role="alert" data-testid="err-reason">{err}</div>}
+        </div>
+        <div className="btnrow">
+          <button className="btn" disabled={busy} aria-disabled={passed ? 'true' : undefined} onClick={() => void act('approve')}>Approve</button>
+          <button className="btn" disabled={busy} onClick={() => void act('decline')}>Decline</button>
+        </div>
+      </>}
+    </>
   );
 }
