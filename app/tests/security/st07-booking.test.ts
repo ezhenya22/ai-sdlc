@@ -82,6 +82,16 @@ describe('ST-07 Record the agency\'s confirmation (server)', () => {
     refused({ booked_date: orgDay(1) }, 'booked_date', "The booked date can't be in the future"));
   test('AC-07.2 CF-04 a total of 0 is refused with "Enter a total above 0" and the status stays "Cleared to book"', () =>
     refused({ total: 0 }, 'total', 'Enter a total above 0'));
+  // Carried ST-07 review J5: a direct call must not get past the form's checks.
+  test('AC-07.2 CF-02 the date words "-infinity", "epoch" and "today" sent straight to record_booking are refused with "Add the booked date"', async () => {
+    await refused({ booked_date: '-infinity' }, 'booked_date', 'Add the booked date');
+    await refused({ booked_date: 'epoch' }, 'booked_date', 'Add the booked date');
+    await refused({ booked_date: 'today' }, 'booked_date', 'Add the booked date');
+  }, 30000);
+  test('AC-07.2 CF-01 a booking reference that is not text (a JSON object) is refused with "Add the booking reference"', () =>
+    refused({ reference: { ref: 'DEMO-AB12CD' } }, 'reference', 'Add the booking reference'));
+  test('AC-01.3 NL-16 a 501-character booking reference sent straight to record_booking is refused with "Use 500 characters or fewer"', () =>
+    refused({ reference: 'R'.repeat(501) }, 'reference', 'Use 500 characters or fewer'));
 
   test('AC-07.3 a booked date before the cleared date books the trip, labels it "Booked before it was cleared" and counts against M-02', async () => {
     const s = await room();

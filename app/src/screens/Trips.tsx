@@ -193,10 +193,10 @@ export function TripView({ seat, id, onBack, onRevise }: { seat: Seat; id: strin
   if (data === undefined) return <section>{back}<p className="hint" role="status">Loading the trip…</p></section>;
   if (data === null) return <section>{back}<p className="msg bad" role="alert">You can't open this trip</p></section>;
   const { trip, events } = data;
-  const h = seat.role === 'traveler' ? handoff(trip, events) : null;
+  const h = seat.role === 'traveler' ? handoff(trip, events) : null;   // PM-17: the traveler's own trip only (AC-06.5: null unless cleared or booked)
   if (recording && seat.role === 'traveler' && trip.status === 'cleared')
     return <RecordBooking seat={seat} trip={trip} h={h} onBack={() => setRecording(false)} onDone={() => { setRecording(false); setReread((n) => n + 1); }} />;
-  const booking = trip.status === 'booked' ? lastBooking(events) : null;   // PM-17: the traveler's own trip only (AC-06.5: null unless cleared or booked)
+  const booking = trip.status === 'booked' ? lastBooking(events) : null;   // AC-07.3: the latest booking, for its label
   return (
     <section aria-labelledby="h-trip">
       {back}
@@ -226,7 +226,7 @@ export function TripView({ seat, id, onBack, onRevise }: { seat: Seat; id: strin
       <ol className="hist" data-testid="history">
         {events.map((e, i) => (
           <li key={i}>{EVENT[e.kind] ?? e.kind} · {e.persona} · {orgTime(e.at)}{e.reason ? ` · Reason: ${e.reason}` : ''}
-            {e.kind === 'booked' && e.details ? ` · Reference ${e.details.reference} · Booked date ${e.details.booked_date} · Total ${money(Number(e.details.total))}` : ''}
+            {e.kind === 'booked' && e.details ? ` · Reference ${e.details.reference} · booked date ${e.details.booked_date} · total ${money(Number(e.details.total))}` : ''}
             {(e.kind === 'approved' || e.kind === 'declined') && (e.details?.flags?.length ?? 0) > 0 &&
               <span className="ln" data-testid="decision-flags"><br />Flags shown at the decision: {e.details!.flags!.map((f) => f.title).join(' · ')}</span>}
           </li>
@@ -310,6 +310,7 @@ function RecordBooking({ seat, trip, h, onBack, onDone }: { seat: Seat; trip: Tr
         <div className="kv"><span>Estimated cost, in US dollars</span><span>{money(trip.estimated_cost)}</span></div>
         {cleared && <div className="kv"><span>Cleared</span><span>{cleared}</span></div>}
       </div>
+      {h && <button type="button" className="btn secondary" onClick={onBack}>Hand-off summary</button>}
       <p className="sec">Agency confirmation</p>
       {alert && <p className="msg bad" role="alert">{alert}</p>}
       {demo ? (

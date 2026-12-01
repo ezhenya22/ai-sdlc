@@ -74,11 +74,12 @@ const status = async (id: string) => (await sql('select status from public.trips
 test('AC-07.1 recording a valid confirmation makes the trip "Booked" and the history shows "Booked" with the reference, the date, the total and my persona', async ({}, info) => {
   const id = await approved('Book A', info);
   await form({ ref: 'AG-55821', date: orgDay(0), total: '1150.25' });
+  await expect(trav.getByRole('button', { name: 'Hand-off summary' })).toBeVisible();          // review J2: as on #st07-form
   await shot(trav, info, 'st07-form');
   await trav.getByRole('button', { name: 'Record the confirmation' }).click();
   await expect(trav.getByRole('heading', { name: /^Book A/ })).toContainText('Booked', { timeout: 15000 });
   await expect(trav.getByTestId('history').getByRole('listitem').last())
-    .toHaveText(new RegExp(`^Booked · ${esc(tPersona)} · ${T}\\s*· Reference AG-55821 · Booked date ${orgDay(0)} · Total \\$1,150\\.25$`));
+    .toHaveText(new RegExp(`^Booked · ${esc(tPersona)} · ${T}\\s*· Reference AG-55821 · booked date ${orgDay(0)} · total \\$1,150\\.25$`));
   expect(await status(id)).toBe('booked');
   await shot(trav, info, 'st07-booked'); await checkA11y(trav);
 });
