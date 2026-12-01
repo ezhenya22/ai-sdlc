@@ -129,7 +129,7 @@ test('AC-03.6 a waiting trip whose start date has passed says so, can be decline
   await open(mgr, id, info);
   await expect(mgr.getByRole('alert').filter({ hasText: 'Start date has passed' })).toHaveText('Start date has passed');
   await expect(mgr.getByRole('button', { name: 'Approve' })).toHaveAttribute('aria-disabled', 'true');
-  await mgr.getByRole('button', { name: 'Approve' }).click();
+  await mgr.getByRole('button', { name: 'Approve' }).click({ force: true });   // a person can still tap it; nothing happens
   expect((await sql('select status from public.trips where id = $1', [id]))[0].status).toBe('waiting');
   await shot(mgr, info, 'st03-passed'); await checkA11y(mgr);
   await mgr.getByLabel('Reason (needed to decline, optional to approve)').fill('Trip date passed before review');
