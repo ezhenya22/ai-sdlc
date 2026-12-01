@@ -147,7 +147,6 @@ export function SeatHome({ seat, justSeated }: { seat: Seat; justSeated: boolean
   );
 }
 
-/** A screen the seat may not use, opened by its address (PM-20 for the invite screen). */
 /** A link opened straight to a screen this seat may not use (AC-20.1; prototype #st20-trav-report, #st20-org-trip):
  *  the screen's name, the refusal and the way home, and none of the screen's data. */
 export function Refused({ seat, title, onBack }: { seat: Seat; title: string; onBack: () => void }) {

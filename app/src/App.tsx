@@ -104,6 +104,7 @@ export function App() {
 
   const openOwn = () => { location.href = import.meta.env.BASE_URL; };
 
+  const refused = view.kind === 'seat' ? refusedTitle(view.seat.role, screen) : null;
   let body;
   if (view.kind === 'loading') body = <p className="hint" role="status">Opening the room…</p>;
   else if (view.kind === 'error') body = <p className="msg bad" role="alert">{view.message}</p>;
@@ -111,7 +112,7 @@ export function App() {
   else if (view.kind === 'limited') body = <Limited />;
   else if (view.kind === 'pick') body = <PickSeat code={view.code} busy={view.busy} heldInRoom={view.heldInRoom} continueAs={view.continueAs} canTake={view.canTake}
     refusal={view.refusal} onPick={pick} onContinue={resume} />;
-  else if (refusedTitle(view.seat.role, screen)) body = <Refused seat={view.seat} title={refusedTitle(view.seat.role, screen)!} onBack={() => go('')} />;
+  else if (refused) body = <Refused seat={view.seat} title={refused} onBack={() => go('')} />;
   else if (screen === 'invite') body = <Invite seat={view.seat} onBack={() => go('')} />;
   else if (view.seat.role === 'org_leader' && screen === 'report') body = <OrgReport seat={view.seat} onBack={() => go('')} />;
   else if (view.seat.role === 'org_leader') body = <OrgHome seat={view.seat} onInvite={() => go('invite')} onReport={() => go('report')} />;

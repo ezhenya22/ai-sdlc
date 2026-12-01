@@ -191,7 +191,7 @@ export function TripView({ seat, id, onBack, onRevise }: { seat: Seat; id: strin
   const back = <p><a href="#" onClick={(e) => { e.preventDefault(); onBack(); }}>{seat.role === 'manager' ? '‹ Team trips' : '‹ My trips'}</a></p>;
   if (failed) return <section>{back}<p className="msg bad" role="alert">This trip couldn't be loaded. Check your connection and try again.</p></section>;
   if (data === undefined) return <section>{back}<p className="hint" role="status">Loading the trip…</p></section>;
-  if (data === null) return <section>{back}<p className="msg bad" role="alert">You can't open this trip</p></section>;
+  if (data === null) return <NotYours seat={seat} onBack={onBack} />;
   const { trip, events } = data;
   const h = seat.role === 'traveler' ? handoff(trip, events) : null;   // PM-17: the traveler's own trip only (AC-06.5: null unless cleared or booked)
   if (recording && seat.role === 'traveler' && trip.status === 'cleared')
@@ -341,12 +341,25 @@ function RecordBooking({ seat, trip, h, onBack, onDone }: { seat: Seat; trip: Tr
   );
 }
 
+/** A trip this seat may not open: another traveler's, a seeded one from a Traveler seat, or another room's (AC-20.2,
+ *  prototype #st20-other-trip): the link's name, the refusal and the way home, and none of the trip. */
+function NotYours({ seat, onBack }: { seat: Seat; onBack: () => void }) {
+  return (
+    <section aria-labelledby="h-notyours">
+      <h2 id="h-notyours">Trip link</h2>
+      <SeatLine seat={seat} />
+      <p className="msg bad" role="alert">You can't open this trip</p>
+      <button className="btn" onClick={onBack}>{seat.role === 'manager' ? 'Back to Team trips' : 'Back to My trips'}</button>
+    </section>
+  );
+}
+
 /** Revise a declined trip: loads it through the seat, then the same form (AC-02.4, AC-02.5). */
 export function ReviseTrip({ seat, id, onBack, onDone }: { seat: Seat; id: string; onBack: () => void; onDone: () => void }) {
   const [trip, setTrip] = useState<Trip | null | undefined>(undefined);
   useEffect(() => { tripWithHistory(seat.seat_id, id).then((x) => setTrip(x?.trip ?? null), () => setTrip(null)); }, [seat.seat_id, id]);
   if (trip === undefined) return <p className="hint" role="status">Loading the trip…</p>;
-  if (trip === null) return <p className="msg bad" role="alert">You can't open this trip</p>;
+  if (trip === null) return <NotYours seat={seat} onBack={onBack} />;
   return <NewTrip key={trip.id} seat={seat} revise={trip} onBack={onBack} onDone={onDone} />;
 }
 
