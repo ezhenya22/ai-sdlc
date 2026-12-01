@@ -1,0 +1,110 @@
+{
+ "app": "travel",
+ "author": {
+  "agent": "build-story",
+  "session": "8050cb81-9dab-45da-a7df-c69ceaaa98af"
+ },
+ "base": "57f3838582dd78d64f2c6f439434cb4a34708512",
+ "commits": [
+  {
+   "sha": "1b0850b7d229d5ee111f2a260ba990f88a1d7d43",
+   "subject": "ST-07: tests for AC-07.1 to AC-07.5 on the server (CF-01 to CF-04 met and broken)"
+  },
+  {
+   "sha": "cdc9a32be804c8b41fa7b8fabadcc9f78a352834",
+   "subject": "ST-07: record_booking (seat, status, CF-01 to CF-04, once per request key; Booked with reference, date, total and booked-before-cleared) and demo_agency_reply, applied to the test project"
+  },
+  {
+   "sha": "2662884f494d07f957bf5fce1f1ea65db0b90049",
+   "subject": "ST-07: tests: AC-07.4 gets 30 seconds for its eight server calls"
+  },
+  {
+   "sha": "064379f0071ce8f734e57fc0070347d0cc87b10c",
+   "subject": "ST-07: Record the agency's confirmation: the form (CF-01 to CF-04, the server's messages), Get the demo agency reply, Booked with its reference, date and total in the history, and \"Booked before it was cleared\""
+  },
+  {
+   "sha": "9ce8072e935a5f488bc58c8d0b42a56b8ab5f0e9",
+   "subject": "ST-07: screen tests for AC-07.1 to AC-07.5 (written after the screen code; the server tests came first)"
+  },
+  {
+   "sha": "94e691276cb8ac360b326da08cb2886d2ede51bf",
+   "subject": "ST-07: test reports and screenshots"
+  },
+  {
+   "sha": "aa1d6d27e0534b03eed79c2192960d95edb91a3f",
+   "subject": "ST-07: tests: one literal name per AC-07.2 row (the trace can't read a name built at run time)"
+  },
+  {
+   "sha": "f3dee8585a8577a7d2ab90a1a9226c8150ae082b",
+   "subject": "ST-07: test reports (vitest rerun at head)"
+  }
+ ],
+ "deferred": [],
+ "functions": [
+  "record_booking",
+  "demo_agency_reply",
+  "booking_field_errors",
+  "cleared_date"
+ ],
+ "head": "f3dee8585a8577a7d2ab90a1a9226c8150ae082b",
+ "measured": {
+  "minutes": 21,
+  "tokens": null
+ },
+ "migrations": [
+  "supabase/migrations/20261201090000_st07_record_booking.sql"
+ ],
+ "not_done": [
+  "The screen tests (app/e2e/st07-booking.spec.ts) were written after the screen code; the server tests for every criterion and row came first (1b0850b) and failed before the migration.",
+  "The migration is applied to the TEST project only, with node pg (no psql on this machine); the live project gets it at deploy on the owner's word.",
+  "Self-check caught the AC-07.2 row tests named at run time (a template loop); unrolled to four literal names and vitest rerun at head. The Playwright report was run before that test-only change; no code changed after it.",
+  "Paste the agency's reply (ST-15) is out of the slice: the form has no paste box.",
+  "\"Booked before it was cleared\" compares the booked date with the latest clearing date in the org's time zone; a booking on the clearing day counts as cleared first (on or before, M-02).",
+  "Minutes are wall clock on the story branch, 6:39 to 7:00 AM PT 2026-12-01. Tokens are not known."
+ ],
+ "pack": "docs/travel/packs/ST-07.pack.json",
+ "prd_sha256": "29f8b68c5d09b557b5cd764e9ae64b43904f9f1b57cf2421c27578c6b6f459f0",
+ "reports": [
+  "docs/travel/build/ST-07/vitest.json",
+  "docs/travel/build/ST-07/playwright.json"
+ ],
+ "schema": "build-story/1",
+ "screens": [
+  {
+   "adr": null,
+   "prototype": "docs/travel/prototype/index.html#st07-form",
+   "screen": "Record the agency's confirmation",
+   "screenshot": "docs/travel/build/ST-07/st07-form-360.png"
+  },
+  {
+   "adr": null,
+   "prototype": "docs/travel/prototype/index.html#st07-errors",
+   "screen": "Confirmation with broken fields",
+   "screenshot": "docs/travel/build/ST-07/st07-errors-360.png"
+  },
+  {
+   "adr": null,
+   "prototype": "docs/travel/prototype/index.html#st07-booked",
+   "screen": "Booked, with the confirmation in the history",
+   "screenshot": "docs/travel/build/ST-07/st07-booked-360.png"
+  },
+  {
+   "adr": null,
+   "prototype": "docs/travel/prototype/index.html#st07-early",
+   "screen": "Booked before it was cleared",
+   "screenshot": "docs/travel/build/ST-07/st07-early-360.png"
+  },
+  {
+   "adr": null,
+   "prototype": "docs/travel/prototype/index.html#st07-demo",
+   "screen": "Demo agency reply",
+   "screenshot": "docs/travel/build/ST-07/st07-demo-360.png"
+  }
+ ],
+ "status": "ready for review",
+ "story": "ST-07",
+ "tests": [
+  "app/e2e/st07-booking.spec.ts",
+  "app/tests/security/st07-booking.test.ts"
+ ]
+}
