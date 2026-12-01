@@ -82,7 +82,12 @@ describe('ST-02 Know whether I wait or can book (server)', () => {
     const sig = await roomSignals(s.m, s.roomId);
     await submit(s, { destination: 'Secret City' });
     await expect.poll(() => sig.got.length, { timeout: 2000 }).toBeGreaterThan(0);
-    for (const g of sig.got) expect(Object.keys(g.payload).sort()).toEqual(['at', 'kind']);
+    const trips = await admin(async (db) => (await db.query('select id from public.trips where room_id = $1', [s.roomId])).rows.map((r) => r.id));
+    for (const g of sig.got) {
+      expect(Object.keys(g.payload).filter((k) => k !== 'id').sort()).toEqual(['at', 'kind']);   // Realtime adds its own message id
+      expect(trips).not.toContain(g.payload.id);
+      expect(JSON.stringify(g.payload)).not.toContain('Secret City');
+    }
     const stranger = await roomSignals(await guest(), s.roomId);
     expect(stranger.status).not.toBe('SUBSCRIBED');
     await sig.close(); await stranger.close();
