@@ -1,0 +1,88 @@
+{
+ "app": "travel",
+ "author": {
+  "agent": "build-story",
+  "session": "8050cb81-9dab-45da-a7df-c69ceaaa98af"
+ },
+ "base": "6461e26cf3087e40a8d8784e736719308420c116",
+ "commits": [
+  {
+   "sha": "1533f3de6500c2b4e11693ebec9b34108a48e9ff",
+   "subject": "ST-06: tests for AC-06.1 to AC-06.5 (AC-06.2 PF-04)"
+  },
+  {
+   "sha": "f4dfa76802b5890f74e24f5a73afa1c33ed6067f",
+   "subject": "ST-06: the hand-off summary for a cleared or Booked trip (persona, trip, how it was cleared, every flag, the government-official and booking lines) and Copy summary"
+  },
+  {
+   "sha": "e70846fa9bdfaf6b3a6867c22b223e38c820f1b6",
+   "subject": "ST-06: Copy summary copies the summary as the screen shows it (the box had no ref, so the copy fell back to the plain text)"
+  },
+  {
+   "sha": "62d444042a0da52b1b56a3205c0ed5839f91e00e",
+   "subject": "ST-06: test reports and screenshots"
+  }
+ ],
+ "deferred": [],
+ "functions": [],
+ "head": "62d444042a0da52b1b56a3205c0ed5839f91e00e",
+ "measured": {
+  "minutes": 14,
+  "tokens": null
+ },
+ "migrations": [],
+ "not_done": [
+  "No database function: ST-06 writes nothing. The summary is computed in the app (app/src/lib/handoff.ts) from the trip and its history, both read through row-level security as before; the server-side refusal of a hand-off for another seat's trip is ST-20's attack test (PM-17).",
+  "\"Booked\" (AC-06.1) and \"Cancelled\" (AC-06.5) are set straight in the test database: ST-07 (record the confirmation) and ST-19 (cancel) are not built. Their screens are tested against those statuses, not reached through the app.",
+  "Q-08 (agency or online booking tool) is open with the panel, due 2026-12-04: the booking line names both, as AC-06.1 words it.",
+  "The prototype's approved summary has no \"Non-US government official\" row while its notice-only summary has one; the PRD lists neither, so the app shows the AC-06.1 fields only, the same on both. The prototype's \"Record the agency's confirmation\" button is ST-07's.",
+  "Copy summary copies the summary's text as the screen renders it (innerText), so section headings come out in the capitals the style shows; first build copied a separate plain-text version and AC-06.3 caught the difference.",
+  "Clipboard tested in Chromium only (both widths); Safari and Firefox clipboard permissions not run.",
+  "Minutes are wall clock on the story branch, 6:15 to 6:29 AM PT 2026-12-01. Tokens are not known."
+ ],
+ "pack": "docs/travel/packs/ST-06.pack.json",
+ "prd_sha256": "29f8b68c5d09b557b5cd764e9ae64b43904f9f1b57cf2421c27578c6b6f459f0",
+ "reports": [
+  "docs/travel/build/ST-06/vitest.json",
+  "docs/travel/build/ST-06/playwright.json"
+ ],
+ "schema": "build-story/1",
+ "screens": [
+  {
+   "adr": null,
+   "prototype": "docs/travel/prototype/index.html#st06-handoff",
+   "screen": "Hand-off summary, approved",
+   "screenshot": "docs/travel/build/ST-06/st06-handoff-360.png"
+  },
+  {
+   "adr": null,
+   "prototype": "docs/travel/prototype/index.html#st06-notice",
+   "screen": "Hand-off summary, notice only",
+   "screenshot": "docs/travel/build/ST-06/st06-notice-360.png"
+  },
+  {
+   "adr": null,
+   "prototype": "docs/travel/prototype/index.html#st06-handoff",
+   "screen": "Hand-off summary with the government-official line",
+   "screenshot": "docs/travel/build/ST-06/st06-gov-360.png"
+  },
+  {
+   "adr": null,
+   "prototype": "docs/travel/prototype/index.html#st06-copied",
+   "screen": "Copied",
+   "screenshot": "docs/travel/build/ST-06/st06-copied-360.png"
+  },
+  {
+   "adr": null,
+   "prototype": "docs/travel/prototype/index.html#st06-copyfail",
+   "screen": "Couldn't copy",
+   "screenshot": "docs/travel/build/ST-06/st06-copyfail-360.png"
+  }
+ ],
+ "status": "ready for review",
+ "story": "ST-06",
+ "tests": [
+  "app/e2e/st06-handoff.spec.ts",
+  "app/src/lib/handoff.test.ts"
+ ]
+}
