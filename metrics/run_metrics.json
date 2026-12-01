@@ -516,5 +516,18 @@
   "human_edits": 0,
   "defects_caught": 8,
   "tokens": 244511
+ },
+ {
+  "date": "2026-11-30",
+  "stage": "5 Build",
+  "skill": "build-story",
+  "story": "ST-01",
+  "title": "ST-01 built: request a trip (5 review rounds, merged)",
+  "minutes": 44,
+  "fix_first": 0,
+  "fix_final": 0,
+  "human_edits": 0,
+  "defects_caught": 8,
+  "tokens": null
  }
 ]
