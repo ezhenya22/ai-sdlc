@@ -1,0 +1,220 @@
+{
+ "schema": "review-code/1",
+ "story": "ST-04",
+ "app": "travel",
+ "reviewed_on": "2026-11-30",
+ "status": "Ready",
+ "counts": {
+  "fix": 0,
+  "check": 4,
+  "note": 1
+ },
+ "judgments": {
+  "criteria": 8,
+  "total": 8,
+  "answered": 8,
+  "missing": [],
+  "rejected": []
+ },
+ "reviewer": {
+  "session": "dd0ebcce-9ef0-45db-af6a-c528d82ab09f"
+ },
+ "author": {
+  "session": "d7b85ece-db78-468f-89c2-7b5e0171528b"
+ },
+ "base": "02a5e7090005d4ecf10ed8c879533c4a11f9e3d0",
+ "head": "0d2891bad6db204c3f1e42675ac415c3a127ec92",
+ "record": "docs/travel/build/ST-04.build.json",
+ "reports": [
+  "docs/travel/build/ST-04/vitest.json",
+  "docs/travel/build/ST-04/playwright.json"
+ ],
+ "trace": {
+  "requirements": [
+   "REQ-04"
+  ],
+  "criteria_with_test": 3,
+  "criteria": 4,
+  "rows_with_test": 5,
+  "rows": 5,
+  "criteria_passing": 3,
+  "rows_passing": 5,
+  "commits_citing": 17,
+  "commits": 17,
+  "deferred": [
+   {
+    "ac": "AC-04.3",
+    "closes_with": "ST-03"
+   }
+  ],
+  "closes_here": [],
+  "ok": false
+ },
+ "files": [
+  "app/e2e/st04-flags.spec.ts",
+  "app/src/App.tsx",
+  "app/src/lib/trips.ts",
+  "app/src/screens/Trips.tsx",
+  "app/src/styles/app.css",
+  "app/tests/helpers/flags.ts",
+  "app/tests/policy/st04-sources.test.ts",
+  "app/tests/security/st01-request.test.ts",
+  "app/tests/security/st04-flags.test.ts",
+  "docs/travel/build/ST-04.build.json",
+  "docs/travel/build/ST-04.build.md",
+  "docs/travel/build/ST-04/playwright.json",
+  "docs/travel/build/ST-04/st04-noflags-manager-360.png",
+  "docs/travel/build/ST-04/st04-noflags-traveler-360.png",
+  "docs/travel/build/ST-04/st04-traveler-manager-360.png",
+  "docs/travel/build/ST-04/st04-traveler-traveler-360.png",
+  "docs/travel/build/ST-04/st04-trip-manager-360.png",
+  "docs/travel/build/ST-04/st04-trip-traveler-360.png",
+  "docs/travel/build/ST-04/vitest.json",
+  "docs/travel/packs/ST-04.pack.json",
+  "docs/travel/packs/ST-04.pack.md",
+  "policy/guidelines.sha256",
+  "policy/guidelines.txt",
+  "policy/rules.yaml",
+  "scripts/check-sources.test.ts",
+  "scripts/extract-guidelines.sh",
+  "scripts/gen-policy-migration.test.ts",
+  "scripts/gen-policy-migration.ts",
+  "supabase/migrations/20261130200000_st04_policy_flags.sql",
+  "supabase/migrations/20261201040821_policy_rules_d58c2100.sql",
+  "supabase/migrations/20261201041000_st04_flag_line_order.sql",
+  "supabase/migrations/20261201041745_policy_rules_e4ec3d00.sql"
+ ],
+ "screens": [
+  {
+   "screen": "Manager opens a trip with three flags",
+   "prototype": "docs/travel/prototype/index.html#st04-trip",
+   "adr": null,
+   "screenshot": "docs/travel/build/ST-04/st04-trip-manager-360.png",
+   "width": 360
+  },
+  {
+   "screen": "Traveler opens the same trip",
+   "prototype": "docs/travel/prototype/index.html#st04-traveler",
+   "adr": null,
+   "screenshot": "docs/travel/build/ST-04/st04-trip-traveler-360.png",
+   "width": 360
+  },
+  {
+   "screen": "Traveler: Business class with a cost saving",
+   "prototype": "docs/travel/prototype/index.html#st04-traveler",
+   "adr": null,
+   "screenshot": "docs/travel/build/ST-04/st04-traveler-traveler-360.png",
+   "width": 360
+  },
+  {
+   "screen": "Manager: Business class with a cost saving",
+   "prototype": "docs/travel/prototype/index.html#st04-trip",
+   "adr": null,
+   "screenshot": "docs/travel/build/ST-04/st04-traveler-manager-360.png",
+   "width": 360
+  },
+  {
+   "screen": "Manager: no policy flags",
+   "prototype": "docs/travel/prototype/index.html#st04-noflags",
+   "adr": null,
+   "screenshot": "docs/travel/build/ST-04/st04-noflags-manager-360.png",
+   "width": 360
+  },
+  {
+   "screen": "Traveler: no policy flags",
+   "prototype": "docs/travel/prototype/index.html#st04-traveler",
+   "adr": null,
+   "screenshot": "docs/travel/build/ST-04/st04-noflags-traveler-360.png",
+   "width": 360
+  }
+ ],
+ "not_checked_by_the_script": [
+  "That each \"no\" cell of \"Who may do what\" this story touches is refused by a request sent straight to the server: K23 checks a security test names the row, not what the test does.",
+  "What the screenshots show: a person compares each one with its prototype screen (table above).",
+  "Where the test reports came from: the script reads the reports committed at head (and any given with --reports); it does not prove CI produced them from that commit (K22 only cross-checks their test names against the tests at head).",
+  "Whether each test asserts its criterion's Then: J1."
+ ],
+ "since_last_run": null,
+ "findings": [
+  {
+   "id": "74d31b20",
+   "rule": "J1",
+   "grade": "Check",
+   "where": "Each test proves its criterion's Then",
+   "message": "Every criterion's test asserts its Then with independent, hand-typed values (the exact words, the section, PF-05 at 13 and 14 days, PF-01 at 9 hours and PF-03 at 9.01, both seats, AC-04.4's exit 1 naming the rule), but the on-screen order the PF-04 and PF-05 rows give (the exact words, then the line; the SAMPLE lines, then the words) is only asserted through test ids the component assigns by its own JSX order, so a reordered Flags component would still pass.",
+   "suggested": "In seesFlags, also assert each flag's whole text in order (for example toHaveText on the flag with a pattern built from title, lines, quote, after and source in sequence, or compare the DOM order of flag-line, flag-quote and flag-after).",
+   "quote": "await expect(f.getByTestId('flag-after')).toHaveText(s.after);",
+   "file": "diff app/e2e/st04-flags.spec.ts",
+   "source": "judgment"
+  },
+  {
+   "id": "b49bc5c4",
+   "rule": "J5",
+   "grade": "Check",
+   "where": "Errors and edge paths are handled",
+   "message": "Trips submitted before this migration (live trips as well as the seeded ones not_done names) keep flags '[]' and so show \"No policy flags\" even when a PF row fires, the AC-04.2 screen on a trip that should carry flags.",
+   "suggested": "Backfill in the migration: compute flags for every existing trip whose flags are '[]', from its submitted-event date in the room's time zone (or state in not_done that every room opened before ST-04 must be closed before the walkthrough).",
+   "quote": "alter table public.trips add column flags jsonb not null default '[]'::jsonb;",
+   "file": "diff supabase/migrations/20261130200000_st04_policy_flags.sql",
+   "source": "judgment"
+  },
+  {
+   "id": "f44ccbf9",
+   "rule": "J7",
+   "grade": "Check",
+   "where": "A reviewer can read it",
+   "message": "flag_seeded hard-codes the zone while submit_trip uses the room's org_time_zone, so PF-05 takes its submission date from two places that would differ if a room's zone changed; compute_flags also silently never fires a new rule id its CASE does not list ('else false').",
+   "suggested": "Join rooms in flag_seeded and use r.org_time_zone; add a comment or a test that a new PF row needs its own CASE branch in compute_flags.",
+   "quote": "t.start_date, (t.created_at at time zone 'America/Chicago')::date)",
+   "file": "diff supabase/migrations/20261130200000_st04_policy_flags.sql",
+   "source": "judgment"
+  },
+  {
+   "id": "c89c2e1a",
+   "rule": "K07",
+   "grade": "Check",
+   "where": "AC-04.3",
+   "message": "AC-04.3 does not pass yet (skipped only): it closes with ST-03, as the slice says. Its test must exist at head (K05); it must pass when that story is reviewed.",
+   "quote": null,
+   "suggested": "Nothing to do in ST-04; the review of ST-03 requires it to pass.",
+   "source": "rule"
+  },
+  {
+   "id": "438b3a9c",
+   "rule": "K16",
+   "grade": "Note",
+   "where": "app/tests/security/st04-flags.test.ts:82",
+   "message": "\"ST-04 See policy flags with their source (server) > AC-04.3 the manager approves a flagged trip: the approval is accepted and the history keeps the flags shown at the time\": skipped until the story the slice defers it to merges; it proves nothing yet.",
+   "quote": null,
+   "suggested": "Unskip it in the closing story.",
+   "source": "rule"
+  }
+ ],
+ "passed": [
+  {
+   "id": "J2",
+   "quote": "<p className=\"noflags\" role=\"note\">No policy flags</p>",
+   "file": "diff app/src/screens/Trips.tsx"
+  },
+  {
+   "id": "J3",
+   "quote": "s.role = 'manager' and s.room_id = trips.room_id",
+   "file": "diff supabase/migrations/20261130200000_st04_policy_flags.sql"
+  },
+  {
+   "id": "J4",
+   "quote": "perform pg_advisory_xact_lock(hashtextextended(p_seat::text || p_request::text, 0));",
+   "file": "diff supabase/migrations/20261130200000_st04_policy_flags.sql"
+  },
+  {
+   "id": "J6",
+   "quote": "(view.seat.role === 'traveler' || view.seat.role === 'manager') && screen.startsWith('trip/')",
+   "file": "diff app/src/App.tsx"
+  },
+  {
+   "id": "J8",
+   "quote": "AC-04.3 (the history keeps the flags at the manager's approval) closes with ST-03",
+   "file": "docs/travel/build/ST-04.build.json"
+  }
+ ]
+}
