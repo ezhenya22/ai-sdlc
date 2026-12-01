@@ -4,6 +4,7 @@ import { CLASSES, decideTrip, EVENT, fieldErrors, money, myTrips, orgTime, resub
   type FieldErrors, type Flag, type TeamTrip, type Trip, type TripEvent, type TripInput } from '../lib/trips';
 import { useRoomSignal } from '../lib/live';
 import { handoff, type Handoff } from '../lib/handoff';
+import { bookingErrors, demoAgencyReply, lastBooking, recordBooking, type BookingErrors, type DemoReply } from '../lib/booking';
 import { SeatLine } from './Room';
 
 // ST-01 screens: My trips (prototype #st01-submitted), New trip (#st01-form, #st01-errors, #st01-toolong) and the trip
@@ -184,6 +185,7 @@ export function TripView({ seat, id, onBack, onRevise }: { seat: Seat; id: strin
   const [data, setData] = useState<{ trip: Trip; events: TripEvent[] } | null | undefined>(undefined);
   const [failed, setFailed] = useState(false);
   const [reread, setReread] = useState(0);
+  const [recording, setRecording] = useState(false);
   const tick = useRoomSignal(seat.room_id);
   useEffect(() => { tripWithHistory(seat.seat_id, id).then((x) => { setData(x); setFailed(false); }, () => setFailed(true)); }, [seat.seat_id, id, tick, reread]);
   const back = <p><a href="#" onClick={(e) => { e.preventDefault(); onBack(); }}>{seat.role === 'manager' ? '‹ Team trips' : '‹ My trips'}</a></p>;
@@ -191,7 +193,10 @@ export function TripView({ seat, id, onBack, onRevise }: { seat: Seat; id: strin
   if (data === undefined) return <section>{back}<p className="hint" role="status">Loading the trip…</p></section>;
   if (data === null) return <section>{back}<p className="msg bad" role="alert">You can't open this trip</p></section>;
   const { trip, events } = data;
-  const h = seat.role === 'traveler' ? handoff(trip, events) : null;   // PM-17: the traveler's own trip only (AC-06.5: null unless cleared or booked)
+  const h = seat.role === 'traveler' ? handoff(trip, events) : null;
+  if (recording && seat.role === 'traveler' && trip.status === 'cleared')
+    return <RecordBooking seat={seat} trip={trip} h={h} onBack={() => setRecording(false)} onDone={() => { setRecording(false); setReread((n) => n + 1); }} />;
+  const booking = trip.status === 'booked' ? lastBooking(events) : null;   // PM-17: the traveler's own trip only (AC-06.5: null unless cleared or booked)
   return (
     <section aria-labelledby="h-trip">
       {back}
@@ -204,6 +209,7 @@ export function TripView({ seat, id, onBack, onRevise }: { seat: Seat; id: strin
         const d = [...events].reverse().find((e) => e.kind === 'declined');
         return d ? <p className="msg">Declined by {d.persona} · {orgTime(d.at)}{d.reason && <><br />Reason: {d.reason}</>}</p> : null;
       })()}
+      {booking?.before_cleared && <p className="msg" data-testid="booked-early">Booked before it was cleared</p>}
       {h ? <HandOff h={h} /> : <><div className="card">
         {seat.role === 'manager' && <div className="kv"><span>Traveler</span><span>{trip.traveler_persona}</span></div>}
         <div className="kv"><span>Destination</span><span>{trip.destination}</span></div>
@@ -220,11 +226,13 @@ export function TripView({ seat, id, onBack, onRevise }: { seat: Seat; id: strin
       <ol className="hist" data-testid="history">
         {events.map((e, i) => (
           <li key={i}>{EVENT[e.kind] ?? e.kind} · {e.persona} · {orgTime(e.at)}{e.reason ? ` · Reason: ${e.reason}` : ''}
+            {e.kind === 'booked' && e.details ? ` · Reference ${e.details.reference} · Booked date ${e.details.booked_date} · Total ${money(Number(e.details.total))}` : ''}
             {(e.kind === 'approved' || e.kind === 'declined') && (e.details?.flags?.length ?? 0) > 0 &&
               <span className="ln" data-testid="decision-flags"><br />Flags shown at the decision: {e.details!.flags!.map((f) => f.title).join(' · ')}</span>}
           </li>
         ))}
       </ol>
+      {seat.role === 'traveler' && trip.status === 'cleared' && <button className="btn" onClick={() => setRecording(true)}>Record the agency's confirmation</button>}
       {seat.role === 'traveler' && trip.status === 'declined' && onRevise && <button className="btn" onClick={onRevise}>Revise and submit again</button>}
     </section>
   );
@@ -256,6 +264,78 @@ function HandOff({ h }: { h: Handoff }) {
       </div>
       <button className="btn" onClick={doCopy}>Copy summary</button>
     </>
+  );
+}
+
+/** Record the agency's confirmation (prototype #st07-form, #st07-errors, #st07-demo): every save is record_booking. */
+function RecordBooking({ seat, trip, h, onBack, onDone }: { seat: Seat; trip: Trip; h: Handoff | null; onBack: () => void; onDone: () => void }) {
+  const [reference, setReference] = useState('');
+  const [bookedDate, setBookedDate] = useState('');
+  const [total, setTotal] = useState('');
+  const [errors, setErrors] = useState<BookingErrors>({});
+  const [demo, setDemo] = useState<DemoReply | null>(null);
+  const [alert, setAlert] = useState('');
+  const [busy, setBusy] = useState(false);
+  const cleared = h?.rows.find(([k]) => k === 'Cleared')?.[1];
+  const getDemo = async () => {
+    try {
+      const d = await demoAgencyReply(seat.seat_id, trip.id);
+      setDemo(d); setReference(d.reference); setBookedDate(d.booked_date); setTotal(String(d.total)); setErrors({});
+    } catch { setAlert("The demo reply couldn't be loaded. Type the confirmation instead."); }
+  };
+  const save = async (ev: React.FormEvent) => {
+    ev.preventDefault();
+    const b = { reference, booked_date: bookedDate, total: total.trim() === '' ? null : Number(total) };
+    const e = bookingErrors(b);
+    setErrors(e); setAlert('');
+    if (Object.keys(e).length) return;
+    setBusy(true);
+    try {
+      const r = await recordBooking(seat.seat_id, trip.id, b);
+      if (r.ok) return onDone();
+      if (Object.keys(r.errors).length) setErrors(r.errors);
+      else setAlert(r.code === 'not_cleared' ? 'This trip is no longer "Cleared to book". Nothing was recorded.' : 'The confirmation could not be recorded. Try again.');
+    } catch { setAlert('The confirmation could not be recorded. Check your connection and try again.'); }
+    finally { setBusy(false); }
+  };
+  return (
+    <section aria-labelledby="h-book">
+      <p><a href="#" onClick={(e) => { e.preventDefault(); onBack(); }}>‹ Trip</a></p>
+      <h2 id="h-book">{trip.destination} <span className="status">{STATUS[trip.status]}</span></h2>
+      <SeatLine seat={seat} />
+      <RuleLine seat={seat} />
+      <div className="card">
+        <div className="kv"><span>Destination</span><span>{trip.destination}</span></div>
+        <div className="kv"><span>Dates</span><span>{trip.start_date} to {trip.end_date}</span></div>
+        <div className="kv"><span>Estimated cost, in US dollars</span><span>{money(trip.estimated_cost)}</span></div>
+        {cleared && <div className="kv"><span>Cleared</span><span>{cleared}</span></div>}
+      </div>
+      <p className="sec">Agency confirmation</p>
+      {alert && <p className="msg bad" role="alert">{alert}</p>}
+      {demo ? (
+        <div className="card" data-testid="demo-reply">
+          <p className="tag">{demo.label}</p>
+          <div className="kv"><span>Reference</span><span>{demo.reference}</span></div>
+          <div className="kv"><span>Booked date</span><span>{demo.booked_date} (today)</span></div>
+          <div className="kv"><span>Total, in US dollars</span><span>{money(demo.total)} (the estimated cost)</span></div>
+        </div>
+      ) : <button type="button" className="btn secondary" onClick={getDemo}>Get the demo agency reply</button>}
+      <form onSubmit={save} noValidate>
+        <Field id="b-ref" label="Booking reference" help>
+          <input id="b-ref" value={reference} onChange={(e) => setReference(e.target.value)} aria-invalid={!!errors.reference} aria-describedby={errors.reference ? 'err-b-ref' : undefined} />
+          {errors.reference && <span className="err" id="err-b-ref" data-testid="err-reference">{errors.reference}</span>}
+        </Field>
+        <Field id="b-date" label="Booked date">
+          <input id="b-date" type="date" value={bookedDate} onChange={(e) => setBookedDate(e.target.value)} aria-invalid={!!errors.booked_date} aria-describedby={errors.booked_date ? 'err-b-date' : undefined} />
+          {errors.booked_date && <span className="err" id="err-b-date" data-testid="err-booked_date">{errors.booked_date}</span>}
+        </Field>
+        <Field id="b-total" label="Total, in US dollars">
+          <input id="b-total" inputMode="decimal" value={total} onChange={(e) => setTotal(e.target.value)} aria-invalid={!!errors.total} aria-describedby={errors.total ? 'err-b-total' : undefined} />
+          {errors.total && <span className="err" id="err-b-total" data-testid="err-total">{errors.total}</span>}
+        </Field>
+        <button className="btn" type="submit" disabled={busy}>Record the confirmation</button>
+      </form>
+    </section>
   );
 }
 

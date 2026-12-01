@@ -13,7 +13,7 @@ export type Trip = { id: string; destination: string; start_date: string; end_da
   gov_official: boolean; status: string; traveler_persona: string; flags: Flag[]; version: number; seeded?: boolean };
 /** A policy flag as the server computed and kept it (compute_flags, ADR-006): the screens show it, never decide it. */
 export type Flag = { id: string; title: string; lines: string[]; quote: string; after?: string[]; source: string };
-export type TripEvent = { kind: string; persona: string; at: string; reason: string | null; details?: { flags?: Flag[] } | null };
+export type TripEvent = { kind: string; persona: string; at: string; reason: string | null; details?: { flags?: Flag[]; reference?: string; booked_date?: string; total?: number; before_cleared?: boolean } | null };
 export type TeamTrip = Trip & { notice_at: string | null; decided: { kind: string; persona: string; at: string } | null };
 
 export const CLASSES = ['Economy', 'Premium economy', 'Business'];
@@ -62,7 +62,7 @@ const formKey = (seat_id: string) => `travel.request.submit_trip.${seat_id}`;
 export function startNewTripForm(seat_id: string): void {
   sessionStorage.removeItem(formKey(seat_id));
 }
-function requestKeyFor(name: string, payload: unknown): string {
+export function requestKeyFor(name: string, payload: unknown): string {
   const trip = JSON.stringify(payload);
   try {
     const kept = JSON.parse(sessionStorage.getItem(name) ?? 'null') as { key: string; trip: string } | null;
