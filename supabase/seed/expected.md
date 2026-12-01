@@ -41,4 +41,5 @@ Booked or Cancelled: the seven Booked plus #8 Cancelled = **8**; #6 Seattle is s
 
 Waiting 0 · Cleared to book 1 (#6) · Declined 1 (#4) · Booked 7 · Cancelled 1 (#8) = 10.
 
-Checked by: ______________________ (not the builder) · date: __________ · differences found: __________
+Checked by: **Eugene Tarasov (product owner, not the builder)** · date: **2026-12-01** · differences found: **none**.
+His working, in his words: "weekday hours = 6/24/24/5/28/33/44/4/3/24; M-01 = 1.0 business days; M-02 = 86%; M-03 = 89%".

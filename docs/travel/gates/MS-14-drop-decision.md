@@ -25,3 +25,12 @@ Plan days: 2026-12-01 three stories (2.1 to 3.1 hours), 2026-12-02 six stories (
 
 Also decided the same evening, to go faster: a story merges as soon as a fresh review-code run reads Ready with 0 Fix,
 and the owner sees the story pages afterwards in a batch ("Yes, merge on Ready 0 Fix").
+
+## Decided on 2026-12-01
+- **DEP-12 (G1 condition C1):** the owner worked out the seed's measures by hand from the seed rows and found no
+  difference: "weekday hours = 6/24/24/5/28/33/44/4/3/24; M-01 = 1.0 business days; M-02 = 86%; M-03 = 89%". Signed in
+  `supabase/seed/expected.md`.
+- **DEP-09 (UAT helper):** "i run uat myself". The slice's rule applies: the owner runs every UAT step and the end-to-end
+  pass, the waiver of the non-builder rule is recorded in the G5 record with this reason (he also holds the Build lead
+  role), and the fresh-context review-code records stand as the independent check (owner's decision at G4, 2026-11-29).
+- **Fable audit (05f):** run once the owner's tokens reset; not run yet.

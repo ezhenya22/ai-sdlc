@@ -1,7 +1,7 @@
 {
  "schema": "run-program/snapshot/1",
  "built": "2026-12-01",
- "plan_sha1": "b9abd07575b0",
+ "plan_sha1": "996f6df86d45",
  "status": "On track",
  "go_live": {
   "target": "2026-12-03",
@@ -181,7 +181,7 @@
    "slip": 0
   },
   "DEP-12": {
-   "status": "promised",
+   "status": "resolved",
    "promise": "2026-12-01",
    "slip": 0
   },
@@ -215,7 +215,6 @@
   "DEP-09:due in 14 days",
   "DEP-10:due in 14 days",
   "DEP-11:due in 14 days",
-  "DEP-12:due in 14 days",
   "DEP-13:no promise",
   "DEP-14:due in 14 days",
   "MS-08:due in 14 days",

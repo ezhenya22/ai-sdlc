@@ -290,7 +290,7 @@ dependencies:
     what: The seed's M-01, M-02 and M-03 values, worked out by hand and checked by someone other than the builder (G1 condition C1)
     need: 2026-12-01
     promise: 2026-12-01
-    status: promised
+    status: resolved
     blocks: [MS-13]
   - id: DEP-13
     from: WS-05
