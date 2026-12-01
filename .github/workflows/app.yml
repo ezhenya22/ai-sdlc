@@ -65,6 +65,12 @@ jobs:
       - name: Trace, requirement to commit, N of N (trace)
         run: npm run trace
 
+      - name: The seed's measures equal the recorded values (check-seed, AC-09.6)
+        run: npm run check-seed
+
+      - name: The policy_rules migration is current (gen-policy-migration --check)
+        run: npx tsx scripts/gen-policy-migration.ts --check
+
       - name: Keep the reports
         if: always()
         uses: actions/upload-artifact@v4
