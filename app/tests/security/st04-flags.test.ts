@@ -78,10 +78,11 @@ describe('ST-04 See policy flags with their source (server)', () => {
     const read = await f.opener.from('trips').select('flags').setHeader('x-seat', org![0].id);
     expect(read.data).toEqual([]);
   });
-  // AC-04.3 closes with ST-03 (docs/travel/03-mvp-slice.md, Build order note): approving needs ST-03's decide_trip.
-  test.skip('AC-04.3 the manager approves a flagged trip: the approval is accepted and the history keeps the flags shown at the time', async () => {
+  // AC-04.3 was written with ST-04 and closes with ST-03 (docs/travel/03-mvp-slice.md, Build order note): unskipped by ST-03.
+  test('AC-04.3 the manager approves a flagged trip: the approval is accepted and the history keeps the flags shown at the time', async () => {
     const f = await flagsFor({ ...far, gov_official: true });
-    const r = await f.m.rpc('decide_trip', { p_seat: f.manager.seat_id, p_trip: f.trip_id, p_decision: 'approve', p_reason: null, p_request: randomUUID() });
+    const version = await admin(async (db) => (await db.query('select version from public.trips where id = $1', [f.trip_id])).rows[0].version);
+    const r = await f.m.rpc('decide_trip', { p_seat: f.manager.seat_id, p_trip: f.trip_id, p_decision: 'approve', p_reason: null, p_version: version, p_request: randomUUID() });
     expect(r.error).toBeNull();
     const ev = await f.m.from('trip_events').select('kind, details').eq('trip_id', f.trip_id).setHeader('x-seat', f.manager.seat_id);
     expect(ev.data?.find((e) => e.kind === 'approved')?.details).toEqual({ flags: [SHOWN['PF-04']] });

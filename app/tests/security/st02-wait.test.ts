@@ -158,4 +158,17 @@ describe('ST-02 Know whether I wait or can book (server)', () => {
     expect(rows.length).toBeGreaterThan(0);
     for (const r of rows) expect(new Date(r.submitted_at).toISOString()).toBe(new Date(r.created_at).toISOString());
   });
+
+  // Carried from ST-02's review (J5), fixed with ST-03's decide_trip: a resubmit whose reply was lost keeps its key in
+  // the window; after a second decline, the same values resubmitted with that key are a new submission, not a retry.
+  test('AC-02.4 after a second decline, a resubmit that reuses the earlier resubmit\'s key starts a new submission', async () => {
+    const s = await declinedTrip();
+    const key = randomUUID();
+    expect((await resubmit(s, s.tripId, {}, key)).data.status).toBe('waiting');
+    await decline(s.tripId, 'Not yet');
+    const again = await resubmit(s, s.tripId, {}, key);
+    expect(again.error).toBeNull();
+    expect(again.data.status).toBe('waiting');
+    expect((await events(s.tripId)).map((e) => e.kind)).toEqual(['submitted', 'declined', 'resubmitted', 'declined', 'resubmitted']);
+  });
 });

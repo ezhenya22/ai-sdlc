@@ -39,21 +39,23 @@ test.beforeAll(async ({ browser }, info) => {
 });
 test.afterAll(async () => { await ctxT?.close(); await ctxM?.close(); });
 
-async function submitTrip(name: string, extra = {}) {
+/** Submits a trip from the Traveler window; returns the moment the submit was clicked (NL-01's clock starts there). */
+async function submitTrip(name: string, extra = {}): Promise<number> {
   await trav.getByRole('button', { name: 'New trip' }).click();
   await fillTrip(trav, { ...validTrip(), ...extra, destination: name });
+  const clicked = Date.now();
   await trav.getByRole('button', { name: 'Submit request' }).click();
   await expect(trav.getByTestId('trip-row').filter({ hasText: name })).toBeVisible({ timeout: 15000 });
+  return clicked;
 }
 const tripIdOf = async (name: string) => (await sql('select t.id from public.trips t join public.rooms r on r.id = t.room_id where r.code = $1 and t.destination = $2', [code, name]))[0].id as string;
 let declinedId = '';
 
 test('AC-02.1 NL-01 a submitted trip shows "Waiting for manager" and appears in the manager\'s open list within 2 seconds, no reload', async ({}, info) => {
   await expect(mgr.getByRole('heading', { name: 'Team trips' })).toBeVisible();
-  await submitTrip('Live A');
+  const shown = await submitTrip('Live A');                          // NL-01 from the submit click (ST-02 review J1)
   await expect(trav.getByTestId('trip-row').filter({ hasText: 'Live A' })).toContainText('Waiting for manager');
-  const shown = Date.now();
-  await expect(mgr.getByTestId('team-row').filter({ hasText: `${persona} · Live A` })).toBeVisible({ timeout: 2000 });
+  await expect(mgr.getByTestId('team-row').filter({ hasText: `${persona} · Live A` })).toBeVisible({ timeout: Math.max(1, 2000 - (Date.now() - shown)) });
   expect(Date.now() - shown).toBeLessThanOrEqual(2000);
   await expect(mgr.getByTestId('waiting')).toContainText('Live A');
   await shot(mgr, info, 'm-home'); await checkA11y(mgr);
@@ -142,10 +144,9 @@ test('AC-02.2 NL-01 in a notice-only org the trip is "Cleared to book" at once, 
   await expect(trav.getByText('Org rule: notice only · SAMPLE: configurable, not Walmart policy')).toBeVisible({ timeout: 15000 });
   await mgr.reload();
   await expect(mgr.getByRole('heading', { name: 'Team trips' })).toBeVisible({ timeout: 15000 });
-  await submitTrip('Notice D');
+  const shown = await submitTrip('Notice D');                        // NL-01 from the submit click (ST-02 review J1)
   await expect(trav.getByTestId('trip-row').filter({ hasText: 'Notice D' })).toContainText('Cleared to book');
-  const shown = Date.now();
-  await expect(mgr.getByTestId('notices').getByTestId('team-row').filter({ hasText: `${persona} · Notice D · Notice sent to manager` })).toBeVisible({ timeout: 2000 });
+  await expect(mgr.getByTestId('notices').getByTestId('team-row').filter({ hasText: `${persona} · Notice D · Notice sent to manager` })).toBeVisible({ timeout: Math.max(1, 2000 - (Date.now() - shown)) });
   expect(Date.now() - shown).toBeLessThanOrEqual(2000);
   await trav.getByTestId('trip-row').filter({ hasText: 'Notice D' }).click();
   const t = '\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2} CT';
