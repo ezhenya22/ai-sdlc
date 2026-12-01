@@ -1,0 +1,142 @@
+{
+ "schema": "review-code/1",
+ "story": "ST-05",
+ "app": "travel",
+ "reviewed_on": "2026-12-01",
+ "status": "Ready",
+ "counts": {
+  "fix": 0,
+  "check": 2,
+  "note": 0
+ },
+ "judgments": {
+  "criteria": 8,
+  "total": 8,
+  "answered": 8,
+  "missing": [],
+  "rejected": []
+ },
+ "reviewer": {
+  "session": "review-st05-r1-20261201T231236Z"
+ },
+ "author": {
+  "session": "2819c9b5-5806-45c9-8e45-1a78a5f6680b"
+ },
+ "base": "aa6e97589dcea40d58d9179c070ec86113734a0d",
+ "head": "2c1f26f3322d811117d1c33e34046509009d078a",
+ "record": "docs/travel/build/ST-05.build.json",
+ "reports": [
+  "docs/travel/build/ST-05/vitest.json",
+  "docs/travel/build/ST-05/playwright.json"
+ ],
+ "trace": {
+  "requirements": [
+   "REQ-05"
+  ],
+  "criteria_with_test": 2,
+  "criteria": 2,
+  "rows_with_test": 1,
+  "rows": 1,
+  "criteria_passing": 2,
+  "rows_passing": 1,
+  "commits_citing": 3,
+  "commits": 3,
+  "deferred": [],
+  "closes_here": [],
+  "ok": true
+ },
+ "files": [
+  "app/e2e/st05-follow.spec.ts",
+  "app/src/lib/history.test.ts",
+  "app/src/lib/history.ts",
+  "app/src/screens/Trips.tsx",
+  "docs/travel/build/ST-05/playwright.json",
+  "docs/travel/build/ST-05/st05-history-360.png",
+  "docs/travel/build/ST-05/st05-live-360.png",
+  "docs/travel/build/ST-05/vitest.json",
+  "docs/travel/packs/ST-05.pack.json",
+  "docs/travel/packs/ST-05.pack.md"
+ ],
+ "screens": [
+  {
+   "screen": "My open trip, declined live with the reason",
+   "prototype": "docs/travel/prototype/index.html#st03-declined-t",
+   "adr": null,
+   "screenshot": "docs/travel/build/ST-05/st05-live-360.png",
+   "width": 360
+  },
+  {
+   "screen": "A trip's history, oldest first",
+   "prototype": "docs/travel/prototype/index.html#st05-hist-a",
+   "adr": null,
+   "screenshot": "docs/travel/build/ST-05/st05-history-360.png",
+   "width": 360
+  }
+ ],
+ "not_checked_by_the_script": [
+  "That each \"no\" cell of \"Who may do what\" this story touches is refused by a request sent straight to the server: K23 checks a security test names the row, not what the test does.",
+  "What the screenshots show: a person compares each one with its prototype screen (table above).",
+  "Where the test reports came from: the script reads the reports committed at head (and any given with --reports); it does not prove CI produced them from that commit (K22 only cross-checks their test names against the tests at head).",
+  "Whether each test asserts its criterion's Then: J1."
+ ],
+ "since_last_run": {
+  "new": 0,
+  "resolved": 0
+ },
+ "findings": [
+  {
+   "id": "7623fb41",
+   "rule": "J2",
+   "grade": "Check",
+   "where": "The words on screen are the pack's words",
+   "message": "Every history line matches #st05-hist-a word for word for the kinds it shows, but the heading stays \"History\" where #st05-hist-a says \"History (oldest first)\" (Trips.tsx:226); not_done names it, no ADR covers it, and the pack does not fix the label, so Check, not Fix.",
+   "suggested": "Either change the heading to \"History (oldest first)\" on the trip screen, or record the owner's choice of \"History\" (the other prototype screens use it) in an ADR or a prototype fix before release.",
+   "quote": "<p className=\"sec\">History</p>",
+   "file": "diff app/src/screens/Trips.tsx",
+   "source": "judgment"
+  },
+  {
+   "id": "b96ed675",
+   "rule": "J5",
+   "grade": "Check",
+   "where": "Errors and edge paths are handled",
+   "message": "Seeded booked events (seed_room in 20261130120000_st11_rooms_and_seats.sql) store only booked_date and total, so a Manager opening any seeded booked trip reads \"Reference undefined\" (history.ts:13; carried over from the old inline line, now owned here, and no unit test covers a booked event without a reference); also the seeded Dallas trip is booked 2026-10-15 12:00 but its approval (2026-10-16 13:00) is inserted first, so order('id') lists Approved above an earlier Booked time, against AC-05.2's \"in order\" and the prototype's \"oldest first\".",
+   "suggested": "In historyLine() drop the \" · Reference ...\" part when details.reference is missing (and add that case to history.test.ts); for the seeded booked-before-cleared trip either insert its events in time order in the seed or order the history by (at, id), with a test on a seeded trip's history.",
+   "quote": "· Reference ${e.details.reference} · booked date ${e.details.booked_date}",
+   "file": "diff app/src/lib/history.ts",
+   "source": "judgment"
+  }
+ ],
+ "passed": [
+  {
+   "id": "J1",
+   "quote": "const ms = Date.now() - clicked;",
+   "file": "diff app/e2e/st05-follow.spec.ts"
+  },
+  {
+   "id": "J3",
+   "quote": "import { historyLine } from '../lib/history';",
+   "file": "diff app/src/screens/Trips.tsx"
+  },
+  {
+   "id": "J4",
+   "quote": "export function historyLine(e: TripEvent): string {",
+   "file": "diff app/src/lib/history.ts"
+  },
+  {
+   "id": "J6",
+   "quote": "...EVENT, changed: 'Changed', change_declined: 'Change declined', commented: 'Commented', confirmation_replaced: 'Confirmation replaced',",
+   "file": "diff app/src/lib/history.ts"
+  },
+  {
+   "id": "J7",
+   "quote": "so their stories only have to write the event: the comment's text and a change's reason come in `reason`, a replaced",
+   "file": "diff app/src/lib/history.ts"
+  },
+  {
+   "id": "J8",
+   "quote": "Those stories must add their kinds to the check and write the comment text in reason and a replaced confirmation's reference in details.reference, or change historyLine().",
+   "file": "docs/travel/build/ST-05.build.json"
+  }
+ ]
+}
