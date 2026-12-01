@@ -62,6 +62,8 @@ test('AC-09.2 NL-01 when a manager decides a live request, the open report shows
   info.annotations.push({ type: 'NL-01 ms', description: String(Date.now() - clicked) });
   expect(Date.now() - clicked).toBeLessThanOrEqual(2000);
   await expect(org.getByTestId('m01-label')).toHaveText('Demo data + 1 live');
+  await expect(org.getByTestId('status-cleared')).toHaveText(`Cleared to book ${expected.by_status.cleared + 1} · Demo data + 1 live`);
+  await expect(org.getByTestId('status-booked')).toHaveText(`Booked ${expected.by_status.booked} · Demo data`);   // no live trip there
   await shot(org, info, 'st09-live');
 });
 
@@ -69,7 +71,7 @@ test('AC-09.4 the report shows totals only: no trip, destination, business reaso
   const text = (await org.locator('main').textContent()) ?? '';
   for (const leak of [...SEEDED, 'Report live A', 'Supplier review', '$']) expect(text).not.toContain(leak);
   await org.getByTestId('status-cancelled').scrollIntoViewIfNeeded();
-  await shot(org, info, 'st09-end');
+  if (process.env.SHOTS && info.project.name === 'phone-360') await org.screenshot({ path: `${process.env.SHOTS}/st09-end-360.png` });   // the end, as it fills the screen
 });
 
 test('AC-09.5 a seeded trip carries "Demo data" in the manager\'s list and when opened', async ({}, info) => {

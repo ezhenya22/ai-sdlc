@@ -78,16 +78,24 @@ describe('ST-09 See my org\'s numbers (server)', () => {
   });
 
   test('AC-09.3 WE-01 M-01 submitted Friday 15:00 and decided Monday 15:00 is 1.0 business day', async () => {
-    expect((await m01(JSON.parse('[{"events":[{"kind":"submitted","at":"2026-10-09T15:00:00-05:00"},{"kind":"approved","at":"2026-10-12T15:00:00-05:00"}]}]'))).shown).toBe('1.0');
+    const r = await m01(JSON.parse('[{"events":[{"kind":"submitted","at":"2026-10-09T15:00:00-05:00"},{"kind":"approved","at":"2026-10-12T15:00:00-05:00"}]}]'));
+    expect(r.shown).toBe('1.0');
+    expect(Number(r.value)).toBeCloseTo(24 / 24, 9);   // the wait is kept unrounded (PRD: only the number shown is rounded)
   });
   test('AC-09.3 WE-02 M-01 submitted Monday 09:00 and decided the same Monday 17:00 is 8 of 24 hours, shown as 0.3 business days', async () => {
-    expect((await m01(JSON.parse('[{"events":[{"kind":"submitted","at":"2026-10-05T09:00:00-05:00"},{"kind":"declined","at":"2026-10-05T17:00:00-05:00"}]}]'))).shown).toBe('0.3');
+    const r = await m01(JSON.parse('[{"events":[{"kind":"submitted","at":"2026-10-05T09:00:00-05:00"},{"kind":"declined","at":"2026-10-05T17:00:00-05:00"}]}]'));
+    expect(r.shown).toBe('0.3');
+    expect(Number(r.value)).toBeCloseTo(8 / 24, 9);   // the wait is kept unrounded (PRD: only the number shown is rounded)
   });
   test('AC-09.3 WE-03 M-01 submitted Saturday 10:00 and decided Monday 12:00 is 0.5 business days', async () => {
-    expect((await m01(JSON.parse('[{"events":[{"kind":"submitted","at":"2026-10-10T10:00:00-05:00"},{"kind":"approved","at":"2026-10-12T12:00:00-05:00"}]}]'))).shown).toBe('0.5');
+    const r = await m01(JSON.parse('[{"events":[{"kind":"submitted","at":"2026-10-10T10:00:00-05:00"},{"kind":"approved","at":"2026-10-12T12:00:00-05:00"}]}]'));
+    expect(r.shown).toBe('0.5');
+    expect(Number(r.value)).toBeCloseTo(12 / 24, 9);   // the wait is kept unrounded (PRD: only the number shown is rounded)
   });
   test('AC-09.3 WE-04 M-01 two decisions with waits of 8 and 14 weekday hours is the mean, 11 of 24 hours, shown as 0.5', async () => {
-    expect((await m01(JSON.parse('[{"events":[{"kind":"submitted","at":"2026-10-05T09:00:00-05:00"},{"kind":"approved","at":"2026-10-05T17:00:00-05:00"}]},{"events":[{"kind":"submitted","at":"2026-10-06T09:00:00-05:00"},{"kind":"approved","at":"2026-10-06T23:00:00-05:00"}]}]'))).shown).toBe('0.5');
+    const r = await m01(JSON.parse('[{"events":[{"kind":"submitted","at":"2026-10-05T09:00:00-05:00"},{"kind":"approved","at":"2026-10-05T17:00:00-05:00"}]},{"events":[{"kind":"submitted","at":"2026-10-06T09:00:00-05:00"},{"kind":"approved","at":"2026-10-06T23:00:00-05:00"}]}]'));
+    expect(r.shown).toBe('0.5');
+    expect(Number(r.value)).toBeCloseTo(11 / 24, 9);   // the wait is kept unrounded (PRD: only the number shown is rounded)
   });
   test('AC-09.3 WE-05 M-01 with no decided submission shows "No wait to measure" and no number', async () => {
     expect((await m01(JSON.parse('[{"events":[{"kind":"submitted","at":"2026-10-05T09:00:00-05:00"}]}]'))).shown).toBe('No wait to measure');
@@ -131,5 +139,33 @@ describe('ST-09 See my org\'s numbers (server)', () => {
     const s = await room();
     const { data } = await s.m.from('trips').select('seeded').eq('seeded', true).setHeader('x-seat', s.manager.seat_id);
     expect(data).toHaveLength(10);
+  });
+
+  // Review round 1 (J5): the rules of "What a change or a cancel does" the measures depend on (CC-01, CC-02, CC-04),
+  // with the event kinds ST-13 and ST-19 will write. Not worked examples: tests of the same functions.
+  test('ST-09 measures: a trip cancelled while waiting is not a finished trip for M-03', async () => {
+    const r = await m03([{ start_date: '2026-11-10', events: [{ kind: 'submitted', at: '2026-10-05T09:00:00-05:00' }, { kind: 'cancelled', at: '2026-10-06T09:00:00-05:00' }] },
+      ...finished([['booked', 'past']])]);
+    expect(r).toMatchObject({ shown: '100%', finished: 1, recorded: 1 });
+  });
+  test('ST-09 measures: a Booked trip changed back to waiting is not counted by M-03 until it is cleared again', async () => {
+    const r = await m03([{ start_date: '2026-11-10', events: [{ kind: 'submitted', at: '2026-10-05T09:00:00-05:00' }, { kind: 'approved', at: '2026-10-05T10:00:00-05:00' },
+      { kind: 'booked', at: '2026-10-06T10:00:00-05:00', booked_date: '2026-10-06' }, { kind: 'changed', at: '2026-10-20T10:00:00-05:00' }] }]);
+    expect(r).toMatchObject({ shown: 'No finished trips yet', finished: 0 });
+  });
+  test('ST-09 measures: M-01 starts a new clock at a change to a cleared trip, and keeps running through a change while waiting', async () => {
+    const r = await m01([
+      { events: [{ kind: 'submitted', at: '2026-10-05T09:00:00-05:00' }, { kind: 'approved', at: '2026-10-05T10:00:00-05:00' },
+                 { kind: 'changed', at: '2026-10-06T09:00:00-05:00' }, { kind: 'approved', at: '2026-10-06T13:00:00-05:00' }] },
+      { events: [{ kind: 'submitted', at: '2026-10-07T09:00:00-05:00' }, { kind: 'changed', at: '2026-10-07T10:00:00-05:00' }, { kind: 'declined', at: '2026-10-07T15:00:00-05:00' }] }]);
+    expect(r.decisions).toBe(3);                                       // 1 h, 4 h (new clock at the change), 6 h (clock kept)
+    expect(Number(r.value)).toBeCloseTo(4 / 24, 9);
+  });
+
+  test('AC-09.1 each status row is labeled with the live trips of that status only', async () => {
+    const s = await room();
+    await s.t.rpc('submit_trip', { p_seat: s.traveler.seat_id, p_request: randomUUID(), p_trip: validTrip() });
+    const r = (await report(s)).data;
+    expect(r.by_status_live).toEqual({ waiting: 1, cleared: 0, declined: 0, booked: 0, cancelled: 0 });
   });
 });
