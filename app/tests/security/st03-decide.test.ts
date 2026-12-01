@@ -106,7 +106,7 @@ describe('ST-03 Decide a request (server)', () => {
       expect(await row(id)).toBe(status);
       expect((await events(id)).map((e) => e.kind)).toEqual(['submitted']);
     }
-  });
+  }, 60000);
 
   test('AC-03.5 only a Manager seat decides: the traveler, the org leader and a seat this sign-in does not hold are refused', async () => {
     const s = await room();

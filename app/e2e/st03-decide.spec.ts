@@ -20,7 +20,7 @@ const T = '\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2} CT';
 const esc = (p: string) => p.replace(/[()]/g, '\\$&');
 
 let ctxT: BrowserContext, ctxM: BrowserContext, ctxM2: BrowserContext, trav: Page, mgr: Page, mgr2: Page;
-let code = '', mPersona = '', m2Persona = '';
+let code = '', mPersona = '';
 async function seat(ctx: BrowserContext, base: string, role: 'Traveler' | 'Manager') {
   const p = await ctx.newPage();
   await p.goto(`${base}?r=${code}`);
@@ -41,7 +41,7 @@ test.beforeAll(async ({ browser }, info) => {
   ({ p: mgr, persona: mPersona } = await seat(ctxM, base, 'Manager'));
   ctxM2 = await browser.newContext(vp);
   await ctxM2.routeWebSocket(/realtime/, () => { /* never connects: this window sees no live change */ });
-  ({ p: mgr2, persona: m2Persona } = await seat(ctxM2, base, 'Manager'));
+  mgr2 = (await seat(ctxM2, base, 'Manager')).p;
 });
 test.afterAll(async () => { await ctxT?.close(); await ctxM?.close(); await ctxM2?.close(); });
 
