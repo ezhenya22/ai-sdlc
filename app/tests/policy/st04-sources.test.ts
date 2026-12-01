@@ -1,7 +1,10 @@
 import { describe, expect, test } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { parse as parseYaml, stringify as yamlOut } from 'yaml';
-import { checkRules } from '../../../scripts/check-sources';
+import { mkdtempSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { checkRules, run } from '../../../scripts/check-sources';
 
 // ST-04: the real rules file against the real guidelines text (ADR-006). The build runs scripts/check-sources.ts on
 // every push (.github/workflows/app.yml); this proves what that step does with an unsourced or altered rule.
@@ -18,5 +21,13 @@ describe('ST-04 the build checks every policy rule', () => {
     const oneChar = doc.rules.map((r) => (r.id === 'PF-01' ? { ...r, quote: String(r.quote).replace('9 hours', '8 hours') } : r));
     const r2 = checkRules(yamlOut({ ...doc, rules: oneChar }), text);
     expect(r2.findings).toEqual([{ rule: 'PF-01', problem: 'its quote is not found word for word in policy/guidelines.txt' }]);
+
+    // "the build fails": the CI step runs the same script, which exits 1 and names the rule (review J1)
+    const d = mkdtempSync(join(tmpdir(), 'st04-'));
+    writeFileSync(join(d, 'rules.yaml'), yamlOut({ ...doc, rules: broken }));
+    const failed = run(join(d, 'rules.yaml'), 'policy/guidelines.txt');
+    expect(failed.code).toBe(1);
+    expect(failed.out).toContain('FAIL PF-04:');
+    expect(run('policy/rules.yaml', 'policy/guidelines.txt').code).toBe(0);
   });
 });

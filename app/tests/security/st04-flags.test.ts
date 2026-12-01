@@ -72,7 +72,7 @@ describe('ST-04 See policy flags with their source (server)', () => {
     const still = await admin(async (db) => (await db.query('select flags from public.trips where id = $1', [f.trip_id])).rows[0].flags);
     expect(still).toEqual([SHOWN['PF-01']]);
   });
-  test('AC-04.1 PF-04 the org leader reads no trip and no flag (PM-01, PM-12), whatever seat it names', async () => {
+  test('AC-04.1 the org leader reads no trip and no flag (PM-01, PM-12), whatever seat it names', async () => {
     const f = await flagsFor({ ...far, gov_official: true });
     const { data: org } = await f.opener.from('seats').select('id');
     const read = await f.opener.from('trips').select('flags').setHeader('x-seat', org![0].id);
