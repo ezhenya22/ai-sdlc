@@ -1,7 +1,8 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import type { Seat } from '../lib/session';
-import { CLASSES, EVENT, fieldErrors, money, myTrips, orgTime, STATUS, submitTrip, tripWithHistory,
-  type FieldErrors, type Flag, type Trip, type TripEvent, type TripInput } from '../lib/trips';
+import { CLASSES, EVENT, fieldErrors, money, myTrips, orgTime, resubmitTrip, STATUS, submitTrip, teamTrips, tripWithHistory,
+  type FieldErrors, type Flag, type TeamTrip, type Trip, type TripEvent, type TripInput } from '../lib/trips';
+import { useRoomSignal } from '../lib/live';
 import { SeatLine } from './Room';
 
 // ST-01 screens: My trips (prototype #st01-submitted), New trip (#st01-form, #st01-errors, #st01-toolong) and the trip
@@ -15,7 +16,8 @@ export function RuleLine({ seat }: { seat: Seat }) {
 export function MyTrips({ seat, justSeated, onNew, onOpen }: { seat: Seat; justSeated: boolean; onNew: () => void; onOpen: (id: string) => void }) {
   const [trips, setTrips] = useState<Trip[] | null>(null);
   const [failed, setFailed] = useState(false);
-  useEffect(() => { myTrips(seat.seat_id).then(setTrips, () => setFailed(true)); }, [seat.seat_id]);
+  const tick = useRoomSignal(seat.room_id);
+  useEffect(() => { myTrips(seat.seat_id).then((x) => { setTrips(x); setFailed(false); }, () => setFailed(true)); }, [seat.seat_id, tick]);
   return (
     <section aria-labelledby="h-mine">
       <h2 id="h-mine">My trips</h2>
@@ -71,8 +73,13 @@ function YesNo({ name, legend, value, onChange, error }: { name: string; legend:
 
 const num = (v: string) => (v.trim() === '' ? null : Number(v));
 
-export function NewTrip({ seat, onBack, onDone }: { seat: Seat; onBack: () => void; onDone: () => void }) {
-  const [t, setT] = useState<TripInput>(EMPTY);
+/** New trip (ST-01), or Revise a declined trip and submit it again (ST-02, prototype #st02-revise): the same form. */
+export function NewTrip({ seat, onBack, onDone, revise }: { seat: Seat; onBack: () => void; onDone: () => void; revise?: Trip }) {
+  const [t, setT] = useState<TripInput>(revise ? {
+    destination: revise.destination, start_date: revise.start_date, end_date: revise.end_date, business_reason: revise.business_reason,
+    estimated_cost: Number(revise.estimated_cost), travel_class: revise.travel_class,
+    longest_segment_hours: revise.longest_segment_hours == null ? null : Number(revise.longest_segment_hours),
+    cost_saving: revise.cost_saving, gov_official: revise.gov_official } : EMPTY);
   const [errors, setErrors] = useState<FieldErrors>({});
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState('');
@@ -87,7 +94,7 @@ export function NewTrip({ seat, onBack, onDone }: { seat: Seat; onBack: () => vo
     if (Object.keys(mine).length) return;                       // nothing is sent while a field breaks a rule
     setBusy(true);
     try {
-      const r = await submitTrip(seat.seat_id, input);
+      const r = revise ? await resubmitTrip(seat.seat_id, revise.id, input) : await submitTrip(seat.seat_id, input);
       if (r.ok) return onDone();
       setErrors(r.errors);                                      // the server's own words, if it disagrees with the form
     } catch (e) {
@@ -102,8 +109,8 @@ export function NewTrip({ seat, onBack, onDone }: { seat: Seat; onBack: () => vo
 
   return (
     <section aria-labelledby="h-new">
-      <p><a href="#" onClick={(e) => { e.preventDefault(); onBack(); }}>‹ My trips</a></p>
-      <h2 id="h-new">New trip</h2>
+      <p><a href="#" onClick={(e) => { e.preventDefault(); onBack(); }}>{revise ? `‹ ${revise.destination}` : '‹ My trips'}</a></p>
+      <h2 id="h-new">{revise ? <>Revise {revise.destination} <span className="status">{STATUS[revise.status]}</span></> : 'New trip'}</h2>
       <SeatLine seat={seat} />
       <RuleLine seat={seat} />
       <form noValidate onSubmit={(e) => { e.preventDefault(); void submit(); }}>
@@ -147,7 +154,7 @@ export function NewTrip({ seat, onBack, onDone }: { seat: Seat; onBack: () => vo
         <YesNo name="f-gov" legend="Travel or lodging for a non-US government official?" value={t.gov_official}
           onChange={(v) => set('gov_official', v)} error={<Err field="gov_official" errors={errors} />} />
         {failed && <p className="msg bad" role="alert">{failed}</p>}
-        <button className="btn" type="submit" disabled={busy}>Submit request</button>
+        <button className="btn" type="submit" disabled={busy}>{revise ? 'Submit again' : 'Submit request'}</button>
       </form>
     </section>
   );
@@ -172,10 +179,11 @@ export function Flags({ flags }: { flags: Flag[] }) {
   );
 }
 
-export function TripView({ seat, id, onBack }: { seat: Seat; id: string; onBack: () => void }) {
+export function TripView({ seat, id, onBack, onRevise }: { seat: Seat; id: string; onBack: () => void; onRevise?: () => void }) {
   const [data, setData] = useState<{ trip: Trip; events: TripEvent[] } | null | undefined>(undefined);
   const [failed, setFailed] = useState(false);
-  useEffect(() => { tripWithHistory(seat.seat_id, id).then(setData, () => setFailed(true)); }, [seat.seat_id, id]);
+  const tick = useRoomSignal(seat.room_id);
+  useEffect(() => { tripWithHistory(seat.seat_id, id).then((x) => { setData(x); setFailed(false); }, () => setFailed(true)); }, [seat.seat_id, id, tick]);
   const back = <p><a href="#" onClick={(e) => { e.preventDefault(); onBack(); }}>{seat.role === 'manager' ? '‹ Team trips' : '‹ My trips'}</a></p>;
   if (failed) return <section>{back}<p className="msg bad" role="alert">This trip couldn't be loaded. Check your connection and try again.</p></section>;
   if (data === undefined) return <section>{back}<p className="hint" role="status">Loading the trip…</p></section>;
@@ -187,6 +195,11 @@ export function TripView({ seat, id, onBack }: { seat: Seat; id: string; onBack:
       <h2 id="h-trip">{trip.destination} <span className="status">{STATUS[trip.status]}</span></h2>
       <SeatLine seat={seat} />
       <RuleLine seat={seat} />
+      {seat.role === 'traveler' && trip.status === 'waiting' && <p className="msg">Waiting for your manager</p>}
+      {seat.role === 'traveler' && trip.status === 'declined' && (() => {
+        const d = [...events].reverse().find((e) => e.kind === 'declined');
+        return d ? <p className="msg">Declined by {d.persona} · {orgTime(d.at)}{d.reason && <><br />Reason: {d.reason}</>}</p> : null;
+      })()}
       <div className="card">
         {seat.role === 'manager' && <div className="kv"><span>Traveler</span><span>{trip.traveler_persona}</span></div>}
         <div className="kv"><span>Destination</span><span>{trip.destination}</span></div>
@@ -200,8 +213,62 @@ export function TripView({ seat, id, onBack }: { seat: Seat; id: string; onBack:
       <Flags flags={trip.flags ?? []} />
       <p className="sec">History</p>
       <ol className="hist" data-testid="history">
-        {events.map((e, i) => <li key={i}>{EVENT[e.kind] ?? e.kind} · {e.persona} · {orgTime(e.at)}</li>)}
+        {events.map((e, i) => <li key={i}>{EVENT[e.kind] ?? e.kind} · {e.persona} · {orgTime(e.at)}{e.reason ? ` · Reason: ${e.reason}` : ''}</li>)}
       </ol>
+      {seat.role === 'traveler' && trip.status === 'declined' && onRevise && <button className="btn" onClick={onRevise}>Revise and submit again</button>}
+    </section>
+  );
+}
+
+/** Revise a declined trip: loads it through the seat, then the same form (AC-02.4, AC-02.5). */
+export function ReviseTrip({ seat, id, onBack, onDone }: { seat: Seat; id: string; onBack: () => void; onDone: () => void }) {
+  const [trip, setTrip] = useState<Trip | null | undefined>(undefined);
+  useEffect(() => { tripWithHistory(seat.seat_id, id).then((x) => setTrip(x?.trip ?? null), () => setTrip(null)); }, [seat.seat_id, id]);
+  if (trip === undefined) return <p className="hint" role="status">Loading the trip…</p>;
+  if (trip === null) return <p className="msg bad" role="alert">You can't open this trip</p>;
+  return <NewTrip key={trip.id} seat={seat} revise={trip} onBack={onBack} onDone={onDone} />;
+}
+
+const teamLine = (t: TeamTrip) => {
+  const flags = t.flags?.length ? ` · ⚑ ${t.flags.length} flag${t.flags.length > 1 ? 's' : ''}` : '';
+  if (t.notice_at) return `${t.traveler_persona} · ${t.destination} · Notice sent to manager · ${orgTime(t.notice_at)}`;
+  if (t.status === 'declined' && t.declined_by) return `${t.traveler_persona} · ${t.destination} · Declined by ${t.declined_by}`;
+  if (t.status === 'waiting') return `${t.traveler_persona} · ${t.destination} · ${t.start_date} · ${money(t.estimated_cost)}${flags}`;
+  return `${t.traveler_persona} · ${t.destination}`;
+};
+
+/** A Manager seat's first screen (prototype #m-home): waiting trips on top, then notices, then decided trips, live. */
+export function TeamTrips({ seat, justSeated, onOpen }: { seat: Seat; justSeated: boolean; onOpen: (id: string) => void }) {
+  const [trips, setTrips] = useState<TeamTrip[] | null>(null);
+  const [failed, setFailed] = useState(false);
+  const tick = useRoomSignal(seat.room_id);
+  useEffect(() => { teamTrips(seat.seat_id).then((x) => { setTrips(x); setFailed(false); }, () => setFailed(true)); }, [seat.seat_id, tick]);
+  const waiting = (trips ?? []).filter((t) => t.status === 'waiting');
+  const notices = (trips ?? []).filter((t) => t.status !== 'waiting' && t.notice_at);
+  const decided = (trips ?? []).filter((t) => t.status !== 'waiting' && !t.notice_at);
+  const list = (items: TeamTrip[], testid: string) => (
+    <ul className="list" data-testid={testid}>
+      {items.map((t) => (
+        <li key={t.id}>
+          <a className="row" data-testid="team-row" href={`#trip/${t.id}`} onClick={(e) => { e.preventDefault(); onOpen(t.id); }}>
+            <span>{teamLine(t)}</span><span className="tag">{STATUS[t.status]}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
+  return (
+    <section aria-labelledby="h-team">
+      <h2 id="h-team">Team trips</h2>
+      <SeatLine seat={seat} />
+      {justSeated && <p className="msg" role="status">You are {seat.persona}, Manager.</p>}
+      <RuleLine seat={seat} />
+      {failed && <p className="msg bad" role="alert">The team's trips couldn't be loaded. Check your connection and try again.</p>}
+      {trips && <>
+        <p className="sec">Waiting for manager ({waiting.length})</p>{list(waiting, 'waiting')}
+        {notices.length > 0 && <><p className="sec">Notices ({notices.length})</p>{list(notices, 'notices')}</>}
+        <p className="sec">Decided</p>{list(decided, 'decided')}
+      </>}
     </section>
   );
 }

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Footer } from './Footer';
 import { Closed, Invite, Limited, OrgHome, PickSeat, Refused, SeatHome } from './screens/Room';
-import { MyTrips, NewTrip, TripView } from './screens/Trips';
+import { MyTrips, NewTrip, ReviseTrip, TeamTrips, TripView } from './screens/Trips';
 import { startNewTripForm } from './lib/trips';
 import { browserSeats, FULL, holdSeat, keepWindowSeat, loadSeat, openedRoom, openRoom, ROOM_CODE, roomStatus, sayError, seatsOpenElsewhere, signIn, takeSeat, THREE_OPEN, windowSeat, type Seat } from './lib/session';
 
@@ -57,7 +57,8 @@ export function App() {
           if (seat) return setView({ kind: 'seat', seat });
         }
       }
-      setView({ kind: 'seat', seat: await openRoom() });
+      const opened = await openRoom();
+      setView({ kind: 'seat', seat: (await loadSeat(opened.seat_id)) ?? opened });   // with the room's id, for live updates
     } catch (e) {
       if ((e as Error).message === 'rate_limited') return setView({ kind: 'limited' });
       setView({ kind: 'error', message: sayError((e as Error).message) });
@@ -102,8 +103,16 @@ export function App() {
   else if (screen === 'invite') body = view.seat.role === 'org_leader' ? <Invite seat={view.seat} onBack={() => go('')} /> : <Refused seat={view.seat} onBack={() => go('')} />;
   else if (view.seat.role === 'org_leader') body = <OrgHome seat={view.seat} onInvite={() => go('invite')} />;
   else if (view.seat.role === 'traveler' && screen === 'new') body = <NewTrip seat={view.seat} onBack={() => go('')} onDone={() => go('')} />;
-  else if ((view.seat.role === 'traveler' || view.seat.role === 'manager') && screen.startsWith('trip/')) body = <TripView seat={view.seat} id={screen.slice(5)} onBack={() => go('')} />;
+  else if ((view.seat.role === 'traveler' || view.seat.role === 'manager') && screen.startsWith('trip/')) {
+    const id = screen.slice(5);
+    body = <TripView seat={view.seat} id={id} onBack={() => go('')} onRevise={() => go(`revise/${id}`)} />;
+  }
+  else if (view.seat.role === 'traveler' && screen.startsWith('revise/')) {
+    const id = screen.slice(7);
+    body = <ReviseTrip seat={view.seat} id={id} onBack={() => go(`trip/${id}`)} onDone={() => go(`trip/${id}`)} />;
+  }
   else if (view.seat.role === 'traveler') body = <MyTrips key={screen} seat={view.seat} justSeated={!!view.justSeated} onNew={() => { startNewTripForm(view.seat.seat_id); go('new'); }} onOpen={(id) => go(`trip/${id}`)} />;
+  else if (view.seat.role === 'manager') body = <TeamTrips key={screen} seat={view.seat} justSeated={!!view.justSeated} onOpen={(id) => go(`trip/${id}`)} />;
   else body = <SeatHome seat={view.seat} justSeated={!!view.justSeated} />;
 
   return (

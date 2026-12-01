@@ -14,6 +14,7 @@ export type Trip = { id: string; destination: string; start_date: string; end_da
 /** A policy flag as the server computed and kept it (compute_flags, ADR-006): the screens show it, never decide it. */
 export type Flag = { id: string; title: string; lines: string[]; quote: string; after?: string[]; source: string };
 export type TripEvent = { kind: string; persona: string; at: string; reason: string | null };
+export type TeamTrip = Trip & { notice_at: string | null; declined_by: string | null };
 
 export const CLASSES = ['Economy', 'Premium economy', 'Business'];
 export const STATUS: Record<string, string> = { waiting: 'Waiting for manager', cleared: 'Cleared to book', declined: 'Declined', booked: 'Booked', cancelled: 'Cancelled' };
@@ -109,3 +110,27 @@ export function orgTime(iso: string, tz = ORG_TZ): string {
   return `${date} ${time} ${TZ_LABEL[tz] ?? tz}`;
 }
 export const money = (n: number) => `$${Number(n).toLocaleString('en-US', { maximumFractionDigits: 2 })}`;
+
+/** Resubmits a declined trip through its one database function (AC-02.4); a refusal comes back as field messages. */
+export async function resubmitTrip(seat_id: string, trip_id: string, t: TripInput): Promise<{ ok: true } | { ok: false; errors: FieldErrors }> {
+  const keyName = `travel.request.resubmit_trip.${trip_id}`;
+  const payload = { ...t, ...(t.travel_class === 'Business' ? {} : { longest_segment_hours: null, cost_saving: null }) };
+  const { error } = await supabase().rpc('resubmit_trip', { p_seat: seat_id, p_trip: trip_id, p_request: requestKeyFor(keyName, payload), p_values: payload });
+  if (error) {
+    if (error.message === 'invalid_fields') return { ok: false, errors: JSON.parse(error.details ?? '{}') };
+    throw new Error(error.message);
+  }
+  sessionStorage.removeItem(keyName);
+  return { ok: true };
+}
+
+/** The team's trips for a Manager seat (PM "team", seeded ones too), with when the notice was sent and who declined. */
+export async function teamTrips(seat_id: string): Promise<TeamTrip[]> {
+  const [t, e] = await Promise.all([
+    supabase().from('trips').select('*').order('submitted_at', { ascending: false }).setHeader('x-seat', seat_id),
+    supabase().from('trip_events').select('trip_id, kind, persona, at').in('kind', ['notice_sent', 'declined']).order('at').setHeader('x-seat', seat_id),
+  ]);
+  if (t.error || e.error) throw new Error((t.error ?? e.error)!.message);
+  const last = (id: string, kind: string) => (e.data ?? []).filter((x) => x.trip_id === id && x.kind === kind).pop();
+  return ((t.data ?? []) as Trip[]).map((x) => ({ ...x, notice_at: last(x.id, 'notice_sent')?.at ?? null, declined_by: last(x.id, 'declined')?.persona ?? null }));
+}

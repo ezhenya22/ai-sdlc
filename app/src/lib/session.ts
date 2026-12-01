@@ -2,7 +2,7 @@ import { supabase } from './supabase';
 
 // One guest sign-in per browser (Supabase keeps it in localStorage); one seat per window (sessionStorage), ADR-007.
 export type Role = 'traveler' | 'manager' | 'org_leader';
-export type Seat = { seat_id: string; code: string; role: Role; persona: string; org_rule?: string };
+export type Seat = { seat_id: string; code: string; role: Role; persona: string; org_rule?: string; room_id?: string };
 
 const WINDOW_SEAT = 'travel.seat';
 const OPENED_ROOM = 'travel.openedRoom';
@@ -68,12 +68,12 @@ export async function roomStatus(code: string): Promise<RoomStatus> {
 
 /** Reads a seat this sign-in holds, through row-level security. null: the seat is gone; a read error throws. */
 export async function loadSeat(seat_id: string): Promise<Seat | null> {
-  const { data, error } = await supabase().from('seats').select('id, role, persona, rooms(code, org_rule)').eq('id', seat_id).maybeSingle();
+  const { data, error } = await supabase().from('seats').select('id, role, persona, rooms(id, code, org_rule)').eq('id', seat_id).maybeSingle();
   if (error) throw new Error(error.message);
   if (!data) return null;
-  const room = data.rooms as unknown as { code: string; org_rule: string } | null;
+  const room = data.rooms as unknown as { id: string; code: string; org_rule: string } | null;
   if (!room) return null;
-  return { seat_id: data.id, role: data.role as Role, persona: data.persona, code: room.code, org_rule: room.org_rule };
+  return { seat_id: data.id, role: data.role as Role, persona: data.persona, code: room.code, org_rule: room.org_rule, room_id: room.id };
 }
 
 // A request key per action (ADR-009): kept in this window until the reply is stored, so a retry or a reload before
