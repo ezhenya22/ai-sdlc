@@ -122,7 +122,7 @@ describe('ST-01 Request a trip (server)', () => {
     expect(await admin(async (db) => (await db.query('select count(*)::int as n from public.trips where room_id = (select id from public.rooms where code = $1) and not seeded', [room.code])).rows[0].n)).toBe(0);
   });
 
-  test('AC-01.1 a trip is read only through the seat that submitted it: the same browser\'s other seats and other guests read nothing', async () => {
+  test('AC-01.1 a trip is read through the seat that submitted it and the room\'s Manager seats; the org leader, other travelers and no seat read nothing', async () => {
     const { g, seat, room, opener } = await travelerInRoom();
     const r = await submit(g, seat.seat_id, validTrip());
     const mgr = (await g.rpc('take_seat', { p_code: room.code, p_role: 'manager', p_request: randomUUID() })).data;
@@ -133,7 +133,7 @@ describe('ST-01 Request a trip (server)', () => {
     };
     expect(await read(g, seat.seat_id)).toEqual([{ id: r.data.trip_id }]);
     expect(await read(g)).toEqual([]);                                  // no seat named
-    expect(await read(g, mgr.seat_id)).toEqual([]);                     // this browser's Manager window: team view is ST-02/ST-03
+    expect(await read(g, mgr.seat_id)).toEqual([{ id: r.data.trip_id }]); // a Manager window reads the team's trips (PM "team", since ST-04)
     const { data: org } = await opener.from('seats').select('id');
     expect(await read(opener, org![0].id)).toEqual([]);                 // the org leader reads no trip (PM-01, PM-12)
     expect(await read(opener, seat.seat_id)).toEqual([]);               // naming someone else's seat gets nothing
