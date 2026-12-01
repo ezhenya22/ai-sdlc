@@ -672,5 +672,18 @@
   "human_edits": 0,
   "defects_caught": 3,
   "tokens": 106000
+ },
+ {
+  "date": "2026-12-01",
+  "stage": "5 Build",
+  "skill": "build-story",
+  "story": "ST-07",
+  "title": "ST-07 built: record the agency's confirmation, merged on Ready 0 Fix",
+  "minutes": 21,
+  "fix_first": 4,
+  "fix_final": 0,
+  "human_edits": 0,
+  "defects_caught": 1,
+  "tokens": null
  }
 ]
