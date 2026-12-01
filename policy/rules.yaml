@@ -1,0 +1,63 @@
+# Policy rules as data (ADR-006): one row per "Policy flags" row of the PRD (PF-01 to PF-05). Every rule carries its
+# source URL, section and a quote copied from policy/guidelines.txt (the PDF's text, not the brief: G1 condition C3),
+# or the SAMPLE label. scripts/check-sources.ts fails the build otherwise; scripts/gen-policy-migration.ts writes the
+# policy_rules table from this file, and the database computes the flags from that table at submit.
+# `title` and `lines` are what the trip shows (the PRD's "The trip shows", titles from the approved prototype).
+# A rule with `shows: false` fires nothing on screen (PF-03); it stays here because the table has it.
+
+source:
+  url: https://one.walmart.com/content/dam/gts-spark/home/company/policies/policies-documents/travel/Global-Travel-and-Expenses-Guidelines.pdf
+  sha256: bebd892d7fb010eb9b5a6f222c8beed119cfc32ad48b5f292f0c01ce07f03a74
+
+rules:
+  - id: PF-01
+    title: Business class
+    fires_when: Class is Business, the longest segment is 9 hours or less, and no cost saving is stated
+    shows: true
+    lines: []
+    quote: Business Class travel may only be booked if the flight time on the longest segment is greater than 9 hours or if there is a cost saving.
+    section: Air Travel
+    source_url: https://one.walmart.com/content/dam/gts-spark/home/company/policies/policies-documents/travel/Global-Travel-and-Expenses-Guidelines.pdf
+    threshold_hours: 9        # NL-14
+
+  - id: PF-02
+    title: "Business class: the traveler states a cost saving"
+    fires_when: Class is Business, the longest segment is 9 hours or less, and the traveler states a cost saving
+    shows: true
+    lines: []
+    quote: Business Class travel may only be booked if the flight time on the longest segment is greater than 9 hours or if there is a cost saving.
+    section: Air Travel
+    source_url: https://one.walmart.com/content/dam/gts-spark/home/company/policies/policies-documents/travel/Global-Travel-and-Expenses-Guidelines.pdf
+    threshold_hours: 9        # NL-14
+
+  - id: PF-03
+    title: Business class, long flight
+    fires_when: Class is Business and the longest segment is more than 9 hours
+    shows: false
+    lines: []
+    quote: Business Class travel may only be booked if the flight time on the longest segment is greater than 9 hours or if there is a cost saving.
+    section: Air Travel
+    source_url: https://one.walmart.com/content/dam/gts-spark/home/company/policies/policies-documents/travel/Global-Travel-and-Expenses-Guidelines.pdf
+    threshold_hours: 9        # NL-14
+
+  - id: PF-04
+    title: Government official
+    fires_when: The traveler answers yes to the government-official question
+    shows: true
+    lines:
+      - This app flags it and does not decide it
+    quote: If the associate plans to provide travel and/or lodging for a non-US government official, additional approvals may be required.
+    section: Travel Approval
+    source_url: https://one.walmart.com/content/dam/gts-spark/home/company/policies/policies-documents/travel/Global-Travel-and-Expenses-Guidelines.pdf
+
+  - id: PF-05
+    title: Short notice
+    fires_when: The start date is fewer than 14 days after the date of the trip's latest submission
+    shows: true
+    label: "SAMPLE: configurable, not Walmart policy"
+    lines:
+      - "14 days is a sample threshold. SAMPLE: configurable, not Walmart policy"
+      - "The guidelines give no number here. They say:"
+    quote: Generally, airfare increases significantly closer to the travel date.
+    section: Advance Booking Requirements
+    threshold_days: 14        # NL-13, a labeled sample (Q-10)
