@@ -122,3 +122,8 @@ Date change after approval (owner's decision, 2026-11-30, gate G4 answer P1): `c
 Evidence path and status after approval (owner's decision, 2026-11-30, "ci_file: OK"): the app's CI lives in
 `.github/workflows/app.yml`, not `ci.yml`, beside the skills' own `skills.yml`; the decision is unchanged. `ci` and
 `tests` read done on 2026-11-30: both workflows green on GitHub for the scaffolding (DEP-02) and for ST-11.
+Live updates after approval (owner's decision, 2026-11-30, "A: room signal + re-read"): the "Live updates" line of the
+Architecture table above ("Supabase Realtime on table changes, filtered by the same row-level security") cannot work
+with one sign-in holding several seats (ADR-007), because Realtime sees the sign-in, not the window's seat. It is
+replaced by ADR-011: a private room signal with no trip data, then a re-read through the window's seat. The rest of
+this record is unchanged.
