@@ -75,7 +75,7 @@ test('AC-02.4 a declined trip, revised and submitted again, waits for the manage
   await declineByManager(id);
   await expect(trav.getByRole('heading', { name: /^Revise B/ })).toContainText('Declined', { timeout: 2000 });   // live
   await expect(trav.getByText(/^Declined by Marlowe \(demo\) · \d{4}-\d{2}-\d{2} \d{2}:\d{2} CT/)).toBeVisible();
-  await expect(trav.getByText('Reason: Combine it with the January visit')).toBeVisible();
+  await expect(trav.locator('p.msg').filter({ hasText: /^Declined by/ })).toContainText('Reason: Combine it with the January visit');
   await shot(trav, info, 'st02-declined');
   await trav.getByRole('button', { name: 'Revise and submit again' }).click();
   await expect(trav.getByRole('heading', { name: /^Revise Revise B/ })).toBeVisible();
@@ -104,6 +104,7 @@ test.describe('AC-02.5 a revision that breaks a rule', () => {
   async function breaksOnRevise(row: string, info: TestInfo) {
     const c = rowCases().find((x) => x.row === row)!;
     await trav.goto(`${info.project.use.baseURL}#revise/${declinedId}`);
+    await trav.reload();                                            // each row starts from the saved trip, not the last row's form
     await expect(trav.getByRole('heading', { name: /^Revise Revise C/ })).toBeVisible({ timeout: 15000 });
     await fillTrip(trav, { ...validTrip(), ...c.breaks, destination: c.field === 'destination' ? (c.breaks.destination ?? '') : 'Revise C' });
     await trav.getByRole('button', { name: 'Submit again' }).click();
@@ -123,7 +124,16 @@ test.describe('AC-02.5 a revision that breaks a rule', () => {
   test('AC-02.5 RF-09 a revised longest_segment_hours that breaks the row shows "Needed for Business class", nothing is submitted and the trip stays Declined', ({}, info) => breaksOnRevise('RF-09', info));
   test('AC-02.5 RF-10 a revised longest_segment_hours that breaks the row shows "Enter hours above 0", nothing is submitted and the trip stays Declined', ({}, info) => breaksOnRevise('RF-10', info));
   test('AC-02.5 RF-11 a revised cost_saving that breaks the row shows "Needed for Business class", nothing is submitted and the trip stays Declined', ({}, info) => breaksOnRevise('RF-11', info));
-  test('AC-02.5 RF-12 a revised gov_official that breaks the row shows "Needed to submit", nothing is submitted and the trip stays Declined', ({}, info) => breaksOnRevise('RF-12', info));
+  // RF-12 can't be broken on this screen: the form opens with the trip's saved answer and a radio can't be un-answered
+  // by a person. The server half (a blank answer refused with "Needed to submit") is the server test of the same name.
+  test('AC-02.5 RF-12 the revise form keeps the government-official answer, so it can\'t be left blank on screen, and the trip stays Declined', async ({}, info) => {
+    await trav.goto(`${info.project.use.baseURL}#revise/${declinedId}`);
+    await trav.reload();
+    await expect(trav.getByRole('heading', { name: /^Revise Revise C/ })).toBeVisible({ timeout: 15000 });
+    const gov = trav.getByRole('group', { name: 'Travel or lodging for a non-US government official?' });
+    await expect(gov.getByLabel('No')).toBeChecked();
+    expect((await sql('select status from public.trips where id = $1', [declinedId]))[0].status).toBe('declined');
+  });
 });
 
 test('AC-02.2 NL-01 in a notice-only org the trip is "Cleared to book" at once, its history shows "Notice sent to manager" with the time, and the notice reaches the manager within 2 seconds', async ({}, info) => {

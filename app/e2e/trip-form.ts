@@ -11,9 +11,8 @@ export async function fillTrip(page: Page, t: TripInput) {
   await page.getByLabel('Travel class').selectOption(t.travel_class ?? '');
   if (t.travel_class === 'Business') {
     await page.getByLabel('Longest flight segment, in hours').fill(t.longest_segment_hours == null ? '' : String(t.longest_segment_hours));
-    const saving = page.getByRole('group', { name: 'Is there a cost saving?' });
-    if (t.cost_saving == null) await saving.evaluate((g) => g.querySelectorAll('input').forEach((i) => { (i as HTMLInputElement).checked = false; i.dispatchEvent(new Event('click', { bubbles: true })); }));
-    else await saving.getByLabel(t.cost_saving ? 'Yes' : 'No').check();
+    // left unanswered when the trip has no answer (a radio can't be unchecked by a person; the form starts with none)
+    if (t.cost_saving != null) await page.getByRole('group', { name: 'Is there a cost saving?' }).getByLabel(t.cost_saving ? 'Yes' : 'No').check();
   }
   const gov = page.getByRole('group', { name: 'Travel or lodging for a non-US government official?' });
   if (t.gov_official != null) await gov.getByLabel(t.gov_official ? 'Yes' : 'No').check();
