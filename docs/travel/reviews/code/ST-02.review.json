@@ -1,0 +1,195 @@
+{
+ "schema": "review-code/1",
+ "story": "ST-02",
+ "app": "travel",
+ "reviewed_on": "2026-11-30",
+ "status": "Ready",
+ "counts": {
+  "fix": 0,
+  "check": 3,
+  "note": 0
+ },
+ "judgments": {
+  "criteria": 8,
+  "total": 8,
+  "answered": 8,
+  "missing": [],
+  "rejected": []
+ },
+ "reviewer": {
+  "session": "67075ae5-28fd-44a6-b8d3-691da43482d0"
+ },
+ "author": {
+  "session": "d7b85ece-db78-468f-89c2-7b5e0171528b"
+ },
+ "base": "2c1365231b324eb9d26f2f2719752529e82d3453",
+ "head": "d65639b727c4fea18a3cbc76b1d0ef24ff0f6e78",
+ "record": "docs/travel/build/ST-02.build.json",
+ "reports": [
+  "docs/travel/build/ST-02/vitest.json",
+  "docs/travel/build/ST-02/playwright.json"
+ ],
+ "trace": {
+  "requirements": [
+   "REQ-02"
+  ],
+  "criteria_with_test": 5,
+  "criteria": 5,
+  "rows_with_test": 14,
+  "rows": 14,
+  "criteria_passing": 5,
+  "rows_passing": 14,
+  "commits_citing": 9,
+  "commits": 9,
+  "deferred": [],
+  "closes_here": [],
+  "ok": true
+ },
+ "files": [
+  "app/e2e/st02-wait.spec.ts",
+  "app/e2e/trip-form.ts",
+  "app/src/App.tsx",
+  "app/src/lib/live.ts",
+  "app/src/lib/session.ts",
+  "app/src/lib/trips.ts",
+  "app/src/screens/Trips.tsx",
+  "app/tests/helpers/supabase.ts",
+  "app/tests/security/st02-wait.test.ts",
+  "docs/travel/build/ST-02/m-home-360.png",
+  "docs/travel/build/ST-02/playwright.json",
+  "docs/travel/build/ST-02/st02-declined-360.png",
+  "docs/travel/build/ST-02/st02-notice-360.png",
+  "docs/travel/build/ST-02/st02-resubmitted-360.png",
+  "docs/travel/build/ST-02/st02-revise-360.png",
+  "docs/travel/build/ST-02/st02-revise-error-360.png",
+  "docs/travel/build/ST-02/st02-waiting-360.png",
+  "docs/travel/build/ST-02/vitest.json",
+  "docs/travel/packs/ST-02.pack.json",
+  "docs/travel/packs/ST-02.pack.md",
+  "supabase/migrations/20261201060000_st02_wait_or_book.sql",
+  "supabase/migrations/20261201063000_st02_submitted_at_on_insert.sql"
+ ],
+ "screens": [
+  {
+   "screen": "Team trips (Manager), live",
+   "prototype": "docs/travel/prototype/index.html#m-home",
+   "adr": null,
+   "screenshot": "docs/travel/build/ST-02/m-home-360.png",
+   "width": 360
+  },
+  {
+   "screen": "Waiting for your manager",
+   "prototype": "docs/travel/prototype/index.html#st02-waiting",
+   "adr": null,
+   "screenshot": "docs/travel/build/ST-02/st02-waiting-360.png",
+   "width": 360
+  },
+  {
+   "screen": "Declined, with its reason",
+   "prototype": "docs/travel/prototype/index.html#st02-declined",
+   "adr": null,
+   "screenshot": "docs/travel/build/ST-02/st02-declined-360.png",
+   "width": 360
+  },
+  {
+   "screen": "Revise and submit again",
+   "prototype": "docs/travel/prototype/index.html#st02-revise",
+   "adr": null,
+   "screenshot": "docs/travel/build/ST-02/st02-revise-360.png",
+   "width": 360
+  },
+  {
+   "screen": "Revise with a broken field",
+   "prototype": "docs/travel/prototype/index.html#st02-revise-error",
+   "adr": null,
+   "screenshot": "docs/travel/build/ST-02/st02-revise-error-360.png",
+   "width": 360
+  },
+  {
+   "screen": "Resubmitted",
+   "prototype": "docs/travel/prototype/index.html#st02-resubmitted",
+   "adr": null,
+   "screenshot": "docs/travel/build/ST-02/st02-resubmitted-360.png",
+   "width": 360
+  },
+  {
+   "screen": "Notice only: cleared to book",
+   "prototype": "docs/travel/prototype/index.html#st02-notice",
+   "adr": "ADR-011",
+   "screenshot": "docs/travel/build/ST-02/st02-notice-360.png",
+   "width": 360
+  }
+ ],
+ "not_checked_by_the_script": [
+  "That each \"no\" cell of \"Who may do what\" this story touches is refused by a request sent straight to the server: K23 checks a security test names the row, not what the test does.",
+  "What the screenshots show: a person compares each one with its prototype screen (table above).",
+  "Where the test reports came from: the script reads the reports committed at head (and any given with --reports); it does not prove CI produced them from that commit (K22 only cross-checks their test names against the tests at head).",
+  "Whether each test asserts its criterion's Then: J1."
+ ],
+ "since_last_run": {
+  "new": 0,
+  "resolved": 0
+ },
+ "findings": [
+  {
+   "id": "35fa2325",
+   "rule": "J1",
+   "grade": "Check",
+   "where": "Each test proves its criterion's Then",
+   "message": "Each test asserts its Then with the row's values (status, history entries with the time, RF-01 to RF-12 messages with the trip still Declined, the M-01 clock moved to the resubmit), but NL-01 is never measured end to end: the screen tests (AC-02.1, AC-02.2) start the 2-second clock only after the traveler's own list has re-read and shown the trip, and the server tests stop it at the signal, before the manager's re-read, so a manager row that took 2.5 s from the submit would still pass.",
+   "suggested": "In both screen tests take the start time just before clicking 'Submit request' (or right after the submit's reply arrives, before the traveler's list re-reads) and assert the manager's row is visible within 2000 ms of that; keep the server tests as they are.",
+   "quote": "const shown = Date.now();",
+   "file": "diff app/e2e/st02-wait.spec.ts",
+   "source": "judgment"
+  },
+  {
+   "id": "f281b53c",
+   "rule": "J5",
+   "grade": "Check",
+   "where": "Errors and edge paths are handled",
+   "message": "Two edge paths fail quietly or misleadingly: a resubmit whose reply was lost keeps its key in the window, so after a second decline a resubmit with the same values reuses that key and the function returns the trip's current status (Declined) as a 'retry' without writing, while the screen treats it as done; and a resubmit the server refuses with not_declined (a Revise screen left open in a second window, or #revise/<id> of a waiting trip) shows 'Your trip was not sent. Check your connection and submit again.', inviting a retry that can never succeed.",
+   "suggested": "Treat a key match as a retry only when the trip's latest event is the resubmission that key wrote (or keep resubmit keys in their own history), and clear the window's key when the trip is declined again; map not_declined in NewTrip to a message that says the trip is no longer Declined and links back to it, and have ReviseTrip refuse to open the form for a trip that is not Declined.",
+   "quote": "if t.request_key = p_request then return jsonb_build_object('trip_id', t.id, 'status', t.status); end if;",
+   "file": "diff supabase/migrations/20261201060000_st02_wait_or_book.sql",
+   "source": "judgment"
+  },
+  {
+   "id": "2755be95",
+   "rule": "J7",
+   "grade": "Check",
+   "where": "A reviewer can read it",
+   "message": "The e2e spec copies the decline-by-direct-write block that app/tests/helpers/supabase.ts adds as decline(), and repeats the history-line regex setup in two tests; the code is otherwise easy to follow from each AC test to its line.",
+   "suggested": "Import decline() (and one shared history-line pattern) from the test helpers instead of a second copy in app/e2e/st02-wait.spec.ts.",
+   "quote": "async function declineByManager(tripId: string, reason = 'Combine it with the January visit') {",
+   "file": "diff app/e2e/st02-wait.spec.ts",
+   "source": "judgment"
+  }
+ ],
+ "passed": [
+  {
+   "id": "J2",
+   "quote": "return d ? <p className=\"msg\">Declined by {d.persona} · {orgTime(d.at)}{d.reason && <><br />Reason: {d.reason}</>}</p> : null;",
+   "file": "diff app/src/screens/Trips.tsx"
+  },
+  {
+   "id": "J3",
+   "quote": "if t.status <> 'declined' then raise exception 'not_declined' using errcode = 'P0001'; end if;",
+   "file": "diff supabase/migrations/20261201060000_st02_wait_or_book.sql"
+  },
+  {
+   "id": "J4",
+   "quote": "select * into t from public.trips where id = p_trip and seat_id = s.id for update;",
+   "file": "diff supabase/migrations/20261201060000_st02_wait_or_book.sql"
+  },
+  {
+   "id": "J6",
+   "quote": "export function TeamTrips({ seat, justSeated, onOpen }: { seat: Seat; justSeated: boolean; onOpen: (id: string) => void }) {",
+   "file": "diff app/src/screens/Trips.tsx"
+  },
+  {
+   "id": "J8",
+   "quote": "AC-02.5 RF-12 can't be broken on the Revise screen (the form opens with the saved answer and a radio can't be un-answered): its screen test says so; the server test proves the refusal with",
+   "file": "docs/travel/build/ST-02.build.json"
+  }
+ ]
+}
