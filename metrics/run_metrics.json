@@ -620,5 +620,18 @@
   "human_edits": 0,
   "defects_caught": 2,
   "tokens": null
+ },
+ {
+  "date": "2026-12-01",
+  "stage": "5 Build",
+  "skill": "build-story",
+  "story": "ST-09",
+  "title": "ST-09 built: the org report (M-01, M-02, M-03), merged on Ready 0 Fix",
+  "minutes": 42,
+  "fix_first": 0,
+  "fix_final": 0,
+  "human_edits": 0,
+  "defects_caught": 5,
+  "tokens": null
  }
 ]
