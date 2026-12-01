@@ -1,0 +1,174 @@
+{
+ "schema": "review-code/1",
+ "story": "ST-01",
+ "app": "travel",
+ "reviewed_on": "2026-11-30",
+ "status": "Ready",
+ "counts": {
+  "fix": 0,
+  "check": 2,
+  "note": 0
+ },
+ "judgments": {
+  "criteria": 8,
+  "total": 8,
+  "answered": 8,
+  "missing": [],
+  "rejected": []
+ },
+ "reviewer": {
+  "session": "5d57da8c-f178-451e-a05b-7e423ae4d20f"
+ },
+ "author": {
+  "session": "d7b85ece-db78-468f-89c2-7b5e0171528b"
+ },
+ "base": "ffcd1ca1e49a421178c43e47044f504abe3e5586",
+ "head": "0b61da5e08e56a92847ba09ff144f27acae74b1e",
+ "record": "docs/travel/build/ST-01.build.json",
+ "reports": [
+  "docs/travel/build/ST-01/vitest.json",
+  "docs/travel/build/ST-01/playwright.json"
+ ],
+ "trace": {
+  "requirements": [
+   "REQ-01"
+  ],
+  "criteria_with_test": 3,
+  "criteria": 3,
+  "rows_with_test": 25,
+  "rows": 25,
+  "criteria_passing": 3,
+  "rows_passing": 25,
+  "commits_citing": 27,
+  "commits": 27,
+  "deferred": [],
+  "closes_here": [],
+  "ok": true
+ },
+ "files": [
+  "app/e2e/st01-request.spec.ts",
+  "app/e2e/st10-join.spec.ts",
+  "app/src/App.tsx",
+  "app/src/lib/trips.test.ts",
+  "app/src/lib/trips.ts",
+  "app/src/screens/Room.tsx",
+  "app/src/screens/Trips.tsx",
+  "app/src/styles/app.css",
+  "app/tests/helpers/trips.ts",
+  "app/tests/security/st01-request.test.ts",
+  "docs/travel/build/ST-01.build.json",
+  "docs/travel/build/ST-01.build.md",
+  "docs/travel/build/ST-01/playwright.json",
+  "docs/travel/build/ST-01/st01-errors-360.png",
+  "docs/travel/build/ST-01/st01-form-360.png",
+  "docs/travel/build/ST-01/st01-submitted-360.png",
+  "docs/travel/build/ST-01/st01-toolong-360.png",
+  "docs/travel/build/ST-01/st01-trip-360.png",
+  "docs/travel/build/ST-01/vitest.json",
+  "docs/travel/packs/ST-01.pack.json",
+  "docs/travel/packs/ST-01.pack.md",
+  "supabase/migrations/20261130160000_st01_submit_trip.sql",
+  "supabase/migrations/20261130170000_st01_number_and_date_edges.sql",
+  "supabase/migrations/20261130180000_st01_trim_like_the_form.sql"
+ ],
+ "screens": [
+  {
+   "screen": "New trip",
+   "prototype": "docs/travel/prototype/index.html#st01-form",
+   "adr": null,
+   "screenshot": "docs/travel/build/ST-01/st01-form-360.png",
+   "width": 360
+  },
+  {
+   "screen": "New trip with a broken field",
+   "prototype": "docs/travel/prototype/index.html#st01-errors",
+   "adr": null,
+   "screenshot": "docs/travel/build/ST-01/st01-errors-360.png",
+   "width": 360
+  },
+  {
+   "screen": "New trip with a reason over 500 characters",
+   "prototype": "docs/travel/prototype/index.html#st01-toolong",
+   "adr": null,
+   "screenshot": "docs/travel/build/ST-01/st01-toolong-360.png",
+   "width": 360
+  },
+  {
+   "screen": "My trips after a submit",
+   "prototype": "docs/travel/prototype/index.html#st01-submitted",
+   "adr": null,
+   "screenshot": "docs/travel/build/ST-01/st01-submitted-360.png",
+   "width": 360
+  },
+  {
+   "screen": "The trip with its history",
+   "prototype": "docs/travel/prototype/index.html#st01-trip",
+   "adr": null,
+   "screenshot": "docs/travel/build/ST-01/st01-trip-360.png",
+   "width": 360
+  }
+ ],
+ "not_checked_by_the_script": [
+  "That each \"no\" cell of \"Who may do what\" this story touches is refused by a request sent straight to the server: K23 checks a security test names the row, not what the test does.",
+  "What the screenshots show: a person compares each one with its prototype screen (table above).",
+  "Where the test reports came from: the script reads the reports committed at head (and any given with --reports); it does not prove CI produced them from that commit (K22 only cross-checks their test names against the tests at head).",
+  "Whether each test asserts its criterion's Then: J1."
+ ],
+ "since_last_run": null,
+ "findings": [
+  {
+   "id": "cc752cda",
+   "rule": "J2",
+   "grade": "Check",
+   "where": "The words on screen are the pack's words",
+   "message": "Every RF message, NL-16 message, status and prototype label matches word for word, but a few on-screen words are fixed by neither the pack nor the prototype: the connection-failure message on submit, \"Your trips couldn't be loaded. Check your connection and try again.\", \"This trip couldn't be loaded...\" and the \"Choose a class\" option; UAT and later stories will look for exact words that no approved source fixes.",
+   "suggested": "Have the owner confirm these words (or add them to the PRD's messages) before UAT; no code change needed if confirmed.",
+   "quote": "Your trip was not sent. Check your connection and submit again.",
+   "file": "diff app/e2e/st01-request.spec.ts",
+   "source": "judgment"
+  },
+  {
+   "id": "1cc607c5",
+   "rule": "J6",
+   "grade": "Check",
+   "where": "Nothing beyond the pack",
+   "message": "submit_trip already writes the \"Notice sent to manager\" history entry that AC-02.2 (ST-02) asks for, and the screens use AC-20's refusal words (\"Your seat can't do this\", \"You can't open this trip\") ahead of ST-20; small extras, unreachable in the slice for notice-only (switching the rule is ST-08), but another story's criterion is partly built here.",
+   "suggested": "Keep it only with the owner's OK and note in ST-02's build that ST-01 writes the notice_sent entry (so AC-02.2's test reads it rather than adding a second); otherwise move the notice_sent insert to ST-02.",
+   "quote": "insert into public.trip_events (trip_id, room_id, kind, persona, at) values (t.id, r.id, 'notice_sent', s.persona, now());",
+   "file": "diff supabase/migrations/20261130160000_st01_submit_trip.sql",
+   "source": "judgment"
+  }
+ ],
+ "passed": [
+  {
+   "id": "J1",
+   "quote": "expect(ev.map((e) => [e.kind, e.persona])).toEqual([['submitted', seat.persona]]);",
+   "file": "diff app/tests/security/st01-request.test.ts"
+  },
+  {
+   "id": "J3",
+   "quote": "if not found then raise exception 'seat_refused' using errcode = 'P0001'; end if;",
+   "file": "diff supabase/migrations/20261130160000_st01_submit_trip.sql"
+  },
+  {
+   "id": "J4",
+   "quote": "perform pg_advisory_xact_lock(hashtextextended(p_seat::text || p_request::text, 0));",
+   "file": "diff supabase/migrations/20261130160000_st01_submit_trip.sql"
+  },
+  {
+   "id": "J5",
+   "quote": "setFailed(code === 'seat_refused' || code === 'not_signed_in' ? \"Your seat can't do this\"",
+   "file": "diff app/src/screens/Trips.tsx"
+  },
+  {
+   "id": "J7",
+   "quote": "-- NL-16: 500 characters, counted as Unicode characters (char_length), the same way as the app.",
+   "file": "diff supabase/migrations/20261130160000_st01_submit_trip.sql"
+  },
+  {
+   "id": "J8",
+   "quote": "The server does not compare a reused key's payload",
+   "file": "docs/travel/build/ST-01.build.json"
+  }
+ ]
+}
