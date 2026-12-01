@@ -711,5 +711,18 @@
   "human_edits": 0,
   "defects_caught": 3,
   "tokens": null
+ },
+ {
+  "date": "2026-12-01",
+  "stage": "5 Build",
+  "skill": "review-code",
+  "story": "ST-20",
+  "title": "ST-20 reviewed: Ready in 2 rounds (round 1 Needs work 1 Fix 3 Check; round 2 Ready 0 Fix 2 Check)",
+  "minutes": 6,
+  "fix_first": 1,
+  "fix_final": 0,
+  "human_edits": 0,
+  "defects_caught": 5,
+  "tokens": null
  }
 ]
