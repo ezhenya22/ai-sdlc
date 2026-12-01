@@ -1,0 +1,96 @@
+{
+ "app": "travel",
+ "author": {
+  "agent": "build-story",
+  "session": "d7b85ece-db78-468f-89c2-7b5e0171528b"
+ },
+ "base": "28c4eb0d221bd484a672ca7c763ec1a470ff9d5c",
+ "commits": [
+  {
+   "sha": "99ffcd7dfc0a64388c29f587c59b32cc28a5d520",
+   "subject": "ST-09: tests for AC-09.1 to AC-09.6 (NL-01, WE-01 to WE-11); the seed's expected values with the working, to be checked by a non-builder (DEP-12)"
+  },
+  {
+   "sha": "2bf868698403ae16e0c24d792b3228a859c8437a",
+   "subject": "ST-09: M-01, M-02, M-03 computed in the database from the history (one pure function per measure), org_report for the org-leader seat, totals only"
+  },
+  {
+   "sha": "9a2f425f0f57fce4652bfb20d7c67fbbaeb35a69",
+   "subject": "ST-09: scripts/check-seed.ts, the release check: a scratch seeded room's measures against the recorded values, each difference named (AC-09.6)"
+  },
+  {
+   "sha": "b7a70d0bd86423031a1cd7c57e56dda2bdf2be78",
+   "subject": "ST-09: the org report screen, live; Org report on the org home; Demo data on seeded trips"
+  },
+  {
+   "sha": "6cdc9433332f3ce18a2d35babd398ab8f551e84d",
+   "subject": "ST-09: test reports and screenshots"
+  }
+ ],
+ "deferred": [],
+ "functions": [
+  "org_report",
+  "m01_events",
+  "m02_events",
+  "m03_events",
+  "business_hours",
+  "room_trip_history"
+ ],
+ "head": "6cdc9433332f3ce18a2d35babd398ab8f551e84d",
+ "measured": {
+  "minutes": 30,
+  "tokens": null
+ },
+ "migrations": [
+  "supabase/migrations/20261201080000_st09_org_report.sql"
+ ],
+ "not_done": [
+  "DEP-12 / G1 condition C1: the seed's expected values (supabase/seed/expected.json, with the working in expected.md) were worked out by the builder; the check by someone who did not build them is owed by the owner or the UAT helper (2026-12-01). The database computes the same values (AC-09.1 and check-seed pass), but that is the same author's arithmetic twice, not an independent check.",
+  "AC-09.6's release check (npm run check-seed) is not in CI yet: .github/ can't change on a story branch (B12); it goes into .github/workflows/app.yml on main after the merge.",
+  "M-03's \"declined change is set aside\" is built and tested on worked example WE-11 with event kinds ('changed', 'change_declined') that only ST-13 will write; MVP 1 has no change, so in a real room it never applies yet.",
+  "The \"Demo data + N live\" label on each status row counts all live trips, not the live trips of that status; M-01, M-02, M-03 and the waiting count carry their own live counts.",
+  "The report reads 1.0 business days with a plural, as the prototype shows (#.# business days).",
+  "NL-01 for the report is measured from the manager's Approve click to the report's new decision count (recorded in the test report).",
+  "Minutes are wall clock on the story branch, 10:19 to 10:49 PM PT by the shell clock; tokens are not known."
+ ],
+ "pack": "docs/travel/packs/ST-09.pack.json",
+ "prd_sha256": "29f8b68c5d09b557b5cd764e9ae64b43904f9f1b57cf2421c27578c6b6f459f0",
+ "reports": [
+  "docs/travel/build/ST-09/vitest.json",
+  "docs/travel/build/ST-09/playwright.json"
+ ],
+ "schema": "build-story/1",
+ "screens": [
+  {
+   "adr": null,
+   "prototype": "docs/travel/prototype/index.html#st09-report",
+   "screen": "Org report from the seed",
+   "screenshot": "docs/travel/build/ST-09/st09-report-360.png"
+  },
+  {
+   "adr": null,
+   "prototype": "docs/travel/prototype/index.html#st09-live",
+   "screen": "Org report after a live decision",
+   "screenshot": "docs/travel/build/ST-09/st09-live-360.png"
+  },
+  {
+   "adr": null,
+   "prototype": "docs/travel/prototype/index.html#st09-end",
+   "screen": "Trips by status, end of report",
+   "screenshot": "docs/travel/build/ST-09/st09-end-360.png"
+  },
+  {
+   "adr": null,
+   "prototype": "docs/travel/prototype/index.html#st09-seeded",
+   "screen": "Team trips with Demo data labels",
+   "screenshot": "docs/travel/build/ST-09/st09-seeded-360.png"
+  }
+ ],
+ "status": "ready for review",
+ "story": "ST-09",
+ "tests": [
+  "app/e2e/st09-report.spec.ts",
+  "app/tests/release/st09-seed.test.ts",
+  "app/tests/security/st09-report.test.ts"
+ ]
+}
