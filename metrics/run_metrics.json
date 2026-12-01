@@ -724,5 +724,18 @@
   "human_edits": 0,
   "defects_caught": 5,
   "tokens": null
+ },
+ {
+  "date": "2026-12-01",
+  "stage": "5 Build",
+  "skill": "build-story",
+  "story": "ST-05",
+  "title": "ST-05 built: follow my trip without asking, merged on Ready 0 Fix",
+  "minutes": 60,
+  "fix_first": 0,
+  "fix_final": 0,
+  "human_edits": 0,
+  "defects_caught": 0,
+  "tokens": null
  }
 ]
