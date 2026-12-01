@@ -76,6 +76,7 @@ milestones:
     workstream: WS-01
     owner: Product owner
     date: 2026-12-01
+    done: 2026-11-30
     after: [MS-02, MS-03, MS-04]
   - id: MS-05
     title: "ST-04 accepted: See policy flags with their source"
