@@ -555,6 +555,26 @@ def main():
         _, rc, r, _ = case('defernotest', defer_no_test)
         check('deferral  the deferred criterion\'s test must still exist at head (K05 Fix)', rc == 1 and 'AC-01.3' in where(r, 'K05'), dump(r))
 
+        # Calibration 2026-11-30 (ST-04's AC-04.3): the slice says the deferred criterion's test is written now and
+        # passes when the closing story merges, so it is skipped until then. build-story accepts that; review-code must too.
+        def defer_skipped(repo):
+            defer_ok(repo)
+            t = os.path.join(repo, 'app/tests/book.test.ts')
+            put(repo, 'app/tests/book.test.ts', open(t, encoding='utf-8').read().replace("test('AC-01.3", "test.skip('AC-01.3"))
+            edit_report(repo, lambda a: [x.update(status='skipped') for x in a if x['title'].startswith('AC-01.3')])
+        _, rc, r, _ = case('deferskip', defer_skipped)
+        check('Cal-1  a slice-deferred criterion whose test is written and skipped: no K05 Fix, K07 Check, K16 Note, no Fix',
+              rc == 0 and rules_of(r, 'Fix') == [] and 'AC-01.3' in where(r, 'K07', 'Check')
+              and 'K16' in rules_of(r, 'Note') and 'K16' not in rules_of(r, 'Check'), dump(r))
+
+        def skipped_not_deferred(repo):
+            t = os.path.join(repo, 'app/tests/book.test.ts')
+            put(repo, 'app/tests/book.test.ts', open(t, encoding='utf-8').read().replace("test('AC-01.3", "test.skip('AC-01.3"))
+            edit_report(repo, lambda a: [x.update(status='skipped') for x in a if x['title'].startswith('AC-01.3')])
+        _, rc, r, _ = case('skipnodefer', skipped_not_deferred)
+        check('Cal-1  a skipped test of a criterion the slice does NOT defer is still a K05 Fix and a K16 Check',
+              rc == 1 and 'AC-01.3' in where(r, 'K05') and 'K16' in rules_of(r, 'Check') and 'K16' not in rules_of(r, 'Note'), dump(r))
+
         _, rc, r, _ = case('deferbad', lambda repo: edit_record(repo, deferred=[{'ac': 'AC-01.2', 'closes_with': 'ST-02'}]))
         check('deferral  a deferral the slice does not name is a K25 Fix', rc == 1 and rules_of(r, 'Fix') == ['K25'], dump(r))
         _, rc, r, _ = case('deferwrong', lambda repo: edit_record(repo, deferred=[{'ac': 'AC-01.3', 'closes_with': 'ST-09'}]))

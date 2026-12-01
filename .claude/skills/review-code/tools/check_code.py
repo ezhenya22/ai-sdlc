@@ -524,9 +524,24 @@ def rule_pass(sid, app, repo, opts, F, tmp):
     cov = T.coverage(prd, found, [sid])
     rel = lambda p: os.path.relpath(p, H) if os.path.isabs(p) else p
     ours = lambda name: any(cites(name, a) for a in mine) or bool(re.match(r'AC-' + sid[3:] + r'\.\d', name.split(' > ')[-1]))
+    # A criterion the approved slice (at base) defers to a later story has its test written now and skipped until that
+    # story merges (build-story B11/B13 accept exactly this). Its skipped test is the test that exists at head; K07
+    # still says it does not pass yet. Calibration, 2026-11-30: ST-04's AC-04.3 read K05 Fix here while build-story
+    # passed it, so no deferred criterion could ever reach Ready.
+    # Both must say so: the slice's sentence ("AC-nn.m … closes with ST-nn") and the record's `deferred` (K25 checks
+    # that they agree).
+    slice_named = set(CS.deferrals_in_slice(read_text(B, f'{docs}/03-mvp-slice.md')))
+    rec_deferred = {(d.get('ac'), d.get('closes_with')) for d in (rec.get('deferred') or []) if isinstance(d, dict)}
+    slice_deferred = {ac for ac, to in slice_named & rec_deferred if ac in mine and to != sid}
+    skipped_names = [x.get('name', '') for x in cov.get('skipped', [])]
+    deferred_skipped = {a for a in slice_deferred if any(cites(n, a) for n in skipped_names)}
     for a in cov['criteria']['missing']:
+        if a in deferred_skipped:
+            continue
         F.add('K05', 'Fix', a, f'{a} has no test at head whose name starts with it.', f'build-story writes the test first: `test(\'{a} …\')`.')
     for m in cov['rows']['missing']:
+        if m['criterion'] in deferred_skipped and any(cites(n, m['criterion']) and m['row'] in n for n in skipped_names):
+            continue
         F.add('K05', 'Fix', f'{m["criterion"]} {m["row"]}', f'{m["criterion"]} cites {m["row"]}, and no test names that row.',
               f'One test per row: `test(\'{m["criterion"]} {m["row"]} …\')`.')
     for x in cov['fix']:
@@ -542,6 +557,10 @@ def rule_pass(sid, app, repo, opts, F, tmp):
         for x in cov[key]:
             if key in ('misplaced', 'uncited_rows') and not ours(x.get('name', '')):
                 continue          # another story's test: its own review reports it
+            if key == 'skipped' and any(cites(x.get('name', ''), a) for a in deferred_skipped):
+                F.add('K16', 'Note', f'{rel(x["file"])}:{x["line"]}', f'"{x["name"]}": skipped until the story the slice '
+                      'defers it to merges; it proves nothing yet.', 'Unskip it in the closing story.')
+                continue
             F.add('K16', 'Check', f'{rel(x["file"])}:{x["line"]}', f'"{x["name"]}": {why}.',
                   'Make each test run unconditionally and start its name with the criterion id.')
     for x in cov.get('unreadable', []):
