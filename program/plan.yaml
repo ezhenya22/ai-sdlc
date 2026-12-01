@@ -115,6 +115,7 @@ milestones:
     workstream: WS-02
     owner: Build lead
     date: 2026-12-02
+    done: 2026-12-01
     after: [MS-08, MS-13]
     stories: [ST-07]
   - id: MS-10
