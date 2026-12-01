@@ -1,8 +1,9 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import type { Seat } from '../lib/session';
 import { CLASSES, decideTrip, EVENT, fieldErrors, money, myTrips, orgTime, resubmitTrip, STATUS, submitTrip, teamTrips, today, tripWithHistory,
   type FieldErrors, type Flag, type TeamTrip, type Trip, type TripEvent, type TripInput } from '../lib/trips';
 import { useRoomSignal } from '../lib/live';
+import { handoff, type Handoff } from '../lib/handoff';
 import { SeatLine } from './Room';
 
 // ST-01 screens: My trips (prototype #st01-submitted), New trip (#st01-form, #st01-errors, #st01-toolong) and the trip
@@ -190,6 +191,7 @@ export function TripView({ seat, id, onBack, onRevise }: { seat: Seat; id: strin
   if (data === undefined) return <section>{back}<p className="hint" role="status">Loading the trip…</p></section>;
   if (data === null) return <section>{back}<p className="msg bad" role="alert">You can't open this trip</p></section>;
   const { trip, events } = data;
+  const h = seat.role === 'traveler' ? handoff(trip, events) : null;   // PM-17: the traveler's own trip only (AC-06.5: null unless cleared or booked)
   return (
     <section aria-labelledby="h-trip">
       {back}
@@ -202,7 +204,7 @@ export function TripView({ seat, id, onBack, onRevise }: { seat: Seat; id: strin
         const d = [...events].reverse().find((e) => e.kind === 'declined');
         return d ? <p className="msg">Declined by {d.persona} · {orgTime(d.at)}{d.reason && <><br />Reason: {d.reason}</>}</p> : null;
       })()}
-      <div className="card">
+      {h ? <HandOff h={h} /> : <><div className="card">
         {seat.role === 'manager' && <div className="kv"><span>Traveler</span><span>{trip.traveler_persona}</span></div>}
         <div className="kv"><span>Destination</span><span>{trip.destination}</span></div>
         <div className="kv"><span>Dates</span><span>{trip.start_date} to {trip.end_date}</span></div>
@@ -212,7 +214,7 @@ export function TripView({ seat, id, onBack, onRevise }: { seat: Seat; id: strin
         <div className="kv"><span>Non-US government official</span><span>{trip.gov_official ? 'Yes' : 'No'}</span></div>
         <div className="kv"><span>Estimated cost, in US dollars</span><span>{money(trip.estimated_cost)}</span></div>
       </div>
-      <Flags flags={trip.flags ?? []} />
+      <Flags flags={trip.flags ?? []} /></>}
       {seat.role === 'manager' && <Decide seat={seat} trip={trip} onDecided={() => setReread((n) => n + 1)} />}
       <p className="sec">History</p>
       <ol className="hist" data-testid="history">
@@ -225,6 +227,35 @@ export function TripView({ seat, id, onBack, onRevise }: { seat: Seat; id: strin
       </ol>
       {seat.role === 'traveler' && trip.status === 'declined' && onRevise && <button className="btn" onClick={onRevise}>Revise and submit again</button>}
     </section>
+  );
+}
+
+/** The hand-off summary (prototype #st06-handoff) and Copy summary (AC-06.3, AC-06.4). The copy is the summary's own
+ *  text as the screen renders it, so the clipboard and the screen can't disagree. */
+function HandOff({ h }: { h: Handoff }) {
+  const box = useRef<HTMLDivElement>(null);
+  const [copy, setCopy] = useState<'idle' | 'ok' | 'failed'>('idle');
+  const doCopy = async () => {
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error('no clipboard');
+      await navigator.clipboard.writeText(box.current?.innerText ?? h.text);
+      setCopy('ok');
+    } catch { setCopy('failed'); }
+  };
+  return (
+    <>
+      {copy === 'ok' && <p className="msg" role="status">Copied</p>}
+      {copy === 'failed' && <p className="msg bad" role="alert">Couldn't copy. Select the text and copy it by hand.</p>}
+      <div data-testid="handoff">
+        <p className="sec">Hand-off summary</p>
+        <div className="card">
+          {h.rows.map(([k, v]) => <div className="kv" key={k} data-testid="handoff-row"><span>{k}</span><span>{v}</span></div>)}
+        </div>
+        <Flags flags={h.flags} />
+        {h.lines.map((l) => <p className="msg" key={l}>{l}</p>)}
+      </div>
+      <button className="btn" onClick={doCopy}>Copy summary</button>
+    </>
   );
 }
 
