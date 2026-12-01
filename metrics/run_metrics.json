@@ -581,5 +581,18 @@
   "human_edits": 0,
   "defects_caught": 5,
   "tokens": null
+ },
+ {
+  "date": "2026-11-30",
+  "stage": "5 Build",
+  "skill": "review-code",
+  "story": "ST-02",
+  "title": "ST-02 reviewed: Ready in one round",
+  "minutes": 4,
+  "fix_first": 0,
+  "fix_final": 0,
+  "human_edits": 0,
+  "defects_caught": 3,
+  "tokens": null
  }
 ]
