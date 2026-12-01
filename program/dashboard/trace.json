@@ -1,8 +1,11 @@
 {
- "covered": 3,
+ "covered": 6,
  "total": 12,
  "stories": [
   "ST-01",
+  "ST-02",
+  "ST-03",
+  "ST-04",
   "ST-10",
   "ST-11"
  ],
