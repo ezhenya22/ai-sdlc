@@ -133,7 +133,7 @@ describe('ST-01 Request a trip (server)', () => {
     };
     expect(await read(g, seat.seat_id)).toEqual([{ id: r.data.trip_id }]);
     expect(await read(g)).toEqual([]);                                  // no seat named
-    expect(await read(g, mgr.seat_id)).toEqual([{ id: r.data.trip_id }]); // a Manager window reads the team's trips (PM "team", since ST-04)
+    expect(await read(g, mgr.seat_id)).toContainEqual({ id: r.data.trip_id }); // a Manager window reads the team's trips (PM "team", since ST-04), seeded ones too (PM-13)
     const { data: org } = await opener.from('seats').select('id');
     expect(await read(opener, org![0].id)).toEqual([]);                 // the org leader reads no trip (PM-01, PM-12)
     expect(await read(opener, seat.seat_id)).toEqual([]);               // naming someone else's seat gets nothing
