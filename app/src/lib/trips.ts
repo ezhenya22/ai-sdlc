@@ -51,31 +51,35 @@ export function fieldErrors(t: TripInput, todayInOrg = today()): FieldErrors {
   return e;
 }
 
-// One request key per New trip form (ADR-009, PRD Reliability). Opening New trip from My trips starts a new form and
-// forgets the last key, so a different trip is never mistaken for a retry; a retry from the same form, even after a
-// reload, sends the same key and gets the first answer. The key is forgotten once the trip is saved.
+// One request key per trip (ADR-009, PRD Reliability). The key is kept with the trip it was made for: sending the
+// same trip again (a retry after a lost reply, even after a reload) reuses it and gets the first answer; a different
+// trip (a new form, a form reopened with Back, an edited form) gets a new key, so it is never taken for a retry.
+// The key is forgotten once the trip is saved, and when New trip opens from My trips.
 const formKey = (seat_id: string) => `travel.request.submit_trip.${seat_id}`;
 export function startNewTripForm(seat_id: string): void {
   sessionStorage.removeItem(formKey(seat_id));
 }
-function requestKey(name: string): string {
-  const kept = sessionStorage.getItem(name);
-  if (kept) return kept;
-  const k = crypto.randomUUID();
-  sessionStorage.setItem(name, k);
-  return k;
+function requestKeyFor(name: string, payload: unknown): string {
+  const trip = JSON.stringify(payload);
+  try {
+    const kept = JSON.parse(sessionStorage.getItem(name) ?? 'null') as { key: string; trip: string } | null;
+    if (kept && kept.trip === trip) return kept.key;
+  } catch { /* an unreadable entry is replaced below */ }
+  const key = crypto.randomUUID();
+  sessionStorage.setItem(name, JSON.stringify({ key, trip }));
+  return key;
 }
 
 /** Submits through the one database function; a refusal comes back as the server's own field messages. */
 export async function submitTrip(seat_id: string, t: TripInput): Promise<{ ok: true; trip_id: string } | { ok: false; errors: FieldErrors }> {
   const keyName = formKey(seat_id);
   const payload = { ...t, ...(t.travel_class === 'Business' ? {} : { longest_segment_hours: null, cost_saving: null }) };
-  const { data, error } = await supabase().rpc('submit_trip', { p_seat: seat_id, p_request: requestKey(keyName), p_trip: payload });
+  const { data, error } = await supabase().rpc('submit_trip', { p_seat: seat_id, p_request: requestKeyFor(keyName, payload), p_trip: payload });
   if (error) {
     if (error.message === 'invalid_fields') return { ok: false, errors: JSON.parse(error.details ?? '{}') };
     throw new Error(error.message);
   }
-  sessionStorage.removeItem(keyName);   // the next trip gets a new key; a retry of this one already got its answer
+  sessionStorage.removeItem(keyName);   // saved: the next trip gets a new key
   return { ok: true, trip_id: data.trip_id };
 }
 
