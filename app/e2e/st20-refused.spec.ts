@@ -185,6 +185,8 @@ test('AC-20.1 PM-13 a Traveler is not offered a seeded trip, and its link shows 
   await expect(trav.getByTestId('trip-row').filter({ hasText: seededDest })).toHaveCount(0);
   await link(trav, `trip/${seededId}`);
   await expect(trav.getByText(NOT_YOURS, { exact: true })).toBeVisible({ timeout: 15000 });
+  await expect(trav.getByRole('heading', { name: 'Trip link' })).toBeVisible();              // review J2: as #st20-other-trip
+  await expect(trav.getByRole('button', { name: 'Back to My trips' })).toBeVisible();
   await expect(trav.getByText(seededDest)).toHaveCount(0);
   await expect(trav.getByTestId('history')).toHaveCount(0);
   await shot(trav, info, 'st20-other-trip'); await checkA11y(trav);
@@ -263,4 +265,20 @@ test('AC-20.1 PM-20 a Traveler or a Manager is not offered Invite, and the invit
     await expect(p.getByTestId('short-link')).toHaveCount(0);
     await expect(p.getByRole('img', { name: /QR code/ })).toHaveCount(0);
   }
+});
+
+test('AC-20.2 another traveler\'s trip opened by its link shows "You can\'t open this trip" and none of its details', async ({ browser }, info) => {
+  test.setTimeout(90000);
+  const other = await browser.newContext({ viewport: info.project.use.viewport ?? undefined });   // another browser: another persona
+  try {
+    const t2 = await seat(other, 'Traveler');
+    await link(t2, `trip/${waitingId}`);
+    await expect(t2.getByText(NOT_YOURS, { exact: true })).toBeVisible({ timeout: 15000 });
+    await expect(t2.getByRole('heading', { name: 'Trip link' })).toBeVisible();
+    await expect(t2.getByText('Refuse W')).toHaveCount(0);
+    await expect(t2.getByTestId('history')).toHaveCount(0);
+    await expect(t2.getByRole('button', { name: /Record the agency's confirmation|Revise and submit again/ })).toHaveCount(0);
+    await t2.getByRole('button', { name: 'Back to My trips' }).click();
+    await expect(t2.getByRole('heading', { name: 'My trips' })).toBeVisible();
+  } finally { await other.close(); }
 });

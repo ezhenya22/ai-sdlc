@@ -147,9 +147,11 @@ describe('ST-20 a "no" cell sent straight to the server is refused (AC-20.4)', (
   test('AC-20.4 PM-07 a Traveler or the Org leader cannot write a comment: no function offers it and a direct insert is refused', async () => {
     expect((await functionNames()).filter((f) => /comment/.test(f))).toEqual([]);              // ST-08 waits
     const id = await cleared(A); const s = await state(id);
+    // Review J1 (round 1): a row the table itself accepts (a valid kind, every not-null column), so the only thing
+    // that can stop it is the missing write grant: permission denied (42501), not a check constraint.
     for (const [c, seat] of [[A.tC, A.t], [A.orgC, A.org]] as const) {
-      const r = await from(c, seat, 'trip_events').insert({ trip_id: id, room_id: A.room_id, kind: 'commented', persona: 'X (demo)', reason: 'hi' });
-      expect(r.error).not.toBeNull();
+      const r = await from(c, seat, 'trip_events').insert({ trip_id: id, room_id: A.room_id, kind: 'submitted', persona: seat.persona, at: new Date().toISOString(), reason: 'A comment' });
+      expect(r.error?.code).toBe('42501');
     }
     expect(await state(id)).toEqual(s);
   });
@@ -206,8 +208,10 @@ describe('ST-20 a "no" cell sent straight to the server is refused (AC-20.4)', (
       await tryWrites(c, seat, id);
       await from(c, seat, 'rooms').delete().eq('id', A.room_id);
       await from(c, seat, 'seats').delete().eq('room_id', A.room_id);
-      await from(c, seat, 'seats').update({ role: 'org_leader' }).eq('id', seat.seat_id);
+      await from(c, seat, 'seats').update({ role: seat === A.org ? 'traveler' : 'manager' }).eq('id', seat.seat_id);   // review J1: a role the index allows
     }
+    const roles = await admin(async (db) => (await db.query('select id, role from public.seats where room_id = $1', [A.room_id])).rows);
+    expect(Object.fromEntries(roles.map((x) => [x.id, x.role]))).toEqual({ [A.t.seat_id]: 'traveler', [A.t2.seat_id]: 'traveler', [A.m.seat_id]: 'manager', [A.org.seat_id]: 'org_leader' });
     expect(await state(id)).toEqual(s);
     expect(await admin(async (db) => (await db.query('select count(*)::int as n from public.seats where room_id = $1', [A.room_id])).rows[0].n)).toBe(4);
   });
