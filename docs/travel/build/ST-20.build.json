@@ -21,13 +21,29 @@
   {
    "sha": "042f91e0a1a1f3289fdd7d1fa21c94d5b8d8e66c",
    "subject": "ST-20: test reports and screenshots"
+  },
+  {
+   "sha": "e1f6ed64b40a376fc5564b052b6d475988a869ad",
+   "subject": "ST-20: build record"
+  },
+  {
+   "sha": "f234546007d5ea094239fb019e9e0c13b5a8c7fd",
+   "subject": "ST-20: tests for review round 1 (J1 PM-07 valid row + 42501, PM-15 allowed role; J2 heading and back button; AC-20.2 on screen)"
+  },
+  {
+   "sha": "1ae59cb4e8141780587baa0af8736ead133fb2ff",
+   "subject": "ST-20: review round 1 fixes: \"Trip link\" screen for a trip the seat may not open (J2), one refusedTitle call and one doc comment (J7)"
+  },
+  {
+   "sha": "6ca9ae6d50a4957c41a5f5a7c19c98d484f992f3",
+   "subject": "ST-20: test reports and screenshots after review round 1"
   }
  ],
  "deferred": [],
  "functions": [],
- "head": "042f91e0a1a1f3289fdd7d1fa21c94d5b8d8e66c",
+ "head": "6ca9ae6d50a4957c41a5f5a7c19c98d484f992f3",
  "measured": {
-  "minutes": 71,
+  "minutes": 107,
   "tokens": null
  },
  "migrations": [],
@@ -40,7 +56,11 @@
   "The refusal heading for a \"New trip\" link uses the screen's own name, \"New trip\"; the prototype shows refusal screens only for the report, a trip and the invite.",
   "Screen tests run in Chromium only (phone-360 and laptop-1280).",
   "The full Playwright suite needed 4 runs for a clean report: run 1 (default workers) 21 unexpected, run 2 9, run 3 (2 workers) 2, run 4 (1 worker) 220 of 220. The failures moved between runs and stories (ST-01, ST-02, ST-03, ST-04, ST-06, ST-07, ST-09, ST-10, ST-11, ST-20); the traces show the anonymous sign-up request getting no response (status -1) and one NL-01 timing of 2,416 ms. The cause on the shared TEST project's auth endpoint is not confirmed; runs 1–3 are kept in the session scratchpad, not committed.",
-  "Minutes are wall clock on the story branch, 10:48 AM to 11:59 PT 2026-12-01, including about 43 minutes of the four full Playwright runs (about 21 + 4 + 6 + 12). Tokens are not known."
+  "Review round 1 (Needs work, 1 Fix 3 Checks) found two more tests that could not fail: PM-07's insert broke the kind check and a not-null column, and PM-15's role change broke the one-org-leader index. Both now send a row the table accepts and assert the refusal (42501; every seat's role unchanged, read by admin). Tests for the fixes were committed before the code (ST-20: tests for review round 1).",
+  "PM-18 still has no control call: the extract stub answers 501 to every seat, a Traveler included, so the test proves no fields come back, not a seat check (owed by ST-12).",
+  "The on-screen \"You can't open this trip\" now has the prototype's heading \"Trip link\", the seat line and \"Back to My trips\" (#st20-other-trip); the revise screen uses the same refusal.",
+  "One check run of st20+st02+st11 had AC-02.2 NL-01 miss its 2-second window (the notice row absent at 1 ms past the wait); it passed alone at both widths right after. NL-01 under load stays on the risk list (Q-14).",
+  "Minutes are wall clock on the story branch, 10:48 AM to 12:35 PT 2026-12-01, including round 1 review and fixes and about 56 minutes of five full Playwright runs (about 21 + 4 + 6 + 12 + 13). Tokens are not known."
  ],
  "pack": "docs/travel/packs/ST-20.pack.json",
  "prd_sha256": "29f8b68c5d09b557b5cd764e9ae64b43904f9f1b57cf2421c27578c6b6f459f0",
