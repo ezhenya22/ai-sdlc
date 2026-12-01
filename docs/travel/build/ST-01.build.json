@@ -97,6 +97,22 @@
   {
    "sha": "852ade569174e18068fc6fb051bffff75b29a6c3",
    "subject": "ST-01: test reports and screenshots (review round 3 fix)"
+  },
+  {
+   "sha": "d870f38f2784e5fdcc2614a0cdd082616958a4b4",
+   "subject": "ST-01: build record (review round 3 fix)"
+  },
+  {
+   "sha": "d788ac7daa491ba1157559a454e830f067b6118f",
+   "subject": "ST-01: tests for review round 4: after a lost reply, a different trip is created after Back or by editing the form (AC-01.1)"
+  },
+  {
+   "sha": "931c72d35c542d0cf59e1c022d05a71212bf564c",
+   "subject": "ST-01: the request key is kept with the trip it was made for, so a different trip after Back or an edit gets its own key (review J4)"
+  },
+  {
+   "sha": "0b61da5e08e56a92847ba09ff144f27acae74b1e",
+   "subject": "ST-01: test reports and screenshots (review round 4 fix)"
   }
  ],
  "deferred": [],
@@ -106,9 +122,9 @@
   "acting_seat",
   "trim_space"
  ],
- "head": "852ade569174e18068fc6fb051bffff75b29a6c3",
+ "head": "0b61da5e08e56a92847ba09ff144f27acae74b1e",
  "measured": {
-  "minutes": 37,
+  "minutes": 44,
   "tokens": null
  },
  "migrations": [
@@ -126,8 +142,9 @@
   "ST-10's AC-10.3 test now expects New trip enabled, because this story builds the form. ST-10's review tidy-ups (J7: PickSeat's doc comment, the shared fill helper) are not in this story; they go to main as their own ST-10 commit (review J6).",
   "Review round 1 (J3, J5): the server now refuses NaN, infinity and values that round to 0.00 for cost and hours, and 'infinity' dates. Cost and hours have no upper bound because no rule sets one; any other server error still shows \"Your trip was not sent. Check your connection and submit again.\", words the pack does not fix.",
   "Review round 2 (J3): the server trims what JavaScript's trim() trims (trim_space(): every Unicode space and line break), so a blank destination or business reason is refused on both sides and stored trimmed. A refused seat on submit now says \"Your seat can't do this\" (J5).",
-  "Review round 3 (J5): the submit request key is one per New trip form (started when New trip opens from My trips, kept through a reload, forgotten once saved), so a different trip after a lost reply is never taken for a retry; a retry from the same form after a reload still makes one trip. The form compares dates as dates (a year of 10000 or later).",
-  "Minutes are build time on the story branch by the shell clock: 1:06 to 1:22 PM PT, plus about 8, 5 and 8 for review rounds 1 to 3 (round 3 fixed after the owner's pause, 7:28 PM PT); review waits are not counted. Tokens are not known."
+  "Review rounds 3 and 4 (J5, J4): the submit request key is kept with the trip it was made for (sessionStorage, per seat): the same trip sent again, even after a reload, reuses it; a different trip, from a new form, a form reopened with Back or an edited form, gets a new key. The server does not compare a reused key's payload (a client defect could still reuse a key): the server returns the first trip for a repeated key, as ADR-009 says. The form compares dates as dates (a year of 10000 or later).",
+  "The form uses the demo org's time zone (US Central) for \"Start date has passed\"; the server uses the room's own zone. Every room has US Central today, so they agree; a room with another zone would need the form to read it.",
+  "Minutes are build time on the story branch by the shell clock: 1:06 to 1:22 PM PT, plus about 8, 5, 8 and 7 for review rounds 1 to 4 (rounds 3 and 4 fixed after the owner's pause); review waits are not counted. Tokens are not known."
  ],
  "pack": "docs/travel/packs/ST-01.pack.json",
  "prd_sha256": "29f8b68c5d09b557b5cd764e9ae64b43904f9f1b57cf2421c27578c6b6f459f0",
