@@ -68,9 +68,6 @@ export function Invite({ seat, onBack }: { seat: Seat; onBack: () => void }) {
   );
 }
 
-/** Seat choice in a room (prototype #st11-guest, #st10-scan, #st10-window2, #st10-full; "Continue as" as in #st18-continue).
- *  continueAs: this browser's seats here that no open window uses, newest first. canTake: fewer than 3 held (NL-18)
- *  and the room is not full (NL-17). refusal: the full room or the 3-seat message. AC-10.3, AC-10.4, AC-10.7, AC-11.3. */
 /** The seat line above the choice: what this window has, and what this browser holds in the room (all its seats). */
 function pickSeatLine(refused: boolean, heldInRoom: number): string {
   const holds = heldInRoom === 1 ? 'one seat' : `${heldInRoom} seats`;
@@ -78,6 +75,9 @@ function pickSeatLine(refused: boolean, heldInRoom: number): string {
   return heldInRoom ? 'This window has no seat yet · same device' : 'No seat yet · joined by link';
 }
 
+/** Seat choice in a room (prototype #st11-guest, #st10-scan, #st10-window2, #st10-full; "Continue as" as in #st18-continue).
+ *  continueAs: this browser's seats here that no open window uses, newest first. canTake: fewer than 3 held (NL-18)
+ *  and the room is not full (NL-17). refusal: the full room or the 3-seat message. AC-10.3, AC-10.4, AC-10.7, AC-11.3. */
 export function PickSeat({ code, heldInRoom, continueAs, canTake, refusal, busy, onPick, onContinue }: {
   code: string; heldInRoom: number; continueAs: Seat[]; canTake: boolean; refusal: string | null; busy: boolean;
   onPick: (r: 'traveler' | 'manager') => void; onContinue: (s: Seat) => void;
