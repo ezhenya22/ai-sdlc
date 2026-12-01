@@ -66,22 +66,22 @@ describe('ST-07 Record the agency\'s confirmation (server)', () => {
     expect(Number((await bookedEvents(id))[0].details.total)).toBe(0.01);
   });
 
-  const broken: [string, Record<string, unknown>, string, string][] = [
-    ['CF-01', { reference: '  ' }, 'reference', 'Add the booking reference'],
-    ['CF-02', { booked_date: null }, 'booked_date', 'Add the booked date'],
-    ['CF-03', { booked_date: orgDay(1) }, 'booked_date', "The booked date can't be in the future"],
-    ['CF-04', { total: 0 }, 'total', 'Enter a total above 0'],
-  ];
-  for (const [rowId, v, field, msg] of broken) {
-    test(`AC-07.2 ${rowId} a broken field is refused with "${msg}" and the status stays "Cleared to book"`, async () => {
-      const s = await room(); const id = await cleared(s);
-      const r = await book(s, id, v);
-      expect(r.error?.message).toBe('invalid_fields');
-      expect(errs(r.error)).toEqual({ [field]: msg });
-      expect(await status(id)).toBe('cleared');
-      expect(await bookedEvents(id)).toHaveLength(0);
-    });
+  async function refused(v: Record<string, unknown>, field: string, msg: string) {
+    const s = await room(); const id = await cleared(s);
+    const r = await book(s, id, v);
+    expect(r.error?.message).toBe('invalid_fields');
+    expect(errs(r.error)).toEqual({ [field]: msg });
+    expect(await status(id)).toBe('cleared');
+    expect(await bookedEvents(id)).toHaveLength(0);
   }
+  test('AC-07.2 CF-01 a blank booking reference is refused with "Add the booking reference" and the status stays "Cleared to book"', () =>
+    refused({ reference: '  ' }, 'reference', 'Add the booking reference'));
+  test('AC-07.2 CF-02 a missing booked date is refused with "Add the booked date" and the status stays "Cleared to book"', () =>
+    refused({ booked_date: null }, 'booked_date', 'Add the booked date'));
+  test('AC-07.2 CF-03 a booked date in the future is refused with "The booked date can\'t be in the future" and the status stays "Cleared to book"', () =>
+    refused({ booked_date: orgDay(1) }, 'booked_date', "The booked date can't be in the future"));
+  test('AC-07.2 CF-04 a total of 0 is refused with "Enter a total above 0" and the status stays "Cleared to book"', () =>
+    refused({ total: 0 }, 'total', 'Enter a total above 0'));
 
   test('AC-07.3 a booked date before the cleared date books the trip, labels it "Booked before it was cleared" and counts against M-02', async () => {
     const s = await room();
