@@ -1,0 +1,129 @@
+{
+ "app": "travel",
+ "author": {
+  "agent": "build-story",
+  "session": "d7b85ece-db78-468f-89c2-7b5e0171528b"
+ },
+ "base": "2c1365231b324eb9d26f2f2719752529e82d3453",
+ "commits": [
+  {
+   "sha": "43b4def45964ccc65a9173705cd0e0230bf3d63f",
+   "subject": "ST-02: tests for AC-02.1 to AC-02.5 (NL-01, RF-01 to RF-12)"
+  },
+  {
+   "sha": "8ff73bcc2d16f3dc1c9a4141fe113c9c394f9d99",
+   "subject": "ST-02: tests: a live signal may carry Realtime's own message id, never a trip's id or text (AC-02.1)"
+  },
+  {
+   "sha": "b027e9e9dc52d905230ce891e838fbff065b03ad",
+   "subject": "ST-02: tests: scope the decline reason; the form helper leaves an unanswered radio alone; each revise row starts from a reload; RF-12 can't be blanked on screen (its server test proves the refusal)"
+  },
+  {
+   "sha": "984ea4623d5a32749c63065cf7bc8929ab39c24e",
+   "subject": "ST-02: the room signal (ADR-011), who may listen, and resubmit_trip, once per request key"
+  },
+  {
+   "sha": "d2da8cbf42578bf87ae675956430ee93428243f4",
+   "subject": "ST-02: Team trips and every screen refresh live; Waiting for your manager; Declined with its reason; Revise and submit again"
+  },
+  {
+   "sha": "8ba7d89ee60ae8d5866467da9d3a2a02c70b08d3",
+   "subject": "ST-02: re-read once the live channel has joined, so a change made right after a reload is not missed (AC-02.2)"
+  },
+  {
+   "sha": "c5f33af162ff78b65c2f6b9a7518f59ded02a04c",
+   "subject": "ST-02: tests: a seeded trip's submission time is its seeded submit time (AC-02.4, the M-01 clock)"
+  },
+  {
+   "sha": "a85162d9a5054cd56f4e5ec546d7a76b50e43433",
+   "subject": "ST-02: a trip's first submission time is its created_at (seeded trips keep their own submit times)"
+  },
+  {
+   "sha": "d65639b727c4fea18a3cbc76b1d0ef24ff0f6e78",
+   "subject": "ST-02: test reports and screenshots"
+  }
+ ],
+ "deferred": [],
+ "functions": [
+  "resubmit_trip",
+  "room_signal",
+  "trips_first_submission"
+ ],
+ "head": "d65639b727c4fea18a3cbc76b1d0ef24ff0f6e78",
+ "measured": {
+  "minutes": 30,
+  "tokens": null
+ },
+ "migrations": [
+  "supabase/migrations/20261201060000_st02_wait_or_book.sql",
+  "supabase/migrations/20261201063000_st02_submitted_at_on_insert.sql"
+ ],
+ "not_done": [
+  "Live updates follow ADR-011 (owner's decision, 2026-11-30): a private room:<id> channel carries only {kind, at} (plus Realtime's own message id); only a sign-in holding a seat in the room may listen; each window re-reads through its seat, and once more when the channel joins (a change right after a reload was missed before that).",
+  "The manager's decision (Approve, Decline) is ST-03: the tests decline a trip by writing the row and its history entry directly, as Marlowe (demo). The Team trips list shows no Approve or Decline, no Rule log (ST-08) and no \"Demo data\" label on seeded trips (AC-09.5, ST-09).",
+  "AC-02.2 (notice only) cannot be reached on screen in MVP 1 (switching the rule is ST-08): the tests set the room's rule in the database. The hand-off summary on a cleared trip is ST-06.",
+  "AC-02.5 RF-12 can't be broken on the Revise screen (the form opens with the saved answer and a radio can't be un-answered): its screen test says so; the server test proves the refusal with \"Needed to submit\".",
+  "The M-01 clock: trips.submitted_at is the latest submission (first = created_at, a resubmit = now). Seeded trips first got the room's opening time from the column default; found by reading the Team trips screenshot, fixed by a trigger and a backfill.",
+  "NL-01 is measured in the tests from the moment the submit's reply is shown to the manager's row appearing (under 2 s); one full run on the test project timed out three realtime server tests right after a migration's backfill sent a signal for every trip in the database; the next runs passed.",
+  "The ST-02 screens differ from the prototype only where other stories own the part; st02-notice names ADR-011 because its live notice row is the ADR's decision.",
+  "Minutes are wall clock on the story branch, 8:56 to 9:30 PM PT by the shell clock; tokens are not known."
+ ],
+ "pack": "docs/travel/packs/ST-02.pack.json",
+ "prd_sha256": "29f8b68c5d09b557b5cd764e9ae64b43904f9f1b57cf2421c27578c6b6f459f0",
+ "reports": [
+  "docs/travel/build/ST-02/vitest.json",
+  "docs/travel/build/ST-02/playwright.json"
+ ],
+ "schema": "build-story/1",
+ "screens": [
+  {
+   "adr": null,
+   "prototype": "docs/travel/prototype/index.html#m-home",
+   "screen": "Team trips (Manager), live",
+   "screenshot": "docs/travel/build/ST-02/m-home-360.png"
+  },
+  {
+   "adr": null,
+   "prototype": "docs/travel/prototype/index.html#st02-waiting",
+   "screen": "Waiting for your manager",
+   "screenshot": "docs/travel/build/ST-02/st02-waiting-360.png"
+  },
+  {
+   "adr": null,
+   "prototype": "docs/travel/prototype/index.html#st02-declined",
+   "screen": "Declined, with its reason",
+   "screenshot": "docs/travel/build/ST-02/st02-declined-360.png"
+  },
+  {
+   "adr": null,
+   "prototype": "docs/travel/prototype/index.html#st02-revise",
+   "screen": "Revise and submit again",
+   "screenshot": "docs/travel/build/ST-02/st02-revise-360.png"
+  },
+  {
+   "adr": null,
+   "prototype": "docs/travel/prototype/index.html#st02-revise-error",
+   "screen": "Revise with a broken field",
+   "screenshot": "docs/travel/build/ST-02/st02-revise-error-360.png"
+  },
+  {
+   "adr": null,
+   "prototype": "docs/travel/prototype/index.html#st02-resubmitted",
+   "screen": "Resubmitted",
+   "screenshot": "docs/travel/build/ST-02/st02-resubmitted-360.png"
+  },
+  {
+   "adr": "ADR-011",
+   "prototype": "docs/travel/prototype/index.html#st02-notice",
+   "screen": "Notice only: cleared to book",
+   "screenshot": "docs/travel/build/ST-02/st02-notice-360.png"
+  }
+ ],
+ "status": "ready for review",
+ "story": "ST-02",
+ "tests": [
+  "app/e2e/st02-wait.spec.ts",
+  "app/tests/helpers/supabase.ts",
+  "app/tests/security/st02-wait.test.ts"
+ ]
+}
