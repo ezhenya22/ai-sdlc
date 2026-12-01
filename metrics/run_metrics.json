@@ -698,5 +698,18 @@
   "human_edits": 0,
   "defects_caught": 3,
   "tokens": null
+ },
+ {
+  "date": "2026-12-01",
+  "stage": "5 Build",
+  "skill": "build-story",
+  "story": "ST-20",
+  "title": "ST-20 built: be refused what my seat may not do (DEP-04, the RLS attack test), merged on Ready 0 Fix after 2 review rounds",
+  "minutes": 107,
+  "fix_first": 0,
+  "fix_final": 0,
+  "human_edits": 0,
+  "defects_caught": 3,
+  "tokens": null
  }
 ]
