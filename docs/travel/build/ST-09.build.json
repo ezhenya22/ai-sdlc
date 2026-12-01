@@ -25,6 +25,26 @@
   {
    "sha": "6cdc9433332f3ce18a2d35babd398ab8f551e84d",
    "subject": "ST-09: test reports and screenshots"
+  },
+  {
+   "sha": "c7b8d59d03bf6e6b6c8c0dff57c5e5e4fae31f64",
+   "subject": "ST-09: build record"
+  },
+  {
+   "sha": "ff85ad564ea6dc823e56e677316df0d47fc52642",
+   "subject": "ST-09: tests for review round 1: unrounded waits for WE-01 to WE-04; M-03 and M-01 under a cancel or a change (CC-01, CC-02, CC-04); live labels per status; the end-of-report shot"
+  },
+  {
+   "sha": "bb90c5d258e091d2501dce137e33ff28c6e7e29b",
+   "subject": "ST-09: M-03 counts a trip only when its latest submission is cleared, M-01 restarts at a change to a cleared trip; live labels per status (review J5, J2)"
+  },
+  {
+   "sha": "465c3e8636ec2e27e45ff325b792327f413290fa",
+   "subject": "ST-09: each status row shows its own live count (review J2)"
+  },
+  {
+   "sha": "ee4b0ae3e8e6e8bf14229638ee59004e583885da",
+   "subject": "ST-09: test reports and screenshots (review round 1 fixes)"
   }
  ],
  "deferred": [],
@@ -36,22 +56,24 @@
   "business_hours",
   "room_trip_history"
  ],
- "head": "6cdc9433332f3ce18a2d35babd398ab8f551e84d",
+ "head": "ee4b0ae3e8e6e8bf14229638ee59004e583885da",
  "measured": {
-  "minutes": 30,
+  "minutes": 42,
   "tokens": null
  },
  "migrations": [
-  "supabase/migrations/20261201080000_st09_org_report.sql"
+  "supabase/migrations/20261201080000_st09_org_report.sql",
+  "supabase/migrations/20261201083000_st09_measures_change_and_cancel.sql"
  ],
  "not_done": [
   "DEP-12 / G1 condition C1: the seed's expected values (supabase/seed/expected.json, with the working in expected.md) were worked out by the builder; the check by someone who did not build them is owed by the owner or the UAT helper (2026-12-01). The database computes the same values (AC-09.1 and check-seed pass), but that is the same author's arithmetic twice, not an independent check.",
   "AC-09.6's release check (npm run check-seed) is not in CI yet: .github/ can't change on a story branch (B12); it goes into .github/workflows/app.yml on main after the merge.",
+  "Review round 1: M-03 counts a trip only when its latest submission is cleared (a cancel while waiting, CC-01, or a change back to waiting, CC-04, is not finished); M-01 starts a new clock at a change to a cleared or booked trip (CC-02, CC-04); both tested with the event kinds ST-13 and ST-19 will write. My first fix for this made M-03 drop a trip booked before its approval (the seed's Dallas): check-seed caught it at 78% against the recorded 89%, fixed before review.",
+  "The reviewer of round 1 recomputed M-01, M-02 and M-03 from the seed rows independently and got the recorded values: a second derivation, but by an agent, not by a person; DEP-12's human check stays open.",
   "M-03's \"declined change is set aside\" is built and tested on worked example WE-11 with event kinds ('changed', 'change_declined') that only ST-13 will write; MVP 1 has no change, so in a real room it never applies yet.",
-  "The \"Demo data + N live\" label on each status row counts all live trips, not the live trips of that status; M-01, M-02, M-03 and the waiting count carry their own live counts.",
   "The report reads 1.0 business days with a plural, as the prototype shows (#.# business days).",
   "NL-01 for the report is measured from the manager's Approve click to the report's new decision count (recorded in the test report).",
-  "Minutes are wall clock on the story branch, 10:19 to 10:49 PM PT by the shell clock; tokens are not known."
+  "Minutes are wall clock on the story branch: 10:19 to 10:49 PM PT, plus about 12 for review round 1; review waits are not counted. Tokens are not known."
  ],
  "pack": "docs/travel/packs/ST-09.pack.json",
  "prd_sha256": "29f8b68c5d09b557b5cd764e9ae64b43904f9f1b57cf2421c27578c6b6f459f0",
