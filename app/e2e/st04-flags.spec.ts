@@ -60,6 +60,7 @@ async function seesFlags(page: Page, shown: Shown[]) {
     await expect(f.getByTestId('flag-title')).toHaveText(`⚑ ${s.title}`);
     await expect(f.getByTestId('flag-line')).toHaveText(s.lines);
     await expect(f.getByTestId('flag-quote')).toHaveText(s.quote);
+    await expect(f.getByTestId('flag-after')).toHaveText(s.after);   // the PRD's order: the exact words, then the line
     await expect(f.getByTestId('flag-source')).toHaveText(s.source);
   }
   if (!shown.length) await expect(page.getByText('No policy flags', { exact: true })).toBeVisible();
