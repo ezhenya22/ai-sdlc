@@ -1,7 +1,7 @@
 {
  "schema": "run-program/snapshot/1",
  "built": "2026-11-30",
- "plan_sha1": "5847c585d1b3",
+ "plan_sha1": "8559b1356123",
  "status": "On track",
  "go_live": {
   "target": "2026-12-03",
@@ -34,18 +34,18 @@
    "open": false
   },
   "MS-05": {
-   "forecast": "2026-12-01",
-   "done": null,
+   "forecast": "2026-11-30",
+   "done": "2026-11-30",
    "open": false
   },
   "MS-06": {
-   "forecast": "2026-12-01",
-   "done": null,
+   "forecast": "2026-11-30",
+   "done": "2026-11-30",
    "open": false
   },
   "MS-07": {
-   "forecast": "2026-12-01",
-   "done": null,
+   "forecast": "2026-11-30",
+   "done": "2026-11-30",
    "open": false
   },
   "MS-08": {
@@ -218,9 +218,6 @@
   "DEP-12:due in 14 days",
   "DEP-13:no promise",
   "DEP-14:due in 14 days",
-  "MS-05:due in 14 days",
-  "MS-06:due in 14 days",
-  "MS-07:due in 14 days",
   "MS-08:due in 14 days",
   "MS-09:due in 14 days",
   "MS-10:due in 14 days",
