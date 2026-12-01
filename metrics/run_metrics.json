@@ -685,5 +685,18 @@
   "human_edits": 0,
   "defects_caught": 1,
   "tokens": null
+ },
+ {
+  "date": "2026-12-01",
+  "stage": "5 Build",
+  "skill": "review-code",
+  "story": "ST-07",
+  "title": "ST-07 reviewed: Ready in 1 round, 0 Fix, 3 Check",
+  "minutes": 4,
+  "fix_first": 0,
+  "fix_final": 0,
+  "human_edits": 0,
+  "defects_caught": 3,
+  "tokens": null
  }
 ]
