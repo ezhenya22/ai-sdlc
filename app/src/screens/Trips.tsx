@@ -246,7 +246,7 @@ function HandOff({ h }: { h: Handoff }) {
     <>
       {copy === 'ok' && <p className="msg" role="status">Copied</p>}
       {copy === 'failed' && <p className="msg bad" role="alert">Couldn't copy. Select the text and copy it by hand.</p>}
-      <div data-testid="handoff">
+      <div data-testid="handoff" ref={box}>
         <p className="sec">Hand-off summary</p>
         <div className="card">
           {h.rows.map(([k, v]) => <div className="kv" key={k} data-testid="handoff-row"><span>{k}</span><span>{v}</span></div>)}
