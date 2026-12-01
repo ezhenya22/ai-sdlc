@@ -4,63 +4,75 @@
   "agent": "build-story",
   "session": "d7b85ece-db78-468f-89c2-7b5e0171528b"
  },
- "base": "29307a9ddc41c8ddcb320bf4a5865768a1adbb34",
+ "base": "02a5e7090005d4ecf10ed8c879533c4a11f9e3d0",
  "commits": [
   {
-   "sha": "5f9e704efcabe04d55a72f01d569e86812ef6a4e",
+   "sha": "70b528abdef4a2a87538c3ace4ca3eebf63c3de7",
    "subject": "ST-04: tests for AC-04.1 to AC-04.4 (PF-01 to PF-05; AC-04.3 written now, closes with ST-03)"
   },
   {
-   "sha": "8df47780dc2dd90dd9eabcf8401fb97319100a7e",
+   "sha": "7df8f483e16300a2fcc4fdb054a4c2c437ca47b3",
    "subject": "ST-04: tests: a Manager seat now reads the team's trips (PM \"team\"), so ST-01's read test expects it"
   },
   {
-   "sha": "315b2288b5c0c3382899a06fe614776af29d6f8f",
+   "sha": "bb69ce64ebb4ce278bcc2ac2b4099ce0162d320b",
    "subject": "ST-04: the guidelines text with its fingerprint, policy/rules.yaml (PF-01 to PF-05, every quote checked), and the migration generator (ADR-006)"
   },
   {
-   "sha": "ecbf8b9e03d3e99abd2361754564e82e065018b5",
+   "sha": "f38f4e8d15df51e9e453e4cc15f498e319989b30",
    "subject": "ST-04: compute_flags in the database, kept with the submission by submit_trip; seeded trips flagged; Manager seats read the team's trips"
   },
   {
-   "sha": "7378b8d47b1418ec0ac2bdd471dfa634a99c6aaa",
+   "sha": "1ebdda911ba0fddc6e8c6fa4e5e821bd56875282",
    "subject": "ST-04: the trip shows its policy flags word for word with the section, for the traveler and the manager"
   },
   {
-   "sha": "d94d46dd0b919b8eeabc0e278e412bfd50e578d6",
+   "sha": "3c6fba7303d65e584ef44759779b8cae75256d90",
    "subject": "ST-04: tests: the Manager window reads this trip among the team's (seeded ones too, PM-13)"
   },
   {
-   "sha": "bc8730b815db43ef5ffe6025c7b8bf1dbf90a40d",
+   "sha": "fb2124cc92a3ad6cf68f5e37a90230ca02b55bbd",
    "subject": "ST-04: tests: PF-04's line comes after the guideline's exact words, as the PRD row and the prototype order them (AC-04.1)"
   },
   {
-   "sha": "254e0d4748abe528b55328f6b443428c37856236",
+   "sha": "bcb0d5912fd893324b19a8619fa694e26da8a468",
    "subject": "ST-04: rules carry lines after the quote (PF-04), in the PRD row's order"
   },
   {
-   "sha": "1fd25ea9ae291c0c6e89f9870b8259746cd650d0",
+   "sha": "eeec690f53dbda5e291b1bca10221f50be6d4961",
    "subject": "ST-04: policy_rules.after_lines and compute_flags emits it; the regenerated policy_rules migration"
   },
   {
-   "sha": "8c69700a7ceff147d0d6cd5770681d6aab566349",
+   "sha": "16bf4eb7c1cd0ed7db5fb03ef280f48a3e7ef068",
    "subject": "ST-04: PF-04's line shows after the guideline's exact words"
   },
   {
-   "sha": "be4a2e3a3eaa3e7a2c5cb60e685d0fd53494bd17",
+   "sha": "11e41b48e7805eec035de5f51fbf03afea980a9f",
    "subject": "ST-04: test reports and screenshots"
   },
   {
-   "sha": "42e8038fe3d3638f1e36b2259c76c97d05853ed2",
+   "sha": "08fff69f384589df9e3f6264815e0ffa164f5058",
    "subject": "ST-04: build record"
   },
   {
-   "sha": "ee08b995169180be2f0a83421c17cdbbd2cd949c",
+   "sha": "005f1c4887242f625fefad17b8371b2aaace21e0",
    "subject": "ST-04: AC-04.4's test lives under app/tests, where build-story and review-code look for tests"
   },
   {
-   "sha": "e7daa4b2a4808ab69e867b0ecc226ea5c6cca3eb",
+   "sha": "bfb34e862839615ba70284d5c19c402792a779c1",
    "subject": "ST-04: test reports and screenshots"
+  },
+  {
+   "sha": "ed474a20adc900adea107d09920e5ceb9ad649ad",
+   "subject": "ST-04: build record"
+  },
+  {
+   "sha": "565945b090f5bb2e86b625e0fc961de9702e7c9a",
+   "subject": "ST-04: tests for review round 1: AC-04.4 asserts the build step exits 1 and names the rule; the org-leader read test names no row"
+  },
+  {
+   "sha": "0d2891bad6db204c3f1e42675ac415c3a127ec92",
+   "subject": "ST-04: test reports and screenshots (review round 1)"
   }
  ],
  "deferred": [
@@ -75,9 +87,9 @@
   "flag_seeded",
   "open_room"
  ],
- "head": "e7daa4b2a4808ab69e867b0ecc226ea5c6cca3eb",
+ "head": "0d2891bad6db204c3f1e42675ac415c3a127ec92",
  "measured": {
-  "minutes": 18,
+  "minutes": 24,
   "tokens": null
  },
  "migrations": [
@@ -94,7 +106,7 @@
   "Manager seats now read every trip of their room and their history (PM \"team\", seeded trips too, PM-13): ST-01's read test was updated to expect it. The org leader still reads none.",
   "The seeded history's trips are flagged when a room opens, on each seeded trip's own submit date; rooms opened before this story keep empty flags on their seeded trips.",
   "The policy_rules table is written only by the generated migration; the test scripts/gen-policy-migration.test.ts fails when it is older than policy/rules.yaml. A generated migration is stamped with the UTC time, so a hand-written migration of the same story must sort before it (one did not, and was renamed).",
-  "Minutes are wall clock on the story branch, 8:05 to 8:23 PM PT by the shell clock; tokens are not known."
+  "Minutes are wall clock on the story branch: 8:05 to 8:23 PM PT, plus about 6 for review round 1 (the round-1 Fix was a checker disagreement, fixed on main as 02a5e70); review waits not counted. Tokens are not known."
  ],
  "pack": "docs/travel/packs/ST-04.pack.json",
  "prd_sha256": "29f8b68c5d09b557b5cd764e9ae64b43904f9f1b57cf2421c27578c6b6f459f0",
