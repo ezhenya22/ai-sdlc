@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import type { Seat } from '../lib/session';
-import { CLASSES, decideTrip, EVENT, fieldErrors, money, myTrips, orgTime, resubmitTrip, STATUS, submitTrip, teamTrips, today, tripWithHistory,
+import { CLASSES, decideTrip, fieldErrors, money, myTrips, orgTime, resubmitTrip, STATUS, submitTrip, teamTrips, today, tripWithHistory,
   type FieldErrors, type Flag, type TeamTrip, type Trip, type TripEvent, type TripInput } from '../lib/trips';
 import { useRoomSignal } from '../lib/live';
 import { handoff, type Handoff } from '../lib/handoff';
 import { bookingErrors, demoAgencyReply, lastBooking, recordBooking, type BookingErrors, type DemoReply } from '../lib/booking';
 import { SeatLine } from './Room';
+import { historyLine } from '../lib/history';
 
 // ST-01 screens: My trips (prototype #st01-submitted), New trip (#st01-form, #st01-errors, #st01-toolong) and the trip
 // with its history (#st01-trip). Every write goes through submit_trip; reads name this window's seat.
@@ -225,8 +226,7 @@ export function TripView({ seat, id, onBack, onRevise }: { seat: Seat; id: strin
       <p className="sec">History</p>
       <ol className="hist" data-testid="history">
         {events.map((e, i) => (
-          <li key={i}>{EVENT[e.kind] ?? e.kind} · {e.persona} · {orgTime(e.at)}{e.reason ? ` · Reason: ${e.reason}` : ''}
-            {e.kind === 'booked' && e.details ? ` · Reference ${e.details.reference} · booked date ${e.details.booked_date} · total ${money(Number(e.details.total))}` : ''}
+          <li key={i}>{historyLine(e)}
             {(e.kind === 'approved' || e.kind === 'declined') && (e.details?.flags?.length ?? 0) > 0 &&
               <span className="ln" data-testid="decision-flags"><br />Flags shown at the decision: {e.details!.flags!.map((f) => f.title).join(' · ')}</span>}
           </li>
