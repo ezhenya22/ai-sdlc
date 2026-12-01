@@ -27,6 +27,9 @@ export function today(tz = ORG_TZ): string {
   return new Intl.DateTimeFormat('en-CA', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
 }
 
+/** Compares two YYYY-MM-DD dates (a year may have more than 4 digits): a longer year is later. */
+const dateCompare = (a: string, b: string) => a.length - b.length || (a < b ? -1 : a > b ? 1 : 0);
+
 export function fieldErrors(t: TripInput, todayInOrg = today()): FieldErrors {
   const e: FieldErrors = {};
   const dest = (t.destination ?? '').trim();
@@ -34,9 +37,9 @@ export function fieldErrors(t: TripInput, todayInOrg = today()): FieldErrors {
   if (chars(t.destination ?? '') > 500) e.destination = 'Use 500 characters or fewer';
   else if (!dest) e.destination = 'Needed to submit';                                                  // RF-01
   if (!t.start_date) e.start_date = 'Needed to submit';                                                 // RF-02
-  else if (t.start_date < todayInOrg) e.start_date = 'Start date has passed';                           // RF-03
+  else if (dateCompare(t.start_date, todayInOrg) < 0) e.start_date = 'Start date has passed';           // RF-03
   if (!t.end_date) e.end_date = 'Needed to submit';                                                     // RF-04
-  else if (t.start_date && t.end_date < t.start_date) e.end_date = 'End date is before the start date'; // RF-05
+  else if (t.start_date && dateCompare(t.end_date, t.start_date) < 0) e.end_date = 'End date is before the start date'; // RF-05
   if (chars(t.business_reason ?? '') > 500) e.business_reason = 'Use 500 characters or fewer';
   else if (!reason) e.business_reason = 'Add the business reason';                                      // RF-06
   if (!aboveZeroInCents(t.estimated_cost)) e.estimated_cost = 'Enter a cost above 0';                    // RF-07
@@ -48,6 +51,13 @@ export function fieldErrors(t: TripInput, todayInOrg = today()): FieldErrors {
   return e;
 }
 
+// One request key per New trip form (ADR-009, PRD Reliability). Opening New trip from My trips starts a new form and
+// forgets the last key, so a different trip is never mistaken for a retry; a retry from the same form, even after a
+// reload, sends the same key and gets the first answer. The key is forgotten once the trip is saved.
+const formKey = (seat_id: string) => `travel.request.submit_trip.${seat_id}`;
+export function startNewTripForm(seat_id: string): void {
+  sessionStorage.removeItem(formKey(seat_id));
+}
 function requestKey(name: string): string {
   const kept = sessionStorage.getItem(name);
   if (kept) return kept;
@@ -58,7 +68,7 @@ function requestKey(name: string): string {
 
 /** Submits through the one database function; a refusal comes back as the server's own field messages. */
 export async function submitTrip(seat_id: string, t: TripInput): Promise<{ ok: true; trip_id: string } | { ok: false; errors: FieldErrors }> {
-  const keyName = `travel.request.submit_trip.${seat_id}`;
+  const keyName = formKey(seat_id);
   const payload = { ...t, ...(t.travel_class === 'Business' ? {} : { longest_segment_hours: null, cost_saving: null }) };
   const { data, error } = await supabase().rpc('submit_trip', { p_seat: seat_id, p_request: requestKey(keyName), p_trip: payload });
   if (error) {

@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Footer } from './Footer';
 import { Closed, Invite, Limited, OrgHome, PickSeat, Refused, SeatHome } from './screens/Room';
 import { MyTrips, NewTrip, TripView } from './screens/Trips';
+import { startNewTripForm } from './lib/trips';
 import { browserSeats, FULL, holdSeat, keepWindowSeat, loadSeat, openedRoom, openRoom, ROOM_CODE, roomStatus, sayError, seatsOpenElsewhere, signIn, takeSeat, THREE_OPEN, windowSeat, type Seat } from './lib/session';
 
 type View =
@@ -102,7 +103,7 @@ export function App() {
   else if (view.seat.role === 'org_leader') body = <OrgHome seat={view.seat} onInvite={() => go('invite')} />;
   else if (view.seat.role === 'traveler' && screen === 'new') body = <NewTrip seat={view.seat} onBack={() => go('')} onDone={() => go('')} />;
   else if (view.seat.role === 'traveler' && screen.startsWith('trip/')) body = <TripView seat={view.seat} id={screen.slice(5)} onBack={() => go('')} />;
-  else if (view.seat.role === 'traveler') body = <MyTrips key={screen} seat={view.seat} justSeated={!!view.justSeated} onNew={() => go('new')} onOpen={(id) => go(`trip/${id}`)} />;
+  else if (view.seat.role === 'traveler') body = <MyTrips key={screen} seat={view.seat} justSeated={!!view.justSeated} onNew={() => { startNewTripForm(view.seat.seat_id); go('new'); }} onOpen={(id) => go(`trip/${id}`)} />;
   else body = <SeatHome seat={view.seat} justSeated={!!view.justSeated} />;
 
   return (
