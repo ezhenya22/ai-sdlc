@@ -1,0 +1,78 @@
+{
+ "app": "travel",
+ "author": {
+  "agent": "build-story",
+  "session": "2819c9b5-5806-45c9-8e45-1a78a5f6680b"
+ },
+ "base": "d5632bfecd1867f21ac2b717676b82420fa722f5",
+ "commits": [
+  {
+   "sha": "53b92c487dc564a83e21a32852ce124207d53c64",
+   "subject": "ST-20: tests for AC-20.1 to AC-20.4"
+  },
+  {
+   "sha": "6e53f5b9d59d6808eff9cc6b3f8f72f7dad93a07",
+   "subject": "ST-20: a link to a screen the seat may not use shows \"Your seat can't do this\" (AC-20.1)"
+  },
+  {
+   "sha": "6c8b7a733b8432d8c0509240b2f66cac3fbd71fe",
+   "subject": "ST-20: e2e fixes found at the first run (PM-09 Org leader's rule card; PM-16 second window)"
+  },
+  {
+   "sha": "042f91e0a1a1f3289fdd7d1fa21c94d5b8d8e66c",
+   "subject": "ST-20: test reports and screenshots"
+  }
+ ],
+ "deferred": [],
+ "functions": [],
+ "head": "042f91e0a1a1f3289fdd7d1fa21c94d5b8d8e66c",
+ "measured": {
+  "minutes": 71,
+  "tokens": null
+ },
+ "migrations": [],
+ "not_done": [
+  "No database code: the server already refused every \"no\" cell. The attack test (app/tests/security/st20-seats.test.ts) passed at its first correct run, which is the expected result for an attack test of functions built by earlier stories; it was committed before the app code (53b92c4).",
+  "The first draft of the server test sent no x-seat header, so its \"reads nothing\" checks passed for the wrong reason; caught before the commit, fixed by sending each seat's own header, and every refused read now sits beside a control read that returns the row.",
+  "Rows with no screen or no function in MVP 1 (PM-03 change/cancel, PM-07/PM-08 comments, PM-10 set the rule, PM-11 rule log, PM-18 assistant) are proven as: no such function is granted to a seat, and a direct table write changes nothing. Their real functions come with ST-08, ST-12, ST-13, ST-16/ST-17 and ST-19, which must keep these tests green.",
+  "PM-18 calls the extract Edge Function on the TEST project; it is still the 501 stub, so the test proves no fields come back, not a seat check inside the function (owed by ST-12).",
+  "Two e2e corrections were made after the code commit (6c8b7a7): PM-09 read the Org leader's rule card (o-home) instead of the one-line form; PM-16 used a second window for the Manager seat. Both were test errors.",
+  "The refusal heading for a \"New trip\" link uses the screen's own name, \"New trip\"; the prototype shows refusal screens only for the report, a trip and the invite.",
+  "Screen tests run in Chromium only (phone-360 and laptop-1280).",
+  "The full Playwright suite needed 4 runs for a clean report: run 1 (default workers) 21 unexpected, run 2 9, run 3 (2 workers) 2, run 4 (1 worker) 220 of 220. The failures moved between runs and stories (ST-01, ST-02, ST-03, ST-04, ST-06, ST-07, ST-09, ST-10, ST-11, ST-20); the traces show the anonymous sign-up request getting no response (status -1) and one NL-01 timing of 2,416 ms. The cause on the shared TEST project's auth endpoint is not confirmed; runs 1–3 are kept in the session scratchpad, not committed.",
+  "Minutes are wall clock on the story branch, 10:48 AM to 11:59 PT 2026-12-01, including about 43 minutes of the four full Playwright runs (about 21 + 4 + 6 + 12). Tokens are not known."
+ ],
+ "pack": "docs/travel/packs/ST-20.pack.json",
+ "prd_sha256": "29f8b68c5d09b557b5cd764e9ae64b43904f9f1b57cf2421c27578c6b6f459f0",
+ "reports": [
+  "docs/travel/build/ST-20/vitest.json",
+  "docs/travel/build/ST-20/playwright.json"
+ ],
+ "schema": "build-story/1",
+ "screens": [
+  {
+   "adr": null,
+   "prototype": "docs/travel/prototype/index.html#st20-trav-report",
+   "screen": "Org report link from a Traveler seat",
+   "screenshot": "docs/travel/build/ST-20/st20-trav-report-360.png"
+  },
+  {
+   "adr": null,
+   "prototype": "docs/travel/prototype/index.html#st20-org-trip",
+   "screen": "Trip link from the Org leader seat",
+   "screenshot": "docs/travel/build/ST-20/st20-org-trip-360.png"
+  },
+  {
+   "adr": null,
+   "prototype": "docs/travel/prototype/index.html#st20-other-trip",
+   "screen": "A seeded trip opened from a Traveler seat",
+   "screenshot": "docs/travel/build/ST-20/st20-other-trip-360.png"
+  }
+ ],
+ "status": "ready for review",
+ "story": "ST-20",
+ "tests": [
+  "app/e2e/st20-refused.spec.ts",
+  "app/tests/security/st20-seats.test.ts"
+ ]
+}
