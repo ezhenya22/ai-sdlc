@@ -16,7 +16,8 @@
     "e2e": "playwright test -c app/playwright.config.ts",
     "check-sources": "tsx scripts/check-sources.ts",
     "trace": "tsx scripts/trace.ts",
-    "migrate:test": "tsx scripts/migrate.ts"
+    "migrate:test": "tsx scripts/migrate.ts",
+    "check-seed": "tsx scripts/check-seed.ts"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.0",
