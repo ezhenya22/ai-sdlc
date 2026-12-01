@@ -10,7 +10,9 @@ export type TripInput = {
 export type FieldErrors = Partial<Record<keyof TripInput, string>>;
 export type Trip = { id: string; destination: string; start_date: string; end_date: string; business_reason: string;
   estimated_cost: number; travel_class: string; longest_segment_hours: number | null; cost_saving: boolean | null;
-  gov_official: boolean; status: string };
+  gov_official: boolean; status: string; traveler_persona: string; flags: Flag[] };
+/** A policy flag as the server computed and kept it (compute_flags, ADR-006): the screens show it, never decide it. */
+export type Flag = { id: string; title: string; lines: string[]; quote: string; source: string };
 export type TripEvent = { kind: string; persona: string; at: string; reason: string | null };
 
 export const CLASSES = ['Economy', 'Premium economy', 'Business'];

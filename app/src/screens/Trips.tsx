@@ -1,7 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import type { Seat } from '../lib/session';
 import { CLASSES, EVENT, fieldErrors, money, myTrips, orgTime, STATUS, submitTrip, tripWithHistory,
-  type FieldErrors, type Trip, type TripEvent, type TripInput } from '../lib/trips';
+  type FieldErrors, type Flag, type Trip, type TripEvent, type TripInput } from '../lib/trips';
 import { SeatLine } from './Room';
 
 // ST-01 screens: My trips (prototype #st01-submitted), New trip (#st01-form, #st01-errors, #st01-toolong) and the trip
@@ -153,11 +153,29 @@ export function NewTrip({ seat, onBack, onDone }: { seat: Seat; onBack: () => vo
   );
 }
 
+/** The trip's policy flags, word for word as the server kept them (AC-04.1), or "No policy flags" (AC-04.2). */
+export function Flags({ flags }: { flags: Flag[] }) {
+  return (
+    <>
+      <p className="sec">Policy flags{flags.length ? ` (${flags.length})` : ''}</p>
+      {flags.length === 0 && <p className="noflags" role="note">No policy flags</p>}
+      {flags.map((f) => (
+        <div className="flag" role="note" key={f.id} data-testid="flag">
+          <b data-testid="flag-title">⚑ {f.title}</b>
+          {f.lines.map((l, i) => <span className="ln" key={i} data-testid="flag-line">{l}</span>)}
+          <q data-testid="flag-quote">{f.quote}</q>
+          <span className="src" data-testid="flag-source">{f.source}</span>
+        </div>
+      ))}
+    </>
+  );
+}
+
 export function TripView({ seat, id, onBack }: { seat: Seat; id: string; onBack: () => void }) {
   const [data, setData] = useState<{ trip: Trip; events: TripEvent[] } | null | undefined>(undefined);
   const [failed, setFailed] = useState(false);
   useEffect(() => { tripWithHistory(seat.seat_id, id).then(setData, () => setFailed(true)); }, [seat.seat_id, id]);
-  const back = <p><a href="#" onClick={(e) => { e.preventDefault(); onBack(); }}>‹ My trips</a></p>;
+  const back = <p><a href="#" onClick={(e) => { e.preventDefault(); onBack(); }}>{seat.role === 'manager' ? '‹ Team trips' : '‹ My trips'}</a></p>;
   if (failed) return <section>{back}<p className="msg bad" role="alert">This trip couldn't be loaded. Check your connection and try again.</p></section>;
   if (data === undefined) return <section>{back}<p className="hint" role="status">Loading the trip…</p></section>;
   if (data === null) return <section>{back}<p className="msg bad" role="alert">You can't open this trip</p></section>;
@@ -169,6 +187,7 @@ export function TripView({ seat, id, onBack }: { seat: Seat; id: string; onBack:
       <SeatLine seat={seat} />
       <RuleLine seat={seat} />
       <div className="card">
+        {seat.role === 'manager' && <div className="kv"><span>Traveler</span><span>{trip.traveler_persona}</span></div>}
         <div className="kv"><span>Destination</span><span>{trip.destination}</span></div>
         <div className="kv"><span>Dates</span><span>{trip.start_date} to {trip.end_date}</span></div>
         <div className="kv"><span>Business reason</span><span>{trip.business_reason}</span></div>
@@ -177,6 +196,7 @@ export function TripView({ seat, id, onBack }: { seat: Seat; id: string; onBack:
         <div className="kv"><span>Non-US government official</span><span>{trip.gov_official ? 'Yes' : 'No'}</span></div>
         <div className="kv"><span>Estimated cost, in US dollars</span><span>{money(trip.estimated_cost)}</span></div>
       </div>
+      <Flags flags={trip.flags ?? []} />
       <p className="sec">History</p>
       <ol className="hist" data-testid="history">
         {events.map((e, i) => <li key={i}>{EVENT[e.kind] ?? e.kind} · {e.persona} · {orgTime(e.at)}</li>)}
