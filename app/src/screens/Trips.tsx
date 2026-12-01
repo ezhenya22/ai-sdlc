@@ -194,6 +194,7 @@ export function TripView({ seat, id, onBack, onRevise }: { seat: Seat; id: strin
     <section aria-labelledby="h-trip">
       {back}
       <h2 id="h-trip">{trip.destination} <span className="status">{STATUS[trip.status]}</span></h2>
+      {trip.seeded && <p className="hint"><span className="tag">Demo data</span></p>}
       <SeatLine seat={seat} />
       <RuleLine seat={seat} />
       {seat.role === 'traveler' && trip.status === 'waiting' && <p className="msg">Waiting for your manager</p>}
@@ -236,7 +237,8 @@ export function ReviseTrip({ seat, id, onBack, onDone }: { seat: Seat; id: strin
   return <NewTrip key={trip.id} seat={seat} revise={trip} onBack={onBack} onDone={onDone} />;
 }
 
-const teamLine = (t: TeamTrip) => {
+const teamLine = (t: TeamTrip) => teamText(t) + (t.seeded ? ' · Demo data' : '');   // AC-09.5
+const teamText = (t: TeamTrip) => {
   const flags = t.flags?.length ? ` · ⚑ ${t.flags.length} flag${t.flags.length > 1 ? 's' : ''}` : '';
   if (t.notice_at) return `${t.traveler_persona} · ${t.destination} · Notice sent to manager · ${orgTime(t.notice_at)}`;
   if (t.status === 'declined' && t.decided?.kind === 'declined') return `${t.traveler_persona} · ${t.destination} · Declined by ${t.decided.persona}`;

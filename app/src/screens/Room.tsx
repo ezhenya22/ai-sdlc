@@ -13,7 +13,7 @@ export function RoomCode({ code }: { code: string }) {
 }
 
 /** Org leader home (prototype #o-home), AC-11.1. */
-export function OrgHome({ seat, onInvite }: { seat: Seat; onInvite: () => void }) {
+export function OrgHome({ seat, onInvite, onReport }: { seat: Seat; onInvite: () => void; onReport: () => void }) {
   return (
     <section aria-labelledby="h-org">
       <h2 id="h-org">Org</h2>
@@ -25,6 +25,7 @@ export function OrgHome({ seat, onInvite }: { seat: Seat; onInvite: () => void }
         <p><strong>{seat.org_rule === 'notice_only' ? 'Notice only' : 'Approval required'}</strong></p>
         <p className="hint">SAMPLE: configurable, not Walmart policy</p>
       </div>
+      <button className="btn secondary" onClick={onReport}>Org report</button>
       <button className="btn" onClick={onInvite}>Invite</button>
     </section>
   );

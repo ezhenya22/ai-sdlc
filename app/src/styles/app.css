@@ -65,3 +65,7 @@ main p > a:not(.btn) { display: inline-block; min-height: var(--tap); line-heigh
 .btnrow { display: flex; gap: 8px; }
 .btnrow .btn { flex: 1; }
 .btn[aria-disabled="true"] { opacity: .55; cursor: not-allowed; }
+
+/* ST-09 org report. */
+.big { font-size: 28px; font-weight: 700; margin: 4px 0; }
+.row-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 0; }
