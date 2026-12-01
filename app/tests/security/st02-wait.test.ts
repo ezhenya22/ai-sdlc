@@ -150,4 +150,12 @@ describe('ST-02 Know whether I wait or can book (server)', () => {
   test('AC-02.5 RF-10 a revised longest_segment_hours that breaks the row is refused with "Enter hours above 0", nothing is submitted, the trip stays Declined', () => breaks('RF-10'));
   test('AC-02.5 RF-11 a revised cost_saving that breaks the row is refused with "Needed for Business class", nothing is submitted, the trip stays Declined', () => breaks('RF-11'));
   test('AC-02.5 RF-12 a revised gov_official that breaks the row is refused with "Needed to submit", nothing is submitted, the trip stays Declined', () => breaks('RF-12'));
+
+  test('AC-02.4 a seeded trip\'s submission time is its own seeded submit time, not the moment the room opened (the M-01 clock)', async () => {
+    const s = await room();
+    const rows = await admin(async (db) => (await db.query(
+      'select submitted_at, created_at from public.trips t join public.rooms r on r.id = t.room_id where r.code = $1 and t.seeded', [s.code])).rows);
+    expect(rows.length).toBeGreaterThan(0);
+    for (const r of rows) expect(new Date(r.submitted_at).toISOString()).toBe(new Date(r.created_at).toISOString());
+  });
 });
