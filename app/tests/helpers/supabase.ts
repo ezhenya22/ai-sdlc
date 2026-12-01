@@ -46,3 +46,25 @@ export async function seatCount(code: string): Promise<number> {
   return admin(async (db) => (await db.query(
     'select count(*)::int as n from public.seats s join public.rooms r on r.id = s.room_id where r.code = $1', [code])).rows[0].n);
 }
+
+/** Listens on the room's private signal channel (ADR-011) and resolves with each message's payload as it arrives. */
+export async function roomSignals(c: SupabaseClient, roomId: string): Promise<{ status: string; got: { at: number; payload: Record<string, unknown> }[]; close: () => Promise<void> }> {
+  const { data } = await c.auth.getSession();
+  await c.realtime.setAuth(data.session?.access_token ?? null);
+  const got: { at: number; payload: Record<string, unknown> }[] = [];
+  const ch = c.channel(`room:${roomId}`, { config: { private: true } })
+    .on('broadcast', { event: 'changed' }, (m) => got.push({ at: Date.now(), payload: (m.payload ?? {}) as Record<string, unknown> }));
+  const status = await new Promise<string>((resolve) => {
+    const t = setTimeout(() => resolve('TIMED_OUT'), 10000);
+    ch.subscribe((s) => { if (s !== 'CLOSED') { clearTimeout(t); resolve(s); } });
+  });
+  return { status, got, close: async () => { await c.removeChannel(ch); } };
+}
+
+export async function decline(tripId: string, reason = 'Combine it with the January visit'): Promise<void> {
+  await admin(async (db) => {
+    await db.query(`update public.trips set status = 'declined' where id = $1`, [tripId]);
+    await db.query(`insert into public.trip_events (trip_id, room_id, kind, persona, at, reason)
+                    select id, room_id, 'declined', 'Marlowe (demo)', now(), $2 from public.trips where id = $1`, [tripId, reason]);
+  });
+}
