@@ -129,3 +129,53 @@ test.describe('ST-01 Request a trip', () => {
     await expect(page.getByTestId('trip-row')).toHaveCount(submitted + 1, { timeout: 15000 });
   });
 });
+
+// Review round 3 (J5, PRD Reliability): a lost reply. Its own traveler, so the serial run's trip count is untouched.
+test.describe('ST-01 a lost reply', () => {
+  test('AC-01.1 after a lost reply, a retry (even after a reload) makes one trip, and a different trip from a new form is created too', async ({ browser }, info) => {
+    const owner = await browser.newContext();
+    const o = await owner.newPage();
+    await o.goto(info.project.use.baseURL!);
+    await expect(o.getByText('Org leader seat', { exact: false })).toBeVisible({ timeout: 15000 });
+    const code = (await o.getByTestId('room-code').getAttribute('data-code'))!;
+    const c = await browser.newContext({ viewport: info.project.use.viewport ?? undefined });
+    const p = await c.newPage();
+    await p.goto(`${info.project.use.baseURL}?r=${code}`);
+    await p.getByRole('button', { name: 'Traveler' }).click();
+
+    let drop = 0;                                                     // the next `drop` submits are saved, their replies lost
+    await p.route('**/rest/v1/rpc/submit_trip', async (r) => {
+      if (drop === 0) return r.continue();
+      drop--;
+      await r.fetch();
+      await r.abort('connectionreset');
+    });
+    const lost = 'Your trip was not sent. Check your connection and submit again.';
+
+    // 1. Trip A: reply lost, the traveler reloads and submits again: still one trip.
+    await p.getByRole('button', { name: 'New trip' }).click();
+    drop = 1;
+    await fill(p, { ...validTrip(), destination: 'Trip A' });
+    await p.getByRole('button', { name: 'Submit request' }).click();
+    await expect(p.getByText(lost)).toBeVisible({ timeout: 15000 });
+    await p.reload();
+    await fill(p, { ...validTrip(), destination: 'Trip A' });
+    await p.getByRole('button', { name: 'Submit request' }).click();
+    await expect(p.getByTestId('trip-row')).toHaveCount(1, { timeout: 15000 });
+
+    // 2. Trip B: reply lost, the traveler gives up on it and goes back. Trip C, from a new form, is its own trip.
+    await p.getByRole('button', { name: 'New trip' }).click();
+    drop = 1;
+    await fill(p, { ...validTrip(), destination: 'Trip B' });
+    await p.getByRole('button', { name: 'Submit request' }).click();
+    await expect(p.getByText(lost)).toBeVisible({ timeout: 15000 });
+    await p.getByRole('link', { name: '‹ My trips' }).click();
+    await expect(p.getByTestId('trip-row')).toHaveCount(2, { timeout: 15000 });   // B was saved by the server
+    await p.getByRole('button', { name: 'New trip' }).click();
+    await fill(p, { ...validTrip(), destination: 'Trip C' });
+    await p.getByRole('button', { name: 'Submit request' }).click();
+    await expect(p.getByTestId('trip-row')).toHaveCount(3, { timeout: 15000 });
+    await expect(p.getByTestId('trip-row').filter({ hasText: 'Trip C' })).toBeVisible();
+    await c.close(); await owner.close();
+  });
+});

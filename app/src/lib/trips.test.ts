@@ -19,4 +19,10 @@ describe('ST-01 the form checks the rules the server checks', () => {
       expect(fieldErrors({ ...validTrip(), business_reason: blank }, orgDay(0))).toEqual({ business_reason: 'Add the business reason' });
     }
   });
+  test('AC-01.2 RF-03 a start date in year 10000 has not passed, and RF-05 compares it by date, not by text', () => {
+    expect(fieldErrors({ ...validTrip(), start_date: '10000-01-01', end_date: '10000-01-02' }, orgDay(0))).toEqual({});
+    expect(fieldErrors({ ...validTrip(), start_date: orgDay(30), end_date: '10000-01-01' }, orgDay(0))).toEqual({});
+    expect(fieldErrors({ ...validTrip(), start_date: '10000-01-02', end_date: '10000-01-01' }, orgDay(0)))
+      .toEqual({ end_date: 'End date is before the start date' });
+  });
 });
