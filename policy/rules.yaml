@@ -2,7 +2,8 @@
 # source URL, section and a quote copied from policy/guidelines.txt (the PDF's text, not the brief: G1 condition C3),
 # or the SAMPLE label. scripts/check-sources.ts fails the build otherwise; scripts/gen-policy-migration.ts writes the
 # policy_rules table from this file, and the database computes the flags from that table at submit.
-# `title` and `lines` are what the trip shows (the PRD's "The trip shows", titles from the approved prototype).
+# `title`, `lines` (before the quote) and `after` (after it) are what the trip shows (the PRD's "The trip shows",
+# in its order; titles from the approved prototype).
 # A rule with `shows: false` fires nothing on screen (PF-03); it stays here because the table has it.
 
 source:
@@ -44,10 +45,11 @@ rules:
     title: Government official
     fires_when: The traveler answers yes to the government-official question
     shows: true
-    lines:
-      - This app flags it and does not decide it
+    lines: []
     quote: If the associate plans to provide travel and/or lodging for a non-US government official, additional approvals may be required.
     section: Travel Approval
+    after:
+      - This app flags it and does not decide it
     source_url: https://one.walmart.com/content/dam/gts-spark/home/company/policies/policies-documents/travel/Global-Travel-and-Expenses-Guidelines.pdf
 
   - id: PF-05
