@@ -16,11 +16,11 @@ const dirs: string[] = [];
 function git(cwd: string, ...args: string[]) {
   return execFileSync('git', ['-C', cwd, '-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.com', ...args], { encoding: 'utf8' });
 }
-function report(names: string[], failed: string[] = []) {
+function report(names: string[], failed: string[] = [], skipped: string[] = []) {
   return JSON.stringify({ success: !failed.length, numFailedTestSuites: 0, numRuntimeErrorTestSuites: 0,
-    testResults: [{ name: 'app/st11.test.ts', assertionResults: names.map((t) => ({ title: t, ancestorTitles: [], status: failed.includes(t) ? 'failed' : 'passed' })) }] });
+    testResults: [{ name: 'app/st11.test.ts', assertionResults: names.map((t) => ({ title: t, ancestorTitles: [], status: failed.includes(t) ? 'failed' : skipped.includes(t) ? 'skipped' : 'passed' })) }] });
 }
-function repo(o: { names?: string[]; failed?: string[]; subject?: string; deferred?: unknown[]; commitRecord?: boolean } = {}) {
+function repo(o: { names?: string[]; failed?: string[]; skipped?: string[]; subject?: string; deferred?: unknown[]; commitRecord?: boolean } = {}) {
   const d = mkdtempSync(join(tmpdir(), 'trace-'));
   dirs.push(d);
   for (const f of [PRD, PRD.replace('.md', '.json'), 'docs/travel/03-mvp-slice.md']) {
@@ -37,7 +37,7 @@ function repo(o: { names?: string[]; failed?: string[]; subject?: string; deferr
   const names = o.names ?? NAMES;
   writeFileSync(join(d, 'app/st11.test.ts'), `import { test } from 'vitest';\n${names.map((n) => `test('${n}', () => {});`).join('\n')}\n`);
   mkdirSync(join(d, 'docs/travel/build/ST-11'), { recursive: true });
-  writeFileSync(join(d, 'docs/travel/build/ST-11/vitest.json'), report(names, o.failed));
+  writeFileSync(join(d, 'docs/travel/build/ST-11/vitest.json'), report(names, o.failed, o.skipped));
   git(d, 'add', '-A');
   git(d, 'commit', '-qm', o.subject ?? 'ST-11: tests and code');
   writeFileSync(join(d, 'docs/travel/build/ST-11.build.json'), JSON.stringify({ story: 'ST-11', deferred: o.deferred ?? [] }));
@@ -80,6 +80,19 @@ describe('trace', () => {
     expect(render(t)).toContain('AC-11.6 deferred: closes with ST-03');
     expect(trace({ prd: PRD, cwd: d, stories: ['ST-11', 'ST-03'] }).stories.find((s) => s.story === 'ST-11')!.problems)
       .toContain('AC-11.6 has no test named for it');
+  });
+  test('once its closing story is built, a deferred criterion is read in the closing story\'s reports', () => {
+    // ST-04's AC-04.3, written skipped with ST-04 and passing in ST-03's reports (found on main, 2026-11-30)
+    const d = repo({ deferred: [{ ac: 'AC-11.6', closes_with: 'ST-10' }], skipped: ['AC-11.6 copy refused'] });
+    mkdirSync(join(d, 'docs/travel/build/ST-10'), { recursive: true });
+    writeFileSync(join(d, 'docs/travel/build/ST-10/vitest.json'), report(['AC-11.6 copy refused']));
+    writeFileSync(join(d, 'docs/travel/build/ST-10.build.json'), JSON.stringify({ story: 'ST-10', deferred: [] }));
+    git(d, 'add', '-A');
+    git(d, 'commit', '-qm', 'ST-10: build record');
+    const st11 = trace({ prd: PRD, cwd: d }).stories.find((s) => s.story === 'ST-11')!;
+    expect(st11.problems).toEqual([]);
+    expect(st11.traced).toBe(true);
+    expect(st11.criteria.find((c) => c.id === 'AC-11.6')?.result).toBe('passed');
   });
   test('an uncommitted build record does not put a story in scope', () => {
     const t = trace({ prd: PRD, cwd: repo({ commitRecord: false }) });

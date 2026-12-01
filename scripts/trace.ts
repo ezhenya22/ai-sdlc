@@ -12,7 +12,8 @@
  *      and row passing;
  *   4. at least one commit reachable from HEAD starts its subject with the story id (`ST-11: …`).
  * A criterion the build record lists under `deferred` ({ac, closes_with}) is shown as deferred, not counted missing,
- * until the closing story is itself in scope. The PRD is read from docs/<app>/01-prd.json, which must be fresh.
+ * until the closing story is in scope too; from then on its result is read in the closing story's reports, where its
+ * test was run unskipped (ST-04's AC-04.3 closes with ST-03). The PRD is read from docs/<app>/01-prd.json, which must be fresh.
  * Exit code: 0 every story in scope traced (0 of 0 passes) · 1 a link is missing · 2 an input can't be read.
  */
 import { execFileSync } from 'node:child_process';
@@ -96,11 +97,12 @@ export function trace(opts: { prd: string; stories?: string[]; tests?: string[];
       if (reqMissing.length) problems.push(`names ${reqMissing.join(', ')}, which the PRD does not have`);
 
       const recPath = join(cwd, appDir, 'build', `${st}.build.json`);
-      const deferred = new Map<string, string>();
+      const deferred = new Map<string, string>();      // still open: its closing story is not in scope
+      const closedBy = new Map<string, string>();      // closed: read its result in the closing story's reports
       if (existsSync(recPath)) {
         try {
           const rec = JSON.parse(readFileSync(recPath, 'utf8')) as { deferred?: { ac: string; closes_with: string }[] };
-          for (const d of rec.deferred ?? []) if (!stories.includes(d.closes_with)) deferred.set(d.ac, d.closes_with);
+          for (const d of rec.deferred ?? []) (stories.includes(d.closes_with) ? closedBy : deferred).set(d.ac, d.closes_with);
         } catch {
           throw new InputError(`${appDir}/build/${st}.build.json is not valid JSON`);
         }
@@ -112,6 +114,15 @@ export function trace(opts: { prd: string; stories?: string[]; tests?: string[];
       if (reports.length) {
         results = json(run('python3', ['-I', join(SHARED, 'test_report.py'), ...reports, '--prd', opts.prd, '--stories', st, '--json'], cwd), 'test_report.py');
       } else problems.push(`has no saved test report under ${appDir}/build/${st}/`);
+      for (const [acId, closer] of closedBy) {
+        const dir = join(cwd, appDir, 'build', closer);
+        const theirs = existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith('.json')).sort().map((f) => join(appDir, 'build', closer, f)) : [];
+        const r = theirs.length
+          ? json<{ criteria: Record<string, string>; rows: Record<string, string> }>(run('python3', ['-I', join(SHARED, 'test_report.py'), ...theirs, '--prd', opts.prd, '--stories', st, '--json'], cwd), 'test_report.py')
+          : { criteria: {}, rows: {} };
+        results.criteria[acId] = r.criteria[acId] ?? 'no result';
+        for (const [k, v] of Object.entries(r.rows)) if (k.startsWith(`${acId} `)) results.rows[k] = v;
+      }
 
       const criteria: Criterion[] = Object.entries(ac.by_criterion).filter(([, v]) => v.story === st).map(([id, v]) => {
         const rowsMissing = Object.entries(v.rows).filter(([, n]) => n === 0).map(([r]) => r);
