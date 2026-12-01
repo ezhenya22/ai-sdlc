@@ -68,7 +68,7 @@ const summary = () => trav.getByTestId('handoff');
 
 test('AC-06.1 a cleared trip shows the hand-off summary: persona, destination, dates, reason, class, cost, "Approved by" with the time, every flag word for word, and the booking line', async ({}, info) => {
   const start = orgDay(9), end = orgDay(12);
-  await approved('Handoff A', info, { start_date: start, end_date: end, travel_class: 'Business', longest_segment_hours: 8, cost_saving: false });
+  await approved('Handoff A', info, { start_date: start, end_date: end, travel_class: 'Business', longest_segment_hours: 8, cost_saving: false, gov_official: true });
   const s = summary();
   await expect(s).toBeVisible();
   await expect(trav.getByText('Hand-off summary', { exact: true })).toBeVisible();
@@ -79,9 +79,41 @@ test('AC-06.1 a cleared trip shows the hand-off summary: persona, destination, d
   await expect(s.getByTestId('handoff-row').filter({ hasText: /^Cleared/ })).toHaveText(new RegExp(`^ClearedApproved by ${esc(mPersona)} · ${T}$`));
   const flags = (await sql('select flags from public.trips t join public.rooms r on r.id = t.room_id where r.code = $1 and t.destination = $2', [code, 'Handoff A']))[0].flags;
   expect(flags.length).toBeGreaterThan(0);
-  for (const f of flags) await expect(s.getByTestId('flag').filter({ hasText: f.title })).toContainText(f.quote);
+  // Review J1: every word of every flag, as the screen shows it (and so as Copy summary copies it, AC-06.3).
+  expect(flags.map((f: { id: string }) => f.id)).toEqual(expect.arrayContaining(['PF-04']));
+  expect(flags.some((f: { lines: string[] }) => f.lines.some((l) => l.includes('SAMPLE: configurable, not Walmart policy')))).toBe(true);
+  for (const f of flags) {
+    const card = s.getByTestId('flag').filter({ has: trav.getByTestId('flag-title').getByText(`⚑ ${f.title}`, { exact: true }) });
+    await expect(card).toHaveCount(1);
+    await expect(card.getByTestId('flag-line')).toHaveText(f.lines);
+    await expect(card.getByTestId('flag-quote')).toHaveText(f.quote);
+    await expect(card.getByTestId('flag-after')).toHaveText(f.after ?? []);
+    await expect(card.getByTestId('flag-source')).toHaveText(f.source);
+  }
   await expect(s.getByText(BOOK, { exact: true })).toBeVisible();
   await shot(trav, info, 'st06-handoff'); await checkA11y(trav);
+});
+
+test('AC-06.1 after a decline and a resubmission, the summary on screen names the approval that stands', async ({}, info) => {
+  const id = await submitted('Handoff R');
+  await open(mgr, id, info);
+  await mgr.getByLabel('Reason (needed to decline, optional to approve)').fill('Pick cheaper dates');
+  await mgr.getByRole('button', { name: 'Decline' }).click();
+  await expect(mgr.getByRole('heading', { name: /^Handoff R/ })).toContainText('Declined', { timeout: 15000 });
+  await open(trav, id, info);
+  await expect(summary()).toHaveCount(0);
+  await trav.getByRole('button', { name: 'Revise and submit again' }).click();
+  await trav.getByLabel('Start date').fill(orgDay(40));
+  await trav.getByLabel('End date').fill(orgDay(42));
+  await trav.getByRole('button', { name: 'Submit again' }).click();
+  await expect(trav.getByRole('heading', { name: /^Handoff R/ })).toContainText('Waiting for manager', { timeout: 15000 });
+  await open(mgr, id, info);
+  await mgr.getByRole('button', { name: 'Approve' }).click();
+  await expect(mgr.getByRole('heading', { name: /^Handoff R/ })).toContainText('Cleared to book', { timeout: 15000 });
+  await open(trav, id, info);
+  const at = (await sql(`select to_char(at at time zone 'America/Chicago', 'YYYY-MM-DD HH24:MI') as t from public.trip_events where trip_id = $1 and kind = 'approved' order by at desc limit 1`, [id]))[0].t;
+  await expect(summary().getByTestId('handoff-row').filter({ hasText: /^Cleared/ })).toHaveText(`ClearedApproved by ${mPersona} · ${at} CT`);
+  await expect(summary().getByTestId('handoff-row').filter({ hasText: /^Dates/ })).toHaveText(`Dates${orgDay(40)} to ${orgDay(42)}`);
 });
 
 test('AC-06.1 a notice-only trip says "Notice sent to manager" with the time, and a Booked trip keeps its summary', async ({}, info) => {
@@ -117,6 +149,14 @@ test('AC-06.3 Copy summary puts the same text as the summary on the screen on th
   expect(clip).toBe(onScreen);
   expect(clip).toContain('Handoff C');
   expect(clip).toContain(BOOK);
+  // Review J5: the live region stays on the page and a second copy is announced again (emptied, then "Copied").
+  await trav.getByTestId('copy-status').evaluate((el) => {
+    (window as unknown as { announced: number }).announced = 0;
+    new MutationObserver(() => { if (el.textContent === 'Copied') (window as unknown as { announced: number }).announced++; })
+      .observe(el, { childList: true, characterData: true, subtree: true });
+  });
+  await trav.getByRole('button', { name: 'Copy summary' }).click();
+  await expect.poll(() => trav.evaluate(() => (window as unknown as { announced: number }).announced)).toBe(1);
   await shot(trav, info, 'st06-copied'); await checkA11y(trav);
 });
 

@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { handoff, BOOK_LINE, GOV_LINE } from './handoff';
 import type { Trip, TripEvent, Flag } from './trips';
 
-// ST-06: the hand-off summary is computed from the trip and its history, one function the screen and the copy share.
+// ST-06: the hand-off summary is computed from the trip and its history, one function; the screen renders it and Copy summary copies what the screen shows.
 const PF04: Flag = { id: 'PF-04', title: 'Government official', lines: [],
   quote: 'If the associate plans to provide travel and/or lodging for a non-US government official, additional approvals may be required.',
   after: ['This app flags it and does not decide it'], source: 'Source: Guidelines, section "Travel Approval"' };
@@ -34,13 +34,10 @@ describe('ST-06 hand-off summary', () => {
       ev('resubmitted', 'Avery (demo)', '2026-11-29T17:00:00Z'), ev('approved', 'Sam (demo)', '2026-11-29T17:30:00Z')])!;
     expect(h.rows.at(-1)).toEqual(['Cleared', 'Approved by Sam (demo) · 2026-11-29 11:30 CT']);
   });
-  it('AC-06.1 the text to copy carries every policy flag with its exact words', () => {
-    const t = handoff(trip({ flags: [PF04], gov_official: true }), approved)!.text;
-    expect(t).toContain('⚑ Government official');
-    expect(t).toContain(PF04.quote);
-    expect(t).toContain('This app flags it and does not decide it');
-    expect(t).toContain(PF04.source);
-    expect(t.split('\n').at(-1)).toBe(BOOK_LINE);
+  it('AC-06.1 the summary carries every policy flag of the trip unchanged, ending with the booking line', () => {
+    const h = handoff(trip({ flags: [PF04], gov_official: true }), approved)!;
+    expect(h.flags).toEqual([PF04]);
+    expect(h.lines.at(-1)).toBe(BOOK_LINE);
   });
   it('AC-06.2 PF-04 a trip with the government-official flag carries "Additional approvals may be required. This app does not give them."', () => {
     const h = handoff(trip({ flags: [PF04], gov_official: true }), approved)!;

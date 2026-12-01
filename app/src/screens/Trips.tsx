@@ -245,14 +245,15 @@ function HandOff({ h }: { h: Handoff }) {
   const [copy, setCopy] = useState<'idle' | 'ok' | 'failed'>('idle');
   const doCopy = async () => {
     try {
-      if (!navigator.clipboard?.writeText) throw new Error('no clipboard');
-      await navigator.clipboard.writeText(box.current?.innerText ?? h.text);
+      setCopy('idle');                                    // empty the live region first, so every copy is announced again
+      if (!navigator.clipboard?.writeText || !box.current) throw new Error('no clipboard');
+      await navigator.clipboard.writeText(box.current.innerText);
       setCopy('ok');
     } catch { setCopy('failed'); }
   };
   return (
     <>
-      {copy === 'ok' && <p className="msg" role="status">Copied</p>}
+      <p className={copy === 'ok' ? 'msg' : undefined} role="status" data-testid="copy-status">{copy === 'ok' ? 'Copied' : ''}</p>
       {copy === 'failed' && <p className="msg bad" role="alert">Couldn't copy. Select the text and copy it by hand.</p>}
       <div data-testid="handoff" ref={box}>
         <p className="sec">Hand-off summary</p>
