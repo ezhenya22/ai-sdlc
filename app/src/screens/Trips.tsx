@@ -164,6 +164,7 @@ export function Flags({ flags }: { flags: Flag[] }) {
           <b data-testid="flag-title">⚑ {f.title}</b>
           {f.lines.map((l, i) => <span className="ln" key={i} data-testid="flag-line">{l}</span>)}
           <q data-testid="flag-quote">{f.quote}</q>
+          {(f.after ?? []).map((l, i) => <span className="ln" key={`a${i}`} data-testid="flag-after">{l}</span>)}
           <span className="src" data-testid="flag-source">{f.source}</span>
         </div>
       ))}
