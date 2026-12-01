@@ -56,6 +56,7 @@ test('AC-02.1 NL-01 a submitted trip shows "Waiting for manager" and appears in 
   const shown = await submitTrip('Live A');                          // NL-01 from the submit click (ST-02 review J1)
   await expect(trav.getByTestId('trip-row').filter({ hasText: 'Live A' })).toContainText('Waiting for manager');
   await expect(mgr.getByTestId('team-row').filter({ hasText: `${persona} · Live A` })).toBeVisible({ timeout: Math.max(1, 2000 - (Date.now() - shown)) });
+  info.annotations.push({ type: 'NL-01 ms', description: String(Date.now() - shown) });
   expect(Date.now() - shown).toBeLessThanOrEqual(2000);
   await expect(mgr.getByTestId('waiting')).toContainText('Live A');
   await shot(mgr, info, 'm-home'); await checkA11y(mgr);
@@ -147,6 +148,7 @@ test('AC-02.2 NL-01 in a notice-only org the trip is "Cleared to book" at once, 
   const shown = await submitTrip('Notice D');                        // NL-01 from the submit click (ST-02 review J1)
   await expect(trav.getByTestId('trip-row').filter({ hasText: 'Notice D' })).toContainText('Cleared to book');
   await expect(mgr.getByTestId('notices').getByTestId('team-row').filter({ hasText: `${persona} · Notice D · Notice sent to manager` })).toBeVisible({ timeout: Math.max(1, 2000 - (Date.now() - shown)) });
+  info.annotations.push({ type: 'NL-01 ms', description: String(Date.now() - shown) });
   expect(Date.now() - shown).toBeLessThanOrEqual(2000);
   await trav.getByTestId('trip-row').filter({ hasText: 'Notice D' }).click();
   const t = '\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2} CT';
