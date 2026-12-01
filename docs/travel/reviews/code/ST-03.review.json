@@ -1,0 +1,210 @@
+{
+ "schema": "review-code/1",
+ "story": "ST-03",
+ "app": "travel",
+ "reviewed_on": "2026-11-30",
+ "status": "Ready",
+ "counts": {
+  "fix": 0,
+  "check": 2,
+  "note": 0
+ },
+ "judgments": {
+  "criteria": 8,
+  "total": 8,
+  "answered": 8,
+  "missing": [],
+  "rejected": []
+ },
+ "reviewer": {
+  "session": "b609ebe2-d9ce-4ffb-83c3-9cbf125ac918"
+ },
+ "author": {
+  "session": "d7b85ece-db78-468f-89c2-7b5e0171528b"
+ },
+ "base": "b96e72e8b176315e5b5797406e131d816269376d",
+ "head": "7e79f2040fb740ed82887e6ec5a54ac2b69b2407",
+ "record": "docs/travel/build/ST-03.build.json",
+ "reports": [
+  "docs/travel/build/ST-03/vitest.json",
+  "docs/travel/build/ST-03/playwright.json"
+ ],
+ "trace": {
+  "requirements": [
+   "REQ-03"
+  ],
+  "criteria_with_test": 7,
+  "criteria": 7,
+  "rows_with_test": 0,
+  "rows": 0,
+  "criteria_passing": 7,
+  "rows_passing": 0,
+  "commits_citing": 7,
+  "commits": 7,
+  "deferred": [],
+  "closes_here": [
+   "AC-04.3"
+  ],
+  "ok": true
+ },
+ "files": [
+  "app/e2e/st02-wait.spec.ts",
+  "app/e2e/st03-decide.spec.ts",
+  "app/src/lib/trips.ts",
+  "app/src/screens/Trips.tsx",
+  "app/src/styles/app.css",
+  "app/tests/security/st02-wait.test.ts",
+  "app/tests/security/st03-decide.test.ts",
+  "app/tests/security/st04-flags.test.ts",
+  "docs/travel/build/ST-03/playwright.json",
+  "docs/travel/build/ST-03/st03-already-360.png",
+  "docs/travel/build/ST-03/st03-approved-360.png",
+  "docs/travel/build/ST-03/st03-booked-360.png",
+  "docs/travel/build/ST-03/st03-changed-360.png",
+  "docs/travel/build/ST-03/st03-declined-t-360.png",
+  "docs/travel/build/ST-03/st03-list-360.png",
+  "docs/travel/build/ST-03/st03-noreason-360.png",
+  "docs/travel/build/ST-03/st03-passed-360.png",
+  "docs/travel/build/ST-03/st03-passed-declined-360.png",
+  "docs/travel/build/ST-03/st03-trip-360.png",
+  "docs/travel/build/ST-03/vitest.json",
+  "docs/travel/packs/ST-03.pack.json",
+  "docs/travel/packs/ST-03.pack.md",
+  "supabase/migrations/20261201070000_st03_decide_trip.sql"
+ ],
+ "screens": [
+  {
+   "screen": "Manager opens a waiting trip",
+   "prototype": "docs/travel/prototype/index.html#st03-trip",
+   "adr": null,
+   "screenshot": "docs/travel/build/ST-03/st03-trip-360.png",
+   "width": 360
+  },
+  {
+   "screen": "Approved",
+   "prototype": "docs/travel/prototype/index.html#st03-approved",
+   "adr": null,
+   "screenshot": "docs/travel/build/ST-03/st03-approved-360.png",
+   "width": 360
+  },
+  {
+   "screen": "Team trips with the decision",
+   "prototype": "docs/travel/prototype/index.html#st03-list",
+   "adr": null,
+   "screenshot": "docs/travel/build/ST-03/st03-list-360.png",
+   "width": 360
+  },
+  {
+   "screen": "Traveler sees the decline and its reason",
+   "prototype": "docs/travel/prototype/index.html#st03-declined-t",
+   "adr": null,
+   "screenshot": "docs/travel/build/ST-03/st03-declined-t-360.png",
+   "width": 360
+  },
+  {
+   "screen": "Decline with no reason",
+   "prototype": "docs/travel/prototype/index.html#st03-noreason",
+   "adr": null,
+   "screenshot": "docs/travel/build/ST-03/st03-noreason-360.png",
+   "width": 360
+  },
+  {
+   "screen": "Already decided",
+   "prototype": "docs/travel/prototype/index.html#st03-already",
+   "adr": null,
+   "screenshot": "docs/travel/build/ST-03/st03-already-360.png",
+   "width": 360
+  },
+  {
+   "screen": "A booked trip offers no decision",
+   "prototype": "docs/travel/prototype/index.html#st03-booked",
+   "adr": null,
+   "screenshot": "docs/travel/build/ST-03/st03-booked-360.png",
+   "width": 360
+  },
+  {
+   "screen": "Start date has passed",
+   "prototype": "docs/travel/prototype/index.html#st03-passed",
+   "adr": null,
+   "screenshot": "docs/travel/build/ST-03/st03-passed-360.png",
+   "width": 360
+  },
+  {
+   "screen": "Declined after the start date passed",
+   "prototype": "docs/travel/prototype/index.html#st03-passed-declined",
+   "adr": null,
+   "screenshot": "docs/travel/build/ST-03/st03-passed-declined-360.png",
+   "width": 360
+  },
+  {
+   "screen": "This trip changed",
+   "prototype": "docs/travel/prototype/index.html#st03-changed",
+   "adr": null,
+   "screenshot": "docs/travel/build/ST-03/st03-changed-360.png",
+   "width": 360
+  }
+ ],
+ "not_checked_by_the_script": [
+  "That each \"no\" cell of \"Who may do what\" this story touches is refused by a request sent straight to the server: K23 checks a security test names the row, not what the test does.",
+  "What the screenshots show: a person compares each one with its prototype screen (table above).",
+  "Where the test reports came from: the script reads the reports committed at head (and any given with --reports); it does not prove CI produced them from that commit (K22 only cross-checks their test names against the tests at head).",
+  "Whether each test asserts its criterion's Then: J1."
+ ],
+ "since_last_run": null,
+ "findings": [
+  {
+   "id": "fc89207a",
+   "rule": "J1",
+   "grade": "Check",
+   "where": "Each test proves its criterion's Then",
+   "message": "AC-03.4's Then names 'the time' of the first decision, but the server test only asserts that detail.at is a string and the screen test only matches a CT time pattern, so a function that returned now() instead of the first decision's time would still pass; every other part of the seven Thens (status, history entry with persona and reason, list row, refusal codes with status unchanged and no decision recorded, current values, AC-04.3 flags) is asserted.",
+   "suggested": "In the AC-03.4 server test select `at` in events() and assert that new Date(d.at) equals the first decision's `at` (keep the persona check).",
+   "quote": "expect(typeof d.at).toBe('string');",
+   "file": "diff app/tests/security/st03-decide.test.ts",
+   "source": "judgment"
+  },
+  {
+   "id": "91063e44",
+   "rule": "J2",
+   "grade": "Check",
+   "where": "The words on screen are the pack's words",
+   "message": "The messages are the PRD's words, but the committed 'Already decided' screenshot shows the trip still 'Waiting for manager' with Approve and Decline offered and no 'Approved' entry, while prototype #st03-already shows 'Cleared to book', the first approval in the history and no decision buttons: the test shoots right after the alert appears, before the re-read lands, and never asserts the refreshed screen (also, #st03-approved's 'Back to Team trips' button is not built; the top link stands in for it).",
+   "suggested": "In the AC-03.4 screen test wait for mgr2's heading to show 'Cleared to book', the history to show the first 'Approved' entry and Approve/Decline to have count 0 before the screenshot, and re-take st03-already-360.png; add the 'Back to Team trips' button to the decided view or record why it is left out.",
+   "quote": "await shot(mgr2, info, 'st03-already'); await checkA11y(mgr2);",
+   "file": "diff app/e2e/st03-decide.spec.ts",
+   "source": "judgment"
+  }
+ ],
+ "passed": [
+  {
+   "id": "J3",
+   "quote": "if p_decision = 'decline' and why is null then raise exception 'reason_required' using errcode = 'P0001'; end if;",
+   "file": "diff supabase/migrations/20261201070000_st03_decide_trip.sql"
+  },
+  {
+   "id": "J4",
+   "quote": "where id = p_trip and room_id = s.room_id for update;",
+   "file": "diff supabase/migrations/20261201070000_st03_decide_trip.sql"
+  },
+  {
+   "id": "J5",
+   "quote": "else setAlert('The decision was not sent. Check your connection and try again.');",
+   "file": "diff app/src/screens/Trips.tsx"
+  },
+  {
+   "id": "J6",
+   "quote": "-- Carried from ST-02's review (J5): a resubmit's request key counts as a retry only while that resubmission still",
+   "file": "diff supabase/migrations/20261201070000_st03_decide_trip.sql"
+  },
+  {
+   "id": "J7",
+   "quote": "-- Every change to a trip moves its version; a screen sends the version it read (AC-03.7).",
+   "file": "diff supabase/migrations/20261201070000_st03_decide_trip.sql"
+  },
+  {
+   "id": "J8",
+   "quote": "AC-03.7 cannot be reached on screen in MVP 1 (a change is ST-13, a cancel ST-19): the tests change the trip's row in the database",
+   "file": "docs/travel/build/ST-03.build.json"
+  }
+ ]
+}
