@@ -1,0 +1,165 @@
+{
+ "schema": "review-code/1",
+ "story": "ST-09",
+ "app": "travel",
+ "reviewed_on": "2026-12-01",
+ "status": "Ready",
+ "counts": {
+  "fix": 0,
+  "check": 1,
+  "note": 0
+ },
+ "judgments": {
+  "criteria": 8,
+  "total": 8,
+  "answered": 8,
+  "missing": [],
+  "rejected": []
+ },
+ "reviewer": {
+  "session": "435aa563-324b-4cd0-9e43-ca9663a44ab0"
+ },
+ "author": {
+  "session": "d7b85ece-db78-468f-89c2-7b5e0171528b"
+ },
+ "base": "28c4eb0d221bd484a672ca7c763ec1a470ff9d5c",
+ "head": "ee4b0ae3e8e6e8bf14229638ee59004e583885da",
+ "record": "docs/travel/build/ST-09.build.json",
+ "reports": [
+  "docs/travel/build/ST-09/vitest.json",
+  "docs/travel/build/ST-09/playwright.json"
+ ],
+ "trace": {
+  "requirements": [
+   "REQ-09"
+  ],
+  "criteria_with_test": 6,
+  "criteria": 6,
+  "rows_with_test": 12,
+  "rows": 12,
+  "criteria_passing": 6,
+  "rows_passing": 12,
+  "commits_citing": 10,
+  "commits": 10,
+  "deferred": [],
+  "closes_here": [],
+  "ok": true
+ },
+ "files": [
+  "app/e2e/st09-report.spec.ts",
+  "app/src/App.tsx",
+  "app/src/lib/trips.ts",
+  "app/src/screens/Report.tsx",
+  "app/src/screens/Room.tsx",
+  "app/src/screens/Trips.tsx",
+  "app/src/styles/app.css",
+  "app/tests/release/st09-seed.test.ts",
+  "app/tests/security/st09-report.test.ts",
+  "docs/travel/build/ST-09.build.json",
+  "docs/travel/build/ST-09.build.md",
+  "docs/travel/build/ST-09/playwright.json",
+  "docs/travel/build/ST-09/st09-end-360.png",
+  "docs/travel/build/ST-09/st09-live-360.png",
+  "docs/travel/build/ST-09/st09-report-360.png",
+  "docs/travel/build/ST-09/st09-seeded-360.png",
+  "docs/travel/build/ST-09/vitest.json",
+  "docs/travel/packs/ST-09.pack.json",
+  "docs/travel/packs/ST-09.pack.md",
+  "package.json",
+  "scripts/check-seed.ts",
+  "supabase/migrations/20261201080000_st09_org_report.sql",
+  "supabase/migrations/20261201083000_st09_measures_change_and_cancel.sql",
+  "supabase/seed/expected.json",
+  "supabase/seed/expected.md"
+ ],
+ "screens": [
+  {
+   "screen": "Org report from the seed",
+   "prototype": "docs/travel/prototype/index.html#st09-report",
+   "adr": null,
+   "screenshot": "docs/travel/build/ST-09/st09-report-360.png",
+   "width": 360
+  },
+  {
+   "screen": "Org report after a live decision",
+   "prototype": "docs/travel/prototype/index.html#st09-live",
+   "adr": null,
+   "screenshot": "docs/travel/build/ST-09/st09-live-360.png",
+   "width": 360
+  },
+  {
+   "screen": "Trips by status, end of report",
+   "prototype": "docs/travel/prototype/index.html#st09-end",
+   "adr": null,
+   "screenshot": "docs/travel/build/ST-09/st09-end-360.png",
+   "width": 360
+  },
+  {
+   "screen": "Team trips with Demo data labels",
+   "prototype": "docs/travel/prototype/index.html#st09-seeded",
+   "adr": null,
+   "screenshot": "docs/travel/build/ST-09/st09-seeded-360.png",
+   "width": 360
+  }
+ ],
+ "not_checked_by_the_script": [
+  "That each \"no\" cell of \"Who may do what\" this story touches is refused by a request sent straight to the server: K23 checks a security test names the row, not what the test does.",
+  "What the screenshots show: a person compares each one with its prototype screen (table above).",
+  "Where the test reports came from: the script reads the reports committed at head (and any given with --reports); it does not prove CI produced them from that commit (K22 only cross-checks their test names against the tests at head).",
+  "Whether each test asserts its criterion's Then: J1."
+ ],
+ "since_last_run": {
+  "new": 0,
+  "resolved": 0
+ },
+ "findings": [
+  {
+   "id": "e5b0e978",
+   "rule": "J5",
+   "grade": "Check",
+   "where": "Errors and edge paths are handled",
+   "message": "m01_events stops the clock only on 'approved' or 'declined', but this same diff names a declined change 'change_declined' (m03_events, the WE-11 test), and the PRD note under \"What a change or a cancel does\" says \"The decline still counts in M-01\": a declined change to a cleared trip would leave its clock open, drop that decision and mismeasure the trip's next wait; likewise m02_events keeps counting a Booked trip changed back to waiting (CC-04) as Booked. Not reachable in MVP 1 (no change story), and the ST-09 pack does not carry that note, so Check.",
+   "suggested": "Treat 'change_declined' as a decision in m01_events (end the wait, clear started and waiting) and, in m02_events, leave out a Booked trip whose latest submission is a pending change; add a test for each, or agree the change event kinds with ST-13 and name this gap in not_done.",
+   "quote": "elsif e ->> 'kind' in ('approved', 'declined') and started is not null then",
+   "file": "diff supabase/migrations/20261201080000_st09_org_report.sql",
+   "source": "judgment"
+  }
+ ],
+ "passed": [
+  {
+   "id": "J1",
+   "quote": "expect(Number(r.value)).toBeCloseTo(11 / 24, 9);",
+   "file": "diff app/tests/security/st09-report.test.ts"
+  },
+  {
+   "id": "J2",
+   "quote": "const label = (live: number) => (live ? `Demo data + ${live} live` : 'Demo data');",
+   "file": "diff app/src/screens/Report.tsx"
+  },
+  {
+   "id": "J3",
+   "quote": "if not found then raise exception 'seat_refused' using errcode = 'P0001'; end if;",
+   "file": "diff supabase/migrations/20261201080000_st09_org_report.sql"
+  },
+  {
+   "id": "J4",
+   "quote": "language plpgsql stable security definer set search_path = public as $$",
+   "file": "diff supabase/migrations/20261201080000_st09_org_report.sql"
+  },
+  {
+   "id": "J6",
+   "quote": "End of report. Totals only: the report names no trip, destination, business reason or cost, and no count opens a list of trips.",
+   "file": "diff app/src/screens/Report.tsx"
+  },
+  {
+   "id": "J7",
+   "quote": "const teamLine = (t: TeamTrip) => teamText(t) + (t.seeded ? ' · Demo data' : '');   // AC-09.5",
+   "file": "diff app/src/screens/Trips.tsx"
+  },
+  {
+   "id": "J8",
+   "quote": "is built and tested on worked example WE-11 with event kinds ('changed', 'change_declined') that only ST-13 will write; MVP 1 has no change, so in a real room it never applies yet.",
+   "file": "docs/travel/build/ST-09.build.json"
+  }
+ ]
+}
