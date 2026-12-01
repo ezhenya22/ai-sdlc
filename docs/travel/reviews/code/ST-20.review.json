@@ -1,0 +1,153 @@
+{
+ "schema": "review-code/1",
+ "story": "ST-20",
+ "app": "travel",
+ "reviewed_on": "2026-12-01",
+ "status": "Ready",
+ "counts": {
+  "fix": 0,
+  "check": 2,
+  "note": 0
+ },
+ "judgments": {
+  "criteria": 8,
+  "total": 8,
+  "answered": 8,
+  "missing": [],
+  "rejected": []
+ },
+ "reviewer": {
+  "session": "review-st20-r2-20261201T203539Z"
+ },
+ "author": {
+  "session": "2819c9b5-5806-45c9-8e45-1a78a5f6680b"
+ },
+ "base": "d5632bfecd1867f21ac2b717676b82420fa722f5",
+ "head": "6ca9ae6d50a4957c41a5f5a7c19c98d484f992f3",
+ "record": "docs/travel/build/ST-20.build.json",
+ "reports": [
+  "docs/travel/build/ST-20/vitest.json",
+  "docs/travel/build/ST-20/playwright.json"
+ ],
+ "trace": {
+  "requirements": [
+   "REQ-17"
+  ],
+  "criteria_with_test": 4,
+  "criteria": 4,
+  "rows_with_test": 40,
+  "rows": 40,
+  "criteria_passing": 4,
+  "rows_passing": 40,
+  "commits_citing": 8,
+  "commits": 8,
+  "deferred": [],
+  "closes_here": [],
+  "ok": true
+ },
+ "files": [
+  "app/e2e/st20-refused.spec.ts",
+  "app/src/App.tsx",
+  "app/src/screens/Room.tsx",
+  "app/src/screens/Trips.tsx",
+  "app/tests/security/st20-seats.test.ts",
+  "docs/travel/build/ST-20.build.json",
+  "docs/travel/build/ST-20.build.md",
+  "docs/travel/build/ST-20/playwright.json",
+  "docs/travel/build/ST-20/st20-org-trip-360.png",
+  "docs/travel/build/ST-20/st20-other-trip-360.png",
+  "docs/travel/build/ST-20/st20-trav-report-360.png",
+  "docs/travel/build/ST-20/vitest.json",
+  "docs/travel/packs/ST-20.pack.json",
+  "docs/travel/packs/ST-20.pack.md"
+ ],
+ "screens": [
+  {
+   "screen": "Org report link from a Traveler seat",
+   "prototype": "docs/travel/prototype/index.html#st20-trav-report",
+   "adr": null,
+   "screenshot": "docs/travel/build/ST-20/st20-trav-report-360.png",
+   "width": 360
+  },
+  {
+   "screen": "Trip link from the Org leader seat",
+   "prototype": "docs/travel/prototype/index.html#st20-org-trip",
+   "adr": null,
+   "screenshot": "docs/travel/build/ST-20/st20-org-trip-360.png",
+   "width": 360
+  },
+  {
+   "screen": "A seeded trip opened from a Traveler seat",
+   "prototype": "docs/travel/prototype/index.html#st20-other-trip",
+   "adr": null,
+   "screenshot": "docs/travel/build/ST-20/st20-other-trip-360.png",
+   "width": 360
+  }
+ ],
+ "not_checked_by_the_script": [
+  "That each \"no\" cell of \"Who may do what\" this story touches is refused by a request sent straight to the server: K23 checks a security test names the row, not what the test does.",
+  "What the screenshots show: a person compares each one with its prototype screen (table above).",
+  "Where the test reports came from: the script reads the reports committed at head (and any given with --reports); it does not prove CI produced them from that commit (K22 only cross-checks their test names against the tests at head).",
+  "Whether each test asserts its criterion's Then: J1."
+ ],
+ "since_last_run": {
+  "new": 0,
+  "resolved": 0
+ },
+ "findings": [
+  {
+   "id": "de7127d0",
+   "rule": "J3",
+   "grade": "Check",
+   "where": "Every refusal is decided on the server",
+   "message": "PM-18 is still proven only because the extract Edge Function is a 501 stub for every caller, a Traveler included: no Traveler control, so the test shows no fields come back, not that the seat is refused; every other row is refused by a function (seat_refused) or by RLS beside a control read, and the record says this honestly.",
+   "suggested": "Nothing to change in ST-20; ST-12 must add the seat check inside extract and turn PM-18 into a Traveler control call that succeeds beside refused Manager and Org leader calls.",
+   "quote": "a Manager or the Org leader gets no model reading: the extract function answers no request with fields",
+   "file": "diff app/tests/security/st20-seats.test.ts",
+   "source": "judgment"
+  },
+  {
+   "id": "f935b1f6",
+   "rule": "J5",
+   "grade": "Check",
+   "where": "Errors and edge paths are handled",
+   "message": "ReviseTrip (app/src/screens/Trips.tsx:360) maps a failed load (dropped connection) to null, so the new NotYours screen tells the traveler 'You can't open this trip' about their own trip, while TripView shows 'This trip couldn't be loaded'; the refusal message then no longer means a refusal. Inherited from ST-02, but this story now owns that screen.",
+   "suggested": "Give ReviseTrip a separate failed state with TripView's 'This trip couldn't be loaded. Check your connection and try again.' and keep NotYours for a null read only.",
+   "quote": "useEffect(() => { tripWithHistory(seat.seat_id, id).then((x) => setTrip(x?.trip ?? null), () => setTrip(null)); }, [seat.seat_id, id]);",
+   "file": "diff app/src/screens/Trips.tsx",
+   "source": "judgment"
+  }
+ ],
+ "passed": [
+  {
+   "id": "J1",
+   "quote": "// that can stop it is the missing write grant: permission denied (42501), not a check constraint.",
+   "file": "diff app/tests/security/st20-seats.test.ts"
+  },
+  {
+   "id": "J2",
+   "quote": "<h2 id=\"h-notyours\">Trip link</h2>",
+   "file": "diff app/src/screens/Trips.tsx"
+  },
+  {
+   "id": "J4",
+   "quote": "// The app shell: decides which screen this window shows. Every write is a database function (lib/session.ts).",
+   "file": "diff app/src/App.tsx"
+  },
+  {
+   "id": "J6",
+   "quote": "if (screen.startsWith('revise/') && role !== 'traveler') return 'Trip link';",
+   "file": "diff app/src/App.tsx"
+  },
+  {
+   "id": "J7",
+   "quote": "const refused = view.kind === 'seat' ? refusedTitle(view.seat.role, screen) : null;",
+   "file": "diff app/src/App.tsx"
+  },
+  {
+   "id": "J8",
+   "quote": "PM-18 still has no control call: the extract stub answers 501 to every seat, a Traveler included, so the test proves no fields come back, not a seat check (owed by ST-12).",
+   "file": "docs/travel/build/ST-20.build.json"
+  }
+ ]
+}
