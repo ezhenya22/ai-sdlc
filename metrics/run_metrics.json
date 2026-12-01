@@ -568,5 +568,18 @@
   "human_edits": 0,
   "defects_caught": 7,
   "tokens": null
+ },
+ {
+  "date": "2026-11-30",
+  "stage": "5 Build",
+  "skill": "build-story",
+  "story": "ST-02",
+  "title": "ST-02 built: wait or book, live updates (ADR-011), merged on Ready 0 Fix",
+  "minutes": 30,
+  "fix_first": 0,
+  "fix_final": 0,
+  "human_edits": 0,
+  "defects_caught": 5,
+  "tokens": null
  }
 ]
