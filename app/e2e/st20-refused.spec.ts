@@ -148,10 +148,13 @@ test('AC-20.1 PM-08 the Org leader is offered no comment: the trip link is refus
 });
 
 test('AC-20.1 PM-09 every seat sees which rule the org applies (every cell says yes)', async () => {
-  for (const p of [trav, mgr, org]) {
+  for (const p of [trav, mgr]) {
     await home(p);
     await expect(p.getByText('Org rule: approval required · SAMPLE: configurable, not Walmart policy')).toBeVisible({ timeout: 15000 });
   }
+  await home(org);                                                                              // the Org leader's card (o-home)
+  await expect(org.getByText('Org rule', { exact: true })).toBeVisible({ timeout: 15000 });
+  await expect(org.getByText('Approval required', { exact: true })).toBeVisible();
 });
 
 test('AC-20.1 PM-10 no Traveler or Manager screen offers setting the org\'s rule (no screen in MVP 1)', async () => {
@@ -210,6 +213,7 @@ test('AC-20.1 PM-15 no seat is offered editing or deleting a decision, a history
 });
 
 test('AC-20.1 PM-16 a seat in another room is offered nothing of this room: its trip link shows "You can\'t open this trip"', async ({ browser }, info) => {
+  test.setTimeout(90000);                                                                       // it opens a second room
   const vp = { viewport: info.project.use.viewport ?? undefined };
   const other = await browser.newContext(vp);
   try {
@@ -217,13 +221,14 @@ test('AC-20.1 PM-16 a seat in another room is offered nothing of this room: its 
     await o.goto(base);
     await expect(o.getByText('Org leader seat', { exact: false })).toBeVisible({ timeout: 15000 });
     const code2 = (await o.getByTestId('room-code').getAttribute('data-code'))!;
-    await o.goto(`${base}?r=${code2}`);
-    await o.getByRole('button', { name: 'Manager' }).click();
-    await expect(o.getByText(/^Manager seat · /)).toBeVisible({ timeout: 15000 });
-    await expect(o.getByTestId('trip-row').filter({ hasText: /Refuse/ })).toHaveCount(0);
-    await o.goto(`${base}?r=${code2}#trip/${waitingId}`); await o.reload();
-    await expect(o.getByText(NOT_YOURS, { exact: true })).toBeVisible({ timeout: 15000 });
-    await expect(o.getByText('Refuse W')).toHaveCount(0);
+    const w = await other.newPage();                                                            // a second window: the seat picker
+    await w.goto(`${base}?r=${code2}`);
+    await w.getByRole('button', { name: 'Manager' }).click();
+    await expect(w.getByText(/^Manager seat · /)).toBeVisible({ timeout: 15000 });
+    await expect(w.getByTestId('trip-row').filter({ hasText: /Refuse/ })).toHaveCount(0);
+    await w.goto(`${base}?r=${code2}#trip/${waitingId}`); await w.reload();
+    await expect(w.getByText(NOT_YOURS, { exact: true })).toBeVisible({ timeout: 15000 });
+    await expect(w.getByText('Refuse W')).toHaveCount(0);
   } finally { await other.close(); }
 });
 
