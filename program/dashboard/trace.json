@@ -1,5 +1,5 @@
 {
- "covered": 9,
+ "covered": 10,
  "total": 12,
  "stories": [
   "ST-01",
@@ -10,7 +10,8 @@
   "ST-07",
   "ST-09",
   "ST-10",
-  "ST-11"
+  "ST-11",
+  "ST-20"
  ],
  "source": "scripts/trace.ts --json"
 }

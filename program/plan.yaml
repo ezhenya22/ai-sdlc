@@ -123,6 +123,7 @@ milestones:
     workstream: WS-02
     owner: Build lead
     date: 2026-12-02
+    done: 2026-12-01
     after: [MS-03, MS-07, MS-08, MS-09, MS-13]
     stories: [ST-20]
   - id: MS-11
@@ -228,7 +229,7 @@ dependencies:
     what: The row-level-security attack test (every "no" cell of PM-01 to PM-20 sent straight to the server is refused)
     need: 2026-12-02
     promise: 2026-12-02
-    status: promised
+    status: resolved
     blocks: [MS-10]
   - id: DEP-05
     from: WS-03
