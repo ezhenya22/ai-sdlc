@@ -148,13 +148,16 @@ export function SeatHome({ seat, justSeated }: { seat: Seat; justSeated: boolean
 }
 
 /** A screen the seat may not use, opened by its address (PM-20 for the invite screen). */
-export function Refused({ seat, onBack }: { seat: Seat; onBack: () => void }) {
+/** A link opened straight to a screen this seat may not use (AC-20.1; prototype #st20-trav-report, #st20-org-trip):
+ *  the screen's name, the refusal and the way home, and none of the screen's data. */
+export function Refused({ seat, title, onBack }: { seat: Seat; title: string; onBack: () => void }) {
+  const back = seat.role === 'manager' ? 'Back to Team trips' : seat.role === 'org_leader' ? 'Back to Org' : 'Back to My trips';
   return (
     <section aria-labelledby="h-refused">
-      <h2 id="h-refused">Invite to this room</h2>
+      <h2 id="h-refused">{title}</h2>
       <SeatLine seat={seat} />
       <p className="msg bad">Your seat can't do this</p>
-      <button className="btn" onClick={onBack}>{seat.role === 'manager' ? 'Back to Team trips' : 'Back to My trips'}</button>
+      <button className="btn" onClick={onBack}>{back}</button>
     </section>
   );
 }

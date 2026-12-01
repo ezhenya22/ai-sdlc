@@ -15,6 +15,16 @@ type View =
   | { kind: 'seat'; seat: Seat; justSeated?: boolean };
 
 const roomFromUrl = () => new URLSearchParams(location.search).get('r')?.toUpperCase() ?? null;
+/** A screen's link opened by a seat whose cell in "Who may do what" says "no" (AC-20.1): the title of the refusal, or
+ *  null when the seat may open it. The server refuses the data anyway (AC-20.4); this keeps the screen honest. */
+export function refusedTitle(role: Seat['role'], screen: string): string | null {
+  if (screen === 'invite' && role !== 'org_leader') return 'Invite to this room';                    // PM-20
+  if (screen === 'report' && role !== 'org_leader') return 'Org report link';                        // PM-12
+  if (screen === 'new' && role !== 'traveler') return 'New trip';                                    // PM-02
+  if (screen.startsWith('revise/') && role !== 'traveler') return 'Trip link';                       // PM-02
+  if (screen.startsWith('trip/') && role === 'org_leader') return 'Trip link';                       // PM-01
+  return null;
+}
 const screenFromHash = () => (typeof location === 'undefined' ? '' : location.hash.replace(/^#/, ''));
 
 // The app shell: decides which screen this window shows. Every write is a database function (lib/session.ts).
@@ -101,7 +111,8 @@ export function App() {
   else if (view.kind === 'limited') body = <Limited />;
   else if (view.kind === 'pick') body = <PickSeat code={view.code} busy={view.busy} heldInRoom={view.heldInRoom} continueAs={view.continueAs} canTake={view.canTake}
     refusal={view.refusal} onPick={pick} onContinue={resume} />;
-  else if (screen === 'invite') body = view.seat.role === 'org_leader' ? <Invite seat={view.seat} onBack={() => go('')} /> : <Refused seat={view.seat} onBack={() => go('')} />;
+  else if (refusedTitle(view.seat.role, screen)) body = <Refused seat={view.seat} title={refusedTitle(view.seat.role, screen)!} onBack={() => go('')} />;
+  else if (screen === 'invite') body = <Invite seat={view.seat} onBack={() => go('')} />;
   else if (view.seat.role === 'org_leader' && screen === 'report') body = <OrgReport seat={view.seat} onBack={() => go('')} />;
   else if (view.seat.role === 'org_leader') body = <OrgHome seat={view.seat} onInvite={() => go('invite')} onReport={() => go('report')} />;
   else if (view.seat.role === 'traveler' && screen === 'new') body = <NewTrip seat={view.seat} onBack={() => go('')} onDone={() => go('')} />;
