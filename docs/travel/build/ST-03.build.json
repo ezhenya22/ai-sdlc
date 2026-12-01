@@ -1,0 +1,139 @@
+{
+ "app": "travel",
+ "author": {
+  "agent": "build-story",
+  "session": "d7b85ece-db78-468f-89c2-7b5e0171528b"
+ },
+ "base": "b96e72e8b176315e5b5797406e131d816269376d",
+ "commits": [
+  {
+   "sha": "d7224321d6d1603f3254b429e7ca946c16209dea",
+   "subject": "ST-03: tests for AC-03.1 to AC-03.7; AC-04.3 unskipped (closes with ST-03); ST-02 review checks carried (resubmit key across declines, NL-01 from the click)"
+  },
+  {
+   "sha": "392caa7944631eeb9ed82a11e20997af15671c6e",
+   "subject": "ST-03: tests: AC-03.5 has 60 seconds for its four statuses; an unused variable"
+  },
+  {
+   "sha": "c993294361d8fd8fa9a904f663b56b40dd0f0f83",
+   "subject": "ST-03: tests: tap the aria-disabled Approve as a person would (AC-03.6)"
+  },
+  {
+   "sha": "15429f684270d4ccf1b7becef710b586c75f9673",
+   "subject": "ST-03: decide_trip checks seat, status, version and start date in one transaction, once per request key, and keeps the flags shown; trips carry a version; a resubmit key counts as a retry only while that resubmission stands"
+  },
+  {
+   "sha": "3dc9d583614052cea3bb1c95cc46b612c11529e3",
+   "subject": "ST-03: Approve and Decline with the reason, Already decided, This trip changed, Start date has passed; decided rows in Team trips; flags shown at the decision in the history"
+  },
+  {
+   "sha": "a123ca2399444b2e1efc773a1052e6ac232cbe2f",
+   "subject": "ST-03: tests: the NL-01 screen tests record the measured milliseconds in the report"
+  },
+  {
+   "sha": "7e79f2040fb740ed82887e6ec5a54ac2b69b2407",
+   "subject": "ST-03: test reports and screenshots"
+  }
+ ],
+ "deferred": [],
+ "functions": [
+  "decide_trip",
+  "resubmit_trip",
+  "trips_next_version"
+ ],
+ "head": "7e79f2040fb740ed82887e6ec5a54ac2b69b2407",
+ "measured": {
+  "minutes": 27,
+  "tokens": null
+ },
+ "migrations": [
+  "supabase/migrations/20261201070000_st03_decide_trip.sql"
+ ],
+ "not_done": [
+  "AC-04.3 closes here, as the slice says: ST-04's test is unskipped and passes (the decision keeps the flags shown, and the history shows \"Flags shown at the decision\").",
+  "AC-03.7 cannot be reached on screen in MVP 1 (a change is ST-13, a cancel ST-19): the tests change the trip's row in the database; every change moves trips.version and decide_trip compares the version the screen read.",
+  "AC-03.4 and AC-03.7 on screen use a second Manager window whose live channel is blocked, so its screen stays on the values it read; with live updates on, a waiting trip that was decided elsewhere refreshes within NL-01 and offers no buttons.",
+  "Carried from ST-02's review: resubmit_trip treats a reused request key as a retry only while that resubmission still stands (a test covers a second decline); the NL-01 screen tests start the clock at the submit click and record the measured milliseconds: 0.8 to 1.65 s alone, and one full-suite run went past 2 s on the shared test project once. NL-01's margin on a phone is thin; Q-14 measures it on a real phone (2026-12-02).",
+  "The decline and the approve reasons use the PRD's own messages; \"The decision was not sent. Check your connection and try again.\" is not in the pack (like ST-01's connection message, kept on the owner's MS-14 decision for that kind of phrase).",
+  "Reasons longer than 500 characters are refused on the server (reason_too_long, NL-16) and shown as \"Use 500 characters or fewer\"; the screen has no length counter.",
+  "Minutes are wall clock on the story branch, 9:41 to 10:08 PM PT by the shell clock; tokens are not known."
+ ],
+ "pack": "docs/travel/packs/ST-03.pack.json",
+ "prd_sha256": "29f8b68c5d09b557b5cd764e9ae64b43904f9f1b57cf2421c27578c6b6f459f0",
+ "reports": [
+  "docs/travel/build/ST-03/vitest.json",
+  "docs/travel/build/ST-03/playwright.json"
+ ],
+ "schema": "build-story/1",
+ "screens": [
+  {
+   "adr": null,
+   "prototype": "docs/travel/prototype/index.html#st03-trip",
+   "screen": "Manager opens a waiting trip",
+   "screenshot": "docs/travel/build/ST-03/st03-trip-360.png"
+  },
+  {
+   "adr": null,
+   "prototype": "docs/travel/prototype/index.html#st03-approved",
+   "screen": "Approved",
+   "screenshot": "docs/travel/build/ST-03/st03-approved-360.png"
+  },
+  {
+   "adr": null,
+   "prototype": "docs/travel/prototype/index.html#st03-list",
+   "screen": "Team trips with the decision",
+   "screenshot": "docs/travel/build/ST-03/st03-list-360.png"
+  },
+  {
+   "adr": null,
+   "prototype": "docs/travel/prototype/index.html#st03-declined-t",
+   "screen": "Traveler sees the decline and its reason",
+   "screenshot": "docs/travel/build/ST-03/st03-declined-t-360.png"
+  },
+  {
+   "adr": null,
+   "prototype": "docs/travel/prototype/index.html#st03-noreason",
+   "screen": "Decline with no reason",
+   "screenshot": "docs/travel/build/ST-03/st03-noreason-360.png"
+  },
+  {
+   "adr": null,
+   "prototype": "docs/travel/prototype/index.html#st03-already",
+   "screen": "Already decided",
+   "screenshot": "docs/travel/build/ST-03/st03-already-360.png"
+  },
+  {
+   "adr": null,
+   "prototype": "docs/travel/prototype/index.html#st03-booked",
+   "screen": "A booked trip offers no decision",
+   "screenshot": "docs/travel/build/ST-03/st03-booked-360.png"
+  },
+  {
+   "adr": null,
+   "prototype": "docs/travel/prototype/index.html#st03-passed",
+   "screen": "Start date has passed",
+   "screenshot": "docs/travel/build/ST-03/st03-passed-360.png"
+  },
+  {
+   "adr": null,
+   "prototype": "docs/travel/prototype/index.html#st03-passed-declined",
+   "screen": "Declined after the start date passed",
+   "screenshot": "docs/travel/build/ST-03/st03-passed-declined-360.png"
+  },
+  {
+   "adr": null,
+   "prototype": "docs/travel/prototype/index.html#st03-changed",
+   "screen": "This trip changed",
+   "screenshot": "docs/travel/build/ST-03/st03-changed-360.png"
+  }
+ ],
+ "status": "ready for review",
+ "story": "ST-03",
+ "tests": [
+  "app/e2e/st02-wait.spec.ts",
+  "app/e2e/st03-decide.spec.ts",
+  "app/tests/security/st02-wait.test.ts",
+  "app/tests/security/st03-decide.test.ts",
+  "app/tests/security/st04-flags.test.ts"
+ ]
+}
