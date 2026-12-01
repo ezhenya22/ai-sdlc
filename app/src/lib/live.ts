@@ -23,7 +23,9 @@ export function useRoomSignal(roomId: string | undefined): number {
           clearTimeout(timer);
           timer = setTimeout(() => setTick((t) => t + 1), 150);   // one submit sends a few signals: re-read once
         })
-        .subscribe();
+        // Re-read once the channel has joined: a change made between this screen's first read and the join would
+        // otherwise wait for the next change to show (found in ST-02's notice test right after a reload).
+        .subscribe((status) => { if (status === 'SUBSCRIBED') setTick((t) => t + 1); });
     })();
     return () => { alive = false; clearTimeout(timer); if (channel) void c.removeChannel(channel); };
   }, [roomId]);
