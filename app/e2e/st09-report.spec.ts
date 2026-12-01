@@ -1,0 +1,84 @@
+import { test, expect, checkA11y } from './fixtures';
+import type { BrowserContext, Page, TestInfo } from '@playwright/test';
+import { readFileSync } from 'node:fs';
+import { validTrip } from '../tests/helpers/trips';
+import { fillTrip } from './trip-form';
+
+// ST-09 on screen: the org leader's report, a Traveler and a Manager window of the same room, per width (serial).
+test.describe.configure({ mode: 'serial' });
+async function shot(page: Page, info: TestInfo, name: string) {
+  if (process.env.SHOTS && info.project.name === 'phone-360') await page.screenshot({ path: `${process.env.SHOTS}/${name}-360.png`, fullPage: true });
+}
+const expected = JSON.parse(readFileSync('supabase/seed/expected.json', 'utf8'));
+const SEEDED = ['Chicago', 'Denver', 'Toronto', 'Atlanta', 'Dallas', 'Seattle', 'London', 'Phoenix', 'Boston', 'New York'];
+
+let ctxO: BrowserContext, ctxT: BrowserContext, ctxM: BrowserContext, org: Page, trav: Page, mgr: Page;
+test.beforeAll(async ({ browser }, info) => {
+  const base = info.project.use.baseURL!;
+  const vp = { viewport: info.project.use.viewport ?? undefined };
+  ctxO = await browser.newContext(vp);
+  org = await ctxO.newPage();
+  await org.goto(base);
+  await expect(org.getByText('Org leader seat', { exact: false })).toBeVisible({ timeout: 15000 });
+  const code = (await org.getByTestId('room-code').getAttribute('data-code'))!;
+  ctxT = await browser.newContext(vp);
+  trav = await ctxT.newPage();
+  await trav.goto(`${base}?r=${code}`);
+  await trav.getByRole('button', { name: 'Traveler' }).click();
+  await expect(trav.getByRole('heading', { name: 'My trips' })).toBeVisible({ timeout: 15000 });
+  ctxM = await browser.newContext(vp);
+  mgr = await ctxM.newPage();
+  await mgr.goto(`${base}?r=${code}`);
+  await mgr.getByRole('button', { name: 'Manager' }).click();
+  await expect(mgr.getByRole('heading', { name: 'Team trips' })).toBeVisible({ timeout: 15000 });
+});
+test.afterAll(async () => { await ctxO?.close(); await ctxT?.close(); await ctxM?.close(); });
+
+test('AC-09.1 a new room\'s org report shows M-01, M-02 and M-03 as recorded with the seed, the decisions, the waiting count and the trips by status, each "Demo data"', async ({}, info) => {
+  await org.getByRole('button', { name: 'Org report' }).click();
+  await expect(org.getByRole('heading', { name: 'Org report' })).toBeVisible({ timeout: 15000 });
+  await expect(org.getByTestId('m01-value')).toHaveText(`${expected['M-01'].shown} business days`);
+  await expect(org.getByTestId('m01-from')).toHaveText(`Target: 1 business day or less · from ${expected['M-01'].decisions} decisions`);
+  await expect(org.getByTestId('m02-value')).toHaveText(expected['M-02'].shown);
+  await expect(org.getByTestId('m03-value')).toHaveText(expected['M-03'].shown);
+  await expect(org.getByTestId('waiting')).toHaveText(`Requests waiting ${expected.waiting} · Demo data`);
+  for (const id of ['m01', 'm02', 'm03']) await expect(org.getByTestId(`${id}-label`)).toHaveText('Demo data');
+  for (const [k, label] of [['waiting', 'Waiting for manager'], ['cleared', 'Cleared to book'], ['declined', 'Declined'], ['booked', 'Booked'], ['cancelled', 'Cancelled']]) {
+    await expect(org.getByTestId(`status-${k}`)).toHaveText(`${label} ${expected.by_status[k]} · Demo data`);
+  }
+  await shot(org, info, 'st09-report'); await checkA11y(org);
+});
+
+test('AC-09.2 NL-01 when a manager decides a live request, the open report shows one decision more within 2 seconds, without a reload', async ({}, info) => {
+  await trav.getByRole('button', { name: 'New trip' }).click();
+  await fillTrip(trav, { ...validTrip(), destination: 'Report live A' });
+  await trav.getByRole('button', { name: 'Submit request' }).click();
+  await expect(trav.getByTestId('trip-row').filter({ hasText: 'Report live A' })).toBeVisible({ timeout: 15000 });
+  await expect(org.getByTestId('waiting')).toHaveText('Requests waiting 1 · Demo data + 1 live', { timeout: 2000 });
+  await mgr.getByTestId('team-row').filter({ hasText: 'Report live A' }).click();
+  const clicked = Date.now();
+  await mgr.getByRole('button', { name: 'Approve' }).click();
+  await expect(org.getByTestId('m01-from')).toHaveText(`Target: 1 business day or less · from ${expected['M-01'].decisions + 1} decisions`, { timeout: 2000 });
+  info.annotations.push({ type: 'NL-01 ms', description: String(Date.now() - clicked) });
+  expect(Date.now() - clicked).toBeLessThanOrEqual(2000);
+  await expect(org.getByTestId('m01-label')).toHaveText('Demo data + 1 live');
+  await shot(org, info, 'st09-live');
+});
+
+test('AC-09.4 the report shows totals only: no trip, destination, business reason or cost', async ({}, info) => {
+  const text = (await org.locator('main').textContent()) ?? '';
+  for (const leak of [...SEEDED, 'Report live A', 'Supplier review', '$']) expect(text).not.toContain(leak);
+  await org.getByTestId('status-cancelled').scrollIntoViewIfNeeded();
+  await shot(org, info, 'st09-end');
+});
+
+test('AC-09.5 a seeded trip carries "Demo data" in the manager\'s list and when opened', async ({}, info) => {
+  await mgr.getByRole('link', { name: '‹ Team trips' }).click();
+  const seeded = mgr.getByTestId('team-row').filter({ hasText: 'Ellis (demo) · London' });
+  await expect(seeded).toContainText('Demo data');
+  await expect(mgr.getByTestId('team-row').filter({ hasText: 'Report live A' })).not.toContainText('Demo data');
+  await shot(mgr, info, 'st09-seeded');
+  await seeded.click();
+  await expect(mgr.getByText('Demo data', { exact: true })).toBeVisible({ timeout: 15000 });
+  await checkA11y(mgr);
+});

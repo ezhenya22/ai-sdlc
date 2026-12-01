@@ -1,0 +1,899 @@
+{
+ "binding": {
+  "sections": [
+   "Requirements",
+   "Who may do what",
+   "How each is computed",
+   "What a change or a cancel does",
+   "Rules and limits",
+   "User stories",
+   "Non-functional requirements",
+   "Terms",
+   "Open questions"
+  ],
+  "text": "Requirements, \"Who may do what\", \"How each is computed\" with its worked examples (WE), \"What a change or a cancel does\" with its notes (CC), Rules and limits, User stories, Non-functional requirements, Terms and Open questions. The other sections explain them. If two places disagree, the document has a defect: stop and ask."
+ },
+ "context": {
+  "binds": false,
+  "how_it_works": "1. **Join.** A guest opens the room link and takes a seat: Traveler or Manager.\n2. **Request.** The traveler submits a trip. The app shows any policy flags, with the guideline's own words.\n3. **The org's rule.** Approval required: the trip waits for the manager. Notice only: it is cleared at once and the\n   manager is told.\n4. **Decide.** The manager approves, or declines with a reason. The traveler sees it within 2 seconds.\n5. **Hand off.** The traveler sends the hand-off summary to the approved agency. Booking happens there.\n6. **Book.** The traveler records the agency's confirmation. The trip is Booked.\n7. **Report.** The org leader sees M-01, M-02 and M-03 for the org.\n\n**Trip statuses**\n\n| Status | Means | Who moves it there |\n|---|---|---|\n| Waiting for manager | Submitted in an approval-required org | Traveler |\n| Cleared to book | Approved, or notice sent in a notice-only org | Manager (approval), the app (notice) |\n| Declined | The manager said no, with a reason | Manager |\n| Booked | The agency's confirmation is recorded | Traveler |\n| Cancelled | The traveler cancelled, with a reason | Traveler |\n\nThere is no draft status: nothing is saved until the traveler submits.",
+  "non_goals": "Out of scope for this release. Each is something a stakeholder will ask for.\n\n- **Booking and payment in the app,** expense reports, group and event travel, travel documents and traveler\n  security tracking (all out of scope in the brief).\n- **Company sign-in and a real org directory.** MVP 1 uses rooms, seats and invented personas.\n- **Email, chat or push notifications.** MVP 1 notifies inside the app only. They are needed before any real pilot,\n  because a manager who isn't told can't decide within a day; that belongs to the rollout plan.\n- **A manager's own trips,** and approval by more than one person (A-02).\n- **A trip-by-trip view, spend reporting or budget reporting** for org leaders. The org report shows totals only.\n- **Any integration with the agency or the online booking tool.** The hand-off is a summary the traveler sends (A-05).\n- **Country-specific approval rules** and appendices (not public), and holiday calendars.\n- **Working offline.** The app says it is offline and saves nothing until the connection is back.\n- **Coordinators, travel admins** and booking on someone else's behalf."
+ },
+ "criteria": [
+  {
+   "given": "a new room with only its seeded history and I hold the org-leader seat",
+   "id": "AC-09.1",
+   "measures": [
+    "M-01",
+    "M-02",
+    "M-03"
+   ],
+   "questions": [],
+   "refs": [],
+   "rows": [],
+   "tests": [
+    "AC-09.1"
+   ],
+   "text": "Given a new room with only its seeded history and I hold the org-leader seat, When I open the org report, Then M-01, M-02 and M-03 equal the expected values recorded with the seed, and I see the number of decisions behind M-01, the number of requests waiting and the count of trips by status, each labeled \"Demo data\".",
+   "then": "M-01, M-02 and M-03 equal the expected values recorded with the seed, and I see the number of decisions behind M-01, the number of requests waiting and the count of trips by status, each labeled \"Demo data\".",
+   "when": "I open the org report"
+  },
+  {
+   "given": "the org report is open",
+   "id": "AC-09.2",
+   "measures": [
+    "M-01"
+   ],
+   "questions": [],
+   "refs": [],
+   "rows": [
+    {
+     "cells": {
+      "Limit": "A change shows on the other person's screen",
+      "Value": "Within 2 seconds, no reload",
+      "Where the number comes from": "The pass bar of the risk spike in ADR-000, which measured 0.1 to 0.9 seconds"
+     },
+     "id": "NL-01",
+     "table": "Numbers and limits"
+    }
+   ],
+   "tests": [
+    "AC-09.2 NL-01"
+   ],
+   "text": "Given the org report is open, When a manager approves or declines a live request, Then within 2 seconds (NL-01) and without a reload the number of decisions is one higher and M-01 equals the median over the seeded decisions plus the new one.",
+   "then": "within 2 seconds (NL-01) and without a reload the number of decisions is one higher and M-01 equals the median over the seeded decisions plus the new one.",
+   "when": "a manager approves or declines a live request"
+  },
+  {
+   "given": "the data in a row of \"Worked examples\" (WE-01 to WE-11)",
+   "id": "AC-09.3",
+   "measures": [],
+   "questions": [],
+   "refs": [],
+   "rows": [
+    {
+     "cells": {
+      "Expected": "1.0 business day",
+      "Given": "Submitted Friday 15:00, decided Monday 15:00",
+      "Measure": "M-01"
+     },
+     "id": "WE-01",
+     "table": "Worked examples"
+    },
+    {
+     "cells": {
+      "Expected": "8 of 24 hours; on its own it shows as 0.3 business days",
+      "Given": "Submitted Monday 09:00, decided the same Monday 17:00",
+      "Measure": "M-01"
+     },
+     "id": "WE-02",
+     "table": "Worked examples"
+    },
+    {
+     "cells": {
+      "Expected": "0.5 business days",
+      "Given": "Submitted Saturday 10:00, decided Monday 12:00",
+      "Measure": "M-01"
+     },
+     "id": "WE-03",
+     "table": "Worked examples"
+    },
+    {
+     "cells": {
+      "Expected": "0.5 business days (the mean, 11 of 24 hours, rounded)",
+      "Given": "Two decisions, with waits of 8 and 14 weekday hours",
+      "Measure": "M-01"
+     },
+     "id": "WE-04",
+     "table": "Worked examples"
+    },
+    {
+     "cells": {
+      "Expected": "\"No wait to measure\" and no number",
+      "Given": "No submission has received a decision",
+      "Measure": "M-01"
+     },
+     "id": "WE-05",
+     "table": "Worked examples"
+    },
+    {
+     "cells": {
+      "Expected": "75%",
+      "Given": "Four Booked trips, one of them \"Booked before it was cleared\"",
+      "Measure": "M-02"
+     },
+     "id": "WE-06",
+     "table": "Worked examples"
+    },
+    {
+     "cells": {
+      "Expected": "88% (87.5 rounded half up)",
+      "Given": "Eight Booked trips, one of them \"Booked before it was cleared\"",
+      "Measure": "M-02"
+     },
+     "id": "WE-07",
+     "table": "Worked examples"
+    },
+    {
+     "cells": {
+      "Expected": "\"No booked trips yet\" and no percentage",
+      "Given": "No Booked trip",
+      "Measure": "M-02"
+     },
+     "id": "WE-08",
+     "table": "Worked examples"
+    },
+    {
+     "cells": {
+      "Expected": "80%",
+      "Given": "Five cleared trips whose start date has passed: three Booked, one Cancelled, one still \"Cleared to book\"",
+      "Measure": "M-03"
+     },
+     "id": "WE-09",
+     "table": "Worked examples"
+    },
+    {
+     "cells": {
+      "Expected": "\"No finished trips yet\" and no percentage",
+      "Given": "Every cleared trip starts in the future",
+      "Measure": "M-03"
+     },
+     "id": "WE-10",
+     "table": "Worked examples"
+    },
+    {
+     "cells": {
+      "Expected": "100% (the trip counts, as Booked)",
+      "Given": "One trip whose start date has passed. It was Booked, then changed, and the manager declined the change before the start date",
+      "Measure": "M-03"
+     },
+     "id": "WE-11",
+     "table": "Worked examples"
+    }
+   ],
+   "tests": [
+    "AC-09.3 WE-01",
+    "AC-09.3 WE-02",
+    "AC-09.3 WE-03",
+    "AC-09.3 WE-04",
+    "AC-09.3 WE-05",
+    "AC-09.3 WE-06",
+    "AC-09.3 WE-07",
+    "AC-09.3 WE-08",
+    "AC-09.3 WE-09",
+    "AC-09.3 WE-10",
+    "AC-09.3 WE-11"
+   ],
+   "text": "Given the data in a row of \"Worked examples\" (WE-01 to WE-11), When the measure in that row is computed, Then the result is that row's expected value.",
+   "then": "the result is that row's expected value.",
+   "when": "the measure in that row is computed"
+  },
+  {
+   "given": "I hold the org-leader seat",
+   "id": "AC-09.4",
+   "measures": [],
+   "questions": [],
+   "refs": [],
+   "rows": [],
+   "tests": [
+    "AC-09.4"
+   ],
+   "text": "Given I hold the org-leader seat, When I open the org report, Then it shows totals only, with no single trip's destination, business reason or cost.",
+   "then": "it shows totals only, with no single trip's destination, business reason or cost.",
+   "when": "I open the org report"
+  },
+  {
+   "given": "a seeded trip",
+   "id": "AC-09.5",
+   "measures": [],
+   "questions": [],
+   "refs": [],
+   "rows": [],
+   "tests": [
+    "AC-09.5"
+   ],
+   "text": "Given a seeded trip, When a Manager seat sees it in the team's list or opens it, Then it carries the label \"Demo data\".",
+   "then": "it carries the label \"Demo data\".",
+   "when": "a Manager seat sees it in the team's list or opens it"
+  },
+  {
+   "given": "the seed and the expected M-01, M-02 and M-03 recorded with it",
+   "id": "AC-09.6",
+   "measures": [
+    "M-01",
+    "M-02",
+    "M-03"
+   ],
+   "questions": [],
+   "refs": [],
+   "rows": [],
+   "tests": [
+    "AC-09.6"
+   ],
+   "text": "Given the seed and the expected M-01, M-02 and M-03 recorded with it, When the release checks run, Then they fail and name the measure if a computed value differs from the recorded one.",
+   "then": "they fail and name the measure if a computed value differs from the recorded one.",
+   "when": "the release checks run"
+  }
+ ],
+ "dependencies": [
+  {
+   "names_this_story": false,
+   "text": "The policy rules file, with every quote copied from the PDF text and not from the brief (G1 condition C3): owed by the builder, needed 2026-11-30."
+  },
+  {
+   "names_this_story": false,
+   "text": "The seeded demo history, with fixed submit and decision times (calendar dates in the org's time zone, not offsets from the day the room opens), every seeded request already decided, and every seeded start date already passed. The M-01, M-02 and M-03 values it must produce are worked out by hand from the seed rows, recorded next to it with the working shown, and checked by someone other than the builder (G1 condition C1): owed by the builder, needed 2026-11-30."
+  },
+  {
+   "names_this_story": false,
+   "text": "The recorded model answers that ST-14 and ST-15 replay, so those tests don't depend on a live model: owed by the builder, needed 2026-12-02."
+  },
+  {
+   "names_this_story": false,
+   "text": "The tool decision that checks the model caps and text limits against the $20 monthly limit (Q-11): done 2026-11-29 in ADR-003."
+  },
+  {
+   "names_this_story": false,
+   "text": "The guidelines PDF stays public and unchanged, and its fingerprint is checked again at release: owed by the product owner, needed 2026-12-03."
+  },
+  {
+   "names_this_story": false,
+   "text": "A scan test, in which the room's QR code is read from a video-call screen share by a second device: owed by the product owner, needed before the walkthrough; planned for the first dry run, 2026-12-06."
+  },
+  {
+   "names_this_story": false,
+   "text": "An offline snapshot of the org report and a recording of a full dry-run pass, as fallbacks (G1 condition C1): owed by the product owner, needed before the walkthrough; planned for the second dry run, 2026-12-07."
+  },
+  {
+   "names_this_story": false,
+   "text": "The model account with its $20 monthly limit, and a back end that stays awake until the walkthrough: owed by the product owner, in place since 2026-11-23."
+  }
+ ],
+ "design": {
+  "adrs": [
+   {
+    "cites": [
+     "REQ-09"
+    ],
+    "id": "ADR-002",
+    "path": "docs/travel/adr/ADR-002-backend-supabase.md",
+    "status": "approved",
+    "title": "ADR-002 — Keep trips, seats and their rules in Supabase (Postgres with row-level security, Realtime, anonymous sign-in)"
+   },
+   {
+    "cites": [
+     "REQ-09"
+    ],
+    "id": "ADR-005",
+    "path": "docs/travel/adr/ADR-005-test-stack-vitest-playwright-axe.md",
+    "status": "approved",
+    "title": "ADR-005 — Test with Vitest for rules and the server, Playwright in real time on phone and laptop sizes, and axe for accessibility"
+   }
+  ],
+  "says": {
+   "adrs": "ADR-002, ADR-005",
+   "wireframe": "docs/travel/wireframes/ST-09-see-my-org-numbers.html"
+  },
+  "wireframe": "docs/travel/wireframes/ST-09-see-my-org-numbers.html",
+  "wireframes": [
+   "docs/travel/wireframes/ST-09-see-my-org-numbers.html"
+  ],
+  "wireframes_doc": "docs/travel/02-wireframes.md"
+ },
+ "limits": [
+  {
+   "cells": {
+    "Limit": "A change shows on the other person's screen",
+    "Value": "Within 2 seconds, no reload",
+    "Where the number comes from": "The pass bar of the risk spike in ADR-000, which measured 0.1 to 0.9 seconds"
+   },
+   "cited_by": [
+    "AC-09.2"
+   ],
+   "id": "NL-01",
+   "table": "Numbers and limits",
+   "via": []
+  }
+ ],
+ "measure_rules": "- **M-01** counts every submission that has received a decision. An approval and a decline both stop the clock.\n    - Not counted: a submission still waiting, or cancelled before a decision. The report shows how many are waiting.\n    - A new clock starts with every new submission (see \"Submission\" under Terms).\n    - The clock keeps running through a change made while the trip is still waiting.\n    - Each wait is kept unrounded. With an even number of decisions the median is the mean of the two middle waits.\n      Only the number shown is rounded, to one decimal, half up.\n    - The baseline is the brief's open item (Q-02).\n- **A business day** is 24 hours of Monday-to-Friday time in the org's time zone. Saturday and Sunday hours are\n  skipped. There is no holiday calendar in MVP 1 (owner's decision, 2026-11-28).\n- **M-02** is the Booked trips whose latest cleared date is on or before their latest booked date, divided by all\n  Booked trips. A cancelled trip is not counted. The booked date is what the traveler records, so M-02 is\n  self-reported until agency data exists. Shown as a whole percent, rounded half up.\n- **M-03** takes the trips whose latest submission was cleared and whose start date has passed, and gives the share\n  that are Booked or Cancelled in the app. A trip whose latest submission is waiting or declined is not counted; a\n  declined change is set aside first (see \"What a change or a cancel does\"). Shown as a whole percent, rounded half\n  up. It is the measure the brief's Risks promised for the trusted record. In a room used on a single day it shows the\n  seeded value only: a live trip enters it the day after its start date.",
+ "measures": [
+  {
+   "id": "M-01",
+   "kind": "Success metric",
+   "measure": "Median business days from request to the manager's decision, per org",
+   "named_by": [
+    "AC-09.1",
+    "AC-09.2",
+    "AC-09.6",
+    "WE-01",
+    "WE-02",
+    "WE-03",
+    "WE-04",
+    "WE-05"
+   ],
+   "target": "1 business day or less (the brief's target)"
+  },
+  {
+   "id": "M-02",
+   "kind": "Guardrail",
+   "measure": "Share of Booked trips that were cleared on or before the booked date",
+   "named_by": [
+    "AC-09.1",
+    "AC-09.6",
+    "WE-06",
+    "WE-07",
+    "WE-08"
+   ],
+   "target": "100% (owner's target, 2026-11-28)"
+  },
+  {
+   "id": "M-03",
+   "kind": "Guardrail",
+   "measure": "Share of finished trips whose outcome is recorded in the app",
+   "named_by": [
+    "AC-09.1",
+    "AC-09.6",
+    "WE-09",
+    "WE-10",
+    "WE-11"
+   ],
+   "target": "90% (owner's target, 2026-11-28)"
+  }
+ ],
+ "nfr": {
+  "applies_to": "every story",
+  "items": [
+   {
+    "name": "Accessibility",
+    "text": "WCAG 2.2 level AA.\n- Every action works by keyboard and with a screen reader.\n- A status or a flag is never shown by color alone.\n- At 200% zoom no text is cut off or overlaps and no screen scrolls sideways.\n- An automated accessibility scan reports 0 violations on every screen."
+   },
+   {
+    "name": "Privacy",
+    "text": "no real personal data.\n- Guests get invented personas and are never asked for a name, an email or a phone number.\n- Free-text fields say \"Demo: don't enter real personal data\".\n- Only the text the traveler typed or pasted for the assistant is sent to the model, within NL-04 and NL-05.\n- A room and everything in it is deleted when the room closes (NL-09).\n- How long decision records are kept in real use is the brief's open item (Q-16)."
+   },
+   {
+    "name": "Security",
+    "text": "the server decides, never the screen.\n- Every read and write is checked on the server against the room and the seat (\"Who may do what\").\n- Nothing can be read without joining a room, and the room link is the only key: its code is 16 characters from a 32-letter alphabet, about 80 bits, made at random by the server, so it cannot be guessed (ADR-007).\n- No secret reaches the browser.\n- The model caps (NL-02, NL-03) are enforced on the server. \"Per guest\" means per guest sign-in; a new sign-in gets a new count, which is why the total exists. When the total is used up the assistant rests for every room until the next UTC day, and every form still works by hand.\n- New guests are rate-limited per network address (NL-10).\n- A free-text entry longer than NL-16 is refused on the server (AC-01.3)."
+   },
+   {
+    "name": "Reliability",
+    "text": "the same request sent twice, by a double tap or a retry after a lost reply, makes one record and one history entry."
+   },
+   {
+    "name": "Brand",
+    "text": "Walmart palette colors as design tokens only. No Walmart logo, wordmark or Spark. DM Sans as the typeface. Every screen's footer says \"Independent work, not affiliated with Walmart.\" (the brief's constraint)."
+   },
+   {
+    "name": "Performance",
+    "text": "NL-01, NL-06, NL-07 and NL-08. At 360 CSS pixels wide (NL-11) and on a laptop no screen scrolls sideways and every action can be reached."
+   }
+  ],
+  "questions": [
+   {
+    "by": "2026-11-29",
+    "by_text": "2026-11-29",
+    "id": "Q-12",
+    "owner": "Eugene Tarasov, in the Stage 3 security checklist",
+    "text": "Is the limit of 30 new guests per hour (NL-10) counted per network address or for the whole app, and is it enough for a panel that joins at once?",
+    "via": [
+     "NL-10"
+    ]
+   },
+   {
+    "by": "2026-12-02",
+    "by_text": "2026-12-02",
+    "id": "Q-14",
+    "owner": "Eugene Tarasov, in the Stage 5 build",
+    "text": "Are 8, 30 and 3 seconds (NL-06, NL-07, NL-08) right once measured, what is the save time limit (NL-15), and on which phone and network are they measured?",
+    "via": [
+     "NL-06",
+     "NL-07",
+     "NL-08"
+    ]
+   },
+   {
+    "by": "2026-12-04",
+    "by_text": "2026-12-04",
+    "id": "Q-16",
+    "owner": "Eugene Tarasov",
+    "text": "How long are decision records kept in real use? (the brief's open item)",
+    "via": [
+     "Privacy"
+    ]
+   },
+   {
+    "by": "2026-11-29",
+    "by_text": "2026-11-29",
+    "id": "Q-18",
+    "owner": "Eugene Tarasov, in the Stage 3 security checklist",
+    "text": "What is the longest free-text entry the server accepts (NL-16)?",
+    "via": [
+     "NL-16"
+    ]
+   }
+  ],
+  "rows": [
+   {
+    "cells": {
+     "Limit": "A change shows on the other person's screen",
+     "Value": "Within 2 seconds, no reload",
+     "Where the number comes from": "The pass bar of the risk spike in ADR-000, which measured 0.1 to 0.9 seconds"
+    },
+    "id": "NL-01",
+    "table": "Numbers and limits"
+   },
+   {
+    "cells": {
+     "Limit": "Model calls per guest per UTC day",
+     "Value": "10",
+     "Where the number comes from": "Owner's number, 2026-11-28"
+    },
+    "id": "NL-02",
+    "table": "Numbers and limits"
+   },
+   {
+    "cells": {
+     "Limit": "Model calls per UTC day, all rooms together",
+     "Value": "200",
+     "Where the number comes from": "Owner's number, 2026-11-28"
+    },
+    "id": "NL-03",
+    "table": "Numbers and limits"
+   },
+   {
+    "cells": {
+     "Limit": "Text sent to the model: a trip sentence",
+     "Value": "1 to 500 characters",
+     "Where the number comes from": "Owner's number, 2026-11-28"
+    },
+    "id": "NL-04",
+    "table": "Numbers and limits"
+   },
+   {
+    "cells": {
+     "Limit": "Text sent to the model: a pasted agency reply",
+     "Value": "1 to 4,000 characters",
+     "Where the number comes from": "Owner's number, 2026-11-28"
+    },
+    "id": "NL-05",
+    "table": "Numbers and limits"
+   },
+   {
+    "cells": {
+     "Limit": "A model call is abandoned",
+     "Value": "After 8 seconds",
+     "Where the number comes from": "Owner's number, 2026-11-28, to be measured in the build (Q-14)"
+    },
+    "id": "NL-06",
+    "table": "Numbers and limits"
+   },
+   {
+    "cells": {
+     "Limit": "The \"Not live\" notice appears",
+     "Value": "After 30 seconds without a live connection",
+     "Where the number comes from": "Owner's number, 2026-11-28, to be measured in the build (Q-14)"
+    },
+    "id": "NL-07",
+    "table": "Numbers and limits"
+   },
+   {
+    "cells": {
+     "Limit": "The first screen shows its first action",
+     "Value": "Within 3 seconds on a phone over cellular",
+     "Where the number comes from": "Owner's number, 2026-11-28, to be measured in the build (Q-14)"
+    },
+    "id": "NL-08",
+    "table": "Numbers and limits"
+   },
+   {
+    "cells": {
+     "Limit": "A room closes",
+     "Value": "30 days after it was opened",
+     "Where the number comes from": "Owner's number, 2026-11-28"
+    },
+    "id": "NL-09",
+    "table": "Numbers and limits"
+   },
+   {
+    "cells": {
+     "Limit": "New guests",
+     "Value": "30 per hour per network address",
+     "Where the number comes from": "Owner's setting, 2026-11-23, made during the risk spike; Supabase counts it per network address. Enough for a panel joining at once (ADR-009, answering Q-12)"
+    },
+    "id": "NL-10",
+    "table": "Numbers and limits"
+   },
+   {
+    "cells": {
+     "Limit": "Smallest screen",
+     "Value": "360 CSS pixels wide",
+     "Where the number comes from": "Owner's number, 2026-11-28"
+    },
+    "id": "NL-11",
+    "table": "Numbers and limits"
+   },
+   {
+    "cells": {
+     "Limit": "Longest free-text entry (business reason, approval and decline reasons, change and cancel reasons, comment, destination, booking reference)",
+     "Value": "500 characters, counted as Unicode characters the same way in the app and on the server",
+     "Where the number comes from": "Stage 3 security checklist (ADR-009, answering Q-18)"
+    },
+    "id": "NL-16",
+    "table": "Numbers and limits"
+   }
+  ],
+  "waits_for": []
+ },
+ "open_question_rule": "A story that says \"Depends on: Q-nn\" can change with that answer. Until the answer comes, the story is built exactly as written here, and an answer that changes it comes in as a change to this document (after gate G4, as a change request). Nobody fills a gap by guessing. Only a value that \"Numbers and limits\" still shows as an open confirm waits for its answer: NL-15 in AC-21.4.",
+ "open_questions": [],
+ "other_rows": [],
+ "prd": {
+  "app": "travel",
+  "owner": "Eugene Tarasov (product owner)",
+  "path": "docs/travel/01-prd.md",
+  "sha256": "29f8b68c5d09b557b5cd764e9ae64b43904f9f1b57cf2421c27578c6b6f459f0",
+  "sources": [
+   "docs/travel/00-brief.md",
+   "docs/travel/gates/G1.md",
+   "docs/travel/gates/G3.md",
+   "docs/travel/adr/ADR-000-risk-spike-before-framing.md",
+   "docs/travel/adr/ADR-003-model-claude-haiku-extraction-only.md",
+   "docs/travel/adr/ADR-007-rooms-and-seats.md",
+   "docs/travel/adr/ADR-008-join-qr-link-installable-app.md",
+   "docs/travel/adr/ADR-009-architecture-and-infra-readiness.md",
+   "https://one.walmart.com/content/dam/gts-spark/home/company/policies/policies-documents/travel/Global-Travel-and-Expenses-Guidelines.pdf",
+   "https://www.w3.org/TR/WCAG22/"
+  ],
+  "status": "approved",
+  "title": "Business travel requests: product requirements",
+  "version": 7
+ },
+ "referenced": {},
+ "requirements": [
+  {
+   "id": "REQ-09",
+   "priority": "Must",
+   "text": "An org report shows M-01, M-02 and M-03 for the org, computed from the trip records; in MVP 1 from a seeded demo history, every row labeled, plus live requests",
+   "traces": "M-01; A-08; Risks (a second measure for the trusted record); G1 condition C1"
+  }
+ ],
+ "schema": "story-pack/1",
+ "story": {
+  "depends_on": [],
+  "id": "ST-09",
+  "priority": "Must",
+  "role": "Org leader",
+  "sentence": "As an org leader, I want my org's time-to-decision and its guardrails in one place, so that I don't assemble them from spreadsheets.",
+  "title": "See my org's numbers"
+ },
+ "tables": {
+  "Numbers and limits": {
+   "columns": [
+    "Id",
+    "Limit",
+    "Value",
+    "Where the number comes from"
+   ],
+   "notes": "A criterion that uses one of these numbers cites its row. If the number in a criterion and the number here differ,\nthis table is right and the criterion has a defect.",
+   "prefix": "NL",
+   "rows_cited": [
+    "NL-01"
+   ],
+   "section": "Rules and limits"
+  },
+  "Worked examples": {
+   "columns": [
+    "Id",
+    "Measure",
+    "Given",
+    "Expected"
+   ],
+   "notes": "",
+   "prefix": "WE",
+   "rows_cited": [
+    "WE-01",
+    "WE-02",
+    "WE-03",
+    "WE-04",
+    "WE-05",
+    "WE-06",
+    "WE-07",
+    "WE-08",
+    "WE-09",
+    "WE-10",
+    "WE-11"
+   ],
+   "section": "Goals and measures"
+  }
+ },
+ "terms": {
+  "Cleared": "Approved by the manager, or, in a notice-only org, submitted with the notice sent",
+  "Guest": "A person using the app without an account",
+  "Org rule": "\"Approval required\" or \"notice only\", chosen by the org leader",
+  "Persona": "The invented name that comes with a seat. No two guests in a room hold the same one",
+  "Room": "One demo space with its own org, team, seeded history and trips. Nothing in a room is visible outside it",
+  "Seat": "Traveler, Manager or Org leader. A seat belongs to a window; one browser holds up to 3 seats in a room (NL-18), one per window",
+  "Seeded history": "Demo trips with fixed dates that exist when a room opens, every one labeled \"Demo data\"",
+  "Submission": "One pass of a trip through the org's rule: the first submit, a resubmit after a decline, or a change to a \"Cleared to book\" or \"Booked\" trip. Its date is the day the traveler made it, in the org's time zone. A change to a trip that is still \"Waiting for manager\" is not a new submission",
+  "The org's time zone": "Fixed per room by the seed. The demo org uses US Central time, a sample setting (owner's decision, 2026-11-28). \"Today\", \"in the past\" and \"in the future\" mean the date in that zone. The one exception is the model-call cap, whose day is the UTC day"
+ },
+ "test_names": {
+  "counts": {
+   "criteria": 6,
+   "rows": 12,
+   "tests_at_least": 16
+  },
+  "example": "AC-09.2 NL-01 <what it checks>",
+  "prd_says": "every requirement, story, criterion, table row and open question has an id. A test's name starts with the criterion it proves and, when that criterion points at a table, the row: `AC-01.2 RF-05 end date before start`.",
+  "required": [
+   {
+    "criterion": "AC-09.1",
+    "row": null,
+    "starts_with": "AC-09.1"
+   },
+   {
+    "criterion": "AC-09.2",
+    "row": "NL-01",
+    "starts_with": "AC-09.2 NL-01"
+   },
+   {
+    "criterion": "AC-09.3",
+    "row": "WE-01",
+    "starts_with": "AC-09.3 WE-01"
+   },
+   {
+    "criterion": "AC-09.3",
+    "row": "WE-02",
+    "starts_with": "AC-09.3 WE-02"
+   },
+   {
+    "criterion": "AC-09.3",
+    "row": "WE-03",
+    "starts_with": "AC-09.3 WE-03"
+   },
+   {
+    "criterion": "AC-09.3",
+    "row": "WE-04",
+    "starts_with": "AC-09.3 WE-04"
+   },
+   {
+    "criterion": "AC-09.3",
+    "row": "WE-05",
+    "starts_with": "AC-09.3 WE-05"
+   },
+   {
+    "criterion": "AC-09.3",
+    "row": "WE-06",
+    "starts_with": "AC-09.3 WE-06"
+   },
+   {
+    "criterion": "AC-09.3",
+    "row": "WE-07",
+    "starts_with": "AC-09.3 WE-07"
+   },
+   {
+    "criterion": "AC-09.3",
+    "row": "WE-08",
+    "starts_with": "AC-09.3 WE-08"
+   },
+   {
+    "criterion": "AC-09.3",
+    "row": "WE-09",
+    "starts_with": "AC-09.3 WE-09"
+   },
+   {
+    "criterion": "AC-09.3",
+    "row": "WE-10",
+    "starts_with": "AC-09.3 WE-10"
+   },
+   {
+    "criterion": "AC-09.3",
+    "row": "WE-11",
+    "starts_with": "AC-09.3 WE-11"
+   },
+   {
+    "criterion": "AC-09.4",
+    "row": null,
+    "starts_with": "AC-09.4"
+   },
+   {
+    "criterion": "AC-09.5",
+    "row": null,
+    "starts_with": "AC-09.5"
+   },
+   {
+    "criterion": "AC-09.6",
+    "row": null,
+    "starts_with": "AC-09.6"
+   }
+  ],
+  "rule": "A test's name starts with the id of the criterion it proves. When the criterion points at a rules table, write one test per row and put the row id after the criterion id: `AC-01.2 RF-05 end date before start`. (sdlc/ids.md)"
+ },
+ "waits_for": [],
+ "worked_examples": [
+  {
+   "cells": {
+    "Expected": "1.0 business day",
+    "Given": "Submitted Friday 15:00, decided Monday 15:00",
+    "Measure": "M-01"
+   },
+   "cited_by": [
+    "AC-09.3"
+   ],
+   "id": "WE-01",
+   "table": "Worked examples",
+   "via": [
+    "a worked example of M-01"
+   ]
+  },
+  {
+   "cells": {
+    "Expected": "8 of 24 hours; on its own it shows as 0.3 business days",
+    "Given": "Submitted Monday 09:00, decided the same Monday 17:00",
+    "Measure": "M-01"
+   },
+   "cited_by": [
+    "AC-09.3"
+   ],
+   "id": "WE-02",
+   "table": "Worked examples",
+   "via": [
+    "a worked example of M-01"
+   ]
+  },
+  {
+   "cells": {
+    "Expected": "0.5 business days",
+    "Given": "Submitted Saturday 10:00, decided Monday 12:00",
+    "Measure": "M-01"
+   },
+   "cited_by": [
+    "AC-09.3"
+   ],
+   "id": "WE-03",
+   "table": "Worked examples",
+   "via": [
+    "a worked example of M-01"
+   ]
+  },
+  {
+   "cells": {
+    "Expected": "0.5 business days (the mean, 11 of 24 hours, rounded)",
+    "Given": "Two decisions, with waits of 8 and 14 weekday hours",
+    "Measure": "M-01"
+   },
+   "cited_by": [
+    "AC-09.3"
+   ],
+   "id": "WE-04",
+   "table": "Worked examples",
+   "via": [
+    "a worked example of M-01"
+   ]
+  },
+  {
+   "cells": {
+    "Expected": "\"No wait to measure\" and no number",
+    "Given": "No submission has received a decision",
+    "Measure": "M-01"
+   },
+   "cited_by": [
+    "AC-09.3"
+   ],
+   "id": "WE-05",
+   "table": "Worked examples",
+   "via": [
+    "a worked example of M-01"
+   ]
+  },
+  {
+   "cells": {
+    "Expected": "75%",
+    "Given": "Four Booked trips, one of them \"Booked before it was cleared\"",
+    "Measure": "M-02"
+   },
+   "cited_by": [
+    "AC-09.3"
+   ],
+   "id": "WE-06",
+   "table": "Worked examples",
+   "via": [
+    "a worked example of M-02"
+   ]
+  },
+  {
+   "cells": {
+    "Expected": "88% (87.5 rounded half up)",
+    "Given": "Eight Booked trips, one of them \"Booked before it was cleared\"",
+    "Measure": "M-02"
+   },
+   "cited_by": [
+    "AC-09.3"
+   ],
+   "id": "WE-07",
+   "table": "Worked examples",
+   "via": [
+    "a worked example of M-02"
+   ]
+  },
+  {
+   "cells": {
+    "Expected": "\"No booked trips yet\" and no percentage",
+    "Given": "No Booked trip",
+    "Measure": "M-02"
+   },
+   "cited_by": [
+    "AC-09.3"
+   ],
+   "id": "WE-08",
+   "table": "Worked examples",
+   "via": [
+    "a worked example of M-02"
+   ]
+  },
+  {
+   "cells": {
+    "Expected": "80%",
+    "Given": "Five cleared trips whose start date has passed: three Booked, one Cancelled, one still \"Cleared to book\"",
+    "Measure": "M-03"
+   },
+   "cited_by": [
+    "AC-09.3"
+   ],
+   "id": "WE-09",
+   "table": "Worked examples",
+   "via": [
+    "a worked example of M-03"
+   ]
+  },
+  {
+   "cells": {
+    "Expected": "\"No finished trips yet\" and no percentage",
+    "Given": "Every cleared trip starts in the future",
+    "Measure": "M-03"
+   },
+   "cited_by": [
+    "AC-09.3"
+   ],
+   "id": "WE-10",
+   "table": "Worked examples",
+   "via": [
+    "a worked example of M-03"
+   ]
+  },
+  {
+   "cells": {
+    "Expected": "100% (the trip counts, as Booked)",
+    "Given": "One trip whose start date has passed. It was Booked, then changed, and the manager declined the change before the start date",
+    "Measure": "M-03"
+   },
+   "cited_by": [
+    "AC-09.3"
+   ],
+   "id": "WE-11",
+   "table": "Worked examples",
+   "via": [
+    "a worked example of M-03"
+   ]
+  }
+ ]
+}

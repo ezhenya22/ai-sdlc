@@ -1,0 +1,8 @@
+{
+  "_comment": "The seeded demo history's measures, worked out by hand from seed_room() (supabase/migrations/20261130120000_st11_rooms_and_seats.sql); the working is in expected.md. G1 condition C1 / DEP-12: to be checked by someone other than the builder. scripts/check-seed.ts fails and names the measure when a computed value differs.",
+  "M-01": { "shown": "1.0", "decisions": 10 },
+  "M-02": { "shown": "86%", "booked": 7, "cleared_first": 6 },
+  "M-03": { "shown": "89%", "finished": 9, "recorded": 8 },
+  "waiting": 0,
+  "by_status": { "waiting": 0, "cleared": 1, "declined": 1, "booked": 7, "cancelled": 1 }
+}
