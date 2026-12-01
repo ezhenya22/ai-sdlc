@@ -132,7 +132,7 @@ test.describe('ST-01 Request a trip', () => {
 
 // Review round 3 (J5, PRD Reliability): a lost reply. Its own traveler, so the serial run's trip count is untouched.
 test.describe('ST-01 a lost reply', () => {
-  test('AC-01.1 after a lost reply, a retry (even after a reload) makes one trip, and a different trip from a new form is created too', async ({ browser }, info) => {
+  test('AC-01.1 after a lost reply, a retry (even after a reload) makes one trip, and a different trip is created, from a new form, after Back, or by editing the form', async ({ browser }, info) => {
     const owner = await browser.newContext();
     const o = await owner.newPage();
     await o.goto(info.project.use.baseURL!);
@@ -176,6 +176,34 @@ test.describe('ST-01 a lost reply', () => {
     await p.getByRole('button', { name: 'Submit request' }).click();
     await expect(p.getByTestId('trip-row')).toHaveCount(3, { timeout: 15000 });
     await expect(p.getByTestId('trip-row').filter({ hasText: 'Trip C' })).toBeVisible();
+
+    // 3. Trip D: reply lost; the traveler goes to My trips, presses the browser's Back button to the form and fills in
+    //    a different trip E. E is created (review round 4, J4).
+    await p.getByRole('button', { name: 'New trip' }).click();
+    drop = 1;
+    await fill(p, { ...validTrip(), destination: 'Trip D' });
+    await p.getByRole('button', { name: 'Submit request' }).click();
+    await expect(p.getByText(lost)).toBeVisible({ timeout: 15000 });
+    await p.getByRole('link', { name: '‹ My trips' }).click();
+    await expect(p.getByTestId('trip-row')).toHaveCount(4, { timeout: 15000 });
+    await p.goBack();
+    await expect(p.getByRole('heading', { name: 'New trip' })).toBeVisible();
+    await fill(p, { ...validTrip(), destination: 'Trip E' });
+    await p.getByRole('button', { name: 'Submit request' }).click();
+    await expect(p.getByTestId('trip-row')).toHaveCount(5, { timeout: 15000 });
+
+    // 4. Trip F: reply lost; the traveler edits the same form into trip G and submits. G is created.
+    await p.getByRole('button', { name: 'New trip' }).click();
+    drop = 1;
+    await fill(p, { ...validTrip(), destination: 'Trip F' });
+    await p.getByRole('button', { name: 'Submit request' }).click();
+    await expect(p.getByText(lost)).toBeVisible({ timeout: 15000 });
+    await p.getByLabel('Destination').fill('Trip G');
+    await p.getByRole('button', { name: 'Submit request' }).click();
+    await expect(p.getByTestId('trip-row')).toHaveCount(7, { timeout: 15000 });
+    for (const d of ['Trip A', 'Trip B', 'Trip C', 'Trip D', 'Trip E', 'Trip F', 'Trip G']) {
+      await expect(p.getByTestId('trip-row').filter({ hasText: d })).toHaveCount(1);
+    }
     await c.close(); await owner.close();
   });
 });
