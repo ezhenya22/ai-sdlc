@@ -1,0 +1,169 @@
+{
+ "schema": "review-code/1",
+ "story": "ST-06",
+ "app": "travel",
+ "reviewed_on": "2026-12-01",
+ "status": "Ready",
+ "counts": {
+  "fix": 0,
+  "check": 3,
+  "note": 0
+ },
+ "judgments": {
+  "criteria": 8,
+  "total": 8,
+  "answered": 8,
+  "missing": [],
+  "rejected": []
+ },
+ "reviewer": {
+  "session": "review-st06-r1-20261201T142707Z"
+ },
+ "author": {
+  "session": "8050cb81-9dab-45da-a7df-c69ceaaa98af"
+ },
+ "base": "6461e26cf3087e40a8d8784e736719308420c116",
+ "head": "62d444042a0da52b1b56a3205c0ed5839f91e00e",
+ "record": "docs/travel/build/ST-06.build.json",
+ "reports": [
+  "docs/travel/build/ST-06/vitest.json",
+  "docs/travel/build/ST-06/playwright.json"
+ ],
+ "trace": {
+  "requirements": [
+   "REQ-06"
+  ],
+  "criteria_with_test": 5,
+  "criteria": 5,
+  "rows_with_test": 1,
+  "rows": 1,
+  "criteria_passing": 5,
+  "rows_passing": 1,
+  "commits_citing": 4,
+  "commits": 4,
+  "deferred": [],
+  "closes_here": [],
+  "ok": true
+ },
+ "files": [
+  "app/e2e/st06-handoff.spec.ts",
+  "app/src/lib/handoff.test.ts",
+  "app/src/lib/handoff.ts",
+  "app/src/screens/Trips.tsx",
+  "docs/travel/build/ST-06/playwright.json",
+  "docs/travel/build/ST-06/st06-copied-360.png",
+  "docs/travel/build/ST-06/st06-copyfail-360.png",
+  "docs/travel/build/ST-06/st06-gov-360.png",
+  "docs/travel/build/ST-06/st06-handoff-360.png",
+  "docs/travel/build/ST-06/st06-notice-360.png",
+  "docs/travel/build/ST-06/vitest.json",
+  "docs/travel/packs/ST-06.pack.json",
+  "docs/travel/packs/ST-06.pack.md"
+ ],
+ "screens": [
+  {
+   "screen": "Hand-off summary, approved",
+   "prototype": "docs/travel/prototype/index.html#st06-handoff",
+   "adr": null,
+   "screenshot": "docs/travel/build/ST-06/st06-handoff-360.png",
+   "width": 360
+  },
+  {
+   "screen": "Hand-off summary, notice only",
+   "prototype": "docs/travel/prototype/index.html#st06-notice",
+   "adr": null,
+   "screenshot": "docs/travel/build/ST-06/st06-notice-360.png",
+   "width": 360
+  },
+  {
+   "screen": "Hand-off summary with the government-official line",
+   "prototype": "docs/travel/prototype/index.html#st06-handoff",
+   "adr": null,
+   "screenshot": "docs/travel/build/ST-06/st06-gov-360.png",
+   "width": 360
+  },
+  {
+   "screen": "Copied",
+   "prototype": "docs/travel/prototype/index.html#st06-copied",
+   "adr": null,
+   "screenshot": "docs/travel/build/ST-06/st06-copied-360.png",
+   "width": 360
+  },
+  {
+   "screen": "Couldn't copy",
+   "prototype": "docs/travel/prototype/index.html#st06-copyfail",
+   "adr": null,
+   "screenshot": "docs/travel/build/ST-06/st06-copyfail-360.png",
+   "width": 360
+  }
+ ],
+ "not_checked_by_the_script": [
+  "That each \"no\" cell of \"Who may do what\" this story touches is refused by a request sent straight to the server: K23 checks a security test names the row, not what the test does.",
+  "What the screenshots show: a person compares each one with its prototype screen (table above).",
+  "Where the test reports came from: the script reads the reports committed at head (and any given with --reports); it does not prove CI produced them from that commit (K22 only cross-checks their test names against the tests at head).",
+  "Whether each test asserts its criterion's Then: J1."
+ ],
+ "since_last_run": null,
+ "findings": [
+  {
+   "id": "c142fa7b",
+   "rule": "J1",
+   "grade": "Check",
+   "where": "Each test proves its criterion's Then",
+   "message": "AC-06.1's 'every policy flag with its exact words' is asserted on screen only through each flag's title and quote (app/e2e/st06-handoff.spec.ts:83); the flag's other exact words (PF-04's 'This app flags it and does not decide it', the source line, the SAMPLE label on the short-notice flag) are asserted only in handoff.test.ts:39-45 against Handoff.text, which is not what the screen shows or what Copy summary copies (Trips.tsx:241 copies box.innerText). The decline -> resubmit -> approve case is likewise proven only on Handoff.rows in the unit test, never on screen. The AC-06.3 comparison itself is real: clipboard.readText() against the summary element's innerText.",
+   "suggested": "In the AC-06.1 e2e test assert each flag's full rendered words (title, lines, quote, after, source, SAMPLE label where present) inside the summary, add one on-screen decline -> resubmit -> approve case, and point the unit test at rows/flags rather than the unused text.",
+   "quote": "for (const f of flags) await expect(s.getByTestId('flag').filter({ hasText: f.title })).toContainText(f.quote);",
+   "file": "diff app/e2e/st06-handoff.spec.ts",
+   "source": "judgment"
+  },
+  {
+   "id": "2942849b",
+   "rule": "J5",
+   "grade": "Check",
+   "where": "Errors and edge paths are handled",
+   "message": "A cleared or Booked trip whose history has no 'approved' or 'notice_sent' event silently drops the 'how it was cleared and when' line that AC-06.1 requires (handoff.ts:27), with nothing on screen to say it is missing. Also (a11y) the 'Copied' role=status paragraph (Trips.tsx:247) is mounted with its text already in it and the state never resets, so a second Copy summary changes nothing in the DOM and is not announced to a screen reader; insertion-time live regions are announced inconsistently.",
+   "suggested": "Show an explicit 'Cleared' value (or fail loudly) when no clearing event is found, and keep an always-mounted live region whose text is set on each copy (clear then set, or reset the state on each click).",
+   "quote": "if (how) rows.push(['Cleared', how]);",
+   "file": "diff app/src/lib/handoff.ts",
+   "source": "judgment"
+  },
+  {
+   "id": "6ca0445f",
+   "rule": "J7",
+   "grade": "Check",
+   "where": "A reviewer can read it",
+   "message": "Handoff.text (handoff.ts:28-33) is still built and unit-tested as 'the text to copy', but Copy summary copies box.innerText and only falls back to h.text when the ref is null, which cannot happen after render; the field is effectively dead and the unit test's name misleads a reader about what reaches the clipboard (the copied text also carries the CSS capitals of the headings).",
+   "suggested": "Drop Handoff.text and its fallback (or make it the one source both the screen and the copy use) and rename/retarget the unit test accordingly.",
+   "quote": "await navigator.clipboard.writeText(box.current?.innerText ?? h.text);",
+   "file": "diff app/src/screens/Trips.tsx",
+   "source": "judgment"
+  }
+ ],
+ "passed": [
+  {
+   "id": "J2",
+   "quote": "export const BOOK_LINE = 'Booking happens at the approved agency or booking tool, not here';",
+   "file": "diff app/src/lib/handoff.ts"
+  },
+  {
+   "id": "J3",
+   "quote": "const h = seat.role === 'traveler' ? handoff(trip, events) : null;",
+   "file": "diff app/src/screens/Trips.tsx"
+  },
+  {
+   "id": "J4",
+   "quote": "the hand-off summary is computed from the trip and its history, one function the screen and the copy share.",
+   "file": "diff app/src/lib/handoff.test.ts"
+  },
+  {
+   "id": "J6",
+   "quote": "{h ? <HandOff h={h} /> : <><div className=\"card\">",
+   "file": "diff app/src/screens/Trips.tsx"
+  },
+  {
+   "id": "J8",
+   "quote": "Clipboard tested in Chromium only (both widths); Safari and Firefox clipboard permissions not run.",
+   "file": "docs/travel/build/ST-06.build.json"
+  }
+ ]
+}
