@@ -8,7 +8,7 @@ import { SeatLine } from './Room';
 // org_report for the org-leader seat (PM-12); this screen shows what it returns and re-reads on every room change.
 type Measure = { shown: string; live: number; decisions?: number };
 type Report = { m01: Measure; m02: Measure; m03: Measure; waiting: { count: number; live: number };
-  by_status: Record<string, number>; by_status_live: number; seeded: boolean };
+  by_status: Record<string, number>; by_status_live: Record<string, number>; seeded: boolean };
 
 const STATUS_ROWS: [string, string][] = [['waiting', 'Waiting for manager'], ['cleared', 'Cleared to book'], ['declined', 'Declined'], ['booked', 'Booked'], ['cancelled', 'Cancelled']];
 /** "Demo data", or "Demo data + N live" once live requests are counted (AC-09.1, AC-09.2). */
@@ -45,7 +45,7 @@ export function OrgReport({ seat, onBack }: { seat: Seat; onBack: () => void }) 
         <p className="sec">Trips by status</p>
         <ul className="list">
           {STATUS_ROWS.map(([k, name]) => (
-            <li key={k} className="row" data-testid={`status-${k}`}>{name} {r.by_status[k] ?? 0} · {label(r.by_status_live)}</li>
+            <li key={k} className="row" data-testid={`status-${k}`}>{name} {r.by_status[k] ?? 0} · {label(r.by_status_live[k] ?? 0)}</li>
           ))}
         </ul>
         <p className="hint">End of report. Totals only: the report names no trip, destination, business reason or cost, and no count opens a list of trips.</p>
