@@ -594,5 +594,18 @@
   "human_edits": 0,
   "defects_caught": 3,
   "tokens": null
+ },
+ {
+  "date": "2026-11-30",
+  "stage": "5 Build",
+  "skill": "build-story",
+  "story": "ST-03",
+  "title": "ST-03 built: decide a request, merged on Ready 0 Fix (closes AC-04.3)",
+  "minutes": 27,
+  "fix_first": 0,
+  "fix_final": 0,
+  "human_edits": 0,
+  "defects_caught": 3,
+  "tokens": null
  }
 ]
