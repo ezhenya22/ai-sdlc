@@ -199,6 +199,7 @@ milestones:
     owner: Product owner
     date: 2026-12-02
     after: [MS-14]
+    done: 2026-12-02
 
 dependencies:
   - id: DEP-01

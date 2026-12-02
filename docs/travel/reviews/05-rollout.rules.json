@@ -1,0 +1,28 @@
+{
+ "schema": "review-doc/1",
+ "document": "docs/travel/05-rollout.md",
+ "doc_type": "rollout",
+ "version": "2",
+ "reviewed_on": "2026-12-02",
+ "status": "Rules pass",
+ "counts": {
+  "Fix": 0,
+  "Check": 0,
+  "Note": 0
+ },
+ "coverage": null,
+ "judgments": null,
+ "since_last_run": null,
+ "findings": [],
+ "rule_pass": {
+  "checker": "run-program/tools/check_rollout.py",
+  "exit": 0,
+  "schema": "run-program/rollout-check/1",
+  "status": "Rules pass"
+ },
+ "summary": "",
+ "artifact_files": [
+  "docs/travel/05-rollout.md"
+ ],
+ "units": null
+}
