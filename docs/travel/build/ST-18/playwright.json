@@ -180,12 +180,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 659,
+                  "duration": 644,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:36:15.635Z",
+                  "startTime": "2026-12-02T19:16:21.059Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -200,15 +200,15 @@
               "projectName": "laptop-1280",
               "results": [
                 {
-                  "workerIndex": 2,
+                  "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 419,
+                  "duration": 393,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:44:04.040Z",
+                  "startTime": "2026-12-02T19:23:00.154Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -237,12 +237,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 421,
+                  "duration": 387,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:36:16.591Z",
+                  "startTime": "2026-12-02T19:16:21.972Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -257,15 +257,15 @@
               "projectName": "laptop-1280",
               "results": [
                 {
-                  "workerIndex": 2,
+                  "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 409,
+                  "duration": 396,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:44:04.676Z",
+                  "startTime": "2026-12-02T19:23:00.669Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -294,12 +294,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 363,
+                  "duration": 361,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:36:17.017Z",
+                  "startTime": "2026-12-02T19:16:22.365Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -314,15 +314,15 @@
               "projectName": "laptop-1280",
               "results": [
                 {
-                  "workerIndex": 2,
+                  "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 374,
+                  "duration": 367,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:44:05.090Z",
+                  "startTime": "2026-12-02T19:23:01.071Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -375,12 +375,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1060,
+                      "duration": 1035,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T18:36:17.396Z",
+                      "startTime": "2026-12-02T19:16:22.741Z",
                       "annotations": [
                         {
                           "type": "serial",
@@ -413,15 +413,15 @@
                   "projectName": "laptop-1280",
                   "results": [
                     {
-                      "workerIndex": 2,
+                      "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1045,
+                      "duration": 1024,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T18:44:05.485Z",
+                      "startTime": "2026-12-02T19:23:01.455Z",
                       "annotations": [
                         {
                           "type": "serial",
@@ -468,12 +468,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 180,
+                      "duration": 143,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T18:36:21.413Z",
+                      "startTime": "2026-12-02T19:16:30.726Z",
                       "annotations": [
                         {
                           "type": "serial",
@@ -506,15 +506,15 @@
                   "projectName": "laptop-1280",
                   "results": [
                     {
-                      "workerIndex": 2,
+                      "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 147,
+                      "duration": 145,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T18:44:10.009Z",
+                      "startTime": "2026-12-02T19:23:05.454Z",
                       "annotations": [
                         {
                           "type": "serial",
@@ -561,12 +561,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 157,
+                      "duration": 143,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T18:36:21.601Z",
+                      "startTime": "2026-12-02T19:16:30.876Z",
                       "annotations": [
                         {
                           "type": "serial",
@@ -599,15 +599,15 @@
                   "projectName": "laptop-1280",
                   "results": [
                     {
-                      "workerIndex": 2,
+                      "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 150,
+                      "duration": 146,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T18:44:10.161Z",
+                      "startTime": "2026-12-02T19:23:05.605Z",
                       "annotations": [
                         {
                           "type": "serial",
@@ -654,12 +654,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 149,
+                      "duration": 148,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T18:36:21.765Z",
+                      "startTime": "2026-12-02T19:16:31.025Z",
                       "annotations": [
                         {
                           "type": "serial",
@@ -692,15 +692,15 @@
                   "projectName": "laptop-1280",
                   "results": [
                     {
-                      "workerIndex": 2,
+                      "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 138,
+                      "duration": 153,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T18:44:10.317Z",
+                      "startTime": "2026-12-02T19:23:05.756Z",
                       "annotations": [
                         {
                           "type": "serial",
@@ -747,12 +747,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 138,
+                      "duration": 141,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T18:36:21.920Z",
+                      "startTime": "2026-12-02T19:16:31.179Z",
                       "annotations": [
                         {
                           "type": "serial",
@@ -785,15 +785,15 @@
                   "projectName": "laptop-1280",
                   "results": [
                     {
-                      "workerIndex": 2,
+                      "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 158,
+                      "duration": 133,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T18:44:10.461Z",
+                      "startTime": "2026-12-02T19:23:05.915Z",
                       "annotations": [
                         {
                           "type": "serial",
@@ -840,12 +840,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 155,
+                      "duration": 139,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T18:36:22.064Z",
+                      "startTime": "2026-12-02T19:16:31.330Z",
                       "annotations": [
                         {
                           "type": "serial",
@@ -878,15 +878,15 @@
                   "projectName": "laptop-1280",
                   "results": [
                     {
-                      "workerIndex": 2,
+                      "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 202,
+                      "duration": 144,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T18:44:10.637Z",
+                      "startTime": "2026-12-02T19:23:06.053Z",
                       "annotations": [
                         {
                           "type": "serial",
@@ -933,12 +933,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 246,
+                      "duration": 127,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T18:36:22.231Z",
+                      "startTime": "2026-12-02T19:16:31.474Z",
                       "annotations": [
                         {
                           "type": "serial",
@@ -971,15 +971,15 @@
                   "projectName": "laptop-1280",
                   "results": [
                     {
-                      "workerIndex": 2,
+                      "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 143,
+                      "duration": 128,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T18:44:10.845Z",
+                      "startTime": "2026-12-02T19:23:06.203Z",
                       "annotations": [
                         {
                           "type": "serial",
@@ -1026,12 +1026,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 238,
+                      "duration": 129,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T18:36:22.487Z",
+                      "startTime": "2026-12-02T19:16:31.606Z",
                       "annotations": [
                         {
                           "type": "serial",
@@ -1064,7 +1064,7 @@
                   "projectName": "laptop-1280",
                   "results": [
                     {
-                      "workerIndex": 2,
+                      "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
                       "duration": 144,
@@ -1072,7 +1072,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T18:44:10.994Z",
+                      "startTime": "2026-12-02T19:23:06.336Z",
                       "annotations": [
                         {
                           "type": "serial",
@@ -1119,12 +1119,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 293,
+                      "duration": 180,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T18:36:22.742Z",
+                      "startTime": "2026-12-02T19:16:31.740Z",
                       "annotations": [
                         {
                           "type": "serial",
@@ -1157,15 +1157,15 @@
                   "projectName": "laptop-1280",
                   "results": [
                     {
-                      "workerIndex": 2,
+                      "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 180,
+                      "duration": 181,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T18:44:11.144Z",
+                      "startTime": "2026-12-02T19:23:06.485Z",
                       "annotations": [
                         {
                           "type": "serial",
@@ -1212,12 +1212,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 270,
+                      "duration": 177,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T18:36:23.051Z",
+                      "startTime": "2026-12-02T19:16:31.925Z",
                       "annotations": [
                         {
                           "type": "serial",
@@ -1250,15 +1250,15 @@
                   "projectName": "laptop-1280",
                   "results": [
                     {
-                      "workerIndex": 2,
+                      "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 195,
+                      "duration": 178,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T18:44:11.329Z",
+                      "startTime": "2026-12-02T19:23:06.671Z",
                       "annotations": [
                         {
                           "type": "serial",
@@ -1305,12 +1305,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 151,
+                      "duration": 144,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T18:36:23.341Z",
+                      "startTime": "2026-12-02T19:16:32.108Z",
                       "annotations": [
                         {
                           "type": "serial",
@@ -1343,15 +1343,15 @@
                   "projectName": "laptop-1280",
                   "results": [
                     {
-                      "workerIndex": 2,
+                      "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 158,
+                      "duration": 143,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T18:44:11.530Z",
+                      "startTime": "2026-12-02T19:23:06.854Z",
                       "annotations": [
                         {
                           "type": "serial",
@@ -1398,12 +1398,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 93,
+                      "duration": 110,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T18:36:23.498Z",
+                      "startTime": "2026-12-02T19:16:32.257Z",
                       "annotations": [
                         {
                           "type": "serial",
@@ -1436,7 +1436,7 @@
                   "projectName": "laptop-1280",
                   "results": [
                     {
-                      "workerIndex": 2,
+                      "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
                       "duration": 111,
@@ -1444,7 +1444,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T18:44:11.694Z",
+                      "startTime": "2026-12-02T19:23:07.003Z",
                       "annotations": [
                         {
                           "type": "serial",
@@ -1491,12 +1491,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 3595,
+                      "duration": 1445,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T18:36:23.597Z",
+                      "startTime": "2026-12-02T19:16:32.372Z",
                       "annotations": [
                         {
                           "type": "serial",
@@ -1529,15 +1529,15 @@
                   "projectName": "laptop-1280",
                   "results": [
                     {
-                      "workerIndex": 2,
+                      "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 3080,
+                      "duration": 709,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T18:44:11.810Z",
+                      "startTime": "2026-12-02T19:23:07.119Z",
                       "annotations": [
                         {
                           "type": "serial",
@@ -1584,12 +1584,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1550,
+                      "duration": 1361,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T18:36:27.198Z",
+                      "startTime": "2026-12-02T19:16:33.825Z",
                       "annotations": [
                         {
                           "type": "serial",
@@ -1622,15 +1622,15 @@
                   "projectName": "laptop-1280",
                   "results": [
                     {
-                      "workerIndex": 2,
+                      "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1443,
+                      "duration": 593,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T18:44:14.896Z",
+                      "startTime": "2026-12-02T19:23:07.835Z",
                       "annotations": [
                         {
                           "type": "serial",
@@ -1677,12 +1677,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1277,
+                      "duration": 1466,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T18:36:28.760Z",
+                      "startTime": "2026-12-02T19:16:35.196Z",
                       "annotations": [
                         {
                           "type": "serial",
@@ -1715,15 +1715,15 @@
                   "projectName": "laptop-1280",
                   "results": [
                     {
-                      "workerIndex": 2,
+                      "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1393,
+                      "duration": 616,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T18:44:16.347Z",
+                      "startTime": "2026-12-02T19:23:08.437Z",
                       "annotations": [
                         {
                           "type": "serial",
@@ -1770,12 +1770,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1369,
+                      "duration": 831,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T18:36:30.045Z",
+                      "startTime": "2026-12-02T19:16:36.672Z",
                       "annotations": [
                         {
                           "type": "serial",
@@ -1808,15 +1808,15 @@
                   "projectName": "laptop-1280",
                   "results": [
                     {
-                      "workerIndex": 2,
+                      "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1428,
+                      "duration": 596,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T18:44:17.747Z",
+                      "startTime": "2026-12-02T19:23:09.060Z",
                       "annotations": [
                         {
                           "type": "serial",
@@ -1863,12 +1863,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 960,
+                      "duration": 834,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T18:36:31.423Z",
+                      "startTime": "2026-12-02T19:16:37.513Z",
                       "annotations": [
                         {
                           "type": "serial",
@@ -1901,15 +1901,15 @@
                   "projectName": "laptop-1280",
                   "results": [
                     {
-                      "workerIndex": 2,
+                      "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 967,
+                      "duration": 599,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T18:44:19.183Z",
+                      "startTime": "2026-12-02T19:23:09.662Z",
                       "annotations": [
                         {
                           "type": "serial",
@@ -1956,12 +1956,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 829,
+                      "duration": 831,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T18:36:32.392Z",
+                      "startTime": "2026-12-02T19:16:38.355Z",
                       "annotations": [
                         {
                           "type": "serial",
@@ -1994,15 +1994,15 @@
                   "projectName": "laptop-1280",
                   "results": [
                     {
-                      "workerIndex": 2,
+                      "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 937,
+                      "duration": 589,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T18:44:20.160Z",
+                      "startTime": "2026-12-02T19:23:10.268Z",
                       "annotations": [
                         {
                           "type": "serial",
@@ -2049,12 +2049,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 907,
+                      "duration": 834,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T18:36:33.228Z",
+                      "startTime": "2026-12-02T19:16:39.194Z",
                       "annotations": [
                         {
                           "type": "serial",
@@ -2087,15 +2087,15 @@
                   "projectName": "laptop-1280",
                   "results": [
                     {
-                      "workerIndex": 2,
+                      "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1434,
+                      "duration": 574,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T18:44:21.105Z",
+                      "startTime": "2026-12-02T19:23:10.863Z",
                       "annotations": [
                         {
                           "type": "serial",
@@ -2142,12 +2142,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1062,
+                      "duration": 820,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T18:36:34.140Z",
+                      "startTime": "2026-12-02T19:16:40.036Z",
                       "annotations": [
                         {
                           "type": "serial",
@@ -2180,15 +2180,15 @@
                   "projectName": "laptop-1280",
                   "results": [
                     {
-                      "workerIndex": 2,
+                      "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1441,
+                      "duration": 580,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T18:44:22.546Z",
+                      "startTime": "2026-12-02T19:23:11.444Z",
                       "annotations": [
                         {
                           "type": "serial",
@@ -2235,12 +2235,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1299,
+                      "duration": 837,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T18:36:35.214Z",
+                      "startTime": "2026-12-02T19:16:40.863Z",
                       "annotations": [
                         {
                           "type": "serial",
@@ -2273,15 +2273,15 @@
                   "projectName": "laptop-1280",
                   "results": [
                     {
-                      "workerIndex": 2,
+                      "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1490,
+                      "duration": 659,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T18:44:23.996Z",
+                      "startTime": "2026-12-02T19:23:12.031Z",
                       "annotations": [
                         {
                           "type": "serial",
@@ -2328,12 +2328,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1518,
+                      "duration": 648,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T18:36:36.525Z",
+                      "startTime": "2026-12-02T19:16:41.707Z",
                       "annotations": [
                         {
                           "type": "serial",
@@ -2366,15 +2366,15 @@
                   "projectName": "laptop-1280",
                   "results": [
                     {
-                      "workerIndex": 2,
+                      "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1106,
+                      "duration": 625,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T18:44:25.495Z",
+                      "startTime": "2026-12-02T19:23:12.696Z",
                       "annotations": [
                         {
                           "type": "serial",
@@ -2421,12 +2421,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1473,
+                      "duration": 750,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T18:36:38.058Z",
+                      "startTime": "2026-12-02T19:16:42.360Z",
                       "annotations": [
                         {
                           "type": "serial",
@@ -2459,15 +2459,15 @@
                   "projectName": "laptop-1280",
                   "results": [
                     {
-                      "workerIndex": 2,
+                      "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1499,
+                      "duration": 730,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T18:44:26.607Z",
+                      "startTime": "2026-12-02T19:23:13.328Z",
                       "annotations": [
                         {
                           "type": "serial",
@@ -2514,12 +2514,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1821,
+                      "duration": 1061,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T18:36:39.543Z",
+                      "startTime": "2026-12-02T19:16:43.116Z",
                       "annotations": [
                         {
                           "type": "serial",
@@ -2552,15 +2552,15 @@
                   "projectName": "laptop-1280",
                   "results": [
                     {
-                      "workerIndex": 2,
+                      "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1850,
+                      "duration": 1025,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T18:44:28.116Z",
+                      "startTime": "2026-12-02T19:23:14.063Z",
                       "annotations": [
                         {
                           "type": "serial",
@@ -2607,12 +2607,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1832,
+                      "duration": 1236,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T18:36:41.371Z",
+                      "startTime": "2026-12-02T19:16:44.182Z",
                       "annotations": [
                         {
                           "type": "serial",
@@ -2645,15 +2645,15 @@
                   "projectName": "laptop-1280",
                   "results": [
                     {
-                      "workerIndex": 2,
+                      "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1881,
+                      "duration": 728,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T18:44:29.973Z",
+                      "startTime": "2026-12-02T19:23:15.093Z",
                       "annotations": [
                         {
                           "type": "serial",
@@ -2708,12 +2708,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 13440,
+                      "duration": 8390,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T18:36:43.343Z",
+                      "startTime": "2026-12-02T19:16:45.553Z",
                       "annotations": [
                         {
                           "type": "serial",
@@ -2746,15 +2746,15 @@
                   "projectName": "laptop-1280",
                   "results": [
                     {
-                      "workerIndex": 2,
+                      "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 11493,
+                      "duration": 7272,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T18:44:32.013Z",
+                      "startTime": "2026-12-02T19:23:16.333Z",
                       "annotations": [
                         {
                           "type": "serial",
@@ -2804,7 +2804,7 @@
                 },
                 {
                   "type": "NL-01 ms",
-                  "description": "1768"
+                  "description": "847"
                 }
               ],
               "expectedStatus": "passed",
@@ -2815,12 +2815,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 2223,
+                  "duration": 1269,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:36:56.890Z",
+                  "startTime": "2026-12-02T19:16:54.033Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -2832,7 +2832,7 @@
                     },
                     {
                       "type": "NL-01 ms",
-                      "description": "1768"
+                      "description": "847"
                     }
                   ],
                   "attachments": []
@@ -2853,7 +2853,7 @@
                 },
                 {
                   "type": "NL-01 ms",
-                  "description": "1154"
+                  "description": "846"
                 }
               ],
               "expectedStatus": "passed",
@@ -2861,15 +2861,15 @@
               "projectName": "laptop-1280",
               "results": [
                 {
-                  "workerIndex": 2,
+                  "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1605,
+                  "duration": 1279,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:44:43.942Z",
+                  "startTime": "2026-12-02T19:23:23.694Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -2881,7 +2881,7 @@
                     },
                     {
                       "type": "NL-01 ms",
-                      "description": "1154"
+                      "description": "846"
                     }
                   ],
                   "attachments": []
@@ -2920,12 +2920,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 605,
+                  "duration": 1131,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:37:04.118Z",
+                  "startTime": "2026-12-02T19:16:59.879Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -2958,15 +2958,15 @@
               "projectName": "laptop-1280",
               "results": [
                 {
-                  "workerIndex": 2,
+                  "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 622,
+                  "duration": 1114,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:44:50.632Z",
+                  "startTime": "2026-12-02T19:23:29.490Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -3013,12 +3013,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 5292,
+                  "duration": 4775,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:37:04.730Z",
+                  "startTime": "2026-12-02T19:17:01.016Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -3051,15 +3051,15 @@
               "projectName": "laptop-1280",
               "results": [
                 {
-                  "workerIndex": 2,
+                  "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 5310,
+                  "duration": 4826,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:44:51.261Z",
+                  "startTime": "2026-12-02T19:23:30.610Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -3083,7 +3083,7 @@
         },
         {
           "title": "AC-02.2 NL-01 in a notice-only org the trip is \"Cleared to book\" at once, its history shows \"Notice sent to manager\" with the time, and the notice reaches the manager within 2 seconds",
-          "ok": false,
+          "ok": true,
           "tags": [],
           "tests": [
             {
@@ -3096,6 +3096,10 @@
                     "line": 0,
                     "column": 0
                   }
+                },
+                {
+                  "type": "NL-01 ms",
+                  "description": "519"
                 }
               ],
               "expectedStatus": "passed",
@@ -3105,32 +3109,13 @@
                 {
                   "workerIndex": 0,
                   "parallelIndex": 0,
-                  "status": "failed",
-                  "duration": 4507,
-                  "error": {
-                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('notices').getByTestId('team-row').filter({ hasText: 'Quinn (demo) · Notice D · Notice sent to manager' })\nExpected: visible\nTimeout: 661ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByTestId('notices').getByTestId('team-row').filter({ hasText: 'Quinn (demo) · Notice D · Notice sent to manager' }) with timeout 661ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('notices').getByTestId('team-row').filter({ hasText: 'Quinn (demo) · Notice D · Notice sent to manager' })\u001b[22m\n",
-                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('notices').getByTestId('team-row').filter({ hasText: 'Quinn (demo) · Notice D · Notice sent to manager' })\nExpected: visible\nTimeout: 661ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByTestId('notices').getByTestId('team-row').filter({ hasText: 'Quinn (demo) · Notice D · Notice sent to manager' }) with timeout 661ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('notices').getByTestId('team-row').filter({ hasText: 'Quinn (demo) · Notice D · Notice sent to manager' })\u001b[22m\n\n    at /Users/eugene.tarasov/Personal/Walmart_CraftDemo/app/e2e/st02-wait.spec.ts:150:138",
-                    "location": {
-                      "file": "/Users/eugene.tarasov/Personal/Walmart_CraftDemo/app/e2e/st02-wait.spec.ts",
-                      "column": 138,
-                      "line": 150
-                    },
-                    "snippet": " \u001b[90m 148 |\u001b[39m   \u001b[36mconst\u001b[39m shown \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m submitTrip(\u001b[32m'Notice D'\u001b[39m)\u001b[33m;\u001b[39m                        \u001b[90m// NL-01 from the submit click (ST-02 review J1)\u001b[39m\n \u001b[90m 149 |\u001b[39m   \u001b[36mawait\u001b[39m expect(trav\u001b[33m.\u001b[39mgetByTestId(\u001b[32m'trip-row'\u001b[39m)\u001b[33m.\u001b[39mfilter({ hasText\u001b[33m:\u001b[39m \u001b[32m'Notice D'\u001b[39m }))\u001b[33m.\u001b[39mtoContainText(\u001b[32m'Cleared to book'\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 150 |\u001b[39m   \u001b[36mawait\u001b[39m expect(mgr\u001b[33m.\u001b[39mgetByTestId(\u001b[32m'notices'\u001b[39m)\u001b[33m.\u001b[39mgetByTestId(\u001b[32m'team-row'\u001b[39m)\u001b[33m.\u001b[39mfilter({ hasText\u001b[33m:\u001b[39m \u001b[32m`${persona} · Notice D · Notice sent to manager`\u001b[39m }))\u001b[33m.\u001b[39mtoBeVisible({ timeout\u001b[33m:\u001b[39m \u001b[33mMath\u001b[39m\u001b[33m.\u001b[39mmax(\u001b[35m1\u001b[39m\u001b[33m,\u001b[39m \u001b[35m2000\u001b[39m \u001b[33m-\u001b[39m (\u001b[33mDate\u001b[39m\u001b[33m.\u001b[39mnow() \u001b[33m-\u001b[39m shown)) })\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                                                                                                          \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 151 |\u001b[39m   info\u001b[33m.\u001b[39mannotations\u001b[33m.\u001b[39mpush({ type\u001b[33m:\u001b[39m \u001b[32m'NL-01 ms'\u001b[39m\u001b[33m,\u001b[39m description\u001b[33m:\u001b[39m \u001b[33mString\u001b[39m(\u001b[33mDate\u001b[39m\u001b[33m.\u001b[39mnow() \u001b[33m-\u001b[39m shown) })\u001b[33m;\u001b[39m\n \u001b[90m 152 |\u001b[39m   expect(\u001b[33mDate\u001b[39m\u001b[33m.\u001b[39mnow() \u001b[33m-\u001b[39m shown)\u001b[33m.\u001b[39mtoBeLessThanOrEqual(\u001b[35m2000\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 153 |\u001b[39m   \u001b[36mawait\u001b[39m trav\u001b[33m.\u001b[39mgetByTestId(\u001b[32m'trip-row'\u001b[39m)\u001b[33m.\u001b[39mfilter({ hasText\u001b[33m:\u001b[39m \u001b[32m'Notice D'\u001b[39m })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m"
-                  },
-                  "errors": [
-                    {
-                      "location": {
-                        "file": "/Users/eugene.tarasov/Personal/Walmart_CraftDemo/app/e2e/st02-wait.spec.ts",
-                        "column": 138,
-                        "line": 150
-                      },
-                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('notices').getByTestId('team-row').filter({ hasText: 'Quinn (demo) · Notice D · Notice sent to manager' })\nExpected: visible\nTimeout: 661ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByTestId('notices').getByTestId('team-row').filter({ hasText: 'Quinn (demo) · Notice D · Notice sent to manager' }) with timeout 661ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('notices').getByTestId('team-row').filter({ hasText: 'Quinn (demo) · Notice D · Notice sent to manager' })\u001b[22m\n\n\n  148 |   const shown = await submitTrip('Notice D');                        // NL-01 from the submit click (ST-02 review J1)\n  149 |   await expect(trav.getByTestId('trip-row').filter({ hasText: 'Notice D' })).toContainText('Cleared to book');\n> 150 |   await expect(mgr.getByTestId('notices').getByTestId('team-row').filter({ hasText: `${persona} · Notice D · Notice sent to manager` })).toBeVisible({ timeout: Math.max(1, 2000 - (Date.now() - shown)) });\n      |                                                                                                                                          ^\n  151 |   info.annotations.push({ type: 'NL-01 ms', description: String(Date.now() - shown) });\n  152 |   expect(Date.now() - shown).toBeLessThanOrEqual(2000);\n  153 |   await trav.getByTestId('trip-row').filter({ hasText: 'Notice D' }).click();\n    at /Users/eugene.tarasov/Personal/Walmart_CraftDemo/app/e2e/st02-wait.spec.ts:150:138"
-                    }
-                  ],
+                  "status": "passed",
+                  "duration": 3574,
+                  "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:37:35.684Z",
+                  "startTime": "2026-12-02T19:17:29.720Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -3139,33 +3124,16 @@
                         "line": 0,
                         "column": 0
                       }
-                    }
-                  ],
-                  "attachments": [
-                    {
-                      "name": "error-context",
-                      "contentType": "text/markdown",
-                      "path": "/Users/eugene.tarasov/Personal/Walmart_CraftDemo/test-results/st02-wait-AC-02-2-NL-01-in-f4bbc-he-manager-within-2-seconds-phone-360/error-context.md"
                     },
                     {
-                      "name": "error-context",
-                      "contentType": "text/markdown",
-                      "path": "/Users/eugene.tarasov/Personal/Walmart_CraftDemo/test-results/st02-wait-AC-02-2-NL-01-in-f4bbc-he-manager-within-2-seconds-phone-360/error-context.md"
-                    },
-                    {
-                      "name": "trace",
-                      "contentType": "application/zip",
-                      "path": "/Users/eugene.tarasov/Personal/Walmart_CraftDemo/test-results/st02-wait-AC-02-2-NL-01-in-f4bbc-he-manager-within-2-seconds-phone-360/trace.zip"
+                      "type": "NL-01 ms",
+                      "description": "519"
                     }
                   ],
-                  "errorLocation": {
-                    "file": "/Users/eugene.tarasov/Personal/Walmart_CraftDemo/app/e2e/st02-wait.spec.ts",
-                    "column": 138,
-                    "line": 150
-                  }
+                  "attachments": []
                 }
               ],
-              "status": "unexpected"
+              "status": "expected"
             },
             {
               "timeout": 30000,
@@ -3180,7 +3148,7 @@
                 },
                 {
                   "type": "NL-01 ms",
-                  "description": "1242"
+                  "description": "620"
                 }
               ],
               "expectedStatus": "passed",
@@ -3188,15 +3156,15 @@
               "projectName": "laptop-1280",
               "results": [
                 {
-                  "workerIndex": 2,
+                  "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 4832,
+                  "duration": 3677,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:45:21.780Z",
+                  "startTime": "2026-12-02T19:23:57.984Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -3208,7 +3176,7 @@
                     },
                     {
                       "type": "NL-01 ms",
-                      "description": "1242"
+                      "description": "620"
                     }
                   ],
                   "attachments": []
@@ -3255,12 +3223,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1705,
+                      "duration": 1674,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T18:37:10.029Z",
+                      "startTime": "2026-12-02T19:17:05.798Z",
                       "annotations": [
                         {
                           "type": "serial",
@@ -3293,15 +3261,15 @@
                   "projectName": "laptop-1280",
                   "results": [
                     {
-                      "workerIndex": 2,
+                      "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1874,
+                      "duration": 1706,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T18:44:56.579Z",
+                      "startTime": "2026-12-02T19:23:35.443Z",
                       "annotations": [
                         {
                           "type": "serial",
@@ -3348,12 +3316,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1635,
+                      "duration": 1738,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T18:37:15.089Z",
+                      "startTime": "2026-12-02T19:17:10.954Z",
                       "annotations": [
                         {
                           "type": "serial",
@@ -3386,15 +3354,15 @@
                   "projectName": "laptop-1280",
                   "results": [
                     {
-                      "workerIndex": 2,
+                      "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1845,
+                      "duration": 1647,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T18:45:01.841Z",
+                      "startTime": "2026-12-02T19:23:39.850Z",
                       "annotations": [
                         {
                           "type": "serial",
@@ -3441,12 +3409,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1681,
+                      "duration": 1773,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T18:37:16.737Z",
+                      "startTime": "2026-12-02T19:17:12.710Z",
                       "annotations": [
                         {
                           "type": "serial",
@@ -3479,15 +3447,15 @@
                   "projectName": "laptop-1280",
                   "results": [
                     {
-                      "workerIndex": 2,
+                      "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1759,
+                      "duration": 1642,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T18:45:03.704Z",
+                      "startTime": "2026-12-02T19:23:41.513Z",
                       "annotations": [
                         {
                           "type": "serial",
@@ -3534,12 +3502,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1639,
+                      "duration": 1670,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T18:37:18.430Z",
+                      "startTime": "2026-12-02T19:17:14.500Z",
                       "annotations": [
                         {
                           "type": "serial",
@@ -3572,15 +3540,15 @@
                   "projectName": "laptop-1280",
                   "results": [
                     {
-                      "workerIndex": 2,
+                      "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1735,
+                      "duration": 1638,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T18:45:05.480Z",
+                      "startTime": "2026-12-02T19:23:43.171Z",
                       "annotations": [
                         {
                           "type": "serial",
@@ -3627,12 +3595,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1614,
+                      "duration": 1649,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T18:37:20.082Z",
+                      "startTime": "2026-12-02T19:17:16.188Z",
                       "annotations": [
                         {
                           "type": "serial",
@@ -3665,15 +3633,15 @@
                   "projectName": "laptop-1280",
                   "results": [
                     {
-                      "workerIndex": 2,
+                      "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1882,
+                      "duration": 1630,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T18:45:07.233Z",
+                      "startTime": "2026-12-02T19:23:44.827Z",
                       "annotations": [
                         {
                           "type": "serial",
@@ -3720,12 +3688,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2354,
+                      "duration": 1643,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T18:37:21.711Z",
+                      "startTime": "2026-12-02T19:17:17.853Z",
                       "annotations": [
                         {
                           "type": "serial",
@@ -3758,15 +3726,15 @@
                   "projectName": "laptop-1280",
                   "results": [
                     {
-                      "workerIndex": 2,
+                      "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1839,
+                      "duration": 1631,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T18:45:09.131Z",
+                      "startTime": "2026-12-02T19:23:46.474Z",
                       "annotations": [
                         {
                           "type": "serial",
@@ -3813,12 +3781,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2529,
+                      "duration": 1655,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T18:37:24.076Z",
+                      "startTime": "2026-12-02T19:17:19.514Z",
                       "annotations": [
                         {
                           "type": "serial",
@@ -3851,15 +3819,15 @@
                   "projectName": "laptop-1280",
                   "results": [
                     {
-                      "workerIndex": 2,
+                      "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1849,
+                      "duration": 1605,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T18:45:10.987Z",
+                      "startTime": "2026-12-02T19:23:48.119Z",
                       "annotations": [
                         {
                           "type": "serial",
@@ -3906,12 +3874,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2495,
+                      "duration": 1706,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T18:37:26.619Z",
+                      "startTime": "2026-12-02T19:17:21.184Z",
                       "annotations": [
                         {
                           "type": "serial",
@@ -3944,15 +3912,15 @@
                   "projectName": "laptop-1280",
                   "results": [
                     {
-                      "workerIndex": 2,
+                      "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1838,
+                      "duration": 1640,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T18:45:12.852Z",
+                      "startTime": "2026-12-02T19:23:49.738Z",
                       "annotations": [
                         {
                           "type": "serial",
@@ -3999,12 +3967,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1678,
+                      "duration": 1774,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T18:37:29.127Z",
+                      "startTime": "2026-12-02T19:17:22.905Z",
                       "annotations": [
                         {
                           "type": "serial",
@@ -4037,15 +4005,15 @@
                   "projectName": "laptop-1280",
                   "results": [
                     {
-                      "workerIndex": 2,
+                      "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1775,
+                      "duration": 1631,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T18:45:14.706Z",
+                      "startTime": "2026-12-02T19:23:51.398Z",
                       "annotations": [
                         {
                           "type": "serial",
@@ -4092,12 +4060,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1655,
+                      "duration": 1661,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T18:37:30.816Z",
+                      "startTime": "2026-12-02T19:17:24.697Z",
                       "annotations": [
                         {
                           "type": "serial",
@@ -4130,15 +4098,15 @@
                   "projectName": "laptop-1280",
                   "results": [
                     {
-                      "workerIndex": 2,
+                      "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1855,
+                      "duration": 1673,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T18:45:16.496Z",
+                      "startTime": "2026-12-02T19:23:53.047Z",
                       "annotations": [
                         {
                           "type": "serial",
@@ -4185,12 +4153,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1608,
+                      "duration": 1686,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T18:37:32.485Z",
+                      "startTime": "2026-12-02T19:17:26.376Z",
                       "annotations": [
                         {
                           "type": "serial",
@@ -4223,15 +4191,15 @@
                   "projectName": "laptop-1280",
                   "results": [
                     {
-                      "workerIndex": 2,
+                      "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1718,
+                      "duration": 1634,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T18:45:18.367Z",
+                      "startTime": "2026-12-02T19:23:54.736Z",
                       "annotations": [
                         {
                           "type": "serial",
@@ -4278,12 +4246,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1565,
+                      "duration": 1623,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T18:37:34.107Z",
+                      "startTime": "2026-12-02T19:17:28.079Z",
                       "annotations": [
                         {
                           "type": "serial",
@@ -4316,15 +4284,15 @@
                   "projectName": "laptop-1280",
                   "results": [
                     {
-                      "workerIndex": 2,
+                      "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1667,
+                      "duration": 1580,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T18:45:20.100Z",
+                      "startTime": "2026-12-02T19:23:56.386Z",
                       "annotations": [
                         {
                           "type": "serial",
@@ -4378,15 +4346,15 @@
               "projectName": "phone-360",
               "results": [
                 {
-                  "workerIndex": 1,
+                  "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 4522,
+                  "duration": 3862,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:37:41.777Z",
+                  "startTime": "2026-12-02T19:17:33.575Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -4419,15 +4387,15 @@
               "projectName": "laptop-1280",
               "results": [
                 {
-                  "workerIndex": 2,
+                  "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 4491,
+                  "duration": 9498,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:45:26.930Z",
+                  "startTime": "2026-12-02T19:24:01.977Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -4471,15 +4439,15 @@
               "projectName": "phone-360",
               "results": [
                 {
-                  "workerIndex": 1,
+                  "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 3702,
+                  "duration": 3589,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:37:54.211Z",
+                  "startTime": "2026-12-02T19:17:44.235Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -4512,15 +4480,15 @@
               "projectName": "laptop-1280",
               "results": [
                 {
-                  "workerIndex": 2,
+                  "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 3630,
+                  "duration": 5220,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:45:38.752Z",
+                  "startTime": "2026-12-02T19:24:18.732Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -4564,15 +4532,15 @@
               "projectName": "phone-360",
               "results": [
                 {
-                  "workerIndex": 1,
+                  "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 3434,
+                  "duration": 3132,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:37:57.925Z",
+                  "startTime": "2026-12-02T19:17:47.836Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -4605,15 +4573,15 @@
               "projectName": "laptop-1280",
               "results": [
                 {
-                  "workerIndex": 2,
+                  "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 3544,
+                  "duration": 3808,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:45:42.409Z",
+                  "startTime": "2026-12-02T19:24:23.961Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -4657,15 +4625,15 @@
               "projectName": "phone-360",
               "results": [
                 {
-                  "workerIndex": 1,
+                  "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 6117,
+                  "duration": 6331,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:38:01.373Z",
+                  "startTime": "2026-12-02T19:17:50.985Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -4698,15 +4666,15 @@
               "projectName": "laptop-1280",
               "results": [
                 {
-                  "workerIndex": 2,
+                  "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 5636,
+                  "duration": 7917,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:45:45.972Z",
+                  "startTime": "2026-12-02T19:24:27.784Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -4750,15 +4718,15 @@
               "projectName": "phone-360",
               "results": [
                 {
-                  "workerIndex": 1,
+                  "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 15476,
+                  "duration": 13511,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:38:07.505Z",
+                  "startTime": "2026-12-02T19:17:57.339Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -4791,15 +4759,15 @@
               "projectName": "laptop-1280",
               "results": [
                 {
-                  "workerIndex": 2,
+                  "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 15662,
+                  "duration": 15165,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:45:51.624Z",
+                  "startTime": "2026-12-02T19:24:35.720Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -4843,15 +4811,15 @@
               "projectName": "phone-360",
               "results": [
                 {
-                  "workerIndex": 1,
+                  "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 4789,
+                  "duration": 4302,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:38:23.002Z",
+                  "startTime": "2026-12-02T19:18:10.872Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -4884,15 +4852,15 @@
               "projectName": "laptop-1280",
               "results": [
                 {
-                  "workerIndex": 2,
+                  "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 4965,
+                  "duration": 4416,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:46:07.296Z",
+                  "startTime": "2026-12-02T19:24:50.906Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -4936,15 +4904,15 @@
               "projectName": "phone-360",
               "results": [
                 {
-                  "workerIndex": 1,
+                  "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 4496,
+                  "duration": 3991,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:38:27.842Z",
+                  "startTime": "2026-12-02T19:18:15.192Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -4977,15 +4945,15 @@
               "projectName": "laptop-1280",
               "results": [
                 {
-                  "workerIndex": 2,
+                  "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 4767,
+                  "duration": 3983,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:46:12.273Z",
+                  "startTime": "2026-12-02T19:24:55.334Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -5037,15 +5005,15 @@
               "projectName": "phone-360",
               "results": [
                 {
-                  "workerIndex": 1,
+                  "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 2731,
+                  "duration": 2121,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:38:32.458Z",
+                  "startTime": "2026-12-02T19:18:19.339Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -5078,15 +5046,15 @@
               "projectName": "laptop-1280",
               "results": [
                 {
-                  "workerIndex": 2,
+                  "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 2182,
+                  "duration": 2088,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:46:17.216Z",
+                  "startTime": "2026-12-02T19:24:59.475Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -5130,15 +5098,15 @@
               "projectName": "phone-360",
               "results": [
                 {
-                  "workerIndex": 1,
+                  "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 2204,
+                  "duration": 1513,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:38:40.248Z",
+                  "startTime": "2026-12-02T19:18:26.560Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -5171,15 +5139,15 @@
               "projectName": "laptop-1280",
               "results": [
                 {
-                  "workerIndex": 2,
+                  "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 2697,
+                  "duration": 2127,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:46:24.952Z",
+                  "startTime": "2026-12-02T19:25:06.623Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -5223,15 +5191,15 @@
               "projectName": "phone-360",
               "results": [
                 {
-                  "workerIndex": 1,
+                  "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1484,
+                  "duration": 980,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:38:42.462Z",
+                  "startTime": "2026-12-02T19:18:28.081Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -5264,15 +5232,15 @@
               "projectName": "laptop-1280",
               "results": [
                 {
-                  "workerIndex": 2,
+                  "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1612,
+                  "duration": 859,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:46:27.657Z",
+                  "startTime": "2026-12-02T19:25:08.758Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -5316,15 +5284,15 @@
               "projectName": "phone-360",
               "results": [
                 {
-                  "workerIndex": 1,
+                  "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1925,
+                  "duration": 1469,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:38:43.954Z",
+                  "startTime": "2026-12-02T19:18:29.070Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -5357,15 +5325,15 @@
               "projectName": "laptop-1280",
               "results": [
                 {
-                  "workerIndex": 2,
+                  "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 2125,
+                  "duration": 1407,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:46:29.278Z",
+                  "startTime": "2026-12-02T19:25:09.626Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -5409,15 +5377,15 @@
               "projectName": "phone-360",
               "results": [
                 {
-                  "workerIndex": 1,
+                  "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1759,
+                  "duration": 1242,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:38:45.887Z",
+                  "startTime": "2026-12-02T19:18:30.548Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -5450,15 +5418,15 @@
               "projectName": "laptop-1280",
               "results": [
                 {
-                  "workerIndex": 2,
+                  "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 2565,
+                  "duration": 1893,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:46:31.415Z",
+                  "startTime": "2026-12-02T19:25:11.041Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -5510,15 +5478,15 @@
               "projectName": "phone-360",
               "results": [
                 {
-                  "workerIndex": 1,
+                  "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 4527,
+                  "duration": 4550,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:38:47.809Z",
+                  "startTime": "2026-12-02T19:18:31.946Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -5551,15 +5519,15 @@
               "projectName": "laptop-1280",
               "results": [
                 {
-                  "workerIndex": 2,
+                  "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 4796,
+                  "duration": 4431,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:46:34.191Z",
+                  "startTime": "2026-12-02T19:25:13.082Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -5599,7 +5567,7 @@
                 },
                 {
                   "type": "NL-01 ms",
-                  "description": "543"
+                  "description": "544"
                 }
               ],
               "expectedStatus": "passed",
@@ -5607,15 +5575,15 @@
               "projectName": "phone-360",
               "results": [
                 {
-                  "workerIndex": 1,
+                  "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 4194,
+                  "duration": 3394,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:38:57.381Z",
+                  "startTime": "2026-12-02T19:18:41.045Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -5627,7 +5595,7 @@
                     },
                     {
                       "type": "NL-01 ms",
-                      "description": "543"
+                      "description": "544"
                     }
                   ],
                   "attachments": []
@@ -5648,7 +5616,7 @@
                 },
                 {
                   "type": "NL-01 ms",
-                  "description": "522"
+                  "description": "524"
                 }
               ],
               "expectedStatus": "passed",
@@ -5656,15 +5624,15 @@
               "projectName": "laptop-1280",
               "results": [
                 {
-                  "workerIndex": 2,
+                  "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 3856,
+                  "duration": 3314,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:46:44.631Z",
+                  "startTime": "2026-12-02T19:25:22.521Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -5676,7 +5644,7 @@
                     },
                     {
                       "type": "NL-01 ms",
-                      "description": "522"
+                      "description": "524"
                     }
                   ],
                   "attachments": []
@@ -5712,15 +5680,15 @@
               "projectName": "phone-360",
               "results": [
                 {
-                  "workerIndex": 1,
+                  "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 10178,
+                  "duration": 10077,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:39:01.584Z",
+                  "startTime": "2026-12-02T19:18:44.448Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -5753,15 +5721,15 @@
               "projectName": "laptop-1280",
               "results": [
                 {
-                  "workerIndex": 2,
+                  "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 10173,
+                  "duration": 8045,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:46:48.497Z",
+                  "startTime": "2026-12-02T19:25:25.844Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -5805,15 +5773,15 @@
               "projectName": "phone-360",
               "results": [
                 {
-                  "workerIndex": 1,
+                  "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 7369,
+                  "duration": 6762,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:39:11.773Z",
+                  "startTime": "2026-12-02T19:18:54.534Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -5846,15 +5814,15 @@
               "projectName": "laptop-1280",
               "results": [
                 {
-                  "workerIndex": 2,
+                  "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 6826,
+                  "duration": 6715,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:46:58.679Z",
+                  "startTime": "2026-12-02T19:25:33.898Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -5906,15 +5874,15 @@
               "projectName": "phone-360",
               "results": [
                 {
-                  "workerIndex": 1,
+                  "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 5168,
+                  "duration": 5343,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:39:19.348Z",
+                  "startTime": "2026-12-02T19:19:01.513Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -5947,15 +5915,15 @@
               "projectName": "laptop-1280",
               "results": [
                 {
-                  "workerIndex": 2,
+                  "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 5332,
+                  "duration": 5252,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:47:05.658Z",
+                  "startTime": "2026-12-02T19:25:40.832Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -5999,15 +5967,15 @@
               "projectName": "phone-360",
               "results": [
                 {
-                  "workerIndex": 1,
+                  "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 9084,
+                  "duration": 7951,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:39:29.614Z",
+                  "startTime": "2026-12-02T19:19:11.422Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -6040,15 +6008,15 @@
               "projectName": "laptop-1280",
               "results": [
                 {
-                  "workerIndex": 2,
+                  "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 8286,
+                  "duration": 6328,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:47:16.095Z",
+                  "startTime": "2026-12-02T19:25:51.152Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -6092,15 +6060,15 @@
               "projectName": "phone-360",
               "results": [
                 {
-                  "workerIndex": 1,
+                  "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 5966,
+                  "duration": 4848,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:39:38.710Z",
+                  "startTime": "2026-12-02T19:19:19.385Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -6133,15 +6101,15 @@
               "projectName": "laptop-1280",
               "results": [
                 {
-                  "workerIndex": 2,
+                  "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 5544,
+                  "duration": 5475,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:47:24.390Z",
+                  "startTime": "2026-12-02T19:25:57.489Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -6185,15 +6153,15 @@
               "projectName": "phone-360",
               "results": [
                 {
-                  "workerIndex": 1,
+                  "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 4431,
+                  "duration": 3345,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:39:44.695Z",
+                  "startTime": "2026-12-02T19:19:24.249Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -6226,15 +6194,15 @@
               "projectName": "laptop-1280",
               "results": [
                 {
-                  "workerIndex": 2,
+                  "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 4021,
+                  "duration": 3412,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:47:29.957Z",
+                  "startTime": "2026-12-02T19:26:02.982Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -6278,15 +6246,15 @@
               "projectName": "phone-360",
               "results": [
                 {
-                  "workerIndex": 1,
+                  "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 4602,
+                  "duration": 3414,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:39:49.139Z",
+                  "startTime": "2026-12-02T19:19:27.610Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -6319,15 +6287,15 @@
               "projectName": "laptop-1280",
               "results": [
                 {
-                  "workerIndex": 2,
+                  "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 4059,
+                  "duration": 3550,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:47:33.992Z",
+                  "startTime": "2026-12-02T19:26:06.406Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -6371,15 +6339,15 @@
               "projectName": "phone-360",
               "results": [
                 {
-                  "workerIndex": 1,
+                  "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 4398,
+                  "duration": 4580,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:39:53.748Z",
+                  "startTime": "2026-12-02T19:19:31.031Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -6412,15 +6380,15 @@
               "projectName": "laptop-1280",
               "results": [
                 {
-                  "workerIndex": 2,
+                  "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 4475,
+                  "duration": 3498,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:47:38.059Z",
+                  "startTime": "2026-12-02T19:26:09.964Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -6464,15 +6432,15 @@
               "projectName": "phone-360",
               "results": [
                 {
-                  "workerIndex": 1,
+                  "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 5789,
+                  "duration": 5318,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:39:58.154Z",
+                  "startTime": "2026-12-02T19:19:35.621Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -6505,15 +6473,15 @@
               "projectName": "laptop-1280",
               "results": [
                 {
-                  "workerIndex": 2,
+                  "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 6108,
+                  "duration": 5238,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:47:42.541Z",
+                  "startTime": "2026-12-02T19:26:13.469Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -6565,15 +6533,15 @@
               "projectName": "phone-360",
               "results": [
                 {
-                  "workerIndex": 1,
+                  "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 6231,
+                  "duration": 6403,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:40:04.134Z",
+                  "startTime": "2026-12-02T19:19:41.351Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -6606,15 +6574,15 @@
               "projectName": "laptop-1280",
               "results": [
                 {
-                  "workerIndex": 2,
+                  "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 6261,
+                  "duration": 5883,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:47:48.994Z",
+                  "startTime": "2026-12-02T19:26:18.942Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -6658,15 +6626,15 @@
               "projectName": "phone-360",
               "results": [
                 {
-                  "workerIndex": 1,
+                  "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 5336,
+                  "duration": 5726,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:40:15.965Z",
+                  "startTime": "2026-12-02T19:19:52.885Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -6699,15 +6667,15 @@
               "projectName": "laptop-1280",
               "results": [
                 {
-                  "workerIndex": 2,
+                  "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 5236,
+                  "duration": 4068,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:48:00.897Z",
+                  "startTime": "2026-12-02T19:26:29.875Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -6751,15 +6719,15 @@
               "projectName": "phone-360",
               "results": [
                 {
-                  "workerIndex": 1,
+                  "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 5293,
+                  "duration": 4747,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:40:21.315Z",
+                  "startTime": "2026-12-02T19:19:58.625Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -6792,15 +6760,15 @@
               "projectName": "laptop-1280",
               "results": [
                 {
-                  "workerIndex": 2,
+                  "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 5275,
+                  "duration": 4211,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:48:06.145Z",
+                  "startTime": "2026-12-02T19:26:33.952Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -6844,15 +6812,15 @@
               "projectName": "phone-360",
               "results": [
                 {
-                  "workerIndex": 1,
+                  "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 2585,
+                  "duration": 2557,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:40:26.626Z",
+                  "startTime": "2026-12-02T19:20:03.385Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -6885,15 +6853,15 @@
               "projectName": "laptop-1280",
               "results": [
                 {
-                  "workerIndex": 2,
+                  "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 2543,
+                  "duration": 2016,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:48:11.433Z",
+                  "startTime": "2026-12-02T19:26:38.172Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -6937,15 +6905,15 @@
               "projectName": "phone-360",
               "results": [
                 {
-                  "workerIndex": 1,
+                  "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 5651,
+                  "duration": 4041,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:40:29.223Z",
+                  "startTime": "2026-12-02T19:20:05.953Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -6978,15 +6946,15 @@
               "projectName": "laptop-1280",
               "results": [
                 {
-                  "workerIndex": 2,
+                  "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 5012,
+                  "duration": 5074,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:48:13.985Z",
+                  "startTime": "2026-12-02T19:26:40.199Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -7038,15 +7006,15 @@
               "projectName": "phone-360",
               "results": [
                 {
-                  "workerIndex": 1,
+                  "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 636,
+                  "duration": 655,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:40:35.146Z",
+                  "startTime": "2026-12-02T19:20:10.334Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -7079,15 +7047,15 @@
               "projectName": "laptop-1280",
               "results": [
                 {
-                  "workerIndex": 2,
+                  "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1178,
+                  "duration": 626,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:48:19.296Z",
+                  "startTime": "2026-12-02T19:26:45.549Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -7127,7 +7095,7 @@
                 },
                 {
                   "type": "NL-01 ms",
-                  "description": "1510"
+                  "description": "792"
                 }
               ],
               "expectedStatus": "passed",
@@ -7135,15 +7103,15 @@
               "projectName": "phone-360",
               "results": [
                 {
-                  "workerIndex": 1,
+                  "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 2715,
+                  "duration": 1799,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:40:41.904Z",
+                  "startTime": "2026-12-02T19:20:16.113Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -7155,7 +7123,7 @@
                     },
                     {
                       "type": "NL-01 ms",
-                      "description": "1510"
+                      "description": "792"
                     }
                   ],
                   "attachments": []
@@ -7176,7 +7144,7 @@
                 },
                 {
                   "type": "NL-01 ms",
-                  "description": "800"
+                  "description": "902"
                 }
               ],
               "expectedStatus": "passed",
@@ -7184,15 +7152,15 @@
               "projectName": "laptop-1280",
               "results": [
                 {
-                  "workerIndex": 2,
+                  "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1894,
+                  "duration": 1901,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:48:26.031Z",
+                  "startTime": "2026-12-02T19:26:51.323Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -7204,7 +7172,7 @@
                     },
                     {
                       "type": "NL-01 ms",
-                      "description": "800"
+                      "description": "902"
                     }
                   ],
                   "attachments": []
@@ -7240,15 +7208,15 @@
               "projectName": "phone-360",
               "results": [
                 {
-                  "workerIndex": 1,
+                  "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 82,
+                  "duration": 78,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:40:44.631Z",
+                  "startTime": "2026-12-02T19:20:17.924Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -7281,15 +7249,15 @@
               "projectName": "laptop-1280",
               "results": [
                 {
-                  "workerIndex": 2,
+                  "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 187,
+                  "duration": 103,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:48:27.934Z",
+                  "startTime": "2026-12-02T19:26:53.233Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -7333,15 +7301,15 @@
               "projectName": "phone-360",
               "results": [
                 {
-                  "workerIndex": 1,
+                  "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1422,
+                  "duration": 722,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:40:44.725Z",
+                  "startTime": "2026-12-02T19:20:18.011Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -7374,15 +7342,15 @@
               "projectName": "laptop-1280",
               "results": [
                 {
-                  "workerIndex": 2,
+                  "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1395,
+                  "duration": 738,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:48:28.131Z",
+                  "startTime": "2026-12-02T19:26:53.346Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -7432,15 +7400,15 @@
                   "projectName": "phone-360",
                   "results": [
                     {
-                      "workerIndex": 1,
+                      "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 3432,
+                      "duration": 2382,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T18:40:46.545Z",
+                      "startTime": "2026-12-02T19:20:18.975Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -7455,15 +7423,15 @@
                   "projectName": "laptop-1280",
                   "results": [
                     {
-                      "workerIndex": 2,
+                      "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2959,
+                      "duration": 2401,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T18:48:29.766Z",
+                      "startTime": "2026-12-02T19:26:54.322Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -7489,15 +7457,15 @@
                   "projectName": "phone-360",
                   "results": [
                     {
-                      "workerIndex": 1,
+                      "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2784,
+                      "duration": 2310,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T18:40:49.993Z",
+                      "startTime": "2026-12-02T19:20:21.369Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -7512,15 +7480,15 @@
                   "projectName": "laptop-1280",
                   "results": [
                     {
-                      "workerIndex": 2,
+                      "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2871,
+                      "duration": 2266,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T18:48:32.738Z",
+                      "startTime": "2026-12-02T19:26:56.737Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -7546,15 +7514,15 @@
                   "projectName": "phone-360",
                   "results": [
                     {
-                      "workerIndex": 1,
+                      "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 6055,
+                      "duration": 4992,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T18:40:52.790Z",
+                      "startTime": "2026-12-02T19:20:23.691Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -7569,15 +7537,15 @@
                   "projectName": "laptop-1280",
                   "results": [
                     {
-                      "workerIndex": 2,
+                      "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 5552,
+                      "duration": 5553,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T18:48:35.622Z",
+                      "startTime": "2026-12-02T19:26:59.017Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -7603,15 +7571,15 @@
                   "projectName": "phone-360",
                   "results": [
                     {
-                      "workerIndex": 1,
+                      "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 6048,
+                      "duration": 6113,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T18:40:58.857Z",
+                      "startTime": "2026-12-02T19:20:28.696Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -7626,15 +7594,15 @@
                   "projectName": "laptop-1280",
                   "results": [
                     {
-                      "workerIndex": 2,
+                      "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 5642,
+                      "duration": 5628,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T18:48:41.192Z",
+                      "startTime": "2026-12-02T19:27:04.587Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -7660,15 +7628,15 @@
                   "projectName": "phone-360",
                   "results": [
                     {
-                      "workerIndex": 1,
+                      "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 5846,
+                      "duration": 4657,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T18:41:04.918Z",
+                      "startTime": "2026-12-02T19:20:34.828Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -7683,15 +7651,15 @@
                   "projectName": "laptop-1280",
                   "results": [
                     {
-                      "workerIndex": 2,
+                      "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 4662,
+                      "duration": 4801,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T18:48:46.859Z",
+                      "startTime": "2026-12-02T19:27:10.235Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -7717,15 +7685,15 @@
                   "projectName": "phone-360",
                   "results": [
                     {
-                      "workerIndex": 1,
+                      "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1364,
+                      "duration": 1387,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T18:41:10.773Z",
+                      "startTime": "2026-12-02T19:20:39.495Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -7740,15 +7708,15 @@
                   "projectName": "laptop-1280",
                   "results": [
                     {
-                      "workerIndex": 2,
+                      "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1397,
+                      "duration": 1387,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T18:48:51.531Z",
+                      "startTime": "2026-12-02T19:27:15.051Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -7774,15 +7742,15 @@
                   "projectName": "phone-360",
                   "results": [
                     {
-                      "workerIndex": 1,
+                      "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 7225,
+                      "duration": 6189,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T18:41:12.146Z",
+                      "startTime": "2026-12-02T19:20:40.894Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -7797,15 +7765,15 @@
                   "projectName": "laptop-1280",
                   "results": [
                     {
-                      "workerIndex": 2,
+                      "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 6428,
+                      "duration": 5767,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T18:48:52.942Z",
+                      "startTime": "2026-12-02T19:27:16.451Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -7831,15 +7799,15 @@
                   "projectName": "phone-360",
                   "results": [
                     {
-                      "workerIndex": 1,
+                      "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 4840,
+                      "duration": 3559,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T18:41:19.391Z",
+                      "startTime": "2026-12-02T19:20:47.104Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -7854,15 +7822,15 @@
                   "projectName": "laptop-1280",
                   "results": [
                     {
-                      "workerIndex": 2,
+                      "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 4821,
+                      "duration": 3630,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T18:48:59.393Z",
+                      "startTime": "2026-12-02T19:27:22.238Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -7888,15 +7856,15 @@
                   "projectName": "phone-360",
                   "results": [
                     {
-                      "workerIndex": 1,
+                      "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 8153,
+                      "duration": 6951,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T18:41:24.244Z",
+                      "startTime": "2026-12-02T19:20:50.675Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -7911,15 +7879,15 @@
                   "projectName": "laptop-1280",
                   "results": [
                     {
-                      "workerIndex": 2,
+                      "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 8915,
+                      "duration": 7170,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T18:49:04.225Z",
+                      "startTime": "2026-12-02T19:27:25.883Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -7945,15 +7913,15 @@
                   "projectName": "phone-360",
                   "results": [
                     {
-                      "workerIndex": 1,
+                      "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 6607,
+                      "duration": 7032,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T18:41:32.404Z",
+                      "startTime": "2026-12-02T19:20:57.638Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -7968,15 +7936,15 @@
                   "projectName": "laptop-1280",
                   "results": [
                     {
-                      "workerIndex": 2,
+                      "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 6610,
+                      "duration": 7248,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T18:49:13.151Z",
+                      "startTime": "2026-12-02T19:27:33.066Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -8019,15 +7987,15 @@
                   "projectName": "phone-360",
                   "results": [
                     {
-                      "workerIndex": 1,
+                      "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1765,
+                      "duration": 1740,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T18:41:39.043Z",
+                      "startTime": "2026-12-02T19:21:04.695Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -8042,15 +8010,15 @@
                   "projectName": "laptop-1280",
                   "results": [
                     {
-                      "workerIndex": 2,
+                      "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1830,
+                      "duration": 1279,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T18:49:19.785Z",
+                      "startTime": "2026-12-02T19:27:40.336Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -8076,15 +8044,15 @@
                   "projectName": "phone-360",
                   "results": [
                     {
-                      "workerIndex": 1,
+                      "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 3163,
+                      "duration": 2597,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T18:41:40.814Z",
+                      "startTime": "2026-12-02T19:21:06.441Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -8099,15 +8067,15 @@
                   "projectName": "laptop-1280",
                   "results": [
                     {
-                      "workerIndex": 2,
+                      "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2727,
+                      "duration": 2624,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T18:49:21.621Z",
+                      "startTime": "2026-12-02T19:27:41.622Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -8133,15 +8101,15 @@
                   "projectName": "phone-360",
                   "results": [
                     {
-                      "workerIndex": 1,
+                      "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 5557,
+                      "duration": 4746,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T18:41:43.986Z",
+                      "startTime": "2026-12-02T19:21:09.052Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -8156,15 +8124,15 @@
                   "projectName": "laptop-1280",
                   "results": [
                     {
-                      "workerIndex": 2,
+                      "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 5378,
+                      "duration": 4886,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T18:49:24.359Z",
+                      "startTime": "2026-12-02T19:27:44.261Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -8190,15 +8158,15 @@
                   "projectName": "phone-360",
                   "results": [
                     {
-                      "workerIndex": 1,
+                      "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 3597,
+                      "duration": 2591,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T18:41:49.548Z",
+                      "startTime": "2026-12-02T19:21:13.804Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -8213,15 +8181,15 @@
                   "projectName": "laptop-1280",
                   "results": [
                     {
-                      "workerIndex": 2,
+                      "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 3125,
+                      "duration": 2575,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T18:49:29.744Z",
+                      "startTime": "2026-12-02T19:27:49.155Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -8247,15 +8215,15 @@
                   "projectName": "phone-360",
                   "results": [
                     {
-                      "workerIndex": 1,
+                      "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 3895,
+                      "duration": 3224,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T18:41:53.155Z",
+                      "startTime": "2026-12-02T19:21:16.408Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -8270,15 +8238,15 @@
                   "projectName": "laptop-1280",
                   "results": [
                     {
-                      "workerIndex": 2,
+                      "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 3843,
+                      "duration": 3217,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T18:49:32.883Z",
+                      "startTime": "2026-12-02T19:27:51.744Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -8304,15 +8272,15 @@
                   "projectName": "phone-360",
                   "results": [
                     {
-                      "workerIndex": 1,
+                      "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1821,
+                      "duration": 1320,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T18:41:57.059Z",
+                      "startTime": "2026-12-02T19:21:19.643Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -8327,15 +8295,15 @@
                   "projectName": "laptop-1280",
                   "results": [
                     {
-                      "workerIndex": 2,
+                      "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1853,
+                      "duration": 1324,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T18:49:36.739Z",
+                      "startTime": "2026-12-02T19:27:54.974Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -8361,15 +8329,15 @@
                   "projectName": "phone-360",
                   "results": [
                     {
-                      "workerIndex": 1,
+                      "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2354,
+                      "duration": 1301,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T18:41:58.884Z",
+                      "startTime": "2026-12-02T19:21:20.968Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -8384,15 +8352,15 @@
                   "projectName": "laptop-1280",
                   "results": [
                     {
-                      "workerIndex": 2,
+                      "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1307,
+                      "duration": 1280,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T18:49:38.597Z",
+                      "startTime": "2026-12-02T19:27:56.303Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -8428,15 +8396,15 @@
               "projectName": "phone-360",
               "results": [
                 {
-                  "workerIndex": 1,
+                  "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 12315,
+                  "duration": 4758,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:42:01.255Z",
+                  "startTime": "2026-12-02T19:21:22.283Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -8451,15 +8419,15 @@
               "projectName": "laptop-1280",
               "results": [
                 {
-                  "workerIndex": 2,
+                  "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 5349,
+                  "duration": 5288,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:49:39.920Z",
+                  "startTime": "2026-12-02T19:27:57.598Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -8485,15 +8453,15 @@
               "projectName": "phone-360",
               "results": [
                 {
-                  "workerIndex": 1,
+                  "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 11731,
+                  "duration": 5291,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:42:13.596Z",
+                  "startTime": "2026-12-02T19:21:27.057Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -8508,15 +8476,15 @@
               "projectName": "laptop-1280",
               "results": [
                 {
-                  "workerIndex": 2,
+                  "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 6465,
+                  "duration": 5869,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:49:45.286Z",
+                  "startTime": "2026-12-02T19:28:02.902Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -8542,15 +8510,15 @@
               "projectName": "phone-360",
               "results": [
                 {
-                  "workerIndex": 1,
+                  "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 4458,
+                  "duration": 3657,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:42:25.339Z",
+                  "startTime": "2026-12-02T19:21:32.363Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -8565,15 +8533,15 @@
               "projectName": "laptop-1280",
               "results": [
                 {
-                  "workerIndex": 2,
+                  "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 3760,
+                  "duration": 4402,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:49:51.769Z",
+                  "startTime": "2026-12-02T19:28:08.788Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -8599,15 +8567,15 @@
               "projectName": "phone-360",
               "results": [
                 {
-                  "workerIndex": 1,
+                  "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 7719,
+                  "duration": 5961,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:42:29.813Z",
+                  "startTime": "2026-12-02T19:21:36.037Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -8622,15 +8590,15 @@
               "projectName": "laptop-1280",
               "results": [
                 {
-                  "workerIndex": 2,
+                  "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 6594,
+                  "duration": 6042,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:49:55.545Z",
+                  "startTime": "2026-12-02T19:28:13.206Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -8656,15 +8624,15 @@
               "projectName": "phone-360",
               "results": [
                 {
-                  "workerIndex": 1,
+                  "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 5832,
+                  "duration": 5770,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:42:37.546Z",
+                  "startTime": "2026-12-02T19:21:42.012Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -8679,15 +8647,15 @@
               "projectName": "laptop-1280",
               "results": [
                 {
-                  "workerIndex": 2,
+                  "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 5836,
+                  "duration": 5330,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:50:02.152Z",
+                  "startTime": "2026-12-02T19:28:19.264Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -8713,15 +8681,15 @@
               "projectName": "phone-360",
               "results": [
                 {
-                  "workerIndex": 1,
+                  "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 13834,
+                  "duration": 9984,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:42:43.395Z",
+                  "startTime": "2026-12-02T19:21:47.798Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -8736,15 +8704,15 @@
               "projectName": "laptop-1280",
               "results": [
                 {
-                  "workerIndex": 2,
+                  "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 10184,
+                  "duration": 8640,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:50:08.003Z",
+                  "startTime": "2026-12-02T19:28:24.610Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -8770,15 +8738,15 @@
               "projectName": "phone-360",
               "results": [
                 {
-                  "workerIndex": 1,
+                  "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 10278,
+                  "duration": 9198,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:42:57.250Z",
+                  "startTime": "2026-12-02T19:21:57.805Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -8793,15 +8761,15 @@
               "projectName": "laptop-1280",
               "results": [
                 {
-                  "workerIndex": 2,
+                  "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 10430,
+                  "duration": 9754,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:50:18.215Z",
+                  "startTime": "2026-12-02T19:28:33.275Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -8844,15 +8812,15 @@
               "projectName": "phone-360",
               "results": [
                 {
-                  "workerIndex": 1,
+                  "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1279,
+                  "duration": 1262,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:43:07.578Z",
+                  "startTime": "2026-12-02T19:22:07.034Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -8885,15 +8853,15 @@
               "projectName": "laptop-1280",
               "results": [
                 {
-                  "workerIndex": 2,
+                  "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1297,
+                  "duration": 1273,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:50:28.675Z",
+                  "startTime": "2026-12-02T19:28:43.060Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -8937,15 +8905,15 @@
               "projectName": "phone-360",
               "results": [
                 {
-                  "workerIndex": 1,
+                  "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 5985,
+                  "duration": 5522,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:43:19.726Z",
+                  "startTime": "2026-12-02T19:22:18.015Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -8978,15 +8946,15 @@
               "projectName": "laptop-1280",
               "results": [
                 {
-                  "workerIndex": 2,
+                  "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 6039,
+                  "duration": 4935,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:50:42.657Z",
+                  "startTime": "2026-12-02T19:28:53.472Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -9030,15 +8998,15 @@
               "projectName": "phone-360",
               "results": [
                 {
-                  "workerIndex": 1,
+                  "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 975,
+                  "duration": 947,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:43:25.722Z",
+                  "startTime": "2026-12-02T19:22:23.548Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -9071,15 +9039,15 @@
               "projectName": "laptop-1280",
               "results": [
                 {
-                  "workerIndex": 2,
+                  "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 962,
+                  "duration": 950,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:50:48.705Z",
+                  "startTime": "2026-12-02T19:28:58.419Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -9123,15 +9091,15 @@
               "projectName": "phone-360",
               "results": [
                 {
-                  "workerIndex": 1,
+                  "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1775,
+                  "duration": 1752,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:43:26.709Z",
+                  "startTime": "2026-12-02T19:22:24.507Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -9164,15 +9132,15 @@
               "projectName": "laptop-1280",
               "results": [
                 {
-                  "workerIndex": 2,
+                  "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1763,
+                  "duration": 1765,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:50:49.688Z",
+                  "startTime": "2026-12-02T19:28:59.381Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -9216,15 +9184,15 @@
               "projectName": "phone-360",
               "results": [
                 {
-                  "workerIndex": 1,
+                  "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1744,
+                  "duration": 1742,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:43:28.495Z",
+                  "startTime": "2026-12-02T19:22:26.270Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -9257,15 +9225,15 @@
               "projectName": "laptop-1280",
               "results": [
                 {
-                  "workerIndex": 2,
+                  "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1838,
+                  "duration": 1747,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:50:51.466Z",
+                  "startTime": "2026-12-02T19:29:01.157Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -9309,15 +9277,15 @@
               "projectName": "phone-360",
               "results": [
                 {
-                  "workerIndex": 1,
+                  "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 2630,
+                  "duration": 2095,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:43:30.251Z",
+                  "startTime": "2026-12-02T19:22:28.025Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -9350,15 +9318,15 @@
               "projectName": "laptop-1280",
               "results": [
                 {
-                  "workerIndex": 2,
+                  "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 2621,
+                  "duration": 2651,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:50:53.335Z",
+                  "startTime": "2026-12-02T19:29:02.917Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -9402,15 +9370,15 @@
               "projectName": "phone-360",
               "results": [
                 {
-                  "workerIndex": 1,
+                  "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 981,
+                  "duration": 963,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:43:32.896Z",
+                  "startTime": "2026-12-02T19:22:30.134Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -9443,15 +9411,15 @@
               "projectName": "laptop-1280",
               "results": [
                 {
-                  "workerIndex": 2,
+                  "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 985,
+                  "duration": 958,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:50:55.974Z",
+                  "startTime": "2026-12-02T19:29:05.582Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -9495,15 +9463,15 @@
               "projectName": "phone-360",
               "results": [
                 {
-                  "workerIndex": 1,
+                  "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 938,
+                  "duration": 930,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:43:33.889Z",
+                  "startTime": "2026-12-02T19:22:31.107Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -9536,15 +9504,15 @@
               "projectName": "laptop-1280",
               "results": [
                 {
-                  "workerIndex": 2,
+                  "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 954,
+                  "duration": 925,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:50:56.971Z",
+                  "startTime": "2026-12-02T19:29:06.550Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -9588,15 +9556,15 @@
               "projectName": "phone-360",
               "results": [
                 {
-                  "workerIndex": 1,
+                  "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 2634,
+                  "duration": 2605,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:43:34.840Z",
+                  "startTime": "2026-12-02T19:22:32.048Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -9629,15 +9597,15 @@
               "projectName": "laptop-1280",
               "results": [
                 {
-                  "workerIndex": 2,
+                  "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 2809,
+                  "duration": 2603,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:50:57.938Z",
+                  "startTime": "2026-12-02T19:29:07.485Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -9681,15 +9649,15 @@
               "projectName": "phone-360",
               "results": [
                 {
-                  "workerIndex": 1,
+                  "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 149,
+                  "duration": 140,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:43:37.501Z",
+                  "startTime": "2026-12-02T19:22:34.667Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -9722,15 +9690,15 @@
               "projectName": "laptop-1280",
               "results": [
                 {
-                  "workerIndex": 2,
+                  "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 152,
+                  "duration": 137,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:51:00.808Z",
+                  "startTime": "2026-12-02T19:29:10.104Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -9774,7 +9742,7 @@
               "projectName": "phone-360",
               "results": [
                 {
-                  "workerIndex": 1,
+                  "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
                   "duration": 88,
@@ -9782,7 +9750,7 @@
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:43:37.663Z",
+                  "startTime": "2026-12-02T19:22:34.819Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -9815,15 +9783,15 @@
               "projectName": "laptop-1280",
               "results": [
                 {
-                  "workerIndex": 2,
+                  "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 92,
+                  "duration": 88,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:51:00.972Z",
+                  "startTime": "2026-12-02T19:29:10.254Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -9867,15 +9835,15 @@
               "projectName": "phone-360",
               "results": [
                 {
-                  "workerIndex": 1,
+                  "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 2113,
+                  "duration": 2060,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:43:37.759Z",
+                  "startTime": "2026-12-02T19:22:34.916Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -9908,15 +9876,15 @@
               "projectName": "laptop-1280",
               "results": [
                 {
-                  "workerIndex": 2,
+                  "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 2098,
+                  "duration": 2077,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:51:01.077Z",
+                  "startTime": "2026-12-02T19:29:10.351Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -9960,15 +9928,15 @@
               "projectName": "phone-360",
               "results": [
                 {
-                  "workerIndex": 1,
+                  "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 2013,
+                  "duration": 1977,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:43:39.882Z",
+                  "startTime": "2026-12-02T19:22:36.987Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -10001,15 +9969,15 @@
               "projectName": "laptop-1280",
               "results": [
                 {
-                  "workerIndex": 2,
+                  "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 2085,
+                  "duration": 1949,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:51:03.187Z",
+                  "startTime": "2026-12-02T19:29:12.438Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -10053,15 +10021,15 @@
               "projectName": "phone-360",
               "results": [
                 {
-                  "workerIndex": 1,
+                  "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 2635,
+                  "duration": 2567,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:43:41.909Z",
+                  "startTime": "2026-12-02T19:22:38.976Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -10094,15 +10062,15 @@
               "projectName": "laptop-1280",
               "results": [
                 {
-                  "workerIndex": 2,
+                  "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 2636,
+                  "duration": 2590,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:51:05.287Z",
+                  "startTime": "2026-12-02T19:29:14.398Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -10146,15 +10114,15 @@
               "projectName": "phone-360",
               "results": [
                 {
-                  "workerIndex": 1,
+                  "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1825,
+                  "duration": 1809,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:43:44.558Z",
+                  "startTime": "2026-12-02T19:22:41.555Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -10187,15 +10155,15 @@
               "projectName": "laptop-1280",
               "results": [
                 {
-                  "workerIndex": 2,
+                  "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1808,
+                  "duration": 1795,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:51:07.938Z",
+                  "startTime": "2026-12-02T19:29:17.000Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -10239,15 +10207,15 @@
               "projectName": "phone-360",
               "results": [
                 {
-                  "workerIndex": 1,
+                  "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 4298,
+                  "duration": 4222,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:43:46.395Z",
+                  "startTime": "2026-12-02T19:22:43.374Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -10280,15 +10248,15 @@
               "projectName": "laptop-1280",
               "results": [
                 {
-                  "workerIndex": 2,
+                  "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 4332,
+                  "duration": 3771,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:51:09.757Z",
+                  "startTime": "2026-12-02T19:29:18.806Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -10332,15 +10300,15 @@
               "projectName": "phone-360",
               "results": [
                 {
-                  "workerIndex": 1,
+                  "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1769,
+                  "duration": 1772,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:43:50.714Z",
+                  "startTime": "2026-12-02T19:22:47.618Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -10373,15 +10341,15 @@
               "projectName": "laptop-1280",
               "results": [
                 {
-                  "workerIndex": 2,
+                  "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1806,
+                  "duration": 2287,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:51:14.112Z",
+                  "startTime": "2026-12-02T19:29:22.600Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -10425,15 +10393,15 @@
               "projectName": "phone-360",
               "results": [
                 {
-                  "workerIndex": 1,
+                  "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 137,
+                  "duration": 142,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:43:52.496Z",
+                  "startTime": "2026-12-02T19:22:49.403Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -10466,15 +10434,15 @@
               "projectName": "laptop-1280",
               "results": [
                 {
-                  "workerIndex": 2,
+                  "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 164,
+                  "duration": 134,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:51:15.931Z",
+                  "startTime": "2026-12-02T19:29:24.900Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -10518,15 +10486,15 @@
               "projectName": "phone-360",
               "results": [
                 {
-                  "workerIndex": 1,
+                  "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 4334,
+                  "duration": 3632,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:43:52.644Z",
+                  "startTime": "2026-12-02T19:22:49.557Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -10559,15 +10527,15 @@
               "projectName": "laptop-1280",
               "results": [
                 {
-                  "workerIndex": 2,
+                  "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 3639,
+                  "duration": 3092,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:51:16.108Z",
+                  "startTime": "2026-12-02T19:29:25.045Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -10611,15 +10579,15 @@
               "projectName": "phone-360",
               "results": [
                 {
-                  "workerIndex": 1,
+                  "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1881,
+                  "duration": 1822,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:43:56.992Z",
+                  "startTime": "2026-12-02T19:22:53.201Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -10652,15 +10620,15 @@
               "projectName": "laptop-1280",
               "results": [
                 {
-                  "workerIndex": 2,
+                  "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1827,
+                  "duration": 1833,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:51:19.761Z",
+                  "startTime": "2026-12-02T19:29:28.151Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -10704,15 +10672,15 @@
               "projectName": "phone-360",
               "results": [
                 {
-                  "workerIndex": 1,
+                  "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 2777,
+                  "duration": 2759,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:43:58.887Z",
+                  "startTime": "2026-12-02T19:22:55.035Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -10745,15 +10713,15 @@
               "projectName": "laptop-1280",
               "results": [
                 {
-                  "workerIndex": 2,
+                  "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 3272,
+                  "duration": 2828,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-02T18:51:21.598Z",
+                  "startTime": "2026-12-02T19:29:29.997Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -10780,11 +10748,11 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-02T18:36:12.829Z",
-    "duration": 913933.2609999999,
-    "expected": 243,
+    "startTime": "2026-12-02T19:16:18.445Z",
+    "duration": 796316.545,
+    "expected": 244,
     "skipped": 0,
-    "unexpected": 1,
+    "unexpected": 0,
     "flaky": 0
   }
 }
