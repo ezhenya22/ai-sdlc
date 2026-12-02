@@ -1,13 +1,20 @@
 // ST-18: "Add to Home Screen" (AC-18.4) and an icon that opens this same room (AC-18.5).
 // Where the browser has its own install prompt (Chrome on Android), it fires `beforeinstallprompt` once; we keep it and
 // open it from our button. Where it has none (Safari on iPhone), the card shows the written steps instead.
-type InstallPrompt = Event & { prompt: () => Promise<void> };
+type InstallPrompt = Event & { prompt: () => Promise<void>; userChoice?: Promise<unknown> };
 let deferred: InstallPrompt | null = null;
 const listeners = new Set<() => void>();
 if (typeof window !== 'undefined') {
   addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferred = e as InstallPrompt; listeners.forEach((f) => f()); });
 }
-export const installPrompt = () => deferred;
+/** A browser's prompt can be opened once (review Check J5, ST-18): opened, it is dropped, so a second tap gets the
+ *  written steps instead of a call the browser rejects. */
+export async function openInstallPrompt(): Promise<boolean> {
+  const p = deferred;
+  if (!p) return false;
+  deferred = null;
+  try { await p.prompt(); await p.userChoice; return true; } catch { return false; }
+}
 export function onInstallPrompt(f: () => void) { listeners.add(f); return () => { listeners.delete(f); }; }
 
 /** True when the page runs as the installed app (opened from the home-screen icon). */

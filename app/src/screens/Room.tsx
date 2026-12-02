@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import QRCode from 'qrcode';
 import { groupCode, shortLink, type Seat } from '../lib/session';
-import { dismissInstall, installDismissed, installPrompt, onInstallPrompt, standalone } from '../lib/install';
+import { dismissInstall, installDismissed, onInstallPrompt, openInstallPrompt, standalone } from '../lib/install';
 
 const ROLE_NAME = { traveler: 'Traveler', manager: 'Manager', org_leader: 'Org leader' } as const;
 
@@ -164,13 +164,13 @@ export function Refused({ seat, title, onBack }: { seat: Seat; title: string; on
 }
 
 /** The room this device opened, offered before any new room is created (AC-18.3, prototype #st18-own-room). */
-export function OwnRoom({ seat, busy, onContinue }: { seat: Seat; busy: boolean; onContinue: () => void }) {
+export function OwnRoom({ seat, onContinue }: { seat: Seat; onContinue: () => void }) {
   return (
     <section aria-labelledby="h-own">
       <h2 id="h-own">Your room on this device</h2>
       <p className="seatline">This window has no seat yet · opened with no room link</p>
       <RoomCode code={seat.code} />
-      <button className="btn" disabled={busy} onClick={onContinue}>Continue as {ROLE_NAME[seat.role]} · {seat.persona}</button>
+      <button className="btn" onClick={onContinue}>Continue as {ROLE_NAME[seat.role]} · {seat.persona}</button>
     </section>
   );
 }
@@ -184,8 +184,7 @@ export function InstallOffer() {
   useEffect(() => onInstallPrompt(() => rerender((n) => n + 1)), []);
   if (hidden) return null;
   const add = async () => {
-    const p = installPrompt();
-    if (p) await p.prompt(); else setSteps(true);
+    if (!(await openInstallPrompt())) setSteps(true);
   };
   return (
     <div className="card" data-testid="install">

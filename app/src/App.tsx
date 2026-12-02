@@ -13,7 +13,7 @@ type View =
   | { kind: 'closed'; expired: boolean }
   | { kind: 'limited' }
   | { kind: 'pick'; code: string; busy: boolean; heldInRoom: number; continueAs: Seat[]; canTake: boolean; refusal: string | null }
-  | { kind: 'own'; seat: Seat; busy: boolean }
+  | { kind: 'own'; seat: Seat }
   | { kind: 'seat'; seat: Seat; justSeated?: boolean };
 
 const roomFromUrl = () => new URLSearchParams(location.search).get('r')?.toUpperCase() ?? null;
@@ -72,7 +72,7 @@ export function App() {
       const own = openedRoom();
       if (own && (await roomStatus(own.code)) === 'open') {
         const seat = await loadSeat(own.seat_id);
-        if (seat) return setView({ kind: 'own', seat, busy: false });
+        if (seat) return setView({ kind: 'own', seat });
       }
       const opened = await openRoom();
       setView({ kind: 'seat', seat: (await loadSeat(opened.seat_id)) ?? opened });   // with the room's id, for live updates
@@ -119,7 +119,7 @@ export function App() {
   else if (view.kind === 'error') body = <p className="msg bad" role="alert">{view.message}</p>;
   else if (view.kind === 'closed') body = <Closed expired={view.expired} onOpenOwn={openOwn} />;
   else if (view.kind === 'limited') body = <Limited />;
-  else if (view.kind === 'own') body = <OwnRoom seat={view.seat} busy={view.busy} onContinue={() => resume(view.seat)} />;
+  else if (view.kind === 'own') body = <OwnRoom seat={view.seat} onContinue={() => resume(view.seat)} />;
   else if (view.kind === 'pick') body = <PickSeat code={view.code} busy={view.busy} heldInRoom={view.heldInRoom} continueAs={view.continueAs} canTake={view.canTake}
     refusal={view.refusal} onPick={pick} onContinue={resume} />;
   else if (refused) body = <Refused seat={view.seat} title={refused} onBack={() => go('')} />;
