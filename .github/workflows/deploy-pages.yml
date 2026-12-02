@@ -1,0 +1,98 @@
+# Deploy (ADR-009 "hosting" and "release-freeze" lines, DEP-06, DEP-08): builds the app against the LIVE project and
+# publishes it with the public pages to GitHub Pages at eugenetarasov.com/ai-sdlc (app at /ai-sdlc/app/).
+# Off until the owner says go: the job runs only when the repository variable DEPLOY_LIVE is "on" (MS-17).
+# Database migrations never run here: they reach LIVE from the owner's Mac, on his word (ADR-010), so GitHub holds no
+# LIVE database secret. Secrets (names only): SUPABASE_LIVE_URL, SUPABASE_LIVE_PUBLISHABLE_KEY (the publishable key is
+# meant to sit in the app; row-level security protects the data).
+name: deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: vars.DEPLOY_LIVE == 'on'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Release freeze (docs/travel/infra/release-freeze.md)
+        id: freeze
+        env:
+          MESSAGE: ${{ github.event.head_commit.message }}
+        run: |
+          from=$(sed -n 's/^freeze_from: *//p' docs/travel/infra/release-freeze.md | head -1)
+          now=$(date -u +%s)
+          if [ -n "$from" ] && [ "$from" != "none" ] && [ "$now" -ge "$(date -u -d "$from" +%s)" ]; then
+            if printf '%s' "$MESSAGE" | grep -q 'freeze-exception:'; then
+              echo "In the freeze since $from; deploying under the commit's freeze-exception."
+              echo "skip=false" >> "$GITHUB_OUTPUT"
+            else
+              echo "::notice::In the release freeze since $from and the commit carries no freeze-exception: not deployed."
+              echo "skip=true" >> "$GITHUB_OUTPUT"
+            fi
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: The build points at the live project
+        if: steps.freeze.outputs.skip != 'true'
+        env:
+          URL: ${{ secrets.SUPABASE_LIVE_URL }}
+          KEY: ${{ secrets.SUPABASE_LIVE_PUBLISHABLE_KEY }}
+        run: |
+          [ -n "$URL" ] && [ -n "$KEY" ] || { echo "SUPABASE_LIVE_URL or SUPABASE_LIVE_PUBLISHABLE_KEY is not set"; exit 1; }
+          case "$URL" in https://nmbvqcwzulhdktzhcpbf.supabase.co*) ;; *) echo "SUPABASE_LIVE_URL is not the live project"; exit 1;; esac
+
+      - uses: actions/setup-node@v4
+        if: steps.freeze.outputs.skip != 'true'
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Build the app
+        if: steps.freeze.outputs.skip != 'true'
+        env:
+          VITE_SUPABASE_URL: ${{ secrets.SUPABASE_LIVE_URL }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_LIVE_PUBLISHABLE_KEY }}
+        run: npm ci && npm run build
+
+      - name: No secret in the built app (secret_scan)
+        if: steps.freeze.outputs.skip != 'true'
+        run: python3 -I .claude/skills/_shared/secret_scan.py dist
+
+      - name: Assemble the site (public pages + the app at app/)
+        if: steps.freeze.outputs.skip != 'true'
+        run: |
+          mkdir _site
+          cp index.html .nojekyll README.md _site/
+          cp -R docs program sdlc policy _site/
+          cp -R dist/app _site/app
+          test -f _site/app/index.html && grep -q '/ai-sdlc/app/' _site/app/index.html
+
+      - uses: actions/configure-pages@v5
+        id: pages
+        if: steps.freeze.outputs.skip != 'true'
+
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.freeze.outputs.skip != 'true'
+        with:
+          path: _site
+
+      - uses: actions/deploy-pages@v4
+        if: steps.freeze.outputs.skip != 'true'
