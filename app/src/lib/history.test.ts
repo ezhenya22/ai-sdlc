@@ -37,4 +37,8 @@ describe('ST-05 the history line of each event', () => {
       'Cancelled · Avery (demo) · 2026-11-29 11:55 CT · Reason: Meeting moved online',
     ]);
   });
+  it('AC-05.2 a booked event with no reference (the seeded history) shows its date and total and no reference', () => {
+    expect(historyLine(ev('booked', 'Harper (demo)', '2026-10-15T17:00:00Z', null, { booked_date: '2026-10-15', total: 640 })))
+      .toBe('Booked · Harper (demo) · 2026-10-15 12:00 CT · booked date 2026-10-15 · total $640');
+  });
 });

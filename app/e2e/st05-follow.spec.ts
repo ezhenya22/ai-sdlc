@@ -125,3 +125,16 @@ test('AC-05.2 a trip taken through submit, decline, resubmit, approve and booked
   }
   await shot(trav, info, 'st05-history'); await checkA11y(trav);
 });
+
+test('AC-05.2 a seeded booked trip, opened by the manager, lists its events oldest first and shows no missing value', async () => {
+  const seeded = await sql(`select t.id from public.trips t join public.rooms r on r.id = t.room_id where r.code = $1 and t.seeded and t.status = 'booked' order by t.destination`, [code]);
+  expect(seeded.length).toBeGreaterThan(0);
+  for (const { id } of seeded) {
+    await open(mgr, id);
+    const lines = await mgr.getByTestId('history').getByRole('listitem').allTextContents();
+    expect(lines.length).toBeGreaterThan(1);
+    for (const l of lines) expect(l).not.toMatch(/undefined|null|NaN/);
+    const times = lines.map((l) => l.match(/\d{4}-\d{2}-\d{2} \d{2}:\d{2}/)![0]);
+    expect(times).toEqual([...times].sort());                                                  // oldest first
+  }
+});
