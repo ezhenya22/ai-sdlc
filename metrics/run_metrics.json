@@ -750,5 +750,18 @@
   "human_edits": 0,
   "defects_caught": 2,
   "tokens": null
+ },
+ {
+  "date": "2026-12-02",
+  "stage": "5 Build",
+  "skill": "build-story",
+  "story": "ST-18",
+  "title": "ST-18 built: come back to my seat, merged on Ready 0 Fix",
+  "minutes": 106,
+  "fix_first": 1,
+  "fix_final": 0,
+  "human_edits": 0,
+  "defects_caught": 1,
+  "tokens": null
  }
 ]
