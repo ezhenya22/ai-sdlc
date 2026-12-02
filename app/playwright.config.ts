@@ -10,6 +10,10 @@ export default defineConfig({
   testDir: here('./e2e'),
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
+  // One worker in CI (owner's decision, 2026-12-01): the TEST project throttles guest sign-ups per IP, and a parallel
+  // full run outpaced it (sign-ups unanswered for ~20 minutes, tests stuck on the first screen). Run evidence locally
+  // with --workers=1 for the same reason. No retries: a retry would hide a real NL-01 miss.
+  workers: process.env.CI ? 1 : undefined,
   retries: 0,
   reporter: process.env.CI ? [['list'], ['json', { outputFile: here('../test-results/playwright.json') }]] : 'list',
   use: { baseURL: `http://localhost:${PORT}/ai-sdlc/app/`, trace: 'retain-on-failure' },
