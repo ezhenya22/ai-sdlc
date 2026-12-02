@@ -66,6 +66,8 @@ without sharing the panel's guest limit, and its row-level security and sign-in 
   missed once in each of two full runs. The owner chose a cleanup: every room and every guest left without a seat was
   deleted on TEST only. The next full run passed 244 of 244, with NL-01 at 519 to 902 ms (it had been up to 1,768 ms).
 - New consequence (harder): the test project must be emptied regularly, or NL-01 drifts toward its limit again.
+  `scripts/clean-test.ts` (`npm run clean:test`) does it at the end of every CI run: rooms opened more than 2 hours ago,
+  and guests older than that who hold no seat. It refuses a connection string that names the live project.
 
 ## Requirements served
 - REQ-10 — the panel's guest limit (NL-10) is never used up by tests.

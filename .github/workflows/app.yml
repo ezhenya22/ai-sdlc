@@ -78,6 +78,10 @@ jobs:
       - name: The policy_rules migration is current (gen-policy-migration --check)
         run: npx tsx scripts/gen-policy-migration.ts --check
 
+      - name: Empty the test project of rooms and guests older than 2 hours (clean-test, ADR-010)
+        if: always()
+        run: npm run clean:test
+
       - name: Keep the reports
         if: always()
         uses: actions/upload-artifact@v4

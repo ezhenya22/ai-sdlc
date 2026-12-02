@@ -17,7 +17,8 @@
     "check-sources": "tsx scripts/check-sources.ts",
     "trace": "tsx scripts/trace.ts",
     "migrate:test": "tsx scripts/migrate.ts",
-    "check-seed": "tsx scripts/check-seed.ts"
+    "check-seed": "tsx scripts/check-seed.ts",
+    "clean:test": "tsx scripts/clean-test.ts"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.0",
