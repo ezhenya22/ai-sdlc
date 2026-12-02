@@ -1,7 +1,7 @@
 ---
 doc_type: rollout
 app: travel
-version: 1
+version: 2
 status: draft
 owner: Eugene Tarasov
 sources:
@@ -33,14 +33,14 @@ program would scale. It is not a commitment, a real team or a real person.
 | Walkthrough start, minute 0 (walkthrough date: confirm — Panel lead, by 2026-12-04) | Panel | The room's QR code on the shared screen and its short link in the meeting chat; "open it on your phone, no sign-up, no app store" | Video-call screen share and chat | Product owner |
 | Walkthrough, act 1, minutes 0 to 5 (walkthrough date: confirm — Panel lead, by 2026-12-04) | Panel | Pick Traveler or Manager; every name is invented and every record is demo data | Spoken, on the shared screen | Product owner |
 | Within 1 day after the walkthrough (walkthrough date: confirm — Panel lead, by 2026-12-04) | Panel | Thank-you note with the site link and how to give feedback after the session | Email through the recruiter | Product owner |
-| Before wave 2 starts: confirm — Product owner, by 2026-12-04 | Wave 2 travelers and managers (seed) | What changes: requests, decisions and hand-offs move into the app; booking stays with the approved agency | Team channel of each wave 2 team (seed) | Product owner |
+| Before wave 2 go-live, with training and comms ready by 2027-03-31 (seed MS-08) | Travelers and managers in each of the three wave 2 orgs (seed) | What changes: requests, decisions and hand-offs move into the app; booking stays with the approved agency | Each org's own team channel, from the comms copy the product owner approves (seed DEP-07) | Enablement lead (WS-09, seed) |
 
 ## Training
 | When | Who | What | Format | Owner |
 |---|---|---|---|---|
-| Walkthrough, act 1, minutes 0 to 5 (walkthrough date: confirm — Panel lead, by 2026-12-04) | Panel as travelers | Submit a trip and read its policy flags with their source | Live, guided on the shared screen (panel's time zone, America/Chicago) | Product owner |
-| Walkthrough, act 1, minutes 0 to 5 (walkthrough date: confirm — Panel lead, by 2026-12-04) | Panel as managers | Approve or decline with a reason; see the traveler's screen update within 2 seconds | Live, guided on the shared screen (panel's time zone, America/Chicago) | Product owner |
-| Before wave 2 starts: confirm — Product owner, by 2026-12-04 | Wave 2 travelers and managers in America/Chicago, America/Los_Angeles and Asia/Kolkata (seed) | The same two paths, plus the hand-off summary and recording the agency's confirmation | One recorded 10-minute walkthrough plus one live session per time zone, in that zone's working hours | Product owner |
+| Walkthrough, act 1, minutes 0 to 5 (walkthrough date: confirm — Panel lead, by 2026-12-04) | Panel as travelers | Submit a trip and read its policy flags with their source | Live, guided on the shared screen (panel's time zone, inferred as America/Chicago: confirm — Panel lead, by 2026-12-04) | Product owner |
+| Walkthrough, act 1, minutes 0 to 5 (walkthrough date: confirm — Panel lead, by 2026-12-04) | Panel as managers | Approve or decline with a reason; see the traveler's screen update within 2 seconds | Live, guided on the shared screen (panel's time zone, inferred as America/Chicago: confirm — Panel lead, by 2026-12-04) | Product owner |
+| Before wave 2 go-live, ready by 2027-03-31 (seed MS-08) | Travelers and managers in each of the three wave 2 orgs, by each org's time zone: confirm — Enablement lead, by 2027-03-15 (seed) | The same two paths, plus the hand-off summary and recording the agency's confirmation | One recorded 10-minute walkthrough plus one live session per org time zone, in that zone's working hours | Enablement lead (WS-09, seed) |
 
 ## Metric baseline and target
 | Id | Metric | Baseline | Target | Measured by |
