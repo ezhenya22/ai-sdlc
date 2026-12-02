@@ -1,0 +1,180 @@
+{
+ "schema": "review-code/1",
+ "story": "ST-18",
+ "app": "travel",
+ "reviewed_on": "2026-12-02",
+ "status": "Ready",
+ "counts": {
+  "fix": 0,
+  "check": 3,
+  "note": 0
+ },
+ "judgments": {
+  "criteria": 8,
+  "total": 8,
+  "answered": 8,
+  "missing": [],
+  "rejected": []
+ },
+ "reviewer": {
+  "session": "aa2cb7c7-4356-4fa7-b33d-f292da850a0d"
+ },
+ "author": {
+  "session": "2819c9b5-5806-45c9-8e45-1a78a5f6680b"
+ },
+ "base": "0b3db86b3b0df8a9f3dae077392df00797ff50a8",
+ "head": "acb35a44b3418ef8966a250f352540a71bd9f58a",
+ "record": "docs/travel/build/ST-18.build.json",
+ "reports": [
+  "docs/travel/build/ST-18/vitest.json",
+  "docs/travel/build/ST-18/playwright.json"
+ ],
+ "trace": {
+  "requirements": [
+   "REQ-10"
+  ],
+  "criteria_with_test": 7,
+  "criteria": 7,
+  "rows_with_test": 1,
+  "rows": 1,
+  "criteria_passing": 7,
+  "rows_passing": 1,
+  "commits_citing": 5,
+  "commits": 5,
+  "deferred": [],
+  "closes_here": [],
+  "ok": true
+ },
+ "files": [
+  "app/e2e/st18-return.spec.ts",
+  "app/src/App.tsx",
+  "app/src/lib/install.ts",
+  "app/src/screens/Room.tsx",
+  "app/src/screens/Trips.tsx",
+  "docs/travel/build/ST-18.build.json",
+  "docs/travel/build/ST-18.build.md",
+  "docs/travel/build/ST-18/playwright.json",
+  "docs/travel/build/ST-18/st18-continue-360.png",
+  "docs/travel/build/ST-18/st18-icon-360.png",
+  "docs/travel/build/ST-18/st18-install-360.png",
+  "docs/travel/build/ST-18/st18-other-360.png",
+  "docs/travel/build/ST-18/st18-own-room-360.png",
+  "docs/travel/build/ST-18/st18-two-360.png",
+  "docs/travel/build/ST-18/vitest.json",
+  "docs/travel/packs/ST-18.pack.json",
+  "docs/travel/packs/ST-18.pack.md"
+ ],
+ "screens": [
+  {
+   "screen": "Continue as, after closing the window",
+   "prototype": "docs/travel/prototype/index.html#st18-continue",
+   "adr": null,
+   "screenshot": "docs/travel/build/ST-18/st18-continue-360.png",
+   "width": 360
+  },
+  {
+   "screen": "Your room on this device (the opener, no room link)",
+   "prototype": "docs/travel/prototype/index.html#st18-own-room",
+   "adr": null,
+   "screenshot": "docs/travel/build/ST-18/st18-own-room-360.png",
+   "width": 360
+  },
+  {
+   "screen": "Add to Home Screen offer",
+   "prototype": "docs/travel/prototype/index.html#st18-install",
+   "adr": null,
+   "screenshot": "docs/travel/build/ST-18/st18-install-360.png",
+   "width": 360
+  },
+  {
+   "screen": "Opened from the home-screen icon",
+   "prototype": "docs/travel/prototype/index.html#st18-icon",
+   "adr": null,
+   "screenshot": "docs/travel/build/ST-18/st18-icon-360.png",
+   "width": 360
+  },
+  {
+   "screen": "Another device: no Continue as",
+   "prototype": "docs/travel/prototype/index.html#st18-other",
+   "adr": null,
+   "screenshot": "docs/travel/build/ST-18/st18-other-360.png",
+   "width": 360
+  },
+  {
+   "screen": "Two seats held, none open",
+   "prototype": "docs/travel/prototype/index.html#st18-two",
+   "adr": null,
+   "screenshot": "docs/travel/build/ST-18/st18-two-360.png",
+   "width": 360
+  }
+ ],
+ "not_checked_by_the_script": [
+  "That each \"no\" cell of \"Who may do what\" this story touches is refused by a request sent straight to the server: K23 checks a security test names the row, not what the test does.",
+  "What the screenshots show: a person compares each one with its prototype screen (table above).",
+  "Where the test reports came from: the script reads the reports committed at head (and any given with --reports); it does not prove CI produced them from that commit (K22 only cross-checks their test names against the tests at head).",
+  "Whether each test asserts its criterion's Then: J1."
+ ],
+ "since_last_run": null,
+ "findings": [
+  {
+   "id": "ff79e046",
+   "rule": "J2",
+   "grade": "Check",
+   "where": "The words on screen are the pack's words",
+   "message": "The prototype's #st18-icon line \"Opened from the home-screen icon\" (and its Continue-as-only layout) never appears in the built screenshot recorded beside #st18-icon: the test opens start_url in an ordinary browser window, so the screenshot shows \"This window has no seat yet · same device\" plus Take a new seat, and the standalone branch is not run by any test.",
+   "suggested": "In the AC-18.5 test stub display-mode standalone (e.g. an addInitScript that makes matchMedia('(display-mode: standalone)') match), assert the line \"Opened from the home-screen icon\", and retake st18-icon-360.png; or record the gap in not_done.",
+   "quote": "if (standalone()) return 'Opened from the home-screen icon';",
+   "file": "diff app/src/screens/Room.tsx",
+   "source": "judgment"
+  },
+  {
+   "id": "a843c796",
+   "rule": "J5",
+   "grade": "Check",
+   "where": "Errors and edge paths are handled",
+   "message": "After the person dismisses the browser's own install prompt the kept beforeinstallprompt event is never cleared, so a second tap on Add to Home Screen calls prompt() again, which a real Chrome rejects (it may be called once) as an unhandled rejection and the button silently does nothing; relatedly the own-room offer does not check seatsOpenElsewhere, so an opener whose org-leader window is still open is offered the same seat in a second window (pre-existing from AC-11.1, outside AC-18.3's Given).",
+   "suggested": "In InstallOffer, await userChoice after prompt(), clear the kept event (and fall back to the written steps) and catch a rejected prompt(); optionally skip the own-room offer when its seat is held by another window's lock.",
+   "quote": "if (p) await p.prompt(); else setSteps(true);",
+   "file": "diff app/src/screens/Room.tsx",
+   "source": "judgment"
+  },
+  {
+   "id": "1b1271a6",
+   "rule": "J7",
+   "grade": "Check",
+   "where": "A reviewer can read it",
+   "message": "The 'own' view's busy flag is always false (nothing ever sets it true), so OwnRoom's busy prop and disabled={busy} are dead state that suggest a guard that does not exist.",
+   "suggested": "Either drop busy from the 'own' view and OwnRoom, or set it while resume runs if a double tap needs guarding.",
+   "quote": "if (seat) return setView({ kind: 'own', seat, busy: false });",
+   "file": "diff app/src/App.tsx",
+   "source": "judgment"
+  }
+ ],
+ "passed": [
+  {
+   "id": "J1",
+   "quote": "expect((await roomsOpenedBy(code))[0].n).toBe(1);",
+   "file": "diff app/e2e/st18-return.spec.ts"
+  },
+  {
+   "id": "J3",
+   "quote": "const seat = await loadSeat(own.seat_id);",
+   "file": "diff app/src/App.tsx"
+  },
+  {
+   "id": "J4",
+   "quote": "onContinue={() => resume(view.seat)}",
+   "file": "diff app/src/App.tsx"
+  },
+  {
+   "id": "J6",
+   "quote": "const seatCode = view.kind === 'seat' ? view.seat.code : null;",
+   "file": "diff app/src/App.tsx"
+  },
+  {
+   "id": "J8",
+   "quote": "Q-13 is still open: whether a seat survives from the browser into the installed app on a real iPhone and a real Android phone",
+   "file": "docs/travel/build/ST-18.build.json"
+  }
+ ]
+}
