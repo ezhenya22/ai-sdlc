@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import QRCode from 'qrcode';
 import { groupCode, shortLink, type Seat } from '../lib/session';
+import { dismissInstall, installDismissed, installPrompt, onInstallPrompt, standalone } from '../lib/install';
 
 const ROLE_NAME = { traveler: 'Traveler', manager: 'Manager', org_leader: 'Org leader' } as const;
 
@@ -73,6 +74,7 @@ export function Invite({ seat, onBack }: { seat: Seat; onBack: () => void }) {
 function pickSeatLine(refused: boolean, heldInRoom: number): string {
   const holds = heldInRoom === 1 ? 'one seat' : `${heldInRoom} seats`;
   if (refused) return heldInRoom ? `No new seat · this browser holds ${holds} here` : 'No seat';
+  if (standalone()) return 'Opened from the home-screen icon';                                     // prototype #st18-icon
   return heldInRoom ? 'This window has no seat yet · same device' : 'No seat yet · joined by link';
 }
 
@@ -158,5 +160,42 @@ export function Refused({ seat, title, onBack }: { seat: Seat; title: string; on
       <p className="msg bad">Your seat can't do this</p>
       <button className="btn" onClick={onBack}>{back}</button>
     </section>
+  );
+}
+
+/** The room this device opened, offered before any new room is created (AC-18.3, prototype #st18-own-room). */
+export function OwnRoom({ seat, busy, onContinue }: { seat: Seat; busy: boolean; onContinue: () => void }) {
+  return (
+    <section aria-labelledby="h-own">
+      <h2 id="h-own">Your room on this device</h2>
+      <p className="seatline">This window has no seat yet · opened with no room link</p>
+      <RoomCode code={seat.code} />
+      <button className="btn" disabled={busy} onClick={onContinue}>Continue as {ROLE_NAME[seat.role]} · {seat.persona}</button>
+    </section>
+  );
+}
+
+/** "Add to Home Screen" for a guest who joined (AC-18.4, prototype #st18-install): the browser's own prompt where it
+ *  has one, the written steps where it does not; "Not now" hides it on this device and the app keeps working. */
+export function InstallOffer() {
+  const [hidden, setHidden] = useState(() => standalone() || installDismissed());
+  const [steps, setSteps] = useState(false);
+  const [, rerender] = useState(0);
+  useEffect(() => onInstallPrompt(() => rerender((n) => n + 1)), []);
+  if (hidden) return null;
+  const add = async () => {
+    const p = installPrompt();
+    if (p) await p.prompt(); else setSteps(true);
+  };
+  return (
+    <div className="card" data-testid="install">
+      <p><strong>Open this room in one tap next time</strong></p>
+      <button className="btn secondary" onClick={add}>Add to Home Screen</button>
+      <button className="btn secondary" onClick={() => { dismissInstall(); setHidden(true); }}>Not now</button>
+      {steps && <>
+        <p className="sec">On iPhone</p>
+        <ol><li>Tap Share in Safari.</li><li>Tap Add to Home Screen.</li></ol>
+      </>}
+    </div>
   );
 }

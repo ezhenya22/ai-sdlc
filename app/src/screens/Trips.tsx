@@ -5,7 +5,7 @@ import { CLASSES, decideTrip, fieldErrors, money, myTrips, orgTime, resubmitTrip
 import { useRoomSignal } from '../lib/live';
 import { handoff, type Handoff } from '../lib/handoff';
 import { bookingErrors, demoAgencyReply, lastBooking, recordBooking, type BookingErrors, type DemoReply } from '../lib/booking';
-import { SeatLine } from './Room';
+import { InstallOffer, SeatLine } from './Room';
 import { historyLine } from '../lib/history';
 
 // ST-01 screens: My trips (prototype #st01-submitted), New trip (#st01-form, #st01-errors, #st01-toolong) and the trip
@@ -27,6 +27,7 @@ export function MyTrips({ seat, justSeated, onNew, onOpen }: { seat: Seat; justS
       <SeatLine seat={seat} />
       {justSeated && <p className="msg" role="status">You are {seat.persona}, Traveler.</p>}
       <RuleLine seat={seat} />
+      <InstallOffer />
       <button className="btn" onClick={onNew}>New trip</button>
       {failed && <p className="msg bad" role="alert">Your trips couldn't be loaded. Check your connection and try again.</p>}
       {trips && trips.length === 0 && <p className="msg">No trips yet.</p>}
@@ -399,6 +400,7 @@ export function TeamTrips({ seat, justSeated, onOpen }: { seat: Seat; justSeated
       <SeatLine seat={seat} />
       {justSeated && <p className="msg" role="status">You are {seat.persona}, Manager.</p>}
       <RuleLine seat={seat} />
+      <InstallOffer />
       {failed && <p className="msg bad" role="alert">The team's trips couldn't be loaded. Check your connection and try again.</p>}
       {trips && <>
         <p className="sec">Waiting for manager ({waiting.length})</p>{list(waiting, 'waiting')}
