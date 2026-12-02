@@ -313,7 +313,8 @@ dependencies:
     what: The guidelines PDF still public and unchanged, its fingerprint checked again at release (PRD Dependencies)
     need: 2026-12-03
     promise: 2026-12-03
-    status: promised
+    status: resolved
+    note: "Checked 2026-12-02: the PDF is public (HTTP 200, 207,970 bytes) and its SHA-256 equals the 2026-11-23 reading in policy/guidelines.sha256."
     blocks: [MS-16]
 
 change_requests:
