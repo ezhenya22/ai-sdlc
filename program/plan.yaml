@@ -133,6 +133,7 @@ milestones:
     date: 2026-12-02
     after: [MS-03, MS-14]
     stories: [ST-18]
+    done: 2026-12-02
   - id: MS-12
     title: "ST-05 accepted: Follow my trip without asking"
     workstream: WS-02

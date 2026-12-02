@@ -1,8 +1,8 @@
 {
  "schema": "run-program/snapshot/1",
- "built": "2026-12-01",
- "plan_sha1": "f5123b84f9ad",
- "status": "On track",
+ "built": "2026-12-02",
+ "plan_sha1": "a214a057cd93",
+ "status": "At risk",
  "go_live": {
   "target": "2026-12-03",
   "forecast": "2026-12-03"
@@ -65,7 +65,7 @@
   },
   "MS-11": {
    "forecast": "2026-12-02",
-   "done": null,
+   "done": "2026-12-02",
    "open": false
   },
   "MS-12": {
@@ -206,17 +206,16 @@
   "G4": "2026-11-29"
  },
  "attention": [
-  "DEP-03:due in 14 days",
+  "DEP-03:overdue",
   "DEP-05:due in 14 days",
   "DEP-06:due in 14 days",
   "DEP-07:due in 14 days",
   "DEP-08:due in 14 days",
-  "DEP-09:due in 14 days",
+  "DEP-09:overdue",
   "DEP-10:due in 14 days",
   "DEP-11:due in 14 days",
   "DEP-13:no promise",
   "DEP-14:due in 14 days",
-  "MS-11:due in 14 days",
   "MS-15:due in 14 days",
   "MS-16:due in 14 days",
   "MS-17:due in 14 days",
