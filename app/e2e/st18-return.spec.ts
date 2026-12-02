@@ -122,6 +122,10 @@ test('AC-18.4 a guest who joined is offered "Add to Home Screen": the browser\'s
     });
     await p.getByTestId('install').getByRole('button', { name: 'Add to Home Screen' }).click();
     await expect.poll(() => p.evaluate(() => (window as unknown as { prompted: number }).prompted)).toBe(1);
+    // A browser's prompt opens once (review Check J5): a second tap gives the written steps, not a dead button.
+    await p.getByTestId('install').getByRole('button', { name: 'Add to Home Screen' }).click();
+    await expect(p.getByTestId('install').getByText('Tap Share in Safari.')).toBeVisible();
+    expect(await p.evaluate(() => (window as unknown as { prompted: number }).prompted)).toBe(1);
     await p.getByTestId('install').getByRole('button', { name: 'Not now' }).click();
     await expect(p.getByTestId('install')).toHaveCount(0);
     await submit(p, 'Return D');                                                                 // still works in the browser
@@ -147,8 +151,15 @@ test('AC-18.5 opened from the home-screen icon, the app opens the same room and 
     const before = (await roomsOfSeatUser(code, persona))[0].n;
     await p.close();
     const icon = await ctx.newPage();                                                          // the icon opens start_url
+    await icon.addInitScript(() => {                                                            // as the installed app: no browser bar (review Check J2)
+      const real = window.matchMedia.bind(window);
+      window.matchMedia = (q: string) => (q.includes('display-mode: standalone')
+        ? { ...real(q), matches: true, media: q } as MediaQueryList : real(q));
+    });
     await icon.goto(new URL(start, base).href);
     await expect(icon.getByTestId('room-code')).toHaveAttribute('data-code', code, { timeout: 15000 });
+    await expect(icon.getByText('Opened from the home-screen icon', { exact: true })).toBeVisible();  // prototype #st18-icon
+    await expect(icon.getByTestId('install')).toHaveCount(0);                                   // no install offer inside the installed app
     await expect(icon.getByRole('button', { name: `Traveler · ${persona}` })).toBeVisible();
     await shot(icon, info, 'st18-icon');
     await icon.getByRole('button', { name: `Traveler · ${persona}` }).click();
