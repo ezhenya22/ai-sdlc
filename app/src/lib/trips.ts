@@ -96,7 +96,7 @@ export async function myTrips(seat_id: string): Promise<Trip[]> {
 export async function tripWithHistory(seat_id: string, id: string): Promise<{ trip: Trip; events: TripEvent[] } | null> {
   const [t, e] = await Promise.all([
     supabase().from('trips').select('*').eq('id', id).setHeader('x-seat', seat_id).maybeSingle(),
-    supabase().from('trip_events').select('kind, persona, at, reason, details').eq('trip_id', id).order('id').setHeader('x-seat', seat_id),
+    supabase().from('trip_events').select('kind, persona, at, reason, details').eq('trip_id', id).order('at').order('id').setHeader('x-seat', seat_id),   // oldest first; same time keeps the order written (AC-05.2)
   ]);
   if (t.error || e.error) throw new Error((t.error ?? e.error)!.message);
   return t.data ? { trip: t.data as Trip, events: (e.data ?? []) as TripEvent[] } : null;

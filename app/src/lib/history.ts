@@ -11,7 +11,7 @@ const LABEL: Record<string, string> = {
 export function historyLine(e: TripEvent): string {
   const head = `${LABEL[e.kind] ?? e.kind} · ${e.persona} · ${orgTime(e.at)}`;
   if (e.kind === 'booked' && e.details)
-    return `${head}${e.reason ? ` · Reason: ${e.reason}` : ''} · Reference ${e.details.reference} · booked date ${e.details.booked_date} · total ${money(Number(e.details.total))}`;
+    return `${head}${e.reason ? ` · Reason: ${e.reason}` : ''}${e.details.reference ? ` · Reference ${e.details.reference}` : ''} · booked date ${e.details.booked_date} · total ${money(Number(e.details.total))}`;   // the seeded history has no reference (review J5)
   if (e.kind === 'confirmation_replaced') return `${head} · ${e.details?.reference ?? ''}`;
   if (e.kind === 'commented') return `${head} · "${e.reason ?? ''}"`;
   return `${head}${e.reason ? ` · Reason: ${e.reason}` : ''}`;
