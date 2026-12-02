@@ -110,13 +110,21 @@ it keeps every rule in the one place every request passes through.
 | DevOps | preview-deploys | GitHub Pages publishes one site per repository and offers no preview address per change, so each change is checked by the CI run and a local preview build before it is merged (ADR-004) | n/a | — | Eugene Tarasov | — |
 | DevOps | release-freeze | No merge to main from 24 hours before the walkthrough except a fix the owner approves in writing; the deploy workflow skips a push in the freeze unless its message carries `freeze-exception:` and a reason | planned | docs/travel/infra/release-freeze.md | Eugene Tarasov | 2026-12-03 |
 | SecOps | row-level-security | Every "no" cell of "Who may do what" (PM-01 to PM-20) sent straight to the server is refused and returns no data; a seat the sign-in does not hold is refused (AC-20.4) | planned | app/tests/security/rls-attack.test.ts | Eugene Tarasov | 2026-12-02 |
-| SecOps | secrets | The model key only in the Supabase project's secrets (stored 2026-11-23); `.env` gitignored; `scripts/check-secrets.ts` fails CI when the built app or the repo holds a key pattern | planned | scripts/check-secrets.ts | Eugene Tarasov | 2026-12-01 |
+| SecOps | secrets | The model key only in the Supabase project's secrets (stored 2026-11-23); `.env` gitignored; the shared scanner `.claude/skills/_shared/secret_scan.py` fails CI when the repo or the built app holds a key pattern | done | .github/workflows/app.yml | Eugene Tarasov | 2026-12-02 |
 | SecOps | abuse-caps | New guests: 30 per hour per network address (Q-12, above); model: 10 per guest and 200 a day counted before the call, retries off (ADR-003); free text: 500 characters refused on the server (Q-18, above); 24 seats a room; tested by requests sent straight to the server | planned | app/tests/security/caps.test.ts | Eugene Tarasov | 2026-12-02 |
 | SecOps | threat-model | Eleven threats, each with what answers it and the test that proves it | done | docs/travel/infra/threat-model.md | Eugene Tarasov | 2026-11-29 |
-| SecOps | dependency-scan | Dependabot alerts on the repo and `npm audit --audit-level=high` in CI; a high finding blocks the merge | planned | .github/dependabot.yml | Eugene Tarasov | 2026-12-01 |
+| SecOps | dependency-scan | Dependabot alerts on the repo and `npm audit --audit-level=high` in CI; a high finding fails the CI run, and a story merges only on a green run | done | .github/dependabot.yml | Eugene Tarasov | 2026-12-02 |
 
 Date change after approval (owner's decision, 2026-11-30, gate G4 answer P1): `ci` and `tests` moved from 2026-12-01 to
 2026-11-30, so CI exists before the first story (ST-11) merges. The decision itself is unchanged.
+
+Secrets and dependency-scan after approval (owner's decision, 2026-12-02: "decide what's right"): the `secrets` line
+uses the scanner review-code and release-gate already use (`.claude/skills/_shared/secret_scan.py`, one pattern list)
+instead of a second one in `scripts/check-secrets.ts`; app.yml runs it on the repository before `npm ci` and on
+`dist` after the build. "Blocks the merge" means: the CI run fails, and a story is merged (locally, fast-forward,
+after review-code) only on a green run. GitHub branch protection is not used: one owner merges locally, and an
+admin can bypass it, so it would add a setting without adding a check. Door: two-way; cost to reverse: one repository
+setting. Both lines were due 2026-12-01 and landed 2026-12-02 (DEP-03).
 
 
 Evidence path and status after approval (owner's decision, 2026-11-30, "ci_file: OK"): the app's CI lives in

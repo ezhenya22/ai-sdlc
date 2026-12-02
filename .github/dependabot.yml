@@ -1,0 +1,14 @@
+# Dependabot (ADR-009 "dependency-scan" line, DEP-03): weekly update pull requests for npm and for the GitHub Actions
+# the workflows use. Alerts are on in the repository settings; `npm audit --audit-level=high` in app.yml fails CI on
+# a high finding.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

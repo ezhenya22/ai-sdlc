@@ -223,7 +223,7 @@ dependencies:
     what: The secrets check and the dependency scan block a merge in CI (ADR-009 lines secrets and dependency-scan)
     need: 2026-12-03
     promise: 2026-12-01
-    status: promised
+    status: resolved
     blocks: [MS-16]
   - id: DEP-04
     from: WS-03
@@ -271,7 +271,8 @@ dependencies:
     what: The UAT helper named, a person who did not build the app, with the UAT plan handed over
     need: 2026-12-01
     promise: 2026-12-01
-    status: promised
+    status: resolved
+    note: "Eugene Tarasov, the product owner; he did not write the code (it was built by the build-story agent), so he is not a builder. Named 2026-12-02."
     blocks: [MS-15]
   - id: DEP-10
     from: WS-01

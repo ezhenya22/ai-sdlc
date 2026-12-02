@@ -1,5 +1,6 @@
 # The app's CI (DEP-02, ADR-005, ADR-009 "ci" and "tests" lines): on every push, type check, Vitest, Playwright with
-# axe at 360 CSS pixels and laptop size, check-sources, trace, npm audit. The skills' checks stay in skills.yml.
+# axe at 360 CSS pixels and laptop size, check-sources, trace, npm audit, and the secret scan of the repo and the
+# built app (ADR-009 "secrets" and "dependency-scan" lines, DEP-03). The skills' checks stay in skills.yml.
 # Database tests and migrations reach the TEST project only (ADR-010); the live project is never touched from CI.
 # Secrets (names only): SUPABASE_TEST_URL, SUPABASE_TEST_PUBLISHABLE_KEY, SUPABASE_TEST_DB_URL.
 name: app
@@ -39,13 +40,19 @@ jobs:
         with:
           python-version: '3.12'  # the trace reuses the skills' readers (standard library only)
 
+      - name: No secret in the repository (secret_scan, ADR-009 secrets line)
+        run: python3 -I .claude/skills/_shared/secret_scan.py .
+
       - run: npm ci
 
-      - name: Dependencies have no high finding (npm audit)
+      - name: Dependencies have no high finding (npm audit, ADR-009 dependency-scan line)
         run: npm audit --audit-level=high
 
       - name: Type check
         run: npm run typecheck
+
+      - name: No secret in the built app (secret_scan on dist, ADR-009 secrets line)
+        run: npm run build && python3 -I .claude/skills/_shared/secret_scan.py dist
 
       - name: Migrations applied to the test project
         run: npm run migrate:test
