@@ -56,6 +56,17 @@ without sharing the panel's guest limit, and its row-level security and sign-in 
 - Revisit when: Docker is installed on the owner's Mac, the account needs its second free project for something else,
   or a full CI run takes longer than a story's build.
 
+## Read back after approval (owner, 2026-12-02)
+- Guest limit ("Rate limit for anonymous users", per hour per network address), read by the owner in the dashboard:
+  **TEST `ai-sdlc-test` = 2000**, **LIVE `ai-sdlc` = 30**, the NL-10 value, left unchanged. The token in `.env` cannot read
+  this setting, so the owner's reading is the record.
+- The guest limit was not what slowed tests down. On 2026-12-02, 120 guest sign-ups sent straight to TEST were all
+  answered in under 1 s. What slowed them down was the test project's size: tests never delete what they create, and by
+  2026-12-02 it held 23,594 guests, 44,785 trips and 3,943 rooms. With that size, a 2-second live-update check (NL-01)
+  missed once in each of two full runs. The owner chose a cleanup: every room and every guest left without a seat was
+  deleted on TEST only. The next full run passed 244 of 244, with NL-01 at 519 to 902 ms (it had been up to 1,768 ms).
+- New consequence (harder): the test project must be emptied regularly, or NL-01 drifts toward its limit again.
+
 ## Requirements served
 - REQ-10 — the panel's guest limit (NL-10) is never used up by tests.
 - REQ-17 — the attack tests run against a project with the same row-level security and sign-in as the live one.
