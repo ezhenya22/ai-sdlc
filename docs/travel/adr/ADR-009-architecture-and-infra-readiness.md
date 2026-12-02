@@ -109,9 +109,9 @@ it keeps every rule in the one place every request passes through.
 | DevOps | tests | One test per criterion and table row, named by its id; Playwright at 360 CSS pixels and laptop size, in real time; the trace reports N of N | done | app/playwright.config.ts | Eugene Tarasov | 2026-11-30 |
 | DevOps | preview-deploys | GitHub Pages publishes one site per repository and offers no preview address per change, so each change is checked by the CI run and a local preview build before it is merged (ADR-004) | n/a | — | Eugene Tarasov | — |
 | DevOps | release-freeze | No merge to main from 24 hours before the walkthrough except a fix the owner approves in writing; the deploy workflow skips a push in the freeze unless its message carries `freeze-exception:` and a reason | planned | docs/travel/infra/release-freeze.md | Eugene Tarasov | 2026-12-03 |
-| SecOps | row-level-security | Every "no" cell of "Who may do what" (PM-01 to PM-20) sent straight to the server is refused and returns no data; a seat the sign-in does not hold is refused (AC-20.4) | planned | app/tests/security/rls-attack.test.ts | Eugene Tarasov | 2026-12-02 |
+| SecOps | row-level-security | Every "no" cell of "Who may do what" (PM-01 to PM-20) sent straight to the server is refused and returns no data; a seat the sign-in does not hold is refused (AC-20.4) | done | app/tests/security/st20-seats.test.ts | Eugene Tarasov | 2026-12-01 |
 | SecOps | secrets | The model key only in the Supabase project's secrets (stored 2026-11-23); `.env` gitignored; the shared scanner `.claude/skills/_shared/secret_scan.py` fails CI when the repo or the built app holds a key pattern | done | .github/workflows/app.yml | Eugene Tarasov | 2026-12-02 |
-| SecOps | abuse-caps | New guests: 30 per hour per network address (Q-12, above); model: 10 per guest and 200 a day counted before the call, retries off (ADR-003); free text: 500 characters refused on the server (Q-18, above); 24 seats a room; tested by requests sent straight to the server | planned | app/tests/security/caps.test.ts | Eugene Tarasov | 2026-12-02 |
+| SecOps | abuse-caps | New guests: 30 per hour per network address (Q-12, above), read back from the live project (AC-10.6); model: 10 per guest and 200 a day counted before the call, retries off (ADR-003), returns with ST-12 (MVP 1 makes no model calls); free text: 500 characters refused on the server (Q-18, above); 24 seats a room; tested by requests sent straight to the server, at the room's maximum | done | app/tests/security/caps.test.ts | Eugene Tarasov | 2026-12-02 |
 | SecOps | threat-model | Eleven threats, each with what answers it and the test that proves it | done | docs/travel/infra/threat-model.md | Eugene Tarasov | 2026-11-29 |
 | SecOps | dependency-scan | Dependabot alerts on the repo and `npm audit --audit-level=high` in CI; a high finding fails the CI run, and a story merges only on a green run | done | .github/dependabot.yml | Eugene Tarasov | 2026-12-02 |
 
@@ -125,6 +125,13 @@ instead of a second one in `scripts/check-secrets.ts`; app.yml runs it on the re
 after review-code) only on a green run. GitHub branch protection is not used: one owner merges locally, and an
 admin can bypass it, so it would add a setting without adding a check. Door: two-way; cost to reverse: one repository
 setting. Both lines were due 2026-12-01 and landed 2026-12-02 (DEP-03).
+
+Row-level-security and abuse-caps after approval (2026-12-02, Stage 6): ST-20 built the attack tests as
+`app/tests/security/st20-seats.test.ts` (merged 2026-12-01, DEP-04), so the evidence names that file instead of the
+planned `rls-attack.test.ts`. `app/tests/security/caps.test.ts` runs the caps at a full room: 23 guests, each its own
+sign-in, take seats at once; the 25th and a second seat are refused; 12 travelers submit at once with one 501-character
+reason refused. The model caps in the same line are not tested in MVP 1: ST-12 moved to Release 2 with the first story
+that calls the model (owner's decision, 2026-11-29). Door: two-way.
 
 
 Evidence path and status after approval (owner's decision, 2026-11-30, "ci_file: OK"): the app's CI lives in

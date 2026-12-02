@@ -239,7 +239,7 @@ dependencies:
     what: The caps test (guests per network address, 24 seats a room, 500-character text) run at the room's maximum, 24 seats (NL-17)
     need: 2026-12-03
     promise: 2026-12-02
-    status: promised
+    status: resolved
     blocks: [MS-15]
   - id: DEP-06
     from: WS-03
@@ -272,7 +272,7 @@ dependencies:
     need: 2026-12-01
     promise: 2026-12-01
     status: resolved
-    note: "Eugene Tarasov, the product owner; he did not write the code (it was built by the build-story agent), so he is not a builder. Named 2026-12-02."
+    note: "Eugene Tarasov, the product owner, named 2026-12-02. He also holds the Build lead role (WS-02), so he counts as a builder: the waiver the slice set at G4 applies and is recorded in docs/travel/gates/G5.md with its reason."
     blocks: [MS-15]
   - id: DEP-10
     from: WS-01

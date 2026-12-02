@@ -58,8 +58,8 @@ without sharing the panel's guest limit, and its row-level security and sign-in 
 
 ## Read back after approval (owner, 2026-12-02)
 - Guest limit ("Rate limit for anonymous users", per hour per network address), read by the owner in the dashboard:
-  **TEST `ai-sdlc-test` = 2000**, **LIVE `ai-sdlc` = 30**, the NL-10 value, left unchanged. The token in `.env` cannot read
-  this setting, so the owner's reading is the record.
+  **TEST `ai-sdlc-test` = 2000**, **LIVE `ai-sdlc` = 30**, the NL-10 value, left unchanged. LIVE matches the value the Management API read back on 2026-11-29
+  (`docs/travel/infra/supabase-settings.json`).
 - The guest limit was not what slowed tests down. On 2026-12-02, 120 guest sign-ups sent straight to TEST were all
   answered in under 1 s. What slowed them down was the test project's size: tests never delete what they create, and by
   2026-12-02 it held 23,594 guests, 44,785 trips and 3,943 rooms. With that size, a 2-second live-update check (NL-01)
