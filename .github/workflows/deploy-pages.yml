@@ -94,5 +94,5 @@ jobs:
         with:
           path: _site
 
-      - uses: actions/deploy-pages@v4
+      - uses: actions/deploy-pages@v5
         if: steps.freeze.outputs.skip != 'true'
