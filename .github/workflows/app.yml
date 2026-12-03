@@ -31,7 +31,7 @@ jobs:
         with:
           fetch-depth: 0          # the trace reads every commit that cites a story
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version: '22'
           cache: npm
