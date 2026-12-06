@@ -85,7 +85,7 @@ jobs:
           cp -R dist/app _site/app
           test -f _site/app/index.html && grep -q '/ai-sdlc/app/' _site/app/index.html
 
-      - uses: actions/configure-pages@v5
+      - uses: actions/configure-pages@v6
         id: pages
         if: steps.freeze.outputs.skip != 'true'
 
