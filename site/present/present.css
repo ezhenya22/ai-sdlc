@@ -43,6 +43,10 @@ html, body { margin:0; height:100%; overflow:hidden; background:#0b1220; font-fa
 .arch .back { background:#f2f5fa; border-radius:18px; padding:14px 16px; } .arch .back .box { background:#fff; }
 .arch .back .cols { gap:12px; }
 .board table.tight td { font-size:20px; padding:6px 10px; line-height:1.25; }
+#nav { position:fixed; right:16px; bottom:12px; display:flex; align-items:center; gap:10px; z-index:5; }
+#nav button { width:52px; height:44px; border-radius:12px; border:2px solid #ffc220; background:#001e60; color:#fff; font:700 22px system-ui; cursor:pointer; }
+#nav button:disabled { opacity:.35; cursor:default; } #nav button:focus-visible { outline:3px solid #fff; }
+#count { color:#fff; font:600 15px system-ui; min-width:58px; text-align:center; background:rgba(0,30,96,.85); border-radius:10px; padding:6px 8px; }
 #help { position:fixed; left:12px; bottom:8px; color:#8fa0b8; font:13px system-ui; }
 @media print { html, body { overflow:visible; background:#fff; } #stage { position:static; transform:none !important; height:auto; } .board { display:block; position:relative; height:900px; page-break-after:always; } /* the architecture board */
 .arch { display:grid; grid-template-columns:380px 190px 1fr; gap:14px; align-items:stretch; }
@@ -53,4 +57,8 @@ html, body { margin:0; height:100%; overflow:hidden; background:#0b1220; font-fa
 .arch .back { background:#f2f5fa; border-radius:18px; padding:14px 16px; } .arch .back .box { background:#fff; }
 .arch .back .cols { gap:12px; }
 .board table.tight td { font-size:20px; padding:6px 10px; line-height:1.25; }
-#help { display:none; } }
+#nav { position:fixed; right:16px; bottom:12px; display:flex; align-items:center; gap:10px; z-index:5; }
+#nav button { width:52px; height:44px; border-radius:12px; border:2px solid #ffc220; background:#001e60; color:#fff; font:700 22px system-ui; cursor:pointer; }
+#nav button:disabled { opacity:.35; cursor:default; } #nav button:focus-visible { outline:3px solid #fff; }
+#count { color:#fff; font:600 15px system-ui; min-width:58px; text-align:center; background:rgba(0,30,96,.85); border-radius:10px; padding:6px 8px; }
+#help, #nav { display:none; } }

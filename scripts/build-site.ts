@@ -276,13 +276,15 @@ export function presentPage(d: Data): string {
   const B = boards(d);
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Presenter boards · AI-SDLC</title><link rel="stylesheet" href="present.css"></head><body>
-<div id="stage">${B.map((b, i) => `<section class="board${i === 0 ? ' on' : ''}" id="b${i + 1}" aria-label="Board ${i + 1}: ${esc(b.title)}"><div class="kick">${esc(b.act)}</div><h1>${b.title}</h1>${b.html}<div class="src">${esc(b.src)} · ${FOOT}</div><div class="pg">${i + 1} / ${B.length}</div></section>`).join('\n')}</div>
-<div id="help" hidden>← → or space: boards · 1–9: jump · h: this line · the address keeps the board (#b3)</div>
+<div id="stage">${B.map((b, i) => `<section class="board${i === 0 ? ' on' : ''}" id="b${i + 1}" aria-label="Board ${i + 1}: ${esc(b.title)}"><div class="kick">${esc(b.act)}</div><h1>${b.title}</h1>${b.html}<div class="src">${esc(b.src)} · ${FOOT}</div></section>`).join('\n')}</div>
+<nav id="nav" aria-label="Boards"><button id="prev" type="button" aria-label="Previous board">←</button><span id="count"></span><button id="next" type="button" aria-label="Next board">→</button></nav>
+<div id="help" hidden>← → or space, or the buttons: boards · 1–9: jump · h: this line · the address keeps the board (#b3)</div>
 <script>
 const boards=[...document.querySelectorAll('.board')];let at=Math.max(0,Math.min(boards.length-1,(parseInt(location.hash.slice(2))||1)-1));
-function show(i){at=Math.max(0,Math.min(boards.length-1,i));boards.forEach((b,k)=>b.classList.toggle('on',k===at));history.replaceState(null,'','#b'+(at+1))}
+function show(i){at=Math.max(0,Math.min(boards.length-1,i));boards.forEach((b,k)=>b.classList.toggle('on',k===at));history.replaceState(null,'','#b'+(at+1));document.getElementById('count').textContent=(at+1)+' / '+boards.length;document.getElementById('prev').disabled=at===0;document.getElementById('next').disabled=at===boards.length-1}
 function fit(){const s=Math.min(innerWidth/1600,innerHeight/900);document.getElementById('stage').style.transform='translate(-50%,-50%) scale('+s+')'}
 addEventListener('resize',fit);addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();show(at+1)}else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();show(at-1)}else if(e.key==='Home')show(0);else if(e.key==='End')show(boards.length-1);else if(/^[1-9]$/.test(e.key))show(+e.key-1);else if(e.key==='h'){const h=document.getElementById('help');h.hidden=!h.hidden}});
+document.getElementById('prev').onclick=()=>show(at-1);document.getElementById('next').onclick=()=>show(at+1);
 fit();show(at);
 </script></body></html>
 `;
