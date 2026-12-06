@@ -185,13 +185,13 @@ milestones:
     title: Panel walkthrough held at the confirmed timeslot
     workstream: WS-05
     owner: Panel lead
-    open: "confirm — Panel lead, by 2026-12-04"
+    date: 2026-12-11
     after: [MS-19]
   - id: MS-21
     title: M-01 shown to the panel from the live room's org report
     workstream: WS-01
     owner: Product owner
-    open: "confirm — Product owner, by 2026-12-04"
+    date: 2026-12-11
     after: [MS-20]
   - id: MS-22
     title: Rollout written (05-rollout.md, pilot and rollback, go / no-go thresholds) with 0 Fix
@@ -304,8 +304,9 @@ dependencies:
     owed_to: WS-01
     what: The walkthrough timeslot
     need: 2026-12-04
-    promise: "confirm — Panel lead (via the recruiter), by 2026-12-04"
-    status: open
+    promise: 2026-12-05
+    status: resolved
+    note: "Confirmed 2026-12-05 by calendar invite, read by the owner: Friday 2026-12-11, 2:00 to 4:00 PM Central."
     blocks: [MS-20]
 
   - id: DEP-14
@@ -338,7 +339,9 @@ change_requests:
     title: "Show the travel rules while the traveler fills the request, and a line of help under each field that needs explaining (the owner at UAT step 17, 2026-12-03: 'these tips should show for traveler during booking so that the know what is allowed and what is not allowed..basically know the rules. It is also not clear what is cost saving..therefore make sure to add info below fields that require explanation')"
     raised_by: Product owner
     raised: 2026-12-05
-    status: proposed
+    status: withdrawn    # deferred by the owner until after the walkthrough: accepted 2026-12-05, then deferred the same day once the walkthrough was confirmed for 2026-12-11, to keep the days for rehearsal. Nothing was built; the live app is unchanged. To be raised again after the walkthrough.
+    decided_by: Product owner
+    decided: 2026-12-05
     changes:
       - new_milestone:
           id: MS-24
