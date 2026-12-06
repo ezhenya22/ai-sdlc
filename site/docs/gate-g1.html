@@ -1,0 +1,103 @@
+<!doctype html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gate G1: problem and metric agreed · travel · AI-SDLC</title><meta name="description" content="An AI-assisted software development lifecycle, the skills that power it, and one app built with it.">
+<link rel="stylesheet" href="../../site/site.css"><link rel="stylesheet" href="../../site/phone.css"></head><body>
+<div id="prog"></div>
+<header class="band doc"><div class="in">
+<div class="bar"><a class="logo" href="../../index.html"><i></i>AI-SDLC</a><span class="rule"></span><span class="kick">AI-SDLC · Decisions</span><span class="asof">As of 5 Dec 2026</span><span class="by">Eugene Tarasov</span>
+<div class="theme" role="group" aria-label="Theme"><button type="button" data-t="auto">Auto</button><button type="button" data-t="light">Day</button><button type="button" data-t="dark">Night</button></div></div>
+<h1>Gate G1: problem and metric agreed · travel</h1>
+</div></header>
+<nav class="tabs" aria-label="Pages"><div class="in"><a href="../../index.html"><b>Overview</b><small>One page</small></a><a href="../../site/app.html"><b>Product</b><small>Turn it by hand</small></a><a href="../../site/lifecycle.html"><b>Lifecycle</b><small>Timeline, charts</small></a><a href="../../site/skills.html"><b>Skills</b><small>Make and check</small></a><a href="../../site/docs/index.html" aria-current="page"><b>Documents</b><small>PRD, records</small></a><a href="../../site/how-i-decide.html"><b>Decisions</b><small>Gates, doors</small></a><a href="../../site/architecture.html"><b>Architecture</b><small>One board</small></a><a href="../../program/dashboard/index.html"><b>Program</b><small>Critical path</small></a><a href="../../site/present/index.html"><b>Deck</b><small>Walkthrough</small></a></div></nav>
+<main><div class="doc"><aside class="toc"><b>Contents · 11 sections</b><input type="search" placeholder="Filter sections" aria-label="Filter sections"><a class="l2" href="#the-owner-39-s-words">The owner&#39;s words</a><a class="l2" href="#review-history-before-the-gate">Review history before the gate</a><a class="l2" href="#conditions-carried-into-the-prd-stage-2">Conditions carried into the PRD (Stage 2)</a><a class="l2" href="#done-at-the-gate">Done at the gate</a><a class="l2" href="#still-open-owner-39-s-call-not-conditions-of-the-gate">Still open (owner&#39;s call; not conditions of the gate)</a><a class="l2" href="#addendum-2026-11-28-brief-v6-approved-one-new-constraint-line">Addendum, 2026-11-28: brief v6 approved (one new constraint line)</a><a class="l3" href="#why-the-brief-came-back-through-the-gate">Why the brief came back through the gate</a><a class="l3" href="#the-owner-39-s-words-2">The owner&#39;s words</a><a class="l3" href="#what-the-owner-decided">What the owner decided</a><a class="l3" href="#the-4-checks-and-where-each-one-went">The 4 Checks, and where each one went</a><a class="l3" href="#still-open-owner-39-s-call">Still open (owner&#39;s call)</a></aside>
+<article><div class="meta"><span class="chip">5 min read</span><a class="chip" href="https://github.com/ezhenya22/ai-sdlc/blob/main/docs/travel/gates/G1.md">Source: docs/travel/gates/G1.md</a></div><div class="tw"><table><tr><th></th><th></th></tr>
+<tr><td>Date</td><td>2026-11-23</td></tr>
+<tr><td>Decided by</td><td>Eugene Tarasov (product owner)</td></tr>
+<tr><td>Document</td><td><a class="file" href="../../site/docs/brief.html"><code>docs/travel/00-brief.md</code></a> v5 → <code>status: approved</code></td></tr>
+<tr><td>Review at the gate</td><td><a class="file" href="https://github.com/ezhenya22/ai-sdlc/blob/main/docs/travel/reviews/00-brief.review.md"><code>docs/travel/reviews/00-brief.review.md</code></a>: Ready · Fix 0 · Check 1 · 6 of 6 criteria</td></tr>
+<tr><td>Decision</td><td><strong>Approved, with conditions carried into the PRD</strong></td></tr></table></div>
+<h2 id="the-owner-39-s-words"><a class="anchor" href="#the-owner-39-s-words" aria-label="Link to this section">#</a>The owner&#39;s words</h2>
+<blockquote>
+<p>&quot;do what&#39;s needed so that supabase does not pause. try fixing the gap with demo data if not possible that i approve for G1&quot;</p>
+</blockquote>
+<p>The gap is finding 1 of the v5 review: M-01 can&#39;t be measured as written, because MVP 1 runs on demo data only and the
+baseline arrives at the walkthrough. Demo data can&#39;t close it at Stage 1: there is no schema to seed until the PRD
+defines the records and Stage 5 builds them. So the owner&#39;s condition for approval is met, and the gap moves into the
+PRD as condition C1.</p>
+<h2 id="review-history-before-the-gate"><a class="anchor" href="#review-history-before-the-gate" aria-label="Link to this section">#</a>Review history before the gate</h2>
+<div class="tw"><table><tr><th>Version</th><th>Fix</th><th>Check</th><th>Since last run</th></tr>
+<tr><td>v1</td><td>0</td><td>3</td><td>n/a</td></tr>
+<tr><td>v2</td><td>0</td><td>2</td><td>lost (checker defect, fixed the same day)</td></tr>
+<tr><td>v3</td><td>0</td><td>1</td><td>1 new · 2 resolved</td></tr>
+<tr><td>v4</td><td>0</td><td>1</td><td>1 new · 1 resolved</td></tr>
+<tr><td>v5</td><td>0</td><td>1</td><td>1 new · 1 resolved</td></tr></table></div>
+<p>Each version was reviewed by a separate fresh-context agent, never by the session that wrote it.</p>
+<h2 id="conditions-carried-into-the-prd-stage-2"><a class="anchor" href="#conditions-carried-into-the-prd-stage-2" aria-label="Link to this section">#</a>Conditions carried into the PRD (Stage 2)</h2>
+<ul>
+<li><strong>C1 · How MVP 1 shows M-01.</strong> The org report computes M-01 from a seeded history of demo trips (every row
+labeled demo data, with submit and decision times spread over past weeks), and a live request adds one point. A unit
+test computes M-01 from the seed and must equal a known value, and <code>release-gate</code> runs it at G5. An offline
+snapshot of the report and a recording are the fallbacks. A real before/after needs a pilot, which comes after the demo.</li>
+<li><strong>C2 · A-09 (open v5 Check, J6).</strong> &quot;Managers record their decision in the app instead of replying by email, so the
+app becomes the only record of a trip.&quot; Owner: the panel, asked by Eugene Tarasov in the walkthrough.</li>
+<li><strong>C3 · Exact quotes.</strong> Rules in <a class="file" href="https://github.com/ezhenya22/ai-sdlc/blob/main/policy/rules.yaml"><code>policy/rules.yaml</code></a> copy their quotes from the PDF text, not from the brief (the
+brief writes &quot;suppliers&#39;&quot; with a straight apostrophe; the PDF uses a curly one).</li>
+</ul>
+<h2 id="done-at-the-gate"><a class="anchor" href="#done-at-the-gate" aria-label="Link to this section">#</a>Done at the gate</h2>
+<ul>
+<li>Supabase keep-alive (the owner asked for it at this gate): <a class="file" href="https://github.com/ezhenya22/ai-sdlc/blob/main/supabase/ops/keepalive.sql"><code>supabase/ops/keepalive.sql</code></a> applied, and the daily GitHub
+Action <a class="file" href="https://github.com/ezhenya22/ai-sdlc/blob/main/.github/workflows/keepalive.yml"><code>.github/workflows/keepalive.yml</code></a> was pushed in e3727a0. The first run succeeded on 2026-11-23. The
+heartbeat table is refused to client reads and writes (42501).</li>
+</ul>
+<h2 id="still-open-owner-39-s-call-not-conditions-of-the-gate"><a class="anchor" href="#still-open-owner-39-s-call-not-conditions-of-the-gate" aria-label="Link to this section">#</a>Still open (owner&#39;s call; not conditions of the gate)</h2>
+<ul>
+<li>Whether a file in this public repo may quote the one-line scenario premise from the assignment.</li>
+<li>Whether to adopt the review stopping rule proposed in <a class="file" href="https://github.com/ezhenya22/ai-sdlc/blob/main/sdlc/corrections.jsonl"><code>sdlc/corrections.jsonl</code></a>.</li>
+<li>The walkthrough date. Every panel-owned confirm-by date is 2026-12-04 until it is known.</li>
+</ul>
+<h2 id="addendum-2026-11-28-brief-v6-approved-one-new-constraint-line"><a class="anchor" href="#addendum-2026-11-28-brief-v6-approved-one-new-constraint-line" aria-label="Link to this section">#</a>Addendum, 2026-11-28: brief v6 approved (one new constraint line)</h2>
+<div class="tw"><table><tr><th></th><th></th></tr>
+<tr><td>Date</td><td>2026-11-28</td></tr>
+<tr><td>Decided by</td><td>Eugene Tarasov (product owner)</td></tr>
+<tr><td>Document</td><td><a class="file" href="../../site/docs/brief.html"><code>docs/travel/00-brief.md</code></a> v6 → <code>status: approved</code></td></tr>
+<tr><td>Review at the gate</td><td><a class="file" href="https://github.com/ezhenya22/ai-sdlc/blob/main/docs/travel/reviews/00-brief.review.md"><code>docs/travel/reviews/00-brief.review.md</code></a>: Ready · Fix 0 · Check 4 · 6 of 6 criteria · 3 new, 0 resolved since v5</td></tr>
+<tr><td>Decision</td><td><strong>Approved as it stands; the 4 Checks are carried into the PRD&#39;s open questions. No v7.</strong></td></tr></table></div>
+<h3 id="why-the-brief-came-back-through-the-gate"><a class="anchor" href="#why-the-brief-came-back-through-the-gate" aria-label="Link to this section">#</a>Why the brief came back through the gate</h3>
+<p>On 2026-11-23, after G1, the owner decided that the walkthrough is remote and people try MVP 1 on their own devices.
+Stage 2 turned that into a Must requirement (REQ-10), and the approved brief had no line it could trace to. A Must with
+no trace is a Fix finding, so the brief got the missing line and went back through its gate before the PRD was reviewed.</p>
+<p>The one change from v5, under Constraints:</p>
+<blockquote>
+<p>The walkthrough is remote: people try MVP 1 on their own phones and laptops, as guests in a demo room with invented
+personas, with no accounts and no app store (owner&#39;s decision, 2026-11-23).</p>
+</blockquote>
+<h3 id="the-owner-39-s-words-2"><a class="anchor" href="#the-owner-39-s-words-2" aria-label="Link to this section">#</a>The owner&#39;s words</h3>
+<blockquote>
+<p>&quot;approve. i agree with your recommendation&quot;</p>
+</blockquote>
+<p>Said after reading v6 and its review result. The recommendation he agreed to: approve v6 as it stands, carry the 4
+Checks into the PRD, keep one success metric in the brief, and add a second guardrail (M-03, the trusted record) to the
+PRD with a target of 90% (owner&#39;s target).</p>
+<p>Between the edit and these words the brief was <code>in-review</code>: the owner had accepted the new line in the Stage 2
+interview before the review ran, and a selection made before a review is not an approval of its result.</p>
+<h3 id="what-the-owner-decided"><a class="anchor" href="#what-the-owner-decided" aria-label="Link to this section">#</a>What the owner decided</h3>
+<div class="tw"><table><tr><th>Decision</th><th>His reason or the alternative he turned down</th></tr>
+<tr><td>Approve v6 with 4 open Checks</td><td>Five reviews of this brief each found one more small gap; an open question with an owner and a date is where a gap belongs. Turned down: a v7</td></tr>
+<tr><td>One success metric stays in the brief</td><td>He asked &quot;only one success metric?&quot;. Kept: M-01 is the one number the idea is judged on. Turned down: a second success metric in the brief</td></tr>
+<tr><td>The trusted-record measure goes to the PRD as M-03</td><td>The brief&#39;s problem has two halves and M-01 measures only the wait; the brief&#39;s own risk line promised this measure</td></tr></table></div>
+<h3 id="the-4-checks-and-where-each-one-went"><a class="anchor" href="#the-4-checks-and-where-each-one-went" aria-label="Link to this section">#</a>The 4 Checks, and where each one went</h3>
+<div class="tw"><table><tr><th>Criterion</th><th>Finding</th><th>Carried to</th></tr>
+<tr><td>J2</td><td>&quot;nobody checks the trip against policy before booking&quot; has no owner</td><td>PRD open question A-10, owner: the panel</td></tr>
+<tr><td>J3</td><td>&quot;How it works today&quot; leaves out the online booking tool the guidelines name</td><td>PRD open question, owner: the panel; REQ-06 names the tool next to the agency</td></tr>
+<tr><td>J6</td><td>A-01 is owned by the product owner, but only the panel can answer it</td><td>PRD open question, owner: the panel</td></tr>
+<tr><td>J6</td><td>A-09 (managers decide in the app) is still only a risk line; same finding as v5</td><td>Already condition C2; PRD open question</td></tr></table></div>
+<h3 id="still-open-owner-39-s-call"><a class="anchor" href="#still-open-owner-39-s-call" aria-label="Link to this section">#</a>Still open (owner&#39;s call)</h3>
+<ul>
+<li>The walkthrough date. The owner, 2026-11-28: &quot;do not stick to the panel date. they will let me know when the date
+is&quot;. Every panel-owned confirm-by date stays 2026-12-04 until the date is known, then moves to it.</li>
+<li>Whether a file in this public repo may quote the scenario sentence, and in which wording (now a PRD open question).</li>
+<li>Whether to adopt the review stopping rule as a rule. It was applied once here, by the owner&#39;s decision.</li>
+</ul>
+</article></div></main>
+<footer><span><b>As of 5 Dec 2026</b></span><span>Source of truth: <a href="https://github.com/ezhenya22/ai-sdlc">the repository</a>. Pages are generated from its files by <code>scripts/build-site.ts</code>.</span><span>Eugene Tarasov</span><span class="sp">Independent work, not affiliated with Walmart.</span></footer>
+<script src="../../site/site.js"></script><script src="../../site/phone.js"></script>
+</body></html>

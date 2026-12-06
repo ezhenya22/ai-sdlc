@@ -1,0 +1,38 @@
+<!doctype html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stage 6 kickoff prompt: release, UAT and G5 (2 Dec 2026) · AI-SDLC</title><meta name="description" content="An AI-assisted software development lifecycle, the skills that power it, and one app built with it.">
+<link rel="stylesheet" href="../../site/site.css"><link rel="stylesheet" href="../../site/phone.css"></head><body>
+<div id="prog"></div>
+<header class="band doc"><div class="in">
+<div class="bar"><a class="logo" href="../../index.html"><i></i>AI-SDLC</a><span class="rule"></span><span class="kick">AI-SDLC · Prompts, workflows, session logs</span><span class="asof">As of 5 Dec 2026</span><span class="by">Eugene Tarasov</span>
+<div class="theme" role="group" aria-label="Theme"><button type="button" data-t="auto">Auto</button><button type="button" data-t="light">Day</button><button type="button" data-t="dark">Night</button></div></div>
+<h1>Stage 6 kickoff prompt: release, UAT and G5 (2 Dec 2026)</h1>
+</div></header>
+<nav class="tabs" aria-label="Pages"><div class="in"><a href="../../index.html"><b>Overview</b><small>One page</small></a><a href="../../site/app.html"><b>Product</b><small>Turn it by hand</small></a><a href="../../site/lifecycle.html"><b>Lifecycle</b><small>Timeline, charts</small></a><a href="../../site/skills.html"><b>Skills</b><small>Make and check</small></a><a href="../../site/docs/index.html" aria-current="page"><b>Documents</b><small>PRD, records</small></a><a href="../../site/how-i-decide.html"><b>Decisions</b><small>Gates, doors</small></a><a href="../../site/architecture.html"><b>Architecture</b><small>One board</small></a><a href="../../program/dashboard/index.html"><b>Program</b><small>Critical path</small></a><a href="../../site/present/index.html"><b>Deck</b><small>Walkthrough</small></a></div></nav>
+<main><div class="doc"><aside class="toc"><b>Contents · 0 sections</b><input type="search" placeholder="Filter sections" aria-label="Filter sections"></aside>
+<article><div class="meta"><span class="chip">3 min read</span><a class="chip" href="https://github.com/ezhenya22/ai-sdlc/blob/main/sdlc/prompts/06-release.md">Source: sdlc/prompts/06-release.md</a></div><p>Stage 5 closed on 2026-12-02: 12 of 12 stories merged, trace 12 of 12, CI green on main (Playwright 244 of 244),
+DEP-03 and DEP-09 resolved (the owner is the UAT helper; he did not write the code). The owner asked to &quot;keep going&quot;;
+the lifecycle runs each stage in a fresh session, so this prompt starts Stage 6. <code>release-gate --no-write</code> on
+2026-12-02 listed 13 gaps (below); they are the scope.</p>
+<p>Paste the block below as the first message of a fresh Claude Code session started in this folder.</p>
+<pre><code>App: travel. Owner: Eugene Tarasov. This is Stage 6, release: close the release gaps, deploy MVP 1 to LIVE on my word, I run UAT, then G5 (go / no-go) on 2026-12-03. Go-live target 2026-12-03 (MS-17).
+Read CLAUDE.md, CLAUDE.local.md, assignment.local.md, sdlc/LIFECYCLE.md, docs/travel/03-mvp-slice.md (release criteria RC-1 to RC-7, the UAT steps), docs/travel/adr/ADR-009 (the infra readiness table) and ADR-010 (TEST vs LIVE), program/plan.yaml (MS-15 to MS-17, MS-22, DEP-05 to DEP-08, DEP-11, DEP-14), and the release-gate skill&#39;s SKILL.md and reference/, including &quot;What it cannot check&quot;. Run release-gate with --no-write first and show me the gap list.
+
+Known gaps on 2026-12-02 (release-gate --no-write), each closed with its evidence file, never by editing the checker:
+- RC-4 readiness lines still &quot;planned&quot;: hosting (.github/workflows/deploy-pages.yml, DEP-06), release-freeze (docs/travel/infra/release-freeze.md + the freeze in the deploy workflow, DEP-08), abuse-caps (app/tests/security/caps.test.ts at the room&#39;s maximum, 24 seats, DEP-05), cost-caps (docs/travel/infra/cost-caps.md: I read the Claude Console spend limit back, DEP-07: ask me), row-level-security (ST-20 built the attack tests in app/tests/security/st20-seats.test.ts; the line names rls-attack.test.ts: propose the honest fix to the line, as an &quot;after approval&quot; note like the ones already in ADR-009, and ask me).
+- RC-2/RC-5: no test, Playwright, axe or npm-audit report in docs/travel/release/evidence/. Produce them from one run of main at the release commit (Playwright with --workers=1; the TEST project is cleaned by npm run clean:test).
+- RC-2: AC-04.3 was deferred to ST-03 and reads &quot;no result&quot;. RC-3: no passing unit test whose name cites M-01. Find out why (a name, a missing test, or a real gap) and show me before changing anything.
+- X1: no docs/travel/05-rollout.md. Write it (pilot, comms, training, go/no-go for wave 2, the labeled scale-out seed), review it with review-doc type rollout until 0 Fix (MS-22).
+- DEP-14: check the guidelines PDF fingerprint again.
+
+Deploy (MS-17): migrations reach LIVE only now and only on my word (ADR-010: the deploy step checks both projects list the same applied migration files). Show me the exact commands first. Never print a key. LIVE&#39;s guest limit stays 30 per hour (NL-10).
+
+UAT (MS-15): docs/travel/uat/ — one step per acceptance criterion plus one end-to-end pass, written for me to run on LIVE from my phone and laptop. I run it; you record only what I report. Include the Q-13 check (DEP-11): Add to Home Screen on an iPhone and an Android phone, open the icon, does it open the same room and offer &quot;Continue as&quot;.
+
+G5 (MS-16): release-gate writes docs/travel/release/G5-evidence.md; show me the gaps and the waivers it would need. I decide go or no-go; never mark G5 passed without my words in this session.
+
+Close: corrections for every checker finding and every correction I make, a run report per task, metrics, copy this session&#39;s JSONL to logs/raw/2026-12-03-stage6/, commit (ids in the messages) and push. Update walmart_craftdemo.md and tell me what&#39;s next (the dry runs on 6 and 7 Dec).
+</code></pre>
+</article></div></main>
+<footer><span><b>As of 5 Dec 2026</b></span><span>Source of truth: <a href="https://github.com/ezhenya22/ai-sdlc">the repository</a>. Pages are generated from its files by <code>scripts/build-site.ts</code>.</span><span>Eugene Tarasov</span><span class="sp">Independent work, not affiliated with Walmart.</span></footer>
+<script src="../../site/site.js"></script><script src="../../site/phone.js"></script>
+</body></html>

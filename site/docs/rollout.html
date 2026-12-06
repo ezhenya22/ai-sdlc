@@ -1,0 +1,66 @@
+<!doctype html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Business travel requests: rollout · AI-SDLC</title><meta name="description" content="An AI-assisted software development lifecycle, the skills that power it, and one app built with it.">
+<link rel="stylesheet" href="../../site/site.css"><link rel="stylesheet" href="../../site/phone.css"></head><body>
+<div id="prog"></div>
+<header class="band doc"><div class="in">
+<div class="bar"><a class="logo" href="../../index.html"><i></i>AI-SDLC</a><span class="rule"></span><span class="kick">AI-SDLC · MVP 1 deliverables</span><span class="asof">As of 5 Dec 2026</span><span class="by">Eugene Tarasov</span>
+<div class="theme" role="group" aria-label="Theme"><button type="button" data-t="auto">Auto</button><button type="button" data-t="light">Day</button><button type="button" data-t="dark">Night</button></div></div>
+<h1>Business travel requests: rollout</h1>
+</div></header>
+<nav class="tabs" aria-label="Pages"><div class="in"><a href="../../index.html"><b>Overview</b><small>One page</small></a><a href="../../site/app.html"><b>Product</b><small>Turn it by hand</small></a><a href="../../site/lifecycle.html"><b>Lifecycle</b><small>Timeline, charts</small></a><a href="../../site/skills.html"><b>Skills</b><small>Make and check</small></a><a href="../../site/docs/index.html" aria-current="page"><b>Documents</b><small>PRD, records</small></a><a href="../../site/how-i-decide.html"><b>Decisions</b><small>Gates, doors</small></a><a href="../../site/architecture.html"><b>Architecture</b><small>One board</small></a><a href="../../program/dashboard/index.html"><b>Program</b><small>Critical path</small></a><a href="../../site/present/index.html"><b>Deck</b><small>Walkthrough</small></a></div></nav>
+<main><div class="doc"><aside class="toc"><b>Contents · 8 sections</b><input type="search" placeholder="Filter sections" aria-label="Filter sections"><a class="l2" href="#pilot-org">Pilot org</a><a class="l2" href="#comms">Comms</a><a class="l2" href="#training">Training</a><a class="l2" href="#metric-baseline-and-target">Metric baseline and target</a><a class="l2" href="#feedback-loop">Feedback loop</a><a class="l2" href="#go-no-go-for-the-next-wave">Go / no-go for the next wave</a><a class="l2" href="#rollback">Rollback</a><a class="l2" href="#open-questions">Open questions</a></aside>
+<article><div class="meta"><span class="chip">Version: 2</span><span class="chip">Status: draft</span><span class="chip">Owner: Eugene Tarasov</span><span class="chip">5 min read</span><span class="chip">1 linked ids</span><a class="chip" href="https://github.com/ezhenya22/ai-sdlc/blob/main/docs/travel/05-rollout.md">Source: docs/travel/05-rollout.md</a></div><p>MVP 1 runs on demo data only. Its first real users who did not build it are the interview panel (WS-05), joining one
+room from their own devices during the walkthrough. That session is the pilot. Wave 2 is the labeled scale-out seed in
+<a class="file" href="https://github.com/ezhenya22/ai-sdlc/blob/main/.claude/skills/run-program/examples/wave2-seed.yaml"><code>.claude/skills/run-program/examples/wave2-seed.yaml</code></a>: four invented teams in three time zones, shown to explain how the
+program would scale. It is not a commitment, a real team or a real person.</p>
+<h2 id="pilot-org"><a class="anchor" href="#pilot-org" aria-label="Link to this section">#</a>Pilot org</h2>
+<div class="tw"><table><tr><th>Item</th><th>Value</th></tr>
+<tr><td>Pilot org(s)</td><td>One room on eugenetarasov.com/ai-sdlc/app/, opened by the product owner for the walkthrough; seeded demo org, rule &quot;approval required&quot; (SAMPLE: configurable, not Walmart policy)</td></tr>
+<tr><td>Why them</td><td>The panel are the first people who did not build the app, they use their own phones and laptops (the PRD&#39;s install and join path), and the session has a fixed start and end</td></tr>
+<tr><td>People in the pilot</td><td>The panel plus the product owner; a room holds 24 seats (NL-17), so the panel&#39;s size must fit: confirm — Panel lead, by 2026-12-04 (DEP-10, PRD Q-20)</td></tr>
+<tr><td>Start</td><td>The walkthrough timeslot: confirm — Panel lead, by 2026-12-04 (DEP-13)</td></tr>
+<tr><td>End</td><td>The end of the 90-minute session for active use; the room closes by itself 30 days after it opened (NL-09)</td></tr>
+<tr><td>Pilot owner (role)</td><td>Product owner</td></tr></table></div>
+<h2 id="comms"><a class="anchor" href="#comms" aria-label="Link to this section">#</a>Comms</h2>
+<div class="tw"><table><tr><th>When</th><th>Audience</th><th>Message</th><th>Channel</th><th>Owner</th></tr>
+<tr><td>Walkthrough start, minute 0 (walkthrough date: confirm — Panel lead, by 2026-12-04)</td><td>Panel</td><td>The room&#39;s QR code on the shared screen and its short link in the meeting chat; &quot;open it on your phone, no sign-up, no app store&quot;</td><td>Video-call screen share and chat</td><td>Product owner</td></tr>
+<tr><td>Walkthrough, act 1, minutes 0 to 5 (walkthrough date: confirm — Panel lead, by 2026-12-04)</td><td>Panel</td><td>Pick Traveler or Manager; every name is invented and every record is demo data</td><td>Spoken, on the shared screen</td><td>Product owner</td></tr>
+<tr><td>Within 1 day after the walkthrough (walkthrough date: confirm — Panel lead, by 2026-12-04)</td><td>Panel</td><td>Thank-you note with the site link and how to give feedback after the session</td><td>Email through the recruiter</td><td>Product owner</td></tr>
+<tr><td>Before wave 2 go-live, with training and comms ready by 2027-03-31 (seed MS-08)</td><td>Travelers and managers in each of the three wave 2 orgs (seed)</td><td>What changes: requests, decisions and hand-offs move into the app; booking stays with the approved agency</td><td>Each org&#39;s own team channel, from the comms copy the product owner approves (seed DEP-07)</td><td>Enablement lead (WS-09, seed)</td></tr></table></div>
+<h2 id="training"><a class="anchor" href="#training" aria-label="Link to this section">#</a>Training</h2>
+<div class="tw"><table><tr><th>When</th><th>Who</th><th>What</th><th>Format</th><th>Owner</th></tr>
+<tr><td>Walkthrough, act 1, minutes 0 to 5 (walkthrough date: confirm — Panel lead, by 2026-12-04)</td><td>Panel as travelers</td><td>Submit a trip and read its policy flags with their source</td><td>Live, guided on the shared screen (panel&#39;s time zone, inferred as America/Chicago: confirm — Panel lead, by 2026-12-04)</td><td>Product owner</td></tr>
+<tr><td>Walkthrough, act 1, minutes 0 to 5 (walkthrough date: confirm — Panel lead, by 2026-12-04)</td><td>Panel as managers</td><td>Approve or decline with a reason; see the traveler&#39;s screen update within 2 seconds</td><td>Live, guided on the shared screen (panel&#39;s time zone, inferred as America/Chicago: confirm — Panel lead, by 2026-12-04)</td><td>Product owner</td></tr>
+<tr><td>Before wave 2 go-live, ready by 2027-03-31 (seed MS-08)</td><td>Travelers and managers in each of the three wave 2 orgs, by each org&#39;s time zone: confirm — Enablement lead, by 2027-03-15 (seed)</td><td>The same two paths, plus the hand-off summary and recording the agency&#39;s confirmation</td><td>One recorded 10-minute walkthrough plus one live session per org time zone, in that zone&#39;s working hours</td><td>Enablement lead (WS-09, seed)</td></tr></table></div>
+<h2 id="metric-baseline-and-target"><a class="anchor" href="#metric-baseline-and-target" aria-label="Link to this section">#</a>Metric baseline and target</h2>
+<div class="tw"><table><tr><th>Id</th><th>Metric</th><th>Baseline</th><th>Target</th><th>Measured by</th></tr>
+<tr id="M-01"><td class="idc">M-01</td><td>Median business days from request submitted to the manager&#39;s decision, in orgs that require approval</td><td>Not measured yet: confirm — the panel (asked by the product owner in the walkthrough), by 2026-12-04</td><td>1 business day or less (owner&#39;s target, not a Walmart figure)</td><td>The org report (ST-09), computed from each room&#39;s history; in the pilot it reads demo data and proves the computation, not the outcome</td></tr></table></div>
+<h2 id="feedback-loop"><a class="anchor" href="#feedback-loop" aria-label="Link to this section">#</a>Feedback loop</h2>
+<div class="tw"><table><tr><th>Channel</th><th>Read by (role)</th><th>Cadence</th><th>Lands in</th></tr>
+<tr><td>The panel&#39;s annotations and questions during the walkthrough</td><td>Product owner</td><td>Same day, after the session</td><td>A change request (CR-nn in program/plan.yaml) the product owner decides, or a bug on a story branch</td></tr>
+<tr><td>A wrong check or a missed finding seen in the session</td><td>Product owner</td><td>Same day, after the session</td><td>sdlc/corrections.jsonl, one entry each</td></tr>
+<tr><td>The thank-you note&#39;s replies</td><td>Product owner</td><td>Once, within 3 days of the walkthrough</td><td>A change request (CR-nn) or no action, with the reason in the run report</td></tr></table></div>
+<h2 id="go-no-go-for-the-next-wave"><a class="anchor" href="#go-no-go-for-the-next-wave" aria-label="Link to this section">#</a>Go / no-go for the next wave</h2>
+<div class="tw"><table><tr><th>#</th><th>Criterion</th><th>Threshold</th><th>Measured from</th></tr>
+<tr><td>1</td><td>UAT passed</td><td>61 of 61 steps plus the end-to-end pass</td><td>docs/travel/uat/uat-record.md</td></tr>
+<tr><td>2</td><td>Every story reviewed by a fresh context</td><td>0 Fix in 12 of 12 review records</td><td>docs/travel/reviews/code/</td></tr>
+<tr><td>3</td><td>Live updates fast enough</td><td>NL-01: every 2-second check passes in the release run, 0 misses</td><td>docs/travel/release/evidence/playwright*.json</td></tr>
+<tr><td>4</td><td>No seat sees what it may not</td><td>0 failures of the PM-01 to PM-20 cases</td><td>docs/travel/release/evidence/vitest*.json</td></tr>
+<tr><td>5</td><td>The pilot room held the panel</td><td>0 refused joins below 24 seats during the walkthrough</td><td>The product owner&#39;s note after the session</td></tr>
+<tr><td>6</td><td>The metric can be computed</td><td><a class="idl" href="#M-01">M-01</a> shown in the org report with its baseline confirmed</td><td>The org report and the brief</td></tr></table></div>
+<h2 id="rollback"><a class="anchor" href="#rollback" aria-label="Link to this section">#</a>Rollback</h2>
+<p>The product owner decides. Turning the pilot off takes minutes: set the repository variable DEPLOY_LIVE to &quot;off&quot; and
+redeploy the previous Pages deployment from GitHub, or, if the app itself misbehaves during the walkthrough, switch to
+the recorded full pass and the offline org-report snapshot (MS-19). Records in flight are demo data in the live
+project: they stay, nobody acts on them, and the room closes by itself after 30 days (NL-09). No real booking is ever
+made by the app, so nothing outside it needs undoing.</p>
+<h2 id="open-questions"><a class="anchor" href="#open-questions" aria-label="Link to this section">#</a>Open questions</h2>
+<ul>
+<li>The panel&#39;s size, people and devices, so the room&#39;s 24 seats hold everyone: confirm — Panel lead, by 2026-12-04.</li>
+<li>The walkthrough timeslot, which also sets the release freeze: confirm — Panel lead, by 2026-12-04.</li>
+<li><a class="idl" href="#M-01">M-01</a>&#39;s baseline at Walmart today: confirm — the panel (asked by the product owner in the walkthrough), by 2026-12-04.</li>
+</ul>
+</article></div></main>
+<footer><span><b>As of 5 Dec 2026</b></span><span>Source of truth: <a href="https://github.com/ezhenya22/ai-sdlc">the repository</a>. Pages are generated from its files by <code>scripts/build-site.ts</code>.</span><span>Eugene Tarasov</span><span class="sp">Independent work, not affiliated with Walmart.</span></footer>
+<script src="../../site/site.js"></script><script src="../../site/phone.js"></script>
+</body></html>

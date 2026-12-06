@@ -1,0 +1,103 @@
+<!doctype html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The AI-SDLC · AI-SDLC</title><meta name="description" content="An AI-assisted software development lifecycle, the skills that power it, and one app built with it.">
+<link rel="stylesheet" href="../../site/site.css"><link rel="stylesheet" href="../../site/phone.css"></head><body>
+<div id="prog"></div>
+<header class="band doc"><div class="in">
+<div class="bar"><a class="logo" href="../../index.html"><i></i>AI-SDLC</a><span class="rule"></span><span class="kick">AI-SDLC · Framework and methodology</span><span class="asof">As of 5 Dec 2026</span><span class="by">Eugene Tarasov</span>
+<div class="theme" role="group" aria-label="Theme"><button type="button" data-t="auto">Auto</button><button type="button" data-t="light">Day</button><button type="button" data-t="dark">Night</button></div></div>
+<h1>The AI-SDLC</h1>
+</div></header>
+<nav class="tabs" aria-label="Pages"><div class="in"><a href="../../index.html"><b>Overview</b><small>One page</small></a><a href="../../site/app.html"><b>Product</b><small>Turn it by hand</small></a><a href="../../site/lifecycle.html"><b>Lifecycle</b><small>Timeline, charts</small></a><a href="../../site/skills.html"><b>Skills</b><small>Make and check</small></a><a href="../../site/docs/index.html" aria-current="page"><b>Documents</b><small>PRD, records</small></a><a href="../../site/how-i-decide.html"><b>Decisions</b><small>Gates, doors</small></a><a href="../../site/architecture.html"><b>Architecture</b><small>One board</small></a><a href="../../program/dashboard/index.html"><b>Program</b><small>Critical path</small></a><a href="../../site/present/index.html"><b>Deck</b><small>Walkthrough</small></a></div></nav>
+<main><div class="doc"><aside class="toc"><b>Contents · 7 sections</b><input type="search" placeholder="Filter sections" aria-label="Filter sections"><a class="l2" href="#three-principles">Three principles</a><a class="l2" href="#two-readers-for-every-document">Two readers for every document</a><a class="l2" href="#six-stages-five-gates">Six stages, five gates</a><a class="l2" href="#the-program-rail">The program rail</a><a class="l2" href="#how-a-skill-is-built">How a skill is built</a><a class="l2" href="#ids-and-traceability">Ids and traceability</a><a class="l2" href="#what-gets-measured">What gets measured</a></aside>
+<article><div class="meta"><span class="chip">6 min read</span><a class="chip" href="https://github.com/ezhenya22/ai-sdlc/blob/main/sdlc/LIFECYCLE.md">Source: sdlc/LIFECYCLE.md</a></div><p><strong>AI drafts, code checks, people decide.</strong></p>
+<p>An AI-assisted software development lifecycle in six stages. AI agents run <strong>skills</strong> — packaged instructions that do
+one job each. Every document and every line of code is drafted by one skill and checked by a different one, and a
+person decides at every gate.</p>
+<h2 id="three-principles"><a class="anchor" href="#three-principles" aria-label="Link to this section">#</a>Three principles</h2>
+<ol>
+<li><strong>A generator never grades its own work.</strong> Each maker skill has a separate checker skill. The writer of a PRD is
+not the one who says it&#39;s ready; the writer of code is not the one who reviews it.</li>
+<li><strong>The model extracts, code decides.</strong> Wherever a verdict can be computed — coverage, traceability, policy, a score —
+a script computes it. The model&#39;s job is to read, draft and judge what a script can&#39;t, and even then it must
+quote the evidence, which a script checks.</li>
+<li><strong>Nothing is done on a &quot;success&quot; message.</strong> Every output is read back and traced from requirement to code. Every run
+ends with a report that says what it did <strong>not</strong> do, so nobody assumes coverage that isn&#39;t there.</li>
+</ol>
+<h2 id="two-readers-for-every-document"><a class="anchor" href="#two-readers-for-every-document" aria-label="Link to this section">#</a>Two readers for every document</h2>
+<p>Every lifecycle document is read twice: by the person who decides at its gate, and by the agent that runs the next
+stage. It has to work for both.</p>
+<ul>
+<li><strong>For the person:</strong> a one-screen summary, short sections, tables for rules, one-sentence stories. A document that
+passes every check and can&#39;t be skimmed is not ready.</li>
+<li><strong>For the agent:</strong> everything it may be asked to build or test has an id it can cite: requirements, stories,
+criteria, the rows of a rules table, open questions. The document says which sections bind the build, each number
+lives in one place, and a story that rests on an open question says so. Until the answer comes the story is
+built as written; nobody fills a gap by guessing.</li>
+<li><strong>Markdown is the source.</strong> People edit it and gates approve it. Anything a tool needs in another form is derived
+from it by a script, never written by hand.</li>
+</ul>
+<h2 id="six-stages-five-gates"><a class="anchor" href="#six-stages-five-gates" aria-label="Link to this section">#</a>Six stages, five gates</h2>
+<div class="tw"><table><tr><th>#</th><th>Stage</th><th>Maker skill</th><th>Checker</th><th>Gate (a person decides)</th><th>Output</th></tr>
+<tr><td>1</td><td>Frame</td><td><code>frame-problem</code></td><td><code>review-doc</code></td><td><strong>G1</strong> problem and metric agreed</td><td><code>00-brief.md</code></td></tr>
+<tr><td>2</td><td>Define</td><td><code>write-prd</code></td><td><code>review-doc</code></td><td><strong>G2</strong> PRD has no Fix findings</td><td><code>01-prd.md</code> (requirements, stories, acceptance criteria)</td></tr>
+<tr><td>3</td><td>Design + prototype</td><td><code>log-decision</code>, <code>draw-wireframes</code>, <code>build-prototype</code></td><td><code>review-doc</code></td><td><strong>G3</strong> prototype walkthrough</td><td>ADRs, wireframes (one per story), clickable prototype</td></tr>
+<tr><td>4</td><td>Plan MVP 1</td><td><code>slice-mvp</code>, <code>plan-program</code></td><td><code>review-doc</code>, <code>run-program</code></td><td><strong>G4</strong> scope and program plan locked</td><td><code>03-mvp-slice.md</code>, <a class="file" href="https://github.com/ezhenya22/ai-sdlc/blob/main/program/plan.yaml"><code>program/plan.yaml</code></a></td></tr>
+<tr><td>5</td><td>Build</td><td><code>build-story</code></td><td><code>review-code</code></td><td>each story merged</td><td>code + tests, one story at a time</td></tr>
+<tr><td>6</td><td>Release</td><td>—</td><td><code>release-gate</code></td><td><strong>G5</strong> go / no-go</td><td>UAT record, release report, trace matrix, <code>05-rollout.md</code></td></tr>
+<tr><td>⇣</td><td>Program rail (every stage)</td><td><code>plan-program</code></td><td><code>run-program</code></td><td>change requests after G4</td><td>dashboard (exec · eng lead · owner), nudge digests</td></tr></table></div>
+<p><strong>What a gate records.</strong> The decider&#39;s own words, the review at the gate, the conditions carried forward, and <strong>what the
+owner decided or overturned</strong> against the draft, each with the reason. If the owner accepted a draft unchanged, the
+record says so in those words. A gate where the person only clicked &quot;approve&quot; is visible as exactly that.</p>
+<p><strong>Learn loop.</strong> Every checker finding and every correction a person makes is appended to <a class="file" href="https://github.com/ezhenya22/ai-sdlc/blob/main/sdlc/corrections.jsonl"><code>sdlc/corrections.jsonl</code></a>.
+When a correction repeats, it becomes a rule in the skill that should have prevented it, with the date and the quote
+that caused it. The corrections are the backlog for the skills.</p>
+<p><strong>Exception path: a risk spike.</strong> When an unknown is external, slow to resolve and not a product question (a domain, a
+certificate, a hosting choice), it may be tested before Stage 1. It always gets its own decision record and a throwaway
+folder, and nothing in the PRD may rely on it. See <a href="../../site/docs/adr-000.html">ADR-000</a>.</p>
+<h2 id="the-program-rail"><a class="anchor" href="#the-program-rail" aria-label="Link to this section">#</a>The program rail</h2>
+<p><strong>The lifecycle is a program; the app is its product.</strong> A product team rarely ships alone: platform, cloud ops, security,
+QA and the launch team all owe it something, often from other time zones. The rail makes that visible without meetings.</p>
+<ul>
+<li><strong>One source of record.</strong> <a class="file" href="https://github.com/ezhenya22/ai-sdlc/blob/main/program/plan.yaml"><code>program/plan.yaml</code></a>: workstreams with an owner role and a time zone, milestones with a
+committed date (or an open question with an owner — an uncommitted date is never drawn as a date), and dependencies
+worded &quot;owed to <team>, needed <date>&quot;.</li>
+<li><strong>Computed, not authored.</strong> <code>run-program</code> derives the critical path, slip (days a promise sits after its need) and a
+needs-attention list (overdue · no delivery promise · due in 14 days) from the plan plus the lifecycle&#39;s own records:
+gate files, <code>confirm — who, by when</code> items, <a class="file" href="https://github.com/ezhenya22/ai-sdlc/blob/main/metrics/run_metrics.json"><code>metrics/run_metrics.json</code></a> and, once Stage 5 has produced one, the trace.
+The burndown counts outcomes (stories accepted, gates passed), never ticket updates.</li>
+<li><strong>Three audiences, one dashboard.</strong> Exec: on track, path to green, decisions needed. Eng lead: what is owed to whom
+and when, the next 14 days, what is blocked. Owner: gates, open confirms, change requests. One command rebuilds it
+from the files; the board updates silently, nobody is pinged with status. (Rebuilding on every push is a workflow
+this repo does not have yet; until it does, the page shows the date it was built.)</li>
+<li><strong>Nudges that people don&#39;t mute.</strong> Items due in the next 2 working days and resolved dependencies go to the owner as
+one digest, at their local morning, changes only. Caps live in code, the kill switch lives in the sender, and
+nothing sends without the owner&#39;s go.</li>
+<li><strong>Scope protection.</strong> After G4, a new requirement is a change request (<code>CR-nn</code>) with its critical-path impact computed;
+the product owner decides. Engineers are never asked to absorb it silently.</li>
+<li><strong>Infrastructure before code.</strong> Stage 3 decisions carry a readiness checklist — CloudOps (hosting, region, cost caps,
+keep-alive), DevOps (CI, tests, preview deploys, freeze), SecOps (row-level security, secrets, abuse caps, threat
+model, dependency scan). <code>release-gate</code> verifies every line at G5.</li>
+<li><strong>UAT and rollout are part of release.</strong> Each acceptance criterion becomes a UAT step, run by someone who did not build
+it, plus one end-to-end pass. <code>05-rollout.md</code> sets the pilot org, comms, training, the metric baseline and the go/no-go
+criteria for the next wave.</li>
+</ul>
+<h2 id="how-a-skill-is-built"><a class="anchor" href="#how-a-skill-is-built" aria-label="Link to this section">#</a>How a skill is built</h2>
+<p>Every skill is a folder in <code>.claude/skills/<name>/</code>:</p>
+<div class="tw"><table><tr><th>File</th><th>Job</th></tr>
+<tr><td><code>SKILL.md</code></td><td>The recipe the agent follows: when to run, the steps, what it enforces, honesty rules, anti-patterns, outputs</td></tr>
+<tr><td><code>HOWTO.md</code></td><td>How to reuse it: data sources, how to point it at a new app, hard-coded values, files, copy steps</td></tr>
+<tr><td><code>assets/</code></td><td>Templates the maker fills</td></tr>
+<tr><td><code>reference/</code></td><td>Rubrics and depth loaded only when a step needs them</td></tr>
+<tr><td><code>tools/</code></td><td>Deterministic scripts: the parts that must be exactly right</td></tr>
+<tr><td><code>examples/</code></td><td>A <code>perfect</code> and a <code>broken</code> case per skill, used as its test fixtures</td></tr></table></div>
+<h2 id="ids-and-traceability"><a class="anchor" href="#ids-and-traceability" aria-label="Link to this section">#</a>Ids and traceability</h2>
+<p><code>REQ-nn</code> requirement → <code>ST-nn</code> story → <code>AC-nn.m</code> acceptance criterion → a test whose name cites the AC → a commit that
+cites the story. <code>A-nn</code> assumption, <code>M-nn</code> metric, <code>ADR-nnn</code> decision. Full rules: <a href="https://github.com/ezhenya22/ai-sdlc/blob/main/sdlc/ids.md">ids.md</a>.</p>
+<h2 id="what-gets-measured"><a class="anchor" href="#what-gets-measured" aria-label="Link to this section">#</a>What gets measured</h2>
+<p>Per stage: time taken, Fix findings on the first draft vs the approved version, defects each checker caught vs
+defects that escaped, how much the person edited each draft, acceptance-criteria coverage (N of M). Entries live in
+<a class="file" href="https://github.com/ezhenya22/ai-sdlc/blob/main/metrics/run_metrics.json"><code>metrics/run_metrics.json</code></a>.</p>
+</article></div></main>
+<footer><span><b>As of 5 Dec 2026</b></span><span>Source of truth: <a href="https://github.com/ezhenya22/ai-sdlc">the repository</a>. Pages are generated from its files by <code>scripts/build-site.ts</code>.</span><span>Eugene Tarasov</span><span class="sp">Independent work, not affiliated with Walmart.</span></footer>
+<script src="../../site/site.js"></script><script src="../../site/phone.js"></script>
+</body></html>

@@ -1,0 +1,80 @@
+{
+ "_meta": {
+  "captured_on": "2026-12-05",
+  "how": "scripts/site/capture-shots.mjs on the live app, 390 x 844 at 2x, demo data only"
+ },
+ "steps": [
+  {
+   "file": "site/assets/shots/01-org-home.png",
+   "who": "Org leader",
+   "title": "Open a room",
+   "caption": "The first visitor gets a demo room with seeded history. No sign-up."
+  },
+  {
+   "file": "site/assets/shots/02-invite.png",
+   "who": "Org leader",
+   "title": "Invite the others",
+   "caption": "A QR code for phones and a short link for the chat."
+  },
+  {
+   "file": "site/assets/shots/03-pick-seat.png",
+   "who": "Guest",
+   "title": "Pick a seat",
+   "caption": "Traveler or Manager. An invented name, nothing to install."
+  },
+  {
+   "file": "site/assets/shots/04-new-trip.png",
+   "who": "Traveler",
+   "title": "Ask for a trip",
+   "caption": "One form. Every field is checked before it is sent."
+  },
+  {
+   "file": "site/assets/shots/04b-my-trips.png",
+   "who": "Traveler",
+   "title": "See where it stands",
+   "caption": "The request waits for a manager."
+  },
+  {
+   "file": "site/assets/shots/05-trip-flag.png",
+   "who": "Traveler",
+   "title": "Read the policy flag",
+   "caption": "The flag quotes the guideline word for word, with its section."
+  },
+  {
+   "file": "site/assets/shots/06-team-trips.png",
+   "who": "Manager",
+   "title": "The request arrives",
+   "caption": "Within 2 seconds, with no reload."
+  },
+  {
+   "file": "site/assets/shots/07-decide.png",
+   "who": "Manager",
+   "title": "Decide, with a reason",
+   "caption": "Approve or decline. The flags shown stay with the decision."
+  },
+  {
+   "file": "site/assets/shots/08-cleared.png",
+   "who": "Traveler",
+   "title": "Hand off to the agency",
+   "caption": "Cleared to book, with a summary to copy. The app never books."
+  },
+  {
+   "file": "site/assets/shots/09-confirmation.png",
+   "who": "Traveler",
+   "title": "Record the confirmation",
+   "caption": "The agency's reference, date and total."
+  },
+  {
+   "file": "site/assets/shots/10-booked.png",
+   "who": "Traveler",
+   "title": "Booked",
+   "caption": "The trip closes with its full history."
+  },
+  {
+   "file": "site/assets/shots/11-org-report.png",
+   "who": "Org leader",
+   "title": "One number for the org",
+   "caption": "Business days from request to decision, updated live."
+  }
+ ]
+}

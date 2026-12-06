@@ -1,0 +1,65 @@
+<!doctype html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ADR-001 — Run the lifecycle in Claude Code, with each skill as files in this repo · AI-SDLC</title><meta name="description" content="An AI-assisted software development lifecycle, the skills that power it, and one app built with it.">
+<link rel="stylesheet" href="../../site/site.css"><link rel="stylesheet" href="../../site/phone.css"></head><body>
+<div id="prog"></div>
+<header class="band doc"><div class="in">
+<div class="bar"><a class="logo" href="../../index.html"><i></i>AI-SDLC</a><span class="rule"></span><span class="kick">AI-SDLC · Decisions</span><span class="asof">As of 5 Dec 2026</span><span class="by">Eugene Tarasov</span>
+<div class="theme" role="group" aria-label="Theme"><button type="button" data-t="auto">Auto</button><button type="button" data-t="light">Day</button><button type="button" data-t="dark">Night</button></div></div>
+<h1>ADR-001 — Run the lifecycle in Claude Code, with each skill as files in this repo</h1>
+</div></header>
+<nav class="tabs" aria-label="Pages"><div class="in"><a href="../../index.html"><b>Overview</b><small>One page</small></a><a href="../../site/app.html"><b>Product</b><small>Turn it by hand</small></a><a href="../../site/lifecycle.html"><b>Lifecycle</b><small>Timeline, charts</small></a><a href="../../site/skills.html"><b>Skills</b><small>Make and check</small></a><a href="../../site/docs/index.html" aria-current="page"><b>Documents</b><small>PRD, records</small></a><a href="../../site/how-i-decide.html"><b>Decisions</b><small>Gates, doors</small></a><a href="../../site/architecture.html"><b>Architecture</b><small>One board</small></a><a href="../../program/dashboard/index.html"><b>Program</b><small>Critical path</small></a><a href="../../site/present/index.html"><b>Deck</b><small>Walkthrough</small></a></div></nav>
+<main><div class="doc"><aside class="toc"><b>Contents · 7 sections</b><input type="search" placeholder="Filter sections" aria-label="Filter sections"><a class="l2" href="#context">Context</a><a class="l2" href="#options">Options</a><a class="l2" href="#decision">Decision</a><a class="l2" href="#door-and-cost-to-reverse">Door and cost to reverse</a><a class="l2" href="#consequences">Consequences</a><a class="l2" href="#requirements-served">Requirements served</a><a class="l2" href="#why-this-tool">Why this tool</a></aside>
+<article><div class="meta"><span class="chip">Version: 1</span><span class="chip ok">Status: approved</span><span class="chip">Approved: 2026-11-29</span><span class="chip">Owner: Eugene Tarasov (product owner)</span><span class="chip">4 min read</span><a class="chip" href="https://github.com/ezhenya22/ai-sdlc/blob/main/docs/travel/adr/ADR-001-agent-harness-claude-code-skills.md">Source: docs/travel/adr/ADR-001-agent-harness-claude-code-skills.md</a></div><h2 id="context"><a class="anchor" href="#context" aria-label="Link to this section">#</a>Context</h2>
+<p>The assignment defines a skill as &quot;a reusable, packaged set of instructions that an AI agent executes to perform a
+specific task&quot;, and the panel grades &quot;the skills that power each stage&quot;. The lifecycle&#39;s thesis needs three things
+from whatever runs the skills: a maker never grades its own work (a fresh-context reviewer), the model extracts and
+code decides (checker scripts run in the same loop), and every run leaves a record (run reports, session logs that
+become excerpts). By 2026-11-29 nine of the twelve skills exist under <code>.claude/skills/</code>, each with a <code>SKILL.md</code>, a
+<code>HOWTO.md</code>, tools and fixtures, and their self-tests ran 481 of 481 checks on 2026-11-29 (run report
+<a class="file" href="https://github.com/ezhenya22/ai-sdlc/blob/main/docs/travel/run-reports/2026-11-29-skill-fixes.md"><code>docs/travel/run-reports/2026-11-29-skill-fixes.md</code></a>; each skill&#39;s <code>tools/test_*.py</code>, run with <code>python3 -I</code>). The cost
+to reverse below counts all twelve, as they will be by the time it could happen.</p>
+<h2 id="options"><a class="anchor" href="#options" aria-label="Link to this section">#</a>Options</h2>
+<div class="tw"><table><tr><th>Option</th><th>A skill is a versioned package</th><th>Checker scripts in the same loop</th><th>A fresh-context reviewer</th><th>Session logs for excerpts</th><th>Work to set up</th></tr>
+<tr><td>A. Claude Code, skills as folders in the repo (<code>SKILL.md</code> + tools + tests)</td><td>Yes: a folder in git, reviewed like code</td><td>Yes: it runs <code>python3</code> and reads the result</td><td>Yes: a separate agent with no access to the maker&#39;s chat</td><td>Yes: each session is a JSONL file</td><td>None beyond what exists</td></tr>
+<tr><td>B. A custom agent on the Claude Agent SDK, with its own orchestrator</td><td>Yes, in whatever shape the orchestrator reads</td><td>Yes, through tools the orchestrator defines</td><td>Yes, if the orchestrator spawns one</td><td>Only what the orchestrator logs</td><td>About 1 hour, then kept up for good: one agent build (about 25 minutes, like one skill on 2026-11-28), one fresh review, the owner&#39;s reading; after that it is one more piece of code to test and keep working</td></tr>
+<tr><td>C. An IDE coding agent that reads rules files from the repo (the common default on coding teams)</td><td>Partly: a rules file holds instructions, the tools sit beside it</td><td>Yes: it runs terminal commands</td><td>Not verified here: needs a second run or tool</td><td>Not verified here</td><td>About 1 hour to port the instructions; the scripts stay as they are</td></tr></table></div>
+<h2 id="decision"><a class="anchor" href="#decision" aria-label="Link to this section">#</a>Decision</h2>
+<p><strong>Chosen: A.</strong> Claude Code runs every stage, and each skill is a folder in this repo; it is the only option that
+already does all four jobs with no new code, and the assignment grades the skills, not an orchestrator.</p>
+<h2 id="door-and-cost-to-reverse"><a class="anchor" href="#door-and-cost-to-reverse" aria-label="Link to this section">#</a>Door and cost to reverse</h2>
+<ul>
+<li>Door: two-way. The checkers are plain Python and the instructions are Markdown; only the <code>SKILL.md</code> header and the
+way a skill is invoked are specific to Claude Code.</li>
+<li>Cost to reverse: about 2 hours — an agent rewrites the twelve <code>SKILL.md</code> files into another agent&#39;s format (about
+an hour of agent time), the 481 checks rerun in minutes, and the owner reads the diff (about an hour). The tools,
+fixtures and checks move as they are. Claude&#39;s estimate, from this project&#39;s build times (six skills built in 16 to
+25 minutes each on 2026-11-28).</li>
+</ul>
+<h2 id="consequences"><a class="anchor" href="#consequences" aria-label="Link to this section">#</a>Consequences</h2>
+<ul>
+<li>Easier: a skill is reviewed, versioned and diffed like code, and the panel can open any skill as files.</li>
+<li>Easier: checker, reviewer and run report happen in one session, so &quot;a generator never grades its own work&quot; is
+shown, not described.</li>
+<li>Harder: a person must be at the terminal. Nothing in this lifecycle runs on a schedule without a person, except the
+keep-alive job.</li>
+<li>Harder: the session logs hold everything said, so they go through scrubbing and a person&#39;s reading before any excerpt
+is committed (CLAUDE.md, Session logs).</li>
+<li>Revisit when: the lifecycle has to run for a team without a person at the terminal (in CI or on a schedule); then
+option B, the Agent SDK, is reopened.</li>
+</ul>
+<h2 id="requirements-served"><a class="anchor" href="#requirements-served" aria-label="Link to this section">#</a>Requirements served</h2>
+<ul>
+<li>Lifecycle: it is the harness that runs every stage&#39;s maker, checker and gate record; it serves the process, not a
+requirement of the app.</li>
+</ul>
+<h2 id="why-this-tool"><a class="anchor" href="#why-this-tool" aria-label="Link to this section">#</a>Why this tool</h2>
+<div class="tw"><table><tr><th>Question</th><th>Answer</th></tr>
+<tr><td>Job</td><td>Run each stage with the owner: interview in short batches, draft the artifact from the skill&#39;s template, run the skill&#39;s checker script, hand the judging to a fresh-context reviewer, merge its quotes, write the run report</td></tr>
+<tr><td>Needs</td><td>Reads a skill from a folder in the repo · runs <code>python3</code> and reads exit codes · spawns a reviewer that cannot see the maker&#39;s chat · writes files only where told · keeps a full session log</td></tr>
+<tr><td>Runner-up</td><td>B, the Agent SDK: building it is cheap (about an hour), but it duplicates what Claude Code already does and adds one more component that needs its own checker and upkeep, which the assignment does not grade</td></tr>
+<tr><td>Lock-in and exit</td><td>The <code>SKILL.md</code> header and invocation are Claude Code&#39;s. Exit: keep the tools and tests, rewrite the twelve instruction files for the new agent (about 2 hours, above)</td></tr>
+<tr><td>Cost</td><td>No added cost for this project: it runs under the owner&#39;s existing Claude subscription (owner&#39;s statement). Model use by the app is a separate cost, in ADR-003</td></tr></table></div>
+</article></div></main>
+<footer><span><b>As of 5 Dec 2026</b></span><span>Source of truth: <a href="https://github.com/ezhenya22/ai-sdlc">the repository</a>. Pages are generated from its files by <code>scripts/build-site.ts</code>.</span><span>Eugene Tarasov</span><span class="sp">Independent work, not affiliated with Walmart.</span></footer>
+<script src="../../site/site.js"></script><script src="../../site/phone.js"></script>
+</body></html>

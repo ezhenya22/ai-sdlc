@@ -1,0 +1,92 @@
+<!doctype html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gate G3: prototype walkthrough · travel · AI-SDLC</title><meta name="description" content="An AI-assisted software development lifecycle, the skills that power it, and one app built with it.">
+<link rel="stylesheet" href="../../site/site.css"><link rel="stylesheet" href="../../site/phone.css"></head><body>
+<div id="prog"></div>
+<header class="band doc"><div class="in">
+<div class="bar"><a class="logo" href="../../index.html"><i></i>AI-SDLC</a><span class="rule"></span><span class="kick">AI-SDLC · Decisions</span><span class="asof">As of 5 Dec 2026</span><span class="by">Eugene Tarasov</span>
+<div class="theme" role="group" aria-label="Theme"><button type="button" data-t="auto">Auto</button><button type="button" data-t="light">Day</button><button type="button" data-t="dark">Night</button></div></div>
+<h1>Gate G3: prototype walkthrough · travel</h1>
+</div></header>
+<nav class="tabs" aria-label="Pages"><div class="in"><a href="../../index.html"><b>Overview</b><small>One page</small></a><a href="../../site/app.html"><b>Product</b><small>Turn it by hand</small></a><a href="../../site/lifecycle.html"><b>Lifecycle</b><small>Timeline, charts</small></a><a href="../../site/skills.html"><b>Skills</b><small>Make and check</small></a><a href="../../site/docs/index.html" aria-current="page"><b>Documents</b><small>PRD, records</small></a><a href="../../site/how-i-decide.html"><b>Decisions</b><small>Gates, doors</small></a><a href="../../site/architecture.html"><b>Architecture</b><small>One board</small></a><a href="../../program/dashboard/index.html"><b>Program</b><small>Critical path</small></a><a href="../../site/present/index.html"><b>Deck</b><small>Walkthrough</small></a></div></nav>
+<main><div class="doc"><aside class="toc"><b>Contents · 6 sections</b><input type="search" placeholder="Filter sections" aria-label="Filter sections"><a class="l2" href="#the-owner-39-s-words">The owner&#39;s words</a><a class="l2" href="#the-decisions">The decisions</a><a class="l2" href="#what-the-owner-decided-or-overturned">What the owner decided or overturned</a><a class="l2" href="#review-history-before-the-gate">Review history before the gate</a><a class="l2" href="#conditions-carried-forward">Conditions carried forward</a><a class="l2" href="#addendum-2026-11-29-conditions-c1-and-c2-closed-stage-4-session">Addendum, 2026-11-29: conditions C1 and C2 closed (Stage 4 session)</a></aside>
+<article><div class="meta"><span class="chip">7 min read</span><a class="chip" href="https://github.com/ezhenya22/ai-sdlc/blob/main/docs/travel/gates/G3.md">Source: docs/travel/gates/G3.md</a></div><div class="tw"><table><tr><th></th><th></th></tr>
+<tr><td>Date</td><td>2026-11-29 (the owner&#39;s answers, late evening Pacific)</td></tr>
+<tr><td>Decided by</td><td>Eugene Tarasov (product owner)</td></tr>
+<tr><td>Documents</td><td><a class="file" href="../../site/docs/wireframes.html"><code>docs/travel/02-wireframes.md</code></a> v3 + 21 frames in <code>docs/travel/wireframes/</code> · <code>docs/travel/prototype/</code> (130 screens, <code>WALKTHROUGH.md</code> with 52 paths) · the ten decision records <code>docs/travel/adr/ADR-000</code> to <code>ADR-009</code></td></tr>
+<tr><td>Reviews at the gate</td><td>Wireframes: <a class="file" href="https://github.com/ezhenya22/ai-sdlc/blob/main/docs/travel/reviews/02-wireframes.review.md"><code>docs/travel/reviews/02-wireframes.review.md</code></a>: Ready · Fix 0 · Check 0 · 8 of 8 criteria · 21 of 21 stories with a frame · 86 of 97 criteria drawn, 11 not drawn with a reason. Prototype: <a class="file" href="https://github.com/ezhenya22/ai-sdlc/blob/main/docs/travel/reviews/prototype.review.md"><code>docs/travel/reviews/prototype.review.md</code></a>: Ready · Fix 0 · 8 of 8 criteria pass · 21 of 21 stories with a screen · 52 paths, 25 of them failure paths · 92 of 97 criteria walked. ADRs: <a class="file" href="https://github.com/ezhenya22/ai-sdlc/blob/main/docs/travel/reviews/adr.review.md"><code>docs/travel/reviews/adr.review.md</code></a> (Stage 3a): Ready · Fix 0 · Check 0 · 90 of 90</td></tr>
+<tr><td>Decision</td><td><strong>Approved. Wireframes, prototype and ADR-001 to ADR-009 move to <code>status: approved</code>. Four conditions carry forward (below).</strong></td></tr></table></div>
+<h2 id="the-owner-39-s-words"><a class="anchor" href="#the-owner-39-s-words" aria-label="Link to this section">#</a>The owner&#39;s words</h2>
+<p>Nine decisions were put to him on one page, each with a proposed answer and a reason, and the link to the prototype
+(eugenetarasov.com/ai-sdlc/docs/travel/prototype/). His answer, pasted from the page:</p>
+<blockquote>
+<p>{&quot;G1&quot;:&quot;OK&quot;,&quot;G2&quot;:&quot;OK&quot;,&quot;G3&quot;:&quot;OK&quot;,&quot;G4&quot;:&quot;OK&quot;,&quot;G5&quot;:&quot;OK&quot;,&quot;G6&quot;:&quot;OK&quot;,&quot;G7&quot;:&quot;OK&quot;,&quot;G8&quot;:&quot;OK&quot;,&quot;G9&quot;:&quot;OK&quot;}</p>
+</blockquote>
+<p>Earlier in the same session, on the ST-04 frame and the three layout choices put to him before the other 20 frames
+were drawn: &quot;ok&quot;.</p>
+<p><strong>What this record cannot show.</strong> The answer does not say whether he clicked the paths before choosing OK on G1, and
+the prototype&#39;s live address was not loaded from the build machine (its network resets the connection to the
+domain; GitHub reported the Pages build of <code>cabe897</code> as built). If either turns out not to hold, he can reopen the
+gate by setting the wireframes doc and the walkthrough back to <code>status: in-review</code>. Condition C4 asks for the phone
+check.</p>
+<h2 id="the-decisions"><a class="anchor" href="#the-decisions" aria-label="Link to this section">#</a>The decisions</h2>
+<div class="tw"><table><tr><th>#</th><th>Question</th><th>Proposed and decided</th><th>What it changes</th></tr>
+<tr><td>G1</td><td>Approve the wireframes and the prototype</td><td>Approved</td><td>Both documents <code>status: approved</code></td></tr>
+<tr><td>G2</td><td>Approve the ten decision records</td><td>Approved as written</td><td>ADR-001 to ADR-009 <code>status: approved</code>, <code>approved_on: 2026-11-29</code> (ADR-000 was approved on 2026-11-23)</td></tr>
+<tr><td>G3</td><td>&quot;Copy link&quot; on the Invite screen (ADR-008 invited it; PRD v6 lacks it)</td><td>Yes. AC-11.2 gains the button with &quot;Copied&quot; and &quot;Couldn&#39;t copy. Select the text and copy it by hand.&quot;</td><td>PRD v7 (C1), then the ST-11 frame and the prototype (C2)</td></tr>
+<tr><td>G4</td><td>Who is named on &quot;Notice sent to manager&quot;</td><td>The traveler&#39;s persona, whose submit sent it</td><td>No PRD change (AC-05.2 already asks for a persona); frames and prototype (C2)</td></tr>
+<tr><td>G5</td><td>A confirmation back in force after a declined change</td><td>No label; &quot;Replaced&quot; simply goes away</td><td>Frames and prototype drop the invented &quot;in force&quot; (C2)</td></tr>
+<tr><td>G6</td><td>Opening the app with no link while this device has an open room</td><td>The open room is the only choice until it closes; no &quot;Open a new room&quot;</td><td>None: the ST-18 frame already shows only &quot;Continue as&quot;</td></tr>
+<tr><td>G7</td><td>&quot;Copy summary&quot; on a Booked trip</td><td>Yes, the same summary</td><td>PRD v7: AC-06.3 covers &quot;Cleared to book&quot; or &quot;Booked&quot; (C1), then the frames and prototype (C2)</td></tr>
+<tr><td>G8</td><td>Does the traveler see the &quot;booked total above the estimate&quot; flag</td><td>No, the manager only, as AC-16.1 says</td><td>None</td></tr>
+<tr><td>G9</td><td>The design notes in <code>02-wireframes.md</code> (choices the PRD leaves open)</td><td>Accepted as a set</td><td>None</td></tr></table></div>
+<h2 id="what-the-owner-decided-or-overturned"><a class="anchor" href="#what-the-owner-decided-or-overturned" aria-label="Link to this section">#</a>What the owner decided or overturned</h2>
+<div class="tw"><table><tr><th>What the draft said</th><th>What the owner decided</th><th>His words or his reason</th></tr>
+<tr><td>ST-04 frame: each flag with a title from the PF &quot;Flag&quot; column, the guideline&#39;s words, then its section</td><td>Accepted</td><td>&quot;ok&quot; (round 1, before the other frames were drawn)</td></tr>
+<tr><td>History line after a decision on a flagged trip: &quot;Flags shown at the decision: …&quot;</td><td>Accepted</td><td>&quot;ok&quot; (round 1)</td></tr>
+<tr><td>Home screens per role, the seat line under the title bar, personas &quot;Name (demo)&quot;, times &quot;2026-11-29 10:15 CT&quot;</td><td>Accepted</td><td>&quot;ok&quot; (round 1)</td></tr>
+<tr><td>The nine G3 proposals above</td><td>Each accepted as proposed</td><td>The JSON answer above</td></tr></table></div>
+<p>Nothing was overturned at this gate. The checkers overturned the maker several times before it (below); none of
+those needed the owner.</p>
+<h2 id="review-history-before-the-gate"><a class="anchor" href="#review-history-before-the-gate" aria-label="Link to this section">#</a>Review history before the gate</h2>
+<div class="tw"><table><tr><th>Artifact</th><th>Round</th><th>Fix</th><th>Check</th><th>What the fresh-context reviewer caught</th></tr>
+<tr><td>Wireframes v1</td><td>1</td><td>1</td><td>5</td><td>A &quot;Copy link&quot; button the PRD lacks (the Fix); two states of one submit contradicting each other; refusals tagged on screens that show only the happy path; 36 px inputs; booking references shaped like real record locators; plus 10 defects outside the rubric (incomplete histories, one trip with three different timelines, notes that read as screen text)</td></tr>
+<tr><td>Wireframes v2</td><td>2</td><td>0</td><td>2</td><td>A word-sized &quot;Rule log&quot; link; notes still inside the phone; plus 5 consistency defects</td></tr>
+<tr><td>Wireframes v3</td><td>3</td><td>0</td><td>0</td><td>3 minor notes outside the rubric, fixed after the round without a re-review (a design note cut mid-sentence, two money labels, an incomplete list)</td></tr>
+<tr><td>Prototype</td><td>1</td><td>1</td><td>4</td><td>A second window given the first window&#39;s persona (the Fix, against AC-10.3 and AC-10.4); a field message only in a note; a missing record button; the seat switch not labeled as a demo on screen; sideways scroll at 390 px; plus 10 defects (one trip owned by two travelers, lists that disagree, a timeline with no switch back)</td></tr>
+<tr><td>Prototype</td><td>2</td><td>1</td><td>3</td><td>A fix that broke a Must: removing a link left no Booked trip with its hand-off summary (AC-06.1)</td></tr>
+<tr><td>Prototype</td><td>3</td><td>0</td><td>1</td><td>A list shown &quot;at 10:15&quot; holding trips submitted later</td></tr>
+<tr><td>Prototype</td><td>4</td><td>0</td><td>0</td><td>J1 re-judged after the last fix; one tidy note added</td></tr></table></div>
+<p>One reviewer per artifact, fresh context, never the session that drew or built it; later rounds re-asked the same
+reviewer against the files on disk. Every judgment merged with 0 rejected quotes. The 94 rule Checks the prototype
+keeps are the required label &quot;SAMPLE: configurable, not Walmart policy&quot; (the rule flags the word outside the footer)
+and five criteria no screen can show (AC-04.4, AC-09.6, AC-12.4, AC-14.6, AC-20.4).</p>
+<h2 id="conditions-carried-forward"><a class="anchor" href="#conditions-carried-forward" aria-label="Link to this section">#</a>Conditions carried forward</h2>
+<div class="tw"><table><tr><th>Id</th><th>Condition</th><th>Owner</th><th>Needed by</th></tr>
+<tr><td>C1</td><td>PRD v7: AC-11.2 gains &quot;Copy link&quot; with its two messages (G3); AC-06.3 covers &quot;Booked&quot; (G7). Re-reviewed, back through G2 as an addendum</td><td>Eugene Tarasov, with write-prd and review-doc</td><td>before G4</td></tr>
+<tr><td>C2</td><td>After v7: the ST-11, ST-06, ST-05 and ST-13 frames and the prototype show the Copy link button, Copy summary on a Booked trip, the traveler&#39;s persona on &quot;Notice sent to manager&quot; (G4) and no &quot;in force&quot; label (G5); coverage and rule checks rerun</td><td>draw-wireframes and build-prototype</td><td>before G4</td></tr>
+<tr><td>C3</td><td>CR-01 (G2 condition C6, the held ST-13 defect) stays as planned: raised after G4, ST-13 built after it</td><td>Eugene Tarasov</td><td>after G4</td></tr>
+<tr><td>C4</td><td>Open the prototype link on a phone over cellular and confirm it loads (the build machine could not)</td><td>Eugene Tarasov</td><td>2026-12-02</td></tr></table></div>
+<p>Carried from Stage 3a, unchanged: 9 of 13 infra-readiness lines planned for 2026-12-01 to 2026-12-03 (ADR-009);
+Q-13 installed-app test (2026-12-02); Q-20 panel size (2026-12-04); the spend-limit read-back (2026-12-02); whether
+MVP 1 names supported browsers (ADR-007, 2026-12-02).</p>
+<h2 id="addendum-2026-11-29-conditions-c1-and-c2-closed-stage-4-session"><a class="anchor" href="#addendum-2026-11-29-conditions-c1-and-c2-closed-stage-4-session" aria-label="Link to this section">#</a>Addendum, 2026-11-29: conditions C1 and C2 closed (Stage 4 session)</h2>
+<ul>
+<li><strong>C1 closed.</strong> PRD v7 approved by the owner (&quot;OK&quot; to R0 on the Stage 4 page): AC-11.2 with &quot;Copy link&quot;, new
+AC-11.5 and AC-11.6, AC-06.3 covers &quot;Booked&quot;, PM-20 names &quot;Copy link&quot;. Fresh review Ready · Fix 0 · Check 0 after
+two rounds. Recorded as G2 addendum 3. 97 → 99 criteria.</li>
+<li><strong>C2 closed.</strong> The ST-11, ST-06, ST-05 and ST-13 frames (and ST-02 and ST-17, which carried the same notice line)
+and the prototype now show &quot;Copy link&quot; with &quot;Copied&quot; and the refusal message, &quot;Copy summary&quot; on a Booked trip, the
+traveler&#39;s persona on &quot;Notice sent to manager&quot; (G4) and no &quot;in force&quot; label (G5). The rule passes and coverage were
+rerun; no judged review was asked for by C2.</li>
+</ul>
+<div class="tw"><table><tr><th>Document</th><th>At the gate</th><th>After C2</th></tr>
+<tr><td><code>02-wireframes.md</code></td><td>v3 · AC shown 86 of 97 · 11 not shown with a reason</td><td>v4 · AC shown 88 of 99 · 11 not shown with a reason · 0 unaccounted · Rules pass, Fix 0 · Check 0</td></tr>
+<tr><td>Prototype (<code>WALKTHROUGH.md</code>)</td><td>v1 · 130 screens · 52 paths (25 failure) · 92 of 97 walked</td><td>v2 · 133 screens · 53 paths (25 failure) · 94 of 99 walked · Rules pass, Fix 0</td></tr></table></div>
+<p>The five criteria no screen can show are unchanged (AC-04.4, AC-09.6, AC-12.4, AC-14.6, AC-20.4). One choice the
+owner did not make and may overturn: list rows that already begin with the traveler&#39;s persona (&quot;Avery (demo) ·
+Denver · Notice sent…&quot;) do not repeat it (a design note in <code>02-wireframes.md</code>). &quot;Copy link&quot; really copies in the
+prototype; &quot;Copy summary&quot; still only shows &quot;Copied&quot; there, as before.</p>
+</article></div></main>
+<footer><span><b>As of 5 Dec 2026</b></span><span>Source of truth: <a href="https://github.com/ezhenya22/ai-sdlc">the repository</a>. Pages are generated from its files by <code>scripts/build-site.ts</code>.</span><span>Eugene Tarasov</span><span class="sp">Independent work, not affiliated with Walmart.</span></footer>
+<script src="../../site/site.js"></script><script src="../../site/phone.js"></script>
+</body></html>

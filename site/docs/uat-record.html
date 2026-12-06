@@ -1,0 +1,92 @@
+<!doctype html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UAT record · travel MVP 1 · AI-SDLC</title><meta name="description" content="An AI-assisted software development lifecycle, the skills that power it, and one app built with it.">
+<link rel="stylesheet" href="../../site/site.css"><link rel="stylesheet" href="../../site/phone.css"></head><body>
+<div id="prog"></div>
+<header class="band doc"><div class="in">
+<div class="bar"><a class="logo" href="../../index.html"><i></i>AI-SDLC</a><span class="rule"></span><span class="kick">AI-SDLC · MVP 1 deliverables</span><span class="asof">As of 5 Dec 2026</span><span class="by">Eugene Tarasov</span>
+<div class="theme" role="group" aria-label="Theme"><button type="button" data-t="auto">Auto</button><button type="button" data-t="light">Day</button><button type="button" data-t="dark">Night</button></div></div>
+<h1>UAT record · travel MVP 1</h1>
+</div></header>
+<nav class="tabs" aria-label="Pages"><div class="in"><a href="../../index.html"><b>Overview</b><small>One page</small></a><a href="../../site/app.html"><b>Product</b><small>Turn it by hand</small></a><a href="../../site/lifecycle.html"><b>Lifecycle</b><small>Timeline, charts</small></a><a href="../../site/skills.html"><b>Skills</b><small>Make and check</small></a><a href="../../site/docs/index.html" aria-current="page"><b>Documents</b><small>PRD, records</small></a><a href="../../site/how-i-decide.html"><b>Decisions</b><small>Gates, doors</small></a><a href="../../site/architecture.html"><b>Architecture</b><small>One board</small></a><a href="../../program/dashboard/index.html"><b>Program</b><small>Critical path</small></a><a href="../../site/present/index.html"><b>Deck</b><small>Walkthrough</small></a></div></nav>
+<main><div class="doc"><aside class="toc"><b>Contents · 2 sections</b><input type="search" placeholder="Filter sections" aria-label="Filter sections"><a class="l2" href="#steps">Steps</a><a class="l2" href="#end-to-end-pass">End-to-end pass</a></aside>
+<article><div class="meta"><span class="chip">10 min read</span><a class="chip" href="https://github.com/ezhenya22/ai-sdlc/blob/main/docs/travel/uat/uat-record.md">Source: docs/travel/uat/uat-record.md</a></div><p>One row per step of the slice&#39;s &quot;UAT plan&quot;, same step number, same AC. Filled while testing, not afterwards, on the
+LIVE app at eugenetarasov.com/ai-sdlc/app/ after the deploy (MS-17).</p>
+<ul>
+<li><strong>Result</strong> is <code>pass</code> or <code>fail</code>. A step that could not be run is <code>fail</code>, with the reason in the note. Blank = not run yet.</li>
+<li><strong>Run by</strong>: Eugene Tarasov, the product owner, under the waiver in the slice&#39;s release criteria (he also holds the
+Build lead role, WS-02); the waiver and its reason go in <a class="file" href="https://github.com/ezhenya22/ai-sdlc/blob/main/docs/travel/gates/G5.md"><code>docs/travel/gates/G5.md</code></a>.</li>
+<li><strong>Date</strong> is the day the step was run (YYYY-MM-DD).</li>
+<li><strong>Evidence or note</strong>: what he saw, or the test name read in the CI report when the step says so. The agent records
+only what he reports.</li>
+</ul>
+<h2 id="steps"><a class="anchor" href="#steps" aria-label="Link to this section">#</a>Steps</h2>
+<div class="tw"><table><tr><th>Step</th><th>AC</th><th>Result</th><th>Run by</th><th>Date</th><th>Evidence or note</th></tr>
+<tr><td>1</td><td>AC-11.1</td><td>pass</td><td>Eugene Tarasov (product owner, under the G4 waiver)</td><td>2026-12-03</td><td>Run by hand on the live app; reported pass, no note</td></tr>
+<tr><td>2</td><td>AC-11.2</td><td>pass</td><td>Eugene Tarasov (product owner, under the G4 waiver)</td><td>2026-12-03</td><td>Run by hand on the live app; reported pass, no note</td></tr>
+<tr><td>3</td><td>AC-11.3</td><td>pass</td><td>Eugene Tarasov (product owner, under the G4 waiver)</td><td>2026-12-03</td><td>Run by hand on the live app; reported pass, no note</td></tr>
+<tr><td>4</td><td>AC-11.4</td><td>pass</td><td>Eugene Tarasov (product owner, under the G4 waiver)</td><td>2026-12-03</td><td>Report-only step: AC-11.4 passes in the release test report of 2026-12-02 (docs/travel/release/evidence), read on the checklist; no by-hand part</td></tr>
+<tr><td>5</td><td>AC-11.5</td><td>pass</td><td>Eugene Tarasov (product owner, under the G4 waiver)</td><td>2026-12-03</td><td>Run by hand on the live app; reported pass, no note</td></tr>
+<tr><td>6</td><td>AC-11.6</td><td>pass</td><td>Eugene Tarasov (product owner, under the G4 waiver)</td><td>2026-12-03</td><td>Report-only step: AC-11.6 passes in the release test report of 2026-12-02 (docs/travel/release/evidence), read on the checklist; no by-hand part</td></tr>
+<tr><td>7</td><td>AC-10.1</td><td>pass</td><td>Eugene Tarasov (product owner, under the G4 waiver)</td><td>2026-12-03</td><td>Run by hand on the live app; reported pass, no note</td></tr>
+<tr><td>8</td><td>AC-10.2</td><td>pass</td><td>Eugene Tarasov (product owner, under the G4 waiver)</td><td>2026-12-03</td><td>Run by hand on the live app; reported pass, no note</td></tr>
+<tr><td>9</td><td>AC-10.3</td><td>pass</td><td>Eugene Tarasov (product owner, under the G4 waiver)</td><td>2026-12-03</td><td>Run by hand on the live app; reported pass, no note</td></tr>
+<tr><td>10</td><td>AC-10.4</td><td>pass</td><td>Eugene Tarasov (product owner, under the G4 waiver)</td><td>2026-12-03</td><td>Run by hand on the live app; reported pass, no note</td></tr>
+<tr><td>11</td><td>AC-10.5</td><td>pass</td><td>Eugene Tarasov (product owner, under the G4 waiver)</td><td>2026-12-03</td><td>Run by hand on the live app; reported pass, no note</td></tr>
+<tr><td>12</td><td>AC-10.6</td><td>pass</td><td>Eugene Tarasov (product owner, under the G4 waiver)</td><td>2026-12-03</td><td>Report-only step: AC-10.6 passes in the release test report of 2026-12-02 (docs/travel/release/evidence), read on the checklist; no by-hand part</td></tr>
+<tr><td>13</td><td>AC-10.7</td><td>pass</td><td>Eugene Tarasov (product owner, under the G4 waiver)</td><td>2026-12-03</td><td>Report-only step: AC-10.7 passes in the release test report of 2026-12-02 (docs/travel/release/evidence), read on the checklist; no by-hand part</td></tr>
+<tr><td>14</td><td>AC-01.1</td><td></td><td>Eugene Tarasov (product owner, under the G4 waiver)</td><td></td><td>To be rerun. First run 2026-12-03 reported fail: &quot;trip A shows start and end dates twice in My trips&quot;. Cause read from the live data: the Destination field held &quot;Toronto · 2027-01-11 to 2027-01-13&quot; (typed in with the dates); trip B held &quot;Toronto&quot;. Not an app defect; the owner reruns the step</td></tr>
+<tr><td>15</td><td>AC-01.2</td><td>pass</td><td>Eugene Tarasov (product owner, under the G4 waiver)</td><td>2026-12-03</td><td>Run by hand on the live app; reported pass, no note</td></tr>
+<tr><td>16</td><td>AC-01.3</td><td>pass</td><td>Eugene Tarasov (product owner, under the G4 waiver)</td><td>2026-12-03</td><td>Run by hand on the live app; reported pass, no note</td></tr>
+<tr><td>17</td><td>AC-04.1</td><td>pass</td><td>Eugene Tarasov (product owner, under the G4 waiver)</td><td>2026-12-03</td><td>The four flags appeared (owner, 2026-12-05). His note, word for word: &quot;these tips should show for traveler during booking so that the know what is allowed and what is not allowed..basically know the rules. It is also not clear what is cost saving..therefore make sure to add info below fields that require explanation&quot; → change request CR-02 (program/plan.yaml)</td></tr>
+<tr><td>18</td><td>AC-04.2</td><td>pass</td><td>Eugene Tarasov (product owner, under the G4 waiver)</td><td>2026-12-04</td><td>Run by hand on the live app; reported pass, no note</td></tr>
+<tr><td>19</td><td>AC-04.3</td><td>pass</td><td>Eugene Tarasov (product owner, under the G4 waiver)</td><td>2026-12-04</td><td>Run by hand on the live app; reported pass, no note</td></tr>
+<tr><td>20</td><td>AC-04.4</td><td>pass</td><td>Eugene Tarasov (product owner, under the G4 waiver)</td><td>2026-12-04</td><td>Report-only step: AC-04.4 passes in the release test report of 2026-12-02 (docs/travel/release/evidence), read on the checklist; no by-hand part</td></tr>
+<tr><td>21</td><td>AC-02.1</td><td>pass</td><td>Eugene Tarasov (product owner, under the G4 waiver)</td><td>2026-12-04</td><td>Run by hand on the live app; reported pass, no note</td></tr>
+<tr><td>22</td><td>AC-02.2</td><td>pass</td><td>Eugene Tarasov (product owner, under the G4 waiver)</td><td>2026-12-04</td><td>Report-only step: AC-02.2 passes in the release test report of 2026-12-02 (docs/travel/release/evidence), read on the checklist; no by-hand part</td></tr>
+<tr><td>23</td><td>AC-02.3</td><td></td><td>Eugene Tarasov (product owner, under the G4 waiver)</td><td></td><td>Not run by hand as of 2026-12-05 (the owner said so)</td></tr>
+<tr><td>24</td><td>AC-02.4</td><td></td><td>Eugene Tarasov (product owner, under the G4 waiver)</td><td></td><td>Not run by hand as of 2026-12-05 (the owner said so)</td></tr>
+<tr><td>25</td><td>AC-02.5</td><td></td><td>Eugene Tarasov (product owner, under the G4 waiver)</td><td></td><td>Not run by hand as of 2026-12-05 (the owner said so)</td></tr>
+<tr><td>26</td><td>AC-03.1</td><td></td><td>Eugene Tarasov (product owner, under the G4 waiver)</td><td></td><td>Not run by hand as of 2026-12-05 (the owner said so)</td></tr>
+<tr><td>27</td><td>AC-03.2</td><td></td><td>Eugene Tarasov (product owner, under the G4 waiver)</td><td></td><td>Not run by hand as of 2026-12-05 (the owner said so)</td></tr>
+<tr><td>28</td><td>AC-03.3</td><td></td><td>Eugene Tarasov (product owner, under the G4 waiver)</td><td></td><td>Not run by hand as of 2026-12-05 (the owner said so)</td></tr>
+<tr><td>29</td><td>AC-03.4</td><td></td><td>Eugene Tarasov (product owner, under the G4 waiver)</td><td></td><td>Not run by hand as of 2026-12-05 (the owner said so)</td></tr>
+<tr><td>30</td><td>AC-03.5</td><td></td><td>Eugene Tarasov (product owner, under the G4 waiver)</td><td></td><td>Not run by hand as of 2026-12-05 (the owner said so)</td></tr>
+<tr><td>31</td><td>AC-03.6</td><td>pass</td><td>Eugene Tarasov (product owner, under the G4 waiver)</td><td>2026-12-05</td><td>Report-only step: AC-03.6 passes in the release test report of 2026-12-02 (docs/travel/release/evidence), read on the checklist; no by-hand part</td></tr>
+<tr><td>32</td><td>AC-03.7</td><td>pass</td><td>Eugene Tarasov (product owner, under the G4 waiver)</td><td>2026-12-05</td><td>Report-only step: AC-03.7 passes in the release test report of 2026-12-02 (docs/travel/release/evidence), read on the checklist; no by-hand part</td></tr>
+<tr><td>33</td><td>AC-09.1</td><td></td><td>Eugene Tarasov (product owner, under the G4 waiver)</td><td></td><td>Not run by hand as of 2026-12-05 (the owner said so)</td></tr>
+<tr><td>34</td><td>AC-09.2</td><td></td><td>Eugene Tarasov (product owner, under the G4 waiver)</td><td></td><td>Not run by hand as of 2026-12-05 (the owner said so)</td></tr>
+<tr><td>35</td><td>AC-09.3</td><td>pass</td><td>Eugene Tarasov (product owner, under the G4 waiver)</td><td>2026-12-05</td><td>Report-only step: AC-09.3 passes in the release test report of 2026-12-02 (docs/travel/release/evidence), read on the checklist; no by-hand part</td></tr>
+<tr><td>36</td><td>AC-09.4</td><td></td><td>Eugene Tarasov (product owner, under the G4 waiver)</td><td></td><td>Not run by hand as of 2026-12-05 (the owner said so)</td></tr>
+<tr><td>37</td><td>AC-09.5</td><td></td><td>Eugene Tarasov (product owner, under the G4 waiver)</td><td></td><td>Not run by hand as of 2026-12-05 (the owner said so)</td></tr>
+<tr><td>38</td><td>AC-09.6</td><td>pass</td><td>Eugene Tarasov (product owner, under the G4 waiver)</td><td>2026-12-05</td><td>Report-only step: AC-09.6 passes in the release test report of 2026-12-02 (docs/travel/release/evidence), read on the checklist; no by-hand part</td></tr>
+<tr><td>39</td><td>AC-06.1</td><td></td><td>Eugene Tarasov (product owner, under the G4 waiver)</td><td></td><td>Not run by hand as of 2026-12-05 (the owner said so)</td></tr>
+<tr><td>40</td><td>AC-06.2</td><td></td><td>Eugene Tarasov (product owner, under the G4 waiver)</td><td></td><td>Not run by hand as of 2026-12-05 (the owner said so)</td></tr>
+<tr><td>41</td><td>AC-06.3</td><td></td><td>Eugene Tarasov (product owner, under the G4 waiver)</td><td></td><td>Not run by hand as of 2026-12-05 (the owner said so)</td></tr>
+<tr><td>42</td><td>AC-06.4</td><td>pass</td><td>Eugene Tarasov (product owner, under the G4 waiver)</td><td>2026-12-05</td><td>Report-only step: AC-06.4 passes in the release test report of 2026-12-02 (docs/travel/release/evidence), read on the checklist; no by-hand part</td></tr>
+<tr><td>43</td><td>AC-06.5</td><td></td><td>Eugene Tarasov (product owner, under the G4 waiver)</td><td></td><td>Not run by hand as of 2026-12-05 (the owner said so)</td></tr>
+<tr><td>44</td><td>AC-07.1</td><td></td><td>Eugene Tarasov (product owner, under the G4 waiver)</td><td></td><td>Not run by hand as of 2026-12-05 (the owner said so)</td></tr>
+<tr><td>45</td><td>AC-07.2</td><td></td><td>Eugene Tarasov (product owner, under the G4 waiver)</td><td></td><td>Not run by hand as of 2026-12-05 (the owner said so)</td></tr>
+<tr><td>46</td><td>AC-07.3</td><td></td><td>Eugene Tarasov (product owner, under the G4 waiver)</td><td></td><td>Not run by hand as of 2026-12-05 (the owner said so)</td></tr>
+<tr><td>47</td><td>AC-07.4</td><td></td><td>Eugene Tarasov (product owner, under the G4 waiver)</td><td></td><td>Not run by hand as of 2026-12-05 (the owner said so)</td></tr>
+<tr><td>48</td><td>AC-07.5</td><td></td><td>Eugene Tarasov (product owner, under the G4 waiver)</td><td></td><td>Not run by hand as of 2026-12-05 (the owner said so)</td></tr>
+<tr><td>49</td><td>AC-20.1</td><td></td><td>Eugene Tarasov (product owner, under the G4 waiver)</td><td></td><td>Not run by hand as of 2026-12-05 (the owner said so)</td></tr>
+<tr><td>50</td><td>AC-20.2</td><td></td><td>Eugene Tarasov (product owner, under the G4 waiver)</td><td></td><td>Not run by hand as of 2026-12-05 (the owner said so)</td></tr>
+<tr><td>51</td><td>AC-20.3</td><td></td><td>Eugene Tarasov (product owner, under the G4 waiver)</td><td></td><td>Not run by hand as of 2026-12-05 (the owner said so)</td></tr>
+<tr><td>52</td><td>AC-20.4</td><td>pass</td><td>Eugene Tarasov (product owner, under the G4 waiver)</td><td>2026-12-05</td><td>Report-only step: AC-20.4 passes in the release test report of 2026-12-02 (docs/travel/release/evidence), read on the checklist; no by-hand part</td></tr>
+<tr><td>53</td><td>AC-05.1</td><td></td><td>Eugene Tarasov (product owner, under the G4 waiver)</td><td></td><td>Not run by hand as of 2026-12-05 (the owner said so)</td></tr>
+<tr><td>54</td><td>AC-05.2</td><td></td><td>Eugene Tarasov (product owner, under the G4 waiver)</td><td></td><td>Not run by hand as of 2026-12-05 (the owner said so)</td></tr>
+<tr><td>55</td><td>AC-18.1</td><td></td><td>Eugene Tarasov (product owner, under the G4 waiver)</td><td></td><td>Not run by hand as of 2026-12-05 (the owner said so)</td></tr>
+<tr><td>56</td><td>AC-18.2</td><td></td><td>Eugene Tarasov (product owner, under the G4 waiver)</td><td></td><td>Not run by hand as of 2026-12-05 (the owner said so)</td></tr>
+<tr><td>57</td><td>AC-18.3</td><td></td><td>Eugene Tarasov (product owner, under the G4 waiver)</td><td></td><td>Not run by hand as of 2026-12-05 (the owner said so)</td></tr>
+<tr><td>58</td><td>AC-18.4</td><td></td><td>Eugene Tarasov (product owner, under the G4 waiver)</td><td></td><td>Not run by hand as of 2026-12-05 (the owner said so)</td></tr>
+<tr><td>59</td><td>AC-18.5</td><td></td><td>Eugene Tarasov (product owner, under the G4 waiver)</td><td></td><td>Not run by hand as of 2026-12-05 (the owner said so)</td></tr>
+<tr><td>60</td><td>AC-18.6</td><td></td><td>Eugene Tarasov (product owner, under the G4 waiver)</td><td></td><td>Not run by hand as of 2026-12-05 (the owner said so)</td></tr>
+<tr><td>61</td><td>AC-18.7</td><td></td><td>Eugene Tarasov (product owner, under the G4 waiver)</td><td></td><td>Not run by hand as of 2026-12-05 (the owner said so)</td></tr></table></div>
+<h2 id="end-to-end-pass"><a class="anchor" href="#end-to-end-pass" aria-label="Link to this section">#</a>End-to-end pass</h2>
+<p>The stories in the order the slice&#39;s &quot;End-to-end pass:&quot; line gives, on the devices it names.</p>
+<div class="tw"><table><tr><th>Stories</th><th>Result</th><th>Run by</th><th>Date</th><th>Evidence or note</th></tr>
+<tr><td>ST-11, ST-10, ST-01, ST-04, ST-02, ST-03, ST-06, ST-07, ST-09</td><td></td><td>Eugene Tarasov (product owner, under the G4 waiver)</td><td></td><td>One phone and one laptop. Not run as of 2026-12-05 (the owner said so)</td></tr></table></div>
+</article></div></main>
+<footer><span><b>As of 5 Dec 2026</b></span><span>Source of truth: <a href="https://github.com/ezhenya22/ai-sdlc">the repository</a>. Pages are generated from its files by <code>scripts/build-site.ts</code>.</span><span>Eugene Tarasov</span><span class="sp">Independent work, not affiliated with Walmart.</span></footer>
+<script src="../../site/site.js"></script><script src="../../site/phone.js"></script>
+</body></html>

@@ -1,0 +1,73 @@
+<!doctype html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ADR-006 — Keep each policy rule as data with its quote and section, compute flags in the database, and fail the build on an unsourced rule · AI-SDLC</title><meta name="description" content="An AI-assisted software development lifecycle, the skills that power it, and one app built with it.">
+<link rel="stylesheet" href="../../site/site.css"><link rel="stylesheet" href="../../site/phone.css"></head><body>
+<div id="prog"></div>
+<header class="band doc"><div class="in">
+<div class="bar"><a class="logo" href="../../index.html"><i></i>AI-SDLC</a><span class="rule"></span><span class="kick">AI-SDLC · Decisions</span><span class="asof">As of 5 Dec 2026</span><span class="by">Eugene Tarasov</span>
+<div class="theme" role="group" aria-label="Theme"><button type="button" data-t="auto">Auto</button><button type="button" data-t="light">Day</button><button type="button" data-t="dark">Night</button></div></div>
+<h1>ADR-006 — Keep each policy rule as data with its quote and section, compute flags in the database, and fail the build on an unsourced rule</h1>
+</div></header>
+<nav class="tabs" aria-label="Pages"><div class="in"><a href="../../index.html"><b>Overview</b><small>One page</small></a><a href="../../site/app.html"><b>Product</b><small>Turn it by hand</small></a><a href="../../site/lifecycle.html"><b>Lifecycle</b><small>Timeline, charts</small></a><a href="../../site/skills.html"><b>Skills</b><small>Make and check</small></a><a href="../../site/docs/index.html" aria-current="page"><b>Documents</b><small>PRD, records</small></a><a href="../../site/how-i-decide.html"><b>Decisions</b><small>Gates, doors</small></a><a href="../../site/architecture.html"><b>Architecture</b><small>One board</small></a><a href="../../program/dashboard/index.html"><b>Program</b><small>Critical path</small></a><a href="../../site/present/index.html"><b>Deck</b><small>Walkthrough</small></a></div></nav>
+<main><div class="doc"><aside class="toc"><b>Contents · 7 sections</b><input type="search" placeholder="Filter sections" aria-label="Filter sections"><a class="l2" href="#context">Context</a><a class="l2" href="#options">Options</a><a class="l2" href="#decision">Decision</a><a class="l2" href="#door-and-cost-to-reverse">Door and cost to reverse</a><a class="l2" href="#consequences">Consequences</a><a class="l2" href="#requirements-served">Requirements served</a><a class="l2" href="#how-the-thread-is-built-for-stage-5">How the thread is built (for Stage 5)</a></aside>
+<article><div class="meta"><span class="chip">Version: 1</span><span class="chip ok">Status: approved</span><span class="chip">Approved: 2026-11-29</span><span class="chip">Owner: Eugene Tarasov (product owner)</span><span class="chip">5 min read</span><a class="chip" href="https://github.com/ezhenya22/ai-sdlc/blob/main/docs/travel/adr/ADR-006-policy-rules-as-sourced-data.md">Source: docs/travel/adr/ADR-006-policy-rules-as-sourced-data.md</a></div><h2 id="context"><a class="anchor" href="#context" aria-label="Link to this section">#</a>Context</h2>
+<p>This is the walkthrough&#39;s golden thread: ST-04, &quot;See policy flags with their source&quot;. REQ-04 says each request is
+checked against the policy rules in code, each flag shows &quot;the guideline&#39;s exact words and section, or the SAMPLE
+label&quot;, and a flag never blocks and never decides. AC-04.4 says the build fails and names a rule that has neither the
+SAMPLE label nor a source, a section and a quote found word for word in the guidelines text. G1 condition C3 says
+quotes are copied from the PDF&#39;s text, not from the brief (the brief has a straight apostrophe where the PDF has a
+curly one). AC-04.3 keeps the flags shown at the time of a decision, and the model never reads policy (REQ-13).</p>
+<h2 id="options"><a class="anchor" href="#options" aria-label="Link to this section">#</a>Options</h2>
+<div class="tw"><table><tr><th>Option</th><th>Exact words and section on every flag (REQ-04)</th><th>The build fails on an unsourced rule (AC-04.4)</th><th>A guest can&#39;t forge or hide a flag (REQ-17)</th><th>Same answer every time (WE, PF rows as tests)</th><th>One write path with the other actions, no cold start, no service key (ADR-009, NL-01)</th></tr>
+<tr><td>A. Rules as data in <a class="file" href="https://github.com/ezhenya22/ai-sdlc/blob/main/policy/rules.yaml"><code>policy/rules.yaml</code></a> (quote, section, URL or SAMPLE label, threshold); a check script matches each quote against the PDF&#39;s text; flags computed by one database function at submit and kept with the submission</td><td>Yes: the text comes from the rule&#39;s row</td><td>Yes: <a class="file" href="https://github.com/ezhenya22/ai-sdlc/blob/main/scripts/check-sources.ts"><code>scripts/check-sources.ts</code></a> fails and names the rule</td><td>Yes: the browser never sends flags</td><td>Yes: a pure function of the trip&#39;s values and the rules</td><td>Yes: the submit is a database function like every other action</td></tr>
+<tr><td>B. Rules written in the app&#39;s TypeScript, quotes as strings in the screens</td><td>Yes, if every string is copied right</td><td>Only with a separate scan of the code for strings</td><td>No: the browser computes them, so a guest could change what is stored</td><td>Yes</td><td>No: the browser writes the flags</td></tr>
+<tr><td>C. The model reads the guidelines and flags each trip (a common AI-demo pattern)</td><td>No: wording can change from one call to the next</td><td>No: there is no rule to check</td><td>Yes, if run on the server</td><td>No, and REQ-13 says the model never flags or reads policy</td><td>No: a model call sits in front of every submit</td></tr>
+<tr><td>D. The same <a class="file" href="https://github.com/ezhenya22/ai-sdlc/blob/main/policy/rules.yaml"><code>policy/rules.yaml</code></a> and check script; flags computed in TypeScript inside a submit Edge Function and stored with the submission</td><td>Yes: the text comes from the rule&#39;s row</td><td>Yes: the same check script</td><td>Yes, if that function is the only write path for submissions</td><td>Yes, and the PF tests run in memory</td><td>No: the one write path through an Edge Function, with a cold start and a service key that bypasses row-level security</td></tr></table></div>
+<h2 id="decision"><a class="anchor" href="#decision" aria-label="Link to this section">#</a>Decision</h2>
+<p><strong>Chosen: A.</strong> Each rule is a row of data carrying its own quote, section and source; a script proves every quote
+against the PDF text before anything is built, and the database computes the flags, so what the manager sees is what
+the policy says and what the traveler cannot change. A over D: every other action already writes through one database
+function (ADR-009), so a submit through an Edge Function would be the one write path with a cold start in front of it
+and a service key that bypasses row-level security; D&#39;s gain, PF tests in memory, is smaller than that.</p>
+<h2 id="door-and-cost-to-reverse"><a class="anchor" href="#door-and-cost-to-reverse" aria-label="Link to this section">#</a>Door and cost to reverse</h2>
+<ul>
+<li>Door: two-way. The rules file is the source; the database rows are generated from it, and the check script stands
+alone.</li>
+<li>Cost to reverse: about 1 hour — about 30 minutes of agent time to move the flag function from SQL into the app or
+into an Edge Function, then the PF tests rerun and the owner checks one flag on screen. Claude&#39;s estimate; basis: five
+rules and one function, no measured run yet.</li>
+</ul>
+<h2 id="consequences"><a class="anchor" href="#consequences" aria-label="Link to this section">#</a>Consequences</h2>
+<ul>
+<li>Easier: the walkthrough can show one rule end to end on screen: the PDF sentence → the YAML row → the build check
+failing when its quote is changed by one character → the flag on the manager&#39;s screen.</li>
+<li>Easier: a new rule is one row plus one test; the 14-day sample (NL-13) is a value in the same file, labeled SAMPLE.</li>
+<li>Harder: the PDF&#39;s text has to be extracted once into <code>policy/guidelines.txt</code>, with the PDF&#39;s SHA-256 recorded, and
+the release checks that the public PDF still has that fingerprint (a dependency the PRD already lists).</li>
+<li>Harder: the flag logic is in SQL, so PF tests run against the hosted database (ADR-005) rather than in memory.</li>
+<li>Harder: matching a quote &quot;word for word&quot; needs one rule for spaces and line breaks of the extracted text, and that
+rule must not loosen anything else (curly and straight apostrophes stay different, as C3 requires).</li>
+<li>Revisit when: the guidelines PDF changes its fingerprint, a rule needs something a trip does not record, or the panel
+gives the real advance-booking number (Q-10).</li>
+</ul>
+<h2 id="requirements-served"><a class="anchor" href="#requirements-served" aria-label="Link to this section">#</a>Requirements served</h2>
+<ul>
+<li>REQ-04 — flags are computed in code from sourced rules, show the exact words and section or the SAMPLE label, and
+the build refuses a rule without them.</li>
+<li>REQ-17 — flags are computed and stored on the server, so no seat can forge or remove them.</li>
+<li>REQ-03 — the flags shown at a decision are kept with that decision&#39;s submission (AC-04.3).</li>
+</ul>
+<h2 id="how-the-thread-is-built-for-stage-5"><a class="anchor" href="#how-the-thread-is-built-for-stage-5" aria-label="Link to this section">#</a>How the thread is built (for Stage 5)</h2>
+<ol>
+<li><code>policy/guidelines.txt</code>: the PDF&#39;s text, extracted once by a script, with the PDF&#39;s SHA-256 next to it.</li>
+<li><a class="file" href="https://github.com/ezhenya22/ai-sdlc/blob/main/policy/rules.yaml"><code>policy/rules.yaml</code></a>: PF-01 to PF-05, each with <code>id</code>, <code>shows</code>, <code>quote</code>, <code>section</code>, <code>source_url</code> or <code>label: SAMPLE</code>,
+and its threshold (9 hours, NL-14; 14 days, NL-13).</li>
+<li><a class="file" href="https://github.com/ezhenya22/ai-sdlc/blob/main/scripts/check-sources.ts"><code>scripts/check-sources.ts</code></a>: fails and names the rule when a quote is not found word for word in
+<code>guidelines.txt</code>, or a rule has neither a source nor the SAMPLE label. Its own tests include the C3 apostrophe.</li>
+<li>A generated migration writes the rules into a <code>policy_rules</code> table; a check fails if it is older than the YAML.</li>
+<li><code>compute_flags()</code> in the database runs inside the submit and change functions and stores the flags with the
+submission; the screens only read them.</li>
+</ol>
+</article></div></main>
+<footer><span><b>As of 5 Dec 2026</b></span><span>Source of truth: <a href="https://github.com/ezhenya22/ai-sdlc">the repository</a>. Pages are generated from its files by <code>scripts/build-site.ts</code>.</span><span>Eugene Tarasov</span><span class="sp">Independent work, not affiliated with Walmart.</span></footer>
+<script src="../../site/site.js"></script><script src="../../site/phone.js"></script>
+</body></html>

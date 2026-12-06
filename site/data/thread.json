@@ -132,5 +132,7 @@
    "writes: one database function per action",
    "live: a signal, then a re-read"
   ]
- }
+ },
+ "live_on": "2026-12-03",
+ "walkthrough_on": "2026-12-11"
 }

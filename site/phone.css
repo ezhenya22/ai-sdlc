@@ -1,0 +1,20 @@
+/* A phone you can turn by hand (site/phone.js). Pure CSS 3D: a front with the screenshot, a back, and a rim made of
+   stacked layers. --rx / --ry are set by the script; without script the phone rests at its starting pose.
+   No motion unless a person drags it (or presses the arrow keys while it has focus). */
+.ph-wrap { perspective: 1600px; perspective-origin: 50% 40%; display: grid; place-items: center; touch-action: none; }
+.phone { --w: 300px; --h: calc(var(--w) * 2.164); --d: 16px; --r: calc(var(--w) * .125); --rx: 0deg; --ry: -24deg;
+  position: relative; width: var(--w); height: var(--h); transform-style: preserve-3d; transform: rotateX(var(--rx)) rotateY(var(--ry));
+  cursor: grab; outline: none; user-select: none; -webkit-user-select: none; }
+.phone:active { cursor: grabbing; }
+.phone:focus-visible .ph-front { box-shadow: 0 0 0 4px var(--spark, #ffc220); }
+.phone > * { position: absolute; inset: 0; border-radius: var(--r); backface-visibility: hidden; }
+.ph-front { background: #0b1220; padding: calc(var(--w) * .033); transform: translateZ(calc(var(--d) / 2)); }
+.ph-front img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: calc(var(--r) * .78); background: #fff; pointer-events: none; -webkit-user-drag: none; }
+.ph-front::after { content: ""; position: absolute; left: 50%; top: calc(var(--w) * .058); width: 26%; height: calc(var(--w) * .062); transform: translateX(-50%); background: #0b1220; border-radius: 99px; }
+.ph-glare { transform: translateZ(calc(var(--d) / 2 + 1px)); background: linear-gradient(115deg, rgba(255,255,255,.22) 0%, rgba(255,255,255,0) 32%, rgba(255,255,255,0) 100%); opacity: var(--glare, .0); pointer-events: none; }
+.ph-back { background: var(--band, #001e60); transform: rotateY(180deg) translateZ(calc(var(--d) / 2)); display: grid; place-items: center; }
+.ph-back::before { content: ""; position: absolute; left: 9%; top: 5%; width: 34%; aspect-ratio: 1; border-radius: 26%; background: rgba(255,255,255,.1); box-shadow: inset 0 0 0 2px rgba(255,255,255,.14); }
+.ph-back span { color: var(--spark, #ffc220); font: 700 calc(var(--w) * .06)/1.2 var(--f-num, 'DM Sans', sans-serif); text-align: center; padding: 0 12%; }
+.ph-rim { backface-visibility: visible; background: #1a2740; transform: translateZ(var(--z)); }
+.ph-shadow { inset: auto 6% -9% 6%; height: 7%; border-radius: 50%; background: radial-gradient(closest-side, rgba(0,30,96,.34), rgba(0,30,96,0)); transform: rotateX(90deg) translateZ(calc(var(--h) * -.02)); backface-visibility: visible; filter: blur(6px); }
+@media (prefers-reduced-motion: reduce) { .phone { transition: none !important; } }

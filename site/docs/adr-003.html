@@ -1,0 +1,76 @@
+<!doctype html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ADR-003 — Use Claude Haiku 5.5 for extraction only, pinned, with the worst month bounded in code · AI-SDLC</title><meta name="description" content="An AI-assisted software development lifecycle, the skills that power it, and one app built with it.">
+<link rel="stylesheet" href="../../site/site.css"><link rel="stylesheet" href="../../site/phone.css"></head><body>
+<div id="prog"></div>
+<header class="band doc"><div class="in">
+<div class="bar"><a class="logo" href="../../index.html"><i></i>AI-SDLC</a><span class="rule"></span><span class="kick">AI-SDLC · Decisions</span><span class="asof">As of 5 Dec 2026</span><span class="by">Eugene Tarasov</span>
+<div class="theme" role="group" aria-label="Theme"><button type="button" data-t="auto">Auto</button><button type="button" data-t="light">Day</button><button type="button" data-t="dark">Night</button></div></div>
+<h1>ADR-003 — Use Claude Haiku 5.5 for extraction only, pinned, with the worst month bounded in code</h1>
+</div></header>
+<nav class="tabs" aria-label="Pages"><div class="in"><a href="../../index.html"><b>Overview</b><small>One page</small></a><a href="../../site/app.html"><b>Product</b><small>Turn it by hand</small></a><a href="../../site/lifecycle.html"><b>Lifecycle</b><small>Timeline, charts</small></a><a href="../../site/skills.html"><b>Skills</b><small>Make and check</small></a><a href="../../site/docs/index.html" aria-current="page"><b>Documents</b><small>PRD, records</small></a><a href="../../site/how-i-decide.html"><b>Decisions</b><small>Gates, doors</small></a><a href="../../site/architecture.html"><b>Architecture</b><small>One board</small></a><a href="../../program/dashboard/index.html"><b>Program</b><small>Critical path</small></a><a href="../../site/present/index.html"><b>Deck</b><small>Walkthrough</small></a></div></nav>
+<main><div class="doc"><aside class="toc"><b>Contents · 7 sections</b><input type="search" placeholder="Filter sections" aria-label="Filter sections"><a class="l2" href="#context">Context</a><a class="l2" href="#options">Options</a><a class="l2" href="#decision">Decision</a><a class="l2" href="#door-and-cost-to-reverse">Door and cost to reverse</a><a class="l2" href="#consequences">Consequences</a><a class="l2" href="#requirements-served">Requirements served</a><a class="l2" href="#why-this-tool">Why this tool</a></aside>
+<article><div class="meta"><span class="chip">Version: 1</span><span class="chip ok">Status: approved</span><span class="chip">Approved: 2026-11-29</span><span class="chip">Owner: Eugene Tarasov (product owner)</span><span class="chip">5 min read</span><a class="chip" href="https://github.com/ezhenya22/ai-sdlc/blob/main/docs/travel/adr/ADR-003-model-claude-haiku-extraction-only.md">Source: docs/travel/adr/ADR-003-model-claude-haiku-extraction-only.md</a></div><h2 id="context"><a class="anchor" href="#context" aria-label="Link to this section">#</a>Context</h2>
+<p>REQ-13 (Should) and REQ-14 (Could) let a model turn a typed sentence or a pasted agency reply into form fields the
+traveler confirms; the model &quot;never approves, scores, flags or reads policy&quot;. REQ-11 caps the calls: 10 per guest and
+200 for all rooms per UTC day (NL-02, NL-03), on text of 1 to 500 and 1 to 4,000 characters (NL-04, NL-05), and the
+brief caps model spend at $20 a month (NL-12). Q-11 asks whether those caps keep the worst month under $20 at the
+current price list. Prices were read on 2026-11-29 from the vendor&#39;s pricing page, not recalled.
+Only Claude models are weighed: the owner chose a Claude model for the app on 2026-11-23 (plan approval), the model
+account with its spend limit already exists (PRD, Dependencies), and one vendor keeps one key and one bill. Another
+vendor&#39;s small model would be a new account, key and price check; it is a fair alternative this record does not price.</p>
+<h2 id="options"><a class="anchor" href="#options" aria-label="Link to this section">#</a>Options</h2>
+<div class="tw"><table><tr><th>Option</th><th>Worst month at the caps (NL-12: $20)</th><th>Fields as JSON the app validates</th><th>Retirement after the walkthrough</th><th>Shows &quot;the model extracts, code decides&quot;</th></tr>
+<tr><td>A. Claude Haiku 5.5 (<code>claude-haiku-5-5</code>), pinned</td><td>$4.65 (working below)</td><td>Yes</td><td>&quot;Not sooner than October 7, 2027&quot;</td><td>Yes</td></tr>
+<tr><td>B. Claude Haiku 4.5</td><td>$46.50: over the limit unless the caps are cut to well under half</td><td>Yes</td><td>&quot;Not sooner than October 15, 2026&quot;, a date already passed</td><td>Yes</td></tr>
+<tr><td>C. No model: every form is filled by hand (the no-build option)</td><td>$0</td><td>n/a: nothing to extract</td><td>n/a: no model</td><td>No: nothing for code to check</td></tr></table></div>
+<p><strong>The worst month, worked out (Q-11).</strong> Every number is a bound the code enforces, except the prices.</p>
+<div class="tw"><table><tr><th>Step</th><th>Value</th><th>Where it comes from</th></tr>
+<tr><td>Calls in a month</td><td>200 a day × 31 days = 6,200</td><td>NL-03; the per-guest cap (NL-02) can only lower it</td></tr>
+<tr><td>Input per call, at most</td><td>4,000 tokens of pasted text + 1,500 tokens of instructions = 5,500 tokens</td><td>NL-05, counting one token per character (the safe bound; the vendor notes that newer models &quot;produce approximately 30% more tokens for the same text&quot;); the 1,500-token instructions limit is a test in the build</td></tr>
+<tr><td>Output per call, at most</td><td>400 tokens</td><td><code>max_tokens</code> set in the Edge Function</td></tr>
+<tr><td>Price</td><td>$0.10 per million input tokens, $0.50 per million output tokens (Haiku 5.5, prompts up to 100,000 tokens)</td><td>platform.claude.com/docs/en/about-claude/pricing, read 2026-11-29</td></tr>
+<tr><td>One call, at most</td><td>5,500 × $0.10 / 1,000,000 + 400 × $0.50 / 1,000,000 = $0.00055 + $0.00020 = $0.00075</td><td>computed</td></tr>
+<tr><td>Worst month</td><td>6,200 × $0.00075 = <strong>$4.65</strong>, 23% of the $20 limit</td><td>computed</td></tr>
+<tr><td>Same month on Haiku 4.5 ($1 / $5 per million)</td><td>6,200 × $0.0075 = <strong>$46.50</strong></td><td>computed from the same page</td></tr></table></div>
+<h2 id="decision"><a class="anchor" href="#decision" aria-label="Link to this section">#</a>Decision</h2>
+<p><strong>Chosen: A.</strong> Claude Haiku 5.5, pinned by id: at the caps its worst month is $4.65, so the answer to Q-11 is yes,
+on four conditions the build enforces: the id is pinned to <code>claude-haiku-5-5</code>; <code>max_tokens</code> is 400; the instructions
+stay under 1,500 tokens; and a call is counted before it is sent, with the client&#39;s automatic retries turned off, so
+a timeout or a retry can never make more calls than the cap.</p>
+<h2 id="door-and-cost-to-reverse"><a class="anchor" href="#door-and-cost-to-reverse" aria-label="Link to this section">#</a>Door and cost to reverse</h2>
+<ul>
+<li>Door: two-way. The model is one pinned id in one Edge Function, and the tests replay recorded answers instead of
+calling the model.</li>
+<li>Cost to reverse: about 45 minutes — change the id, re-record the answers ST-14 and ST-15 replay (about 30 minutes
+of agent time with live calls), rerun the tests, and the owner checks the new recorded answers (about 15 minutes).
+Claude&#39;s estimate; basis: the size of the change, no measured run yet.</li>
+</ul>
+<h2 id="consequences"><a class="anchor" href="#consequences" aria-label="Link to this section">#</a>Consequences</h2>
+<ul>
+<li>Easier: the spend is bounded by code, not by hope: the worst month is computed from the caps, and a test fails if
+the instructions grow past 1,500 tokens.</li>
+<li>Easier: tests never depend on a live model, so a slow or capped model cannot fail the build.</li>
+<li>Harder: how well Haiku 5.5 reads a real agency reply is not measured until the recorded answers are made in Stage 5
+(due 2026-12-02 under Dependencies).</li>
+<li>Harder: B is ruled out without lower caps, and a future price change can break the bound: the price is read again at
+release.</li>
+<li>Revisit when: the pricing page changes the Haiku 5.5 price, a cap in NL-02 to NL-05 changes, the recorded answers
+show the fields are read wrong, or the model&#39;s retirement date moves before the walkthrough.</li>
+</ul>
+<h2 id="requirements-served"><a class="anchor" href="#requirements-served" aria-label="Link to this section">#</a>Requirements served</h2>
+<ul>
+<li>REQ-11 — the four conditions above make the cap a hard bound on spend, not only on calls.</li>
+<li>REQ-13 — the model reads the traveler&#39;s sentence into fields the traveler confirms.</li>
+<li>REQ-14 — the model reads the pasted agency reply into the confirmation fields.</li>
+</ul>
+<h2 id="why-this-tool"><a class="anchor" href="#why-this-tool" aria-label="Link to this section">#</a>Why this tool</h2>
+<div class="tw"><table><tr><th>Question</th><th>Answer</th></tr>
+<tr><td>Job</td><td>Turn one typed sentence into destination, dates, reason and cost, or one pasted agency reply into reference, booked date and total, as JSON the app validates field by field; nothing else</td></tr>
+<tr><td>Needs</td><td>Returns the fields as JSON · answers within 8 seconds (NL-06, measured in Stage 5) · 6,200 calls of 5,500 tokens in and 400 out stay under $20 a month · not retired before the walkthrough · called only from the server, with the key there</td></tr>
+<tr><td>Runner-up</td><td>C, no model: every form already works by hand, but REQ-13 tests assumption A-11 (asking in the app is as quick as an email), and without a model there is nothing for code to check</td></tr>
+<tr><td>Lock-in and exit</td><td>Low: one id, one prompt, the recorded answers. Exit: change the id and re-record (about 45 minutes, above)</td></tr>
+<tr><td>Cost</td><td>$0.10 per million input tokens and $0.50 per million output tokens for prompts up to 100,000 tokens (platform.claude.com/docs/en/about-claude/pricing, 2026-11-29); worst month at the caps $4.65</td></tr></table></div>
+</article></div></main>
+<footer><span><b>As of 5 Dec 2026</b></span><span>Source of truth: <a href="https://github.com/ezhenya22/ai-sdlc">the repository</a>. Pages are generated from its files by <code>scripts/build-site.ts</code>.</span><span>Eugene Tarasov</span><span class="sp">Independent work, not affiliated with Walmart.</span></footer>
+<script src="../../site/site.js"></script><script src="../../site/phone.js"></script>
+</body></html>

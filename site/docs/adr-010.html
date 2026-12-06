@@ -1,0 +1,68 @@
+<!doctype html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ADR-010 — Run database tests and CI against a second Supabase project used only for tests · AI-SDLC</title><meta name="description" content="An AI-assisted software development lifecycle, the skills that power it, and one app built with it.">
+<link rel="stylesheet" href="../../site/site.css"><link rel="stylesheet" href="../../site/phone.css"></head><body>
+<div id="prog"></div>
+<header class="band doc"><div class="in">
+<div class="bar"><a class="logo" href="../../index.html"><i></i>AI-SDLC</a><span class="rule"></span><span class="kick">AI-SDLC · Decisions</span><span class="asof">As of 5 Dec 2026</span><span class="by">Eugene Tarasov</span>
+<div class="theme" role="group" aria-label="Theme"><button type="button" data-t="auto">Auto</button><button type="button" data-t="light">Day</button><button type="button" data-t="dark">Night</button></div></div>
+<h1>ADR-010 — Run database tests and CI against a second Supabase project used only for tests</h1>
+</div></header>
+<nav class="tabs" aria-label="Pages"><div class="in"><a href="../../index.html"><b>Overview</b><small>One page</small></a><a href="../../site/app.html"><b>Product</b><small>Turn it by hand</small></a><a href="../../site/lifecycle.html"><b>Lifecycle</b><small>Timeline, charts</small></a><a href="../../site/skills.html"><b>Skills</b><small>Make and check</small></a><a href="../../site/docs/index.html" aria-current="page"><b>Documents</b><small>PRD, records</small></a><a href="../../site/how-i-decide.html"><b>Decisions</b><small>Gates, doors</small></a><a href="../../site/architecture.html"><b>Architecture</b><small>One board</small></a><a href="../../program/dashboard/index.html"><b>Program</b><small>Critical path</small></a><a href="../../site/present/index.html"><b>Deck</b><small>Walkthrough</small></a></div></nav>
+<main><div class="doc"><aside class="toc"><b>Contents · 7 sections</b><input type="search" placeholder="Filter sections" aria-label="Filter sections"><a class="l2" href="#context">Context</a><a class="l2" href="#options">Options</a><a class="l2" href="#decision">Decision</a><a class="l2" href="#door-and-cost-to-reverse">Door and cost to reverse</a><a class="l2" href="#consequences">Consequences</a><a class="l2" href="#read-back-after-approval-owner-2026-12-02">Read back after approval (owner, 2026-12-02)</a><a class="l2" href="#requirements-served">Requirements served</a></aside>
+<article><div class="meta"><span class="chip">Version: 1</span><span class="chip ok">Status: approved</span><span class="chip">Approved: 2026-11-30</span><span class="chip">Owner: Eugene Tarasov (product owner)</span><span class="chip">4 min read</span><a class="chip" href="https://github.com/ezhenya22/ai-sdlc/blob/main/docs/travel/adr/ADR-010-test-database-second-project.md">Source: docs/travel/adr/ADR-010-test-database-second-project.md</a></div><h2 id="context"><a class="anchor" href="#context" aria-label="Link to this section">#</a>Context</h2>
+<p>Every write is a database function and every server rule is attacked by a test (ADR-009), so most Stage 5 tests need
+a real Postgres with Supabase&#39;s sign-in and row-level security. This Mac has no Docker and no Supabase CLI, and the
+one project (<code>ai-sdlc</code>, us-east-2) is the one the panel joins. ADR-009 sets the guest limit at &quot;30 per hour per network
+address&quot; (Q-12, NL-10), and every test makes its own guests, so tests in that project would use up the panel&#39;s limit.
+The Free plan allows 2 active projects (supabase.com/pricing); on 2026-11-30 the account had 1.</p>
+<h2 id="options"><a class="anchor" href="#options" aria-label="Link to this section">#</a>Options</h2>
+<div class="tw"><table><tr><th>Option</th><th>Runs on the owner&#39;s Mac</th><th>Runs in CI</th><th>Guest limit (NL-10)</th><th>Live room data untouched</th><th>Cost</th></tr>
+<tr><td>A. A local Supabase stack (<code>supabase start</code>) in CI</td><td>No: needs Docker, which this Mac does not have, so build-story can&#39;t run database tests or take screenshots locally</td><td>Yes: GitHub&#39;s Linux runners have Docker; start-up time per run is <code>confirm — Eugene Tarasov, by 2026-12-01</code> (not measured)</td><td>Not shared</td><td>Yes</td><td>$0</td></tr>
+<tr><td>B. A second cloud project <code>ai-sdlc-test</code> in us-east-2, used only by tests and CI</td><td>Yes</td><td>Yes</td><td>Raised in the test project only</td><td>Yes</td><td>$0 (the second free project); it pauses after a week idle, and CI runs on every push</td></tr>
+<tr><td>C. A <code>test</code> schema in the one project</td><td>Yes</td><td>Yes</td><td>Shared: tests use up the panel&#39;s limit</td><td>Tables only: sign-in users, realtime and secrets are project-wide</td><td>$0</td></tr></table></div>
+<h2 id="decision"><a class="anchor" href="#decision" aria-label="Link to this section">#</a>Decision</h2>
+<p><strong>Chosen: B.</strong> A second free project for tests and CI, because it is the only option that runs on this Mac and in CI
+without sharing the panel&#39;s guest limit, and its row-level security and sign-in are the same as the live project&#39;s.</p>
+<h2 id="door-and-cost-to-reverse"><a class="anchor" href="#door-and-cost-to-reverse" aria-label="Link to this section">#</a>Door and cost to reverse</h2>
+<ul>
+<li>Door: two-way</li>
+<li>Cost to reverse: about 15 minutes — change one address and three GitHub secrets and rerun CI, plus the owner&#39;s
+check. Claude&#39;s estimate; basis: the size of the change, no measured run yet.</li>
+</ul>
+<h2 id="consequences"><a class="anchor" href="#consequences" aria-label="Link to this section">#</a>Consequences</h2>
+<ul>
+<li>Easier: tests never touch the live project; migrations reach it only at the deploy step (2026-12-02), on the owner&#39;s word.</li>
+<li>Easier: CI holds only test-project secrets (<code>SUPABASE_TEST_URL</code>, <code>SUPABASE_TEST_PUBLISHABLE_KEY</code>,
+<code>SUPABASE_TEST_DB_URL</code>); the account-wide access token and the model key stay out of GitHub, and CI tests the Edge
+Function with a stub model.</li>
+<li>Harder: the same migrations must be applied to two projects, so the deploy step checks that both have the same
+list of applied migration files.</li>
+<li>Harder: the owner created the project in the dashboard (the access token in <code>.env</code> could not create projects,
+Supabase answered 403), so its settings are read back and recorded, not created by a script.</li>
+<li>Harder: tests can&#39;t run offline, as ADR-005 already says.</li>
+<li>Revisit when: Docker is installed on the owner&#39;s Mac, the account needs its second free project for something else,
+or a full CI run takes longer than a story&#39;s build.</li>
+</ul>
+<h2 id="read-back-after-approval-owner-2026-12-02"><a class="anchor" href="#read-back-after-approval-owner-2026-12-02" aria-label="Link to this section">#</a>Read back after approval (owner, 2026-12-02)</h2>
+<ul>
+<li>Guest limit (&quot;Rate limit for anonymous users&quot;, per hour per network address), read by the owner in the dashboard:
+<strong>TEST <code>ai-sdlc-test</code> = 2000</strong>, <strong>LIVE <code>ai-sdlc</code> = 30</strong>, the NL-10 value, left unchanged. LIVE matches the value the Management API read back on 2026-11-29
+(<a class="file" href="https://github.com/ezhenya22/ai-sdlc/blob/main/docs/travel/infra/supabase-settings.json"><code>docs/travel/infra/supabase-settings.json</code></a>).</li>
+<li>The guest limit was not what slowed tests down. On 2026-12-02, 120 guest sign-ups sent straight to TEST were all
+answered in under 1 s. What slowed them down was the test project&#39;s size: tests never delete what they create, and by
+2026-12-02 it held 23,594 guests, 44,785 trips and 3,943 rooms. With that size, a 2-second live-update check (NL-01)
+missed once in each of two full runs. The owner chose a cleanup: every room and every guest left without a seat was
+deleted on TEST only. The next full run passed 244 of 244, with NL-01 at 519 to 902 ms (it had been up to 1,768 ms).</li>
+<li>New consequence (harder): the test project must be emptied regularly, or NL-01 drifts toward its limit again.
+<a class="file" href="https://github.com/ezhenya22/ai-sdlc/blob/main/scripts/clean-test.ts"><code>scripts/clean-test.ts</code></a> (<code>npm run clean:test</code>) does it at the end of every CI run: rooms opened more than 2 hours ago,
+and guests older than that who hold no seat. It refuses a connection string that names the live project.</li>
+</ul>
+<h2 id="requirements-served"><a class="anchor" href="#requirements-served" aria-label="Link to this section">#</a>Requirements served</h2>
+<ul>
+<li>REQ-10 — the panel&#39;s guest limit (NL-10) is never used up by tests.</li>
+<li>REQ-17 — the attack tests run against a project with the same row-level security and sign-in as the live one.</li>
+</ul>
+</article></div></main>
+<footer><span><b>As of 5 Dec 2026</b></span><span>Source of truth: <a href="https://github.com/ezhenya22/ai-sdlc">the repository</a>. Pages are generated from its files by <code>scripts/build-site.ts</code>.</span><span>Eugene Tarasov</span><span class="sp">Independent work, not affiliated with Walmart.</span></footer>
+<script src="../../site/site.js"></script><script src="../../site/phone.js"></script>
+</body></html>

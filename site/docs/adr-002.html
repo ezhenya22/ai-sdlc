@@ -1,0 +1,71 @@
+<!doctype html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ADR-002 — Keep trips, seats and their rules in Supabase (Postgres with row-level security, Realtime, anonymous sign-in) · AI-SDLC</title><meta name="description" content="An AI-assisted software development lifecycle, the skills that power it, and one app built with it.">
+<link rel="stylesheet" href="../../site/site.css"><link rel="stylesheet" href="../../site/phone.css"></head><body>
+<div id="prog"></div>
+<header class="band doc"><div class="in">
+<div class="bar"><a class="logo" href="../../index.html"><i></i>AI-SDLC</a><span class="rule"></span><span class="kick">AI-SDLC · Decisions</span><span class="asof">As of 5 Dec 2026</span><span class="by">Eugene Tarasov</span>
+<div class="theme" role="group" aria-label="Theme"><button type="button" data-t="auto">Auto</button><button type="button" data-t="light">Day</button><button type="button" data-t="dark">Night</button></div></div>
+<h1>ADR-002 — Keep trips, seats and their rules in Supabase (Postgres with row-level security, Realtime, anonymous sign-in)</h1>
+</div></header>
+<nav class="tabs" aria-label="Pages"><div class="in"><a href="../../index.html"><b>Overview</b><small>One page</small></a><a href="../../site/app.html"><b>Product</b><small>Turn it by hand</small></a><a href="../../site/lifecycle.html"><b>Lifecycle</b><small>Timeline, charts</small></a><a href="../../site/skills.html"><b>Skills</b><small>Make and check</small></a><a href="../../site/docs/index.html" aria-current="page"><b>Documents</b><small>PRD, records</small></a><a href="../../site/how-i-decide.html"><b>Decisions</b><small>Gates, doors</small></a><a href="../../site/architecture.html"><b>Architecture</b><small>One board</small></a><a href="../../program/dashboard/index.html"><b>Program</b><small>Critical path</small></a><a href="../../site/present/index.html"><b>Deck</b><small>Walkthrough</small></a></div></nav>
+<main><div class="doc"><aside class="toc"><b>Contents · 7 sections</b><input type="search" placeholder="Filter sections" aria-label="Filter sections"><a class="l2" href="#context">Context</a><a class="l2" href="#options">Options</a><a class="l2" href="#decision">Decision</a><a class="l2" href="#door-and-cost-to-reverse">Door and cost to reverse</a><a class="l2" href="#consequences">Consequences</a><a class="l2" href="#requirements-served">Requirements served</a><a class="l2" href="#why-this-tool">Why this tool</a></aside>
+<article><div class="meta"><span class="chip">Version: 1</span><span class="chip ok">Status: approved</span><span class="chip">Approved: 2026-11-29</span><span class="chip">Owner: Eugene Tarasov (product owner)</span><span class="chip">5 min read</span><a class="chip" href="https://github.com/ezhenya22/ai-sdlc/blob/main/docs/travel/adr/ADR-002-backend-supabase.md">Source: docs/travel/adr/ADR-002-backend-supabase.md</a></div><h2 id="context"><a class="anchor" href="#context" aria-label="Link to this section">#</a>Context</h2>
+<p>The PRD puts every rule on the server: &quot;Every read and write is checked on the server against the room and the seat&quot;
+(Non-functional requirements, Security), records are permanent (REQ-03, REQ-17), a change shows on the other screen
+within 2 seconds (NL-01), guests join with no account (REQ-10), and the model cap is checked on the server before
+every call (REQ-11). The org leader sees M-01, M-02 and M-03 but may not read a single trip (PM-01, PM-12), so the
+report must be computed where the rows are. The risk spike (ADR-000) already ran on Supabase: realtime 5 of 5 in 0.1
+to 0.8 seconds, and reads and writes without a sign-in, or as another user, refused.</p>
+<h2 id="options"><a class="anchor" href="#options" aria-label="Link to this section">#</a>Options</h2>
+<div class="tw"><table><tr><th>Option</th><th>Seat rules on the server (REQ-17)</th><th>Live within 2 seconds (NL-01)</th><th>Guests with no account (REQ-10)</th><th>Report over rows a seat may not read (REQ-09)</th><th>Model cap and key on the server (REQ-11)</th><th>Measured here</th><th>Cost for MVP 1</th></tr>
+<tr><td>A. Supabase: Postgres with row-level security, Realtime, anonymous sign-in, one Edge Function</td><td>In the database: a policy on every table, tested by attack in the spike</td><td>Yes: 0.1 to 0.9 seconds measured (ADR-000)</td><td>Built in, rate-limited per network address</td><td>A SQL function that returns totals only</td><td>One Edge Function holds the key (stored as a project secret on 2026-11-23) and counts calls in a table</td><td>Yes, the spike</td><td>Free plan</td></tr>
+<tr><td>B. Firebase: Firestore with security rules, anonymous auth, listeners (the common default for realtime with guests)</td><td>Security rules per document</td><td>Yes, by design; not measured here</td><td>Built in</td><td>Server code outside the database (Cloud Functions), since rules are per document</td><td>Cloud Functions, as for the report</td><td>No</td><td>Free tier for the data; not priced here for functions</td></tr>
+<tr><td>C. Our own server: a small Node service with Postgres and WebSockets on a hosting provider</td><td>Whatever we write</td><td>Whatever we build; not measured</td><td>We build sign-in and its rate limit</td><td>A SQL query in our own code</td><td>Our own endpoint and secret store</td><td>No</td><td>A hosting bill, not priced here</td></tr></table></div>
+<h2 id="decision"><a class="anchor" href="#decision" aria-label="Link to this section">#</a>Decision</h2>
+<p><strong>Chosen: A.</strong> Supabase, because it is the only option already measured against NL-01 and attacked for REQ-17, and
+row-level security puts the seat rule in the one place every request passes through.</p>
+<h2 id="door-and-cost-to-reverse"><a class="anchor" href="#door-and-cost-to-reverse" aria-label="Link to this section">#</a>Door and cost to reverse</h2>
+<ul>
+<li>Door: one-way from the first Stage 5 story. Until then nothing but the spike uses it. From then on every server
+rule (the policies, the cap function, the report function) is written in Supabase&#39;s terms: <code>auth.uid()</code>, its client
+calls for realtime and sign-in, and its Edge Function runtime.</li>
+<li>Cost to reverse: about 4 hours after MVP 1 — about 2 hours of agent time to rewrite sign-in, seats, the trip tables&#39;
+rules, realtime and the cap function for the new back end, then about 2 hours to rerun the tests and for the owner
+to review. No data moves: rooms hold demo data and are deleted after 30 days (NL-09). Before Stage 5: about 15
+minutes. Claude&#39;s estimate; basis: skill build times of 16 to 25 minutes each on 2026-11-28, used as a proxy until
+story build times are measured in Stage 5.</li>
+</ul>
+<h2 id="consequences"><a class="anchor" href="#consequences" aria-label="Link to this section">#</a>Consequences</h2>
+<ul>
+<li>Easier: REQ-17 is enforced in the database, so a request sent straight to the server (AC-20.4, AC-12.4) meets the
+same rule as the app&#39;s screens, and the tests attack it directly.</li>
+<li>Easier: M-01&#39;s median and the guardrail percentages are one SQL function that returns totals, never rows (AC-09.4).</li>
+<li>Harder: the rules live in SQL as well as in the app, so the reviewer of a story reads the policies, not only the
+TypeScript.</li>
+<li>Harder: anonymous users stay in the database until removed (&quot;Automatic cleanup of anonymous users is currently not
+available&quot;, Supabase docs), so closing a room must also delete its guests.</li>
+<li>Harder: the Free plan pauses a project &quot;after 1 week of inactivity&quot;; the daily keep-alive job covers it until the
+walkthrough.</li>
+<li>Revisit when: a pilot uses company sign-in (A-02), more than 200 connections must be live at once (the Free plan&#39;s
+limit), or the data must live in a cloud the company has approved.</li>
+</ul>
+<h2 id="requirements-served"><a class="anchor" href="#requirements-served" aria-label="Link to this section">#</a>Requirements served</h2>
+<ul>
+<li>REQ-03 — the decision record is a row no seat may update or delete (a policy plus a trigger).</li>
+<li>REQ-05 — Realtime pushes a trip&#39;s new status and history to the other screen.</li>
+<li>REQ-09 — the org report is computed in a SQL function over rows the org leader may not read.</li>
+<li>REQ-10 — anonymous sign-in gives a guest an identity with no account.</li>
+<li>REQ-11 — the Edge Function checks and counts the cap on the server before any model call, and holds the key.</li>
+<li>REQ-17 — every table has a row-level security policy keyed on the room and the seat.</li>
+</ul>
+<h2 id="why-this-tool"><a class="anchor" href="#why-this-tool" aria-label="Link to this section">#</a>Why this tool</h2>
+<div class="tw"><table><tr><th>Question</th><th>Answer</th></tr>
+<tr><td>Job</td><td>Hold every trip, seat and history entry; decide on the server what each seat may read or write; push changes to the other screens; give each guest an identity with no account; run the one function that checks the model cap and holds the model key</td></tr>
+<tr><td>Needs</td><td>Row-level rules testable by attack · a change on another screen within 2 seconds · sign-in with no account, rate-limited · SQL for a median over decisions · a server function that keeps a secret · a free plan for a demo</td></tr>
+<tr><td>Runner-up</td><td>B, Firebase: it does realtime and guest sign-in as well, but a report over rows a seat may not read needs server code outside the database, and nothing of it was measured in the spike</td></tr>
+<tr><td>Lock-in and exit</td><td>Locked in: <code>auth.uid()</code> in the policies, the client calls for sign-in and realtime, the Edge Function runtime. Exit: the data is standard Postgres (<code>pg_dump</code>), the policies are SQL; sign-in, realtime and the function are rewritten (about 4 hours, above)</td></tr>
+<tr><td>Cost</td><td>Free plan: 500 MB database, 5 GB egress, 50,000 monthly active users, 2 active projects (supabase.com/pricing); 200 concurrent realtime connections and 100 messages per second (supabase.com/docs/guides/realtime/quotas); paused after 1 week of inactivity (supabase.com/pricing)</td></tr></table></div>
+</article></div></main>
+<footer><span><b>As of 5 Dec 2026</b></span><span>Source of truth: <a href="https://github.com/ezhenya22/ai-sdlc">the repository</a>. Pages are generated from its files by <code>scripts/build-site.ts</code>.</span><span>Eugene Tarasov</span><span class="sp">Independent work, not affiliated with Walmart.</span></footer>
+<script src="../../site/site.js"></script><script src="../../site/phone.js"></script>
+</body></html>

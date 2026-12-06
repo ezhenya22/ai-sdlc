@@ -1,0 +1,90 @@
+<!doctype html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ADR-007 — Rooms carry an 80-bit code and hold 24 seats; a browser holds up to 3 seats, kept per window and offered back with &amp;amp;quot;Continue as&amp;amp;quot; · AI-SDLC</title><meta name="description" content="An AI-assisted software development lifecycle, the skills that power it, and one app built with it.">
+<link rel="stylesheet" href="../../site/site.css"><link rel="stylesheet" href="../../site/phone.css"></head><body>
+<div id="prog"></div>
+<header class="band doc"><div class="in">
+<div class="bar"><a class="logo" href="../../index.html"><i></i>AI-SDLC</a><span class="rule"></span><span class="kick">AI-SDLC · Decisions</span><span class="asof">As of 5 Dec 2026</span><span class="by">Eugene Tarasov</span>
+<div class="theme" role="group" aria-label="Theme"><button type="button" data-t="auto">Auto</button><button type="button" data-t="light">Day</button><button type="button" data-t="dark">Night</button></div></div>
+<h1>ADR-007 — Rooms carry an 80-bit code and hold 24 seats; a browser holds up to 3 seats, kept per window and offered back with &amp;quot;Continue as&amp;quot;</h1>
+</div></header>
+<nav class="tabs" aria-label="Pages"><div class="in"><a href="../../index.html"><b>Overview</b><small>One page</small></a><a href="../../site/app.html"><b>Product</b><small>Turn it by hand</small></a><a href="../../site/lifecycle.html"><b>Lifecycle</b><small>Timeline, charts</small></a><a href="../../site/skills.html"><b>Skills</b><small>Make and check</small></a><a href="../../site/docs/index.html" aria-current="page"><b>Documents</b><small>PRD, records</small></a><a href="../../site/how-i-decide.html"><b>Decisions</b><small>Gates, doors</small></a><a href="../../site/architecture.html"><b>Architecture</b><small>One board</small></a><a href="../../program/dashboard/index.html"><b>Program</b><small>Critical path</small></a><a href="../../site/present/index.html"><b>Deck</b><small>Walkthrough</small></a></div></nav>
+<main><div class="doc"><aside class="toc"><b>Contents · 8 sections</b><input type="search" placeholder="Filter sections" aria-label="Filter sections"><a class="l2" href="#context">Context</a><a class="l2" href="#options">Options</a><a class="l2" href="#decision">Decision</a><a class="l3" href="#the-four-answers-to-q-13-and-the-two-gaps">The four answers to Q-13, and the two gaps</a><a class="l3" href="#what-the-owner-will-see-in-his-own-walkthrough-one-browser-three-windo">What the owner will see in his own walkthrough (one browser, three windows)</a><a class="l2" href="#door-and-cost-to-reverse">Door and cost to reverse</a><a class="l2" href="#consequences">Consequences</a><a class="l2" href="#requirements-served">Requirements served</a></aside>
+<article><div class="meta"><span class="chip">Version: 1</span><span class="chip ok">Status: approved</span><span class="chip">Approved: 2026-11-29</span><span class="chip">Owner: Eugene Tarasov (product owner)</span><span class="chip">7 min read</span><a class="chip" href="https://github.com/ezhenya22/ai-sdlc/blob/main/docs/travel/adr/ADR-007-rooms-and-seats.md">Source: docs/travel/adr/ADR-007-rooms-and-seats.md</a></div><h2 id="context"><a class="anchor" href="#context" aria-label="Link to this section">#</a>Context</h2>
+<p>Q-13 asks four things: how long the random code in a room link is; how many seats a room holds and what the next guest
+sees; whether a seat survives from the browser into the installed app on iPhone and Android; and which seats &quot;Continue
+as&quot; offers when a device holds more than one. The G2 addendum adds that Terms allows &quot;up to three seats in three
+windows&quot; while AC-10.4 sets no limit. The PRD fixes the rest: the room link is the only key and its code &quot;cannot be
+guessed&quot;; a seat belongs to a window; reload keeps a seat (AC-18.1); a closed window gets it back with &quot;Continue as&quot;
+(AC-18.2); a browser that holds none of my seats gets a new persona (AC-18.6). Supabase&#39;s anonymous user &quot;can&#39;t access
+their account if they sign out, clear browsing data, or use another device&quot;. The owner&#39;s own walkthrough runs the
+org leader, a traveler and a manager in three windows of one browser.
+The PRD hands these answers to this record (Q-13: &quot;Eugene Tarasov, in the Stage 3 decision on rooms&quot;); the values a
+person sees (the messages, the limits) go back into the PRD as v6 and pass gate G2 there. This record says how.</p>
+<h2 id="options"><a class="anchor" href="#options" aria-label="Link to this section">#</a>Options</h2>
+<div class="tw"><table><tr><th>Option</th><th>Code can&#39;t be guessed, and nobody types it</th><th>Seats a panel needs, with a clear &quot;full&quot;</th><th>A seat per window, back after a closed window</th><th>Several seats on one device without confusion</th><th>Seat reaches the installed app (AC-18.5)</th></tr>
+<tr><td>A. 16-character code from a 32-letter alphabet (80 bits); 24 seats a room; one guest sign-in per browser holding up to 3 seats; the window&#39;s seat in the tab&#39;s own storage; &quot;Continue as&quot; lists the browser&#39;s seats no open window is using</td><td>Yes: 2^80 codes, made in the database</td><td>Yes: up to 8 panelists (panel size: confirm — Eugene Tarasov, by 2026-12-04; PRD Q-20) on two devices each, plus the owner&#39;s 3 windows, is 19 seats, inside 24; a 25th guest sees &quot;This room is full&quot;</td><td>Yes: tab storage survives a reload; the browser&#39;s list survives a closed window</td><td>Yes: one line per seat, with role and persona, and only seats not open elsewhere</td><td>Yes where the phone shares the browser&#39;s storage with the installed app (measured, see the answers below)</td></tr>
+<tr><td>B. 6-character code (about 30 bits), unlimited seats, one seat per browser</td><td>No: short enough to guess at scale</td><td>No limit, so no &quot;full&quot; message, and the invented persona pool runs out</td><td>No: a second window takes over the first one&#39;s seat</td><td>No: the owner&#39;s walkthrough needs separate browser profiles, which the owner overturned at G2</td><td>As A</td></tr>
+<tr><td>C. A sign-in per window (no shared browser identity), each holding one seat</td><td>Yes with the same code</td><td>Yes</td><td>Partly: a closed window&#39;s sign-in is lost, so its seat can&#39;t come back (AC-18.2 fails)</td><td>Yes, but each window counts as a new guest against the 30-per-hour limit and the model cap</td><td>No: a sign-in kept in one tab&#39;s storage is not seen by the installed app</td></tr>
+<tr><td>D. The room&#39;s database UUID in the link (about 122 bits); seats as in A</td><td>Yes: 2^122, made by the database</td><td>As A</td><td>As A</td><td>As A</td><td>As A; but the link is about 77 characters and its QR code denser, which the shared-screen scan test (ADR-008) has to read</td></tr></table></div>
+<h2 id="decision"><a class="anchor" href="#decision" aria-label="Link to this section">#</a>Decision</h2>
+<p><strong>Chosen: A.</strong> A room code is 16 characters from the 32-letter alphabet <code>0-9 A-Z</code> without I, L, O and U, made in the
+database (about 80 bits); a room holds 24 seats (one org-leader seat and 23 Traveler or Manager seats); one guest
+sign-in per browser holds up to 3 seats in a room; and &quot;Continue as&quot; offers exactly the seats this browser holds in
+this room that no open window is using. It is the only option that meets AC-18.1, AC-18.2 and AC-10.4 together
+without a second browser profile. A over D: the same answers, with a shorter link and a sparser QR code for the scan
+from a shared screen; at 80 bits a code can&#39;t be guessed at any rate a script can reach, so it needs no rate limit
+of its own.</p>
+<h3 id="the-four-answers-to-q-13-and-the-two-gaps"><a class="anchor" href="#the-four-answers-to-q-13-and-the-two-gaps" aria-label="Link to this section">#</a>The four answers to Q-13, and the two gaps</h3>
+<div class="tw"><table><tr><th>Question</th><th>Answer</th></tr>
+<tr><td>Code length</td><td>16 characters, alphabet of 32 (about 80 bits), from the database&#39;s random generator. Shown as four groups of four on screen; nobody types it</td></tr>
+<tr><td>Seats per room, and the next guest</td><td>24: the org leader plus 23 Traveler or Manager seats, any mix; the invented persona pool has 24 names. The 25th guest sees &quot;This room is full. Ask the person who invited you to open a new room.&quot;, takes no seat and creates nothing</td></tr>
+<tr><td>Browser → installed app</td><td>The seat is kept in the browser&#39;s storage for the app&#39;s address; the installed app opens the last room from the same storage (AC-18.5). Whether iPhone and Android share that storage between the browser and the installed app is measured, not assumed: confirm — Eugene Tarasov, by 2026-12-02, on his iPhone and one Android phone. If a phone does not share it, AC-18.6 applies there (a new persona) and the gap comes back as a change</td></tr>
+<tr><td>&quot;Continue as&quot; on a device with several seats</td><td>Every seat this browser holds in this room that no open window is using, newest first, each as role + persona. Below them &quot;Take a new seat&quot; while the browser holds fewer than 3 seats in the room. A seat open in another window is not offered (each window holds a lock named after its seat)</td></tr>
+<tr><td>A room with no seat left</td><td>As above: &quot;This room is full …&quot;, no seat, nothing created; guests who hold a seat keep working</td></tr>
+<tr><td>A fourth window on a browser holding 3 seats</td><td>Offered only the seats not open elsewhere; if all 3 are open, &quot;This browser already holds 3 seats in this room. Use one of its windows.&quot;</td></tr></table></div>
+<h3 id="what-the-owner-will-see-in-his-own-walkthrough-one-browser-three-windo"><a class="anchor" href="#what-the-owner-will-see-in-his-own-walkthrough-one-browser-three-windo" aria-label="Link to this section">#</a>What the owner will see in his own walkthrough (one browser, three windows)</h3>
+<ol>
+<li>Window 1: he opens the app with no room link. A room is created with its seeded history; he holds the org-leader
+seat and sees &quot;approval required&quot; (AC-11.1). He opens &quot;Invite&quot; for the QR code and the short link.</li>
+<li>Window 2: he opens the room link. The org-leader seat is not offered there (AC-11.3); he takes Traveler and gets a
+persona, for example &quot;Avery (demo)&quot;, from the room&#39;s pool of invented names.</li>
+<li>Window 3: he opens the link again. He is offered Traveler or Manager, takes Manager and gets a second persona.
+The browser now holds 3 seats; one sign-in counts once against the 30-per-hour limit and the model cap.</li>
+<li>He reloads window 2: still Avery, same trips (AC-18.1).</li>
+<li>He closes window 2 and opens the link in a new window: &quot;Continue as Avery, Traveler&quot;, and no &quot;Take a new seat&quot;,
+because the browser holds 3. The org-leader and Manager seats are open in windows 1 and 3, so they are not listed.</li>
+<li>On his phone, he scans the QR: a different browser, so a new sign-in, a seat picker, a new persona (AC-18.6).</li>
+</ol>
+<h2 id="door-and-cost-to-reverse"><a class="anchor" href="#door-and-cost-to-reverse" aria-label="Link to this section">#</a>Door and cost to reverse</h2>
+<ul>
+<li>Door: one-way. Room codes are inside every link, QR code and room already handed out, so a new format means new
+links and new rooms. The seat limits (24 a room, 3 a browser) are only two values and cheap to change.</li>
+<li>Cost to reverse: about 30 minutes for the limits (two values and their tests); about 2 hours for the code format
+(about 1 hour of agent time to change the generator, the link parser and their tests, then rooms reopened and new QR
+codes printed for the dry runs, about 1 hour of the owner&#39;s time). Claude&#39;s estimate; basis: the size of the change.</li>
+</ul>
+<h2 id="consequences"><a class="anchor" href="#consequences" aria-label="Link to this section">#</a>Consequences</h2>
+<ul>
+<li>Easier: the owner&#39;s three-window walkthrough and a panelist&#39;s phone both work with no profile tricks, and one
+browser counts once against the sign-in limit and the model cap.</li>
+<li>Easier: a room&#39;s size is bounded, so a forgotten link can&#39;t fill the database and the persona pool never runs dry.</li>
+<li>Harder: &quot;Continue as&quot; depends on the browser&#39;s window locks (Web Locks). The PRD names no supported browsers, so
+this record does not decide what a browser without them does; whether MVP 1 states supported browsers goes back to
+the PRD as a change: confirm — Eugene Tarasov, by 2026-12-02.</li>
+<li>Harder: the installed-app question is answered only by a test on real phones; until then AC-18.5 is at risk on one
+platform.</li>
+<li>Harder: a 16-character code makes the short link about 55 characters, longer than a link shortener would give, but no
+third party sees a code.</li>
+<li>Revisit when: a panel larger than 10 people joins one room (24 seats at two devices each), the phone test shows the installed app loses the
+seat, or company sign-in replaces guests (A-02).</li>
+</ul>
+<h2 id="requirements-served"><a class="anchor" href="#requirements-served" aria-label="Link to this section">#</a>Requirements served</h2>
+<ul>
+<li>REQ-10 — a person joins in one step, takes a seat, keeps it on reload, and gets it back with &quot;Continue as&quot;.</li>
+<li>REQ-17 — a seat is bound to its guest&#39;s sign-in on the server; a request for a seat the sign-in does not hold is
+refused.</li>
+</ul>
+</article></div></main>
+<footer><span><b>As of 5 Dec 2026</b></span><span>Source of truth: <a href="https://github.com/ezhenya22/ai-sdlc">the repository</a>. Pages are generated from its files by <code>scripts/build-site.ts</code>.</span><span>Eugene Tarasov</span><span class="sp">Independent work, not affiliated with Walmart.</span></footer>
+<script src="../../site/site.js"></script><script src="../../site/phone.js"></script>
+</body></html>

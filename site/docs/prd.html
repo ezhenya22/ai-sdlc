@@ -1,0 +1,661 @@
+<!doctype html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Business travel requests: product requirements · AI-SDLC</title><meta name="description" content="An AI-assisted software development lifecycle, the skills that power it, and one app built with it.">
+<link rel="stylesheet" href="../../site/site.css"><link rel="stylesheet" href="../../site/phone.css"></head><body>
+<div id="prog"></div>
+<header class="band doc"><div class="in">
+<div class="bar"><a class="logo" href="../../index.html"><i></i>AI-SDLC</a><span class="rule"></span><span class="kick">AI-SDLC · Definition and requirements</span><span class="asof">As of 5 Dec 2026</span><span class="by">Eugene Tarasov</span>
+<div class="theme" role="group" aria-label="Theme"><button type="button" data-t="auto">Auto</button><button type="button" data-t="light">Day</button><button type="button" data-t="dark">Night</button></div></div>
+<h1>Business travel requests: product requirements</h1>
+</div></header>
+<nav class="tabs" aria-label="Pages"><div class="in"><a href="../../index.html"><b>Overview</b><small>One page</small></a><a href="../../site/app.html"><b>Product</b><small>Turn it by hand</small></a><a href="../../site/lifecycle.html"><b>Lifecycle</b><small>Timeline, charts</small></a><a href="../../site/skills.html"><b>Skills</b><small>Make and check</small></a><a href="../../site/docs/index.html" aria-current="page"><b>Documents</b><small>PRD, records</small></a><a href="../../site/how-i-decide.html"><b>Decisions</b><small>Gates, doors</small></a><a href="../../site/architecture.html"><b>Architecture</b><small>One board</small></a><a href="../../program/dashboard/index.html"><b>Program</b><small>Critical path</small></a><a href="../../site/present/index.html"><b>Deck</b><small>Walkthrough</small></a></div></nav>
+<main><div class="doc"><aside class="toc"><b>Contents · 36 sections</b><input type="search" placeholder="Filter sections" aria-label="Filter sections"><a class="l2" href="#summary">Summary</a><a class="l2" href="#goals-and-measures">Goals and measures</a><a class="l2" href="#users-and-jobs">Users and jobs</a><a class="l2" href="#in-scope">In scope</a><a class="l2" href="#non-goals">Non-goals</a><a class="l2" href="#how-it-works">How it works</a><a class="l2" href="#requirements">Requirements</a><a class="l2" href="#rules-and-limits">Rules and limits</a><a class="l2" href="#user-stories">User stories</a><a class="l3" href="#ST-01">ST-01 — Request a trip</a><a class="l3" href="#ST-02">ST-02 — Know whether I wait or can book</a><a class="l3" href="#ST-03">ST-03 — Decide a request</a><a class="l3" href="#ST-04">ST-04 — See policy flags with their source</a><a class="l3" href="#ST-05">ST-05 — Follow my trip without asking</a><a class="l3" href="#ST-06">ST-06 — Hand the cleared trip to the agency</a><a class="l3" href="#ST-07">ST-07 — Record the agency&#39;s confirmation</a><a class="l3" href="#ST-08">ST-08 — Set my org&#39;s rule</a><a class="l3" href="#ST-09">ST-09 — See my org&#39;s numbers</a><a class="l3" href="#ST-10">ST-10 — Join from my own device</a><a class="l3" href="#ST-11">ST-11 — Open a room and invite others</a><a class="l3" href="#ST-12">ST-12 — Keep model spend capped</a><a class="l3" href="#ST-13">ST-13 — Change a trip</a><a class="l3" href="#ST-14">ST-14 — Describe my trip in a sentence</a><a class="l3" href="#ST-15">ST-15 — Paste the agency&#39;s reply</a><a class="l3" href="#ST-16">ST-16 — Know when a booking cost more</a><a class="l3" href="#ST-17">ST-17 — Comment on a notice</a><a class="l3" href="#ST-18">ST-18 — Come back to my seat</a><a class="l3" href="#ST-19">ST-19 — Cancel a trip</a><a class="l3" href="#ST-20">ST-20 — Be refused what my seat may not do</a><a class="l3" href="#ST-21">ST-21 — Know when my screen is not live</a><a class="l2" href="#non-functional-requirements">Non-functional requirements</a><a class="l2" href="#assumptions-and-risks">Assumptions and risks</a><a class="l2" href="#open-questions">Open questions</a><a class="l2" href="#dependencies">Dependencies</a><a class="l2" href="#trace-to-the-brief-and-gate-g1">Trace to the brief and gate G1</a><a class="l2" href="#terms">Terms</a></aside>
+<article><div class="meta"><span class="chip">Version: 7</span><span class="chip ok">Status: approved</span><span class="chip">Owner: Eugene Tarasov (product owner)</span><span class="chip">59 min read</span><span class="chip">239 linked ids</span><a class="chip" href="https://github.com/ezhenya22/ai-sdlc/blob/main/docs/travel/01-prd.md">Source: docs/travel/01-prd.md</a></div><p><strong>What binds the build:</strong> Requirements, &quot;Who may do what&quot;, &quot;How each is computed&quot; with its worked examples (WE),
+&quot;What a change or a cancel does&quot; with its notes (CC), Rules and limits, User stories, Non-functional requirements,
+Terms and Open questions. The other sections explain them. If two places disagree, the document has a defect: stop and ask.</p>
+<p><strong>How to cite it:</strong> every requirement, story, criterion, table row and open question has an id. A test&#39;s name starts
+with the criterion it proves and, when that criterion points at a table, the row: <code><a class="idl" href="#AC-01.2">AC-01.2</a> <a class="idl" href="#RF-05">RF-05</a> end date before start</code>.</p>
+<h2 id="summary"><a class="anchor" href="#summary" aria-label="Link to this section">#</a>Summary</h2>
+<div class="tw"><table><tr><th></th><th></th></tr>
+<tr><td><strong>Problem</strong></td><td>A travel request waits in an inbox while fares rise, and nobody has one trusted record of a trip (brief, A-01).</td></tr>
+<tr><td><strong>Who it serves</strong></td><td>The traveler first, then their manager, then the org leader.</td></tr>
+<tr><td><strong>What it does</strong></td><td>Request, approve and book: the traveler requests a trip, the manager decides with the policy flags in view, the cleared trip is handed to the approved agency, and the agency&#39;s confirmation is recorded.</td></tr>
+<tr><td><strong>What it never does</strong></td><td>Book or pay. Booking stays with the approved agency.</td></tr>
+<tr><td><strong>Success</strong></td><td><a class="idl" href="#M-01">M-01</a>: a decision within 1 business day (median, per org).</td></tr>
+<tr><td><strong>MVP 1</strong></td><td>2026-12-03 (owner&#39;s decision, 2026-11-28; it answers the brief&#39;s open item), on demo data only, used by guests on their own devices in a demo room.</td></tr></table></div>
+<h2 id="goals-and-measures"><a class="anchor" href="#goals-and-measures" aria-label="Link to this section">#</a>Goals and measures</h2>
+<ol>
+<li><strong>Shorten the wait.</strong> A traveler gets a decision in a business day, not an email thread.</li>
+<li><strong>Keep one record.</strong> Every trip has one history, from request to Booked, that nobody can edit.</li>
+<li><strong>Keep policy in view.</strong> Flags show the guideline&#39;s own words. They inform; the manager decides.</li>
+</ol>
+<div class="tw"><table><tr><th>Id</th><th>Kind</th><th>Measure</th><th>Target</th></tr>
+<tr id="M-01"><td class="idc">M-01</td><td>Success metric</td><td>Median business days from request to the manager&#39;s decision, per org</td><td>1 business day or less (the brief&#39;s target)</td></tr>
+<tr id="M-02"><td class="idc">M-02</td><td>Guardrail</td><td>Share of Booked trips that were cleared on or before the booked date</td><td>100% (owner&#39;s target, 2026-11-28)</td></tr>
+<tr id="M-03"><td class="idc">M-03</td><td>Guardrail</td><td>Share of finished trips whose outcome is recorded in the app</td><td>90% (owner&#39;s target, 2026-11-28)</td></tr></table></div>
+<p><strong>How each is computed</strong></p>
+<ul>
+<li><strong><a class="idl" href="#M-01">M-01</a></strong> counts every submission that has received a decision. An approval and a decline both stop the clock.<ul>
+<li>Not counted: a submission still waiting, or cancelled before a decision. The report shows how many are waiting.</li>
+<li>A new clock starts with every new submission (see &quot;Submission&quot; under Terms).</li>
+<li>The clock keeps running through a change made while the trip is still waiting.</li>
+<li>Each wait is kept unrounded. With an even number of decisions the median is the mean of the two middle waits.
+Only the number shown is rounded, to one decimal, half up.</li>
+<li>The baseline is the brief&#39;s open item (<a class="idl" href="#Q-02">Q-02</a>).</li>
+</ul>
+</li>
+<li><strong>A business day</strong> is 24 hours of Monday-to-Friday time in the org&#39;s time zone. Saturday and Sunday hours are
+skipped. There is no holiday calendar in MVP 1 (owner&#39;s decision, 2026-11-28).</li>
+<li><strong><a class="idl" href="#M-02">M-02</a></strong> is the Booked trips whose latest cleared date is on or before their latest booked date, divided by all
+Booked trips. A cancelled trip is not counted. The booked date is what the traveler records, so <a class="idl" href="#M-02">M-02</a> is
+self-reported until agency data exists. Shown as a whole percent, rounded half up.</li>
+<li><strong><a class="idl" href="#M-03">M-03</a></strong> takes the trips whose latest submission was cleared and whose start date has passed, and gives the share
+that are Booked or Cancelled in the app. A trip whose latest submission is waiting or declined is not counted; a
+declined change is set aside first (see &quot;What a change or a cancel does&quot;). Shown as a whole percent, rounded half
+up. It is the measure the brief&#39;s Risks promised for the trusted record. In a room used on a single day it shows the
+seeded value only: a live trip enters it the day after its start date.</li>
+</ul>
+<p><strong>Worked examples</strong> (each row is a test)</p>
+<div class="tw"><table><tr><th>Id</th><th>Measure</th><th>Given</th><th>Expected</th></tr>
+<tr id="WE-01"><td class="idc">WE-01</td><td><a class="idl" href="#M-01">M-01</a></td><td>Submitted Friday 15:00, decided Monday 15:00</td><td>1.0 business day</td></tr>
+<tr id="WE-02"><td class="idc">WE-02</td><td><a class="idl" href="#M-01">M-01</a></td><td>Submitted Monday 09:00, decided the same Monday 17:00</td><td>8 of 24 hours; on its own it shows as 0.3 business days</td></tr>
+<tr id="WE-03"><td class="idc">WE-03</td><td><a class="idl" href="#M-01">M-01</a></td><td>Submitted Saturday 10:00, decided Monday 12:00</td><td>0.5 business days</td></tr>
+<tr id="WE-04"><td class="idc">WE-04</td><td><a class="idl" href="#M-01">M-01</a></td><td>Two decisions, with waits of 8 and 14 weekday hours</td><td>0.5 business days (the mean, 11 of 24 hours, rounded)</td></tr>
+<tr id="WE-05"><td class="idc">WE-05</td><td><a class="idl" href="#M-01">M-01</a></td><td>No submission has received a decision</td><td>&quot;No wait to measure&quot; and no number</td></tr>
+<tr id="WE-06"><td class="idc">WE-06</td><td><a class="idl" href="#M-02">M-02</a></td><td>Four Booked trips, one of them &quot;Booked before it was cleared&quot;</td><td>75%</td></tr>
+<tr id="WE-07"><td class="idc">WE-07</td><td><a class="idl" href="#M-02">M-02</a></td><td>Eight Booked trips, one of them &quot;Booked before it was cleared&quot;</td><td>88% (87.5 rounded half up)</td></tr>
+<tr id="WE-08"><td class="idc">WE-08</td><td><a class="idl" href="#M-02">M-02</a></td><td>No Booked trip</td><td>&quot;No booked trips yet&quot; and no percentage</td></tr>
+<tr id="WE-09"><td class="idc">WE-09</td><td><a class="idl" href="#M-03">M-03</a></td><td>Five cleared trips whose start date has passed: three Booked, one Cancelled, one still &quot;Cleared to book&quot;</td><td>80%</td></tr>
+<tr id="WE-10"><td class="idc">WE-10</td><td><a class="idl" href="#M-03">M-03</a></td><td>Every cleared trip starts in the future</td><td>&quot;No finished trips yet&quot; and no percentage</td></tr>
+<tr id="WE-11"><td class="idc">WE-11</td><td><a class="idl" href="#M-03">M-03</a></td><td>One trip whose start date has passed. It was Booked, then changed, and the manager declined the change before the start date</td><td>100% (the trip counts, as Booked)</td></tr></table></div>
+<h2 id="users-and-jobs"><a class="anchor" href="#users-and-jobs" aria-label="Link to this section">#</a>Users and jobs</h2>
+<div class="tw"><table><tr><th>Role</th><th>Job to be done</th><th>How often</th></tr>
+<tr><td>Traveler</td><td>Request a trip with its business reason and see where it stands, up to Booked</td><td>confirm — the panel (asked by Eugene Tarasov in the walkthrough), by 2026-12-04</td></tr>
+<tr><td>Manager</td><td>Approve, or decline with a reason, with the policy flags in view. In a notice-only org: be told, with nothing required</td><td>confirm — the panel (asked by Eugene Tarasov in the walkthrough), by 2026-12-04</td></tr>
+<tr><td>Org leader</td><td>Choose the org&#39;s rule and see <a class="idl" href="#M-01">M-01</a>, <a class="idl" href="#M-02">M-02</a> and <a class="idl" href="#M-03">M-03</a> for the org</td><td>confirm — the panel (asked by Eugene Tarasov in the walkthrough), by 2026-12-04</td></tr></table></div>
+<p>Not users: the approved agency (it receives a hand-off through its own channel, A-05), and admins (there is no admin
+role).</p>
+<p><strong>Who may do what</strong></p>
+<p>Each cell is one of four words. <strong>own:</strong> only on trips this seat&#39;s persona submitted. <strong>team:</strong> on the trips of every
+traveler in the room. <strong>yes:</strong> allowed. <strong>no:</strong> refused.</p>
+<div class="tw"><table><tr><th>Id</th><th>Action</th><th>Traveler</th><th>Manager</th><th>Org leader</th></tr>
+<tr id="PM-01"><td class="idc">PM-01</td><td>Read a trip: fields, flags, history, decision</td><td>own</td><td>team</td><td>no</td></tr>
+<tr id="PM-02"><td class="idc">PM-02</td><td>Submit or resubmit a trip</td><td>own</td><td>no</td><td>no</td></tr>
+<tr id="PM-03"><td class="idc">PM-03</td><td>Change or cancel a trip</td><td>own</td><td>no</td><td>no</td></tr>
+<tr id="PM-04"><td class="idc">PM-04</td><td>Approve or decline a waiting trip</td><td>no</td><td>team</td><td>no</td></tr>
+<tr id="PM-05"><td class="idc">PM-05</td><td>Record a booking confirmation</td><td>own</td><td>no</td><td>no</td></tr>
+<tr id="PM-06"><td class="idc">PM-06</td><td>Read a booking confirmation</td><td>own</td><td>team</td><td>no</td></tr>
+<tr id="PM-07"><td class="idc">PM-07</td><td>Write a comment on a notice</td><td>no</td><td>team</td><td>no</td></tr>
+<tr id="PM-08"><td class="idc">PM-08</td><td>Read a comment on a notice</td><td>own</td><td>team</td><td>no</td></tr>
+<tr id="PM-09"><td class="idc">PM-09</td><td>See which rule the org applies</td><td>yes</td><td>yes</td><td>yes</td></tr>
+<tr id="PM-10"><td class="idc">PM-10</td><td>Set the org&#39;s rule</td><td>no</td><td>no</td><td>yes</td></tr>
+<tr id="PM-11"><td class="idc">PM-11</td><td>Read the rule log</td><td>no</td><td>yes</td><td>yes</td></tr>
+<tr id="PM-12"><td class="idc">PM-12</td><td>Read the org report</td><td>no</td><td>no</td><td>yes</td></tr>
+<tr id="PM-13"><td class="idc">PM-13</td><td>Read a seeded trip, labeled &quot;Demo data&quot;</td><td>no</td><td>team</td><td>no</td></tr>
+<tr id="PM-14"><td class="idc">PM-14</td><td>Decide, change, cancel or book a seeded trip</td><td>no</td><td>no</td><td>no</td></tr>
+<tr id="PM-15"><td class="idc">PM-15</td><td>Edit or delete a decision, a history entry, a rule-log entry or a comment</td><td>no</td><td>no</td><td>no</td></tr>
+<tr id="PM-16"><td class="idc">PM-16</td><td>See or change anything in another room</td><td>no</td><td>no</td><td>no</td></tr>
+<tr id="PM-17"><td class="idc">PM-17</td><td>Read or copy a trip&#39;s hand-off summary</td><td>own</td><td>no</td><td>no</td></tr>
+<tr id="PM-18"><td class="idc">PM-18</td><td>Ask the assistant to read typed or pasted text</td><td>yes</td><td>no</td><td>no</td></tr>
+<tr id="PM-19"><td class="idc">PM-19</td><td>Ask for the demo agency reply</td><td>own</td><td>no</td><td>no</td></tr>
+<tr id="PM-20"><td class="idc">PM-20</td><td>Open the invite screen (QR code, short link and &quot;Copy link&quot;)</td><td>no</td><td>no</td><td>yes</td></tr></table></div>
+<ul>
+<li><strong>Decided from a Manager seat, never from the seat that submitted.</strong> Every Manager seat in a room manages every
+traveler in that room. With company sign-in the decider is the traveler&#39;s direct manager (A-02).</li>
+<li><strong>The org-leader seat belongs to the guest who opened the room.</strong> That guest also gets the invite screen. Like any
+guest, they can open the room link in another window and take a Traveler or a Manager seat there.</li>
+<li><strong>A new room starts with the rule &quot;approval required&quot;,</strong> so the seeded history and a first request both show an
+approval.</li>
+<li><strong>Seeded trips belong to seeded personas, not to guests.</strong> Every one is already decided and has a start date that
+has already passed, so the seeded part of each measure never moves.</li>
+<li><strong>Records are permanent.</strong> The only deletion is the whole demo room when it closes.</li>
+</ul>
+<h2 id="in-scope"><a class="anchor" href="#in-scope" aria-label="Link to this section">#</a>In scope</h2>
+<p>This release covers one trip from request to Booked, for one org in one demo room.</p>
+<ul>
+<li><strong>Request:</strong> a trip with its business reason, cost estimate, travel class and the government-official question.</li>
+<li><strong>Approve:</strong> the org&#39;s rule decides the path (approval required, or notice only); the manager approves or declines.</li>
+<li><strong>Policy flags:</strong> three kinds (Business class, government official, short notice), computed in code, each with its
+source.</li>
+<li><strong>Book:</strong> a hand-off summary for the approved agency, then the agency&#39;s confirmation recorded by the traveler.</li>
+<li><strong>Change and cancel:</strong> with a business reason; a change goes back through the org&#39;s rule.</li>
+<li><strong>Org report:</strong> <a class="idl" href="#M-01">M-01</a>, <a class="idl" href="#M-02">M-02</a> and <a class="idl" href="#M-03">M-03</a>, from a seeded demo history plus live requests.</li>
+<li><strong>Join from your own device:</strong> a room link, a seat and an invented persona. No account, no app store.</li>
+<li><strong>A model that only extracts:</strong> it turns a typed sentence into form fields the traveler confirms, under a hard cap.</li>
+</ul>
+<p>Which of these stories are built for MVP 1 is decided at gate G4, with a reason for each one left out.</p>
+<h2 id="non-goals"><a class="anchor" href="#non-goals" aria-label="Link to this section">#</a>Non-goals</h2>
+<p>Out of scope for this release. Each is something a stakeholder will ask for.</p>
+<ul>
+<li><strong>Booking and payment in the app,</strong> expense reports, group and event travel, travel documents and traveler
+security tracking (all out of scope in the brief).</li>
+<li><strong>Company sign-in and a real org directory.</strong> MVP 1 uses rooms, seats and invented personas.</li>
+<li><strong>Email, chat or push notifications.</strong> MVP 1 notifies inside the app only. They are needed before any real pilot,
+because a manager who isn&#39;t told can&#39;t decide within a day; that belongs to the rollout plan.</li>
+<li><strong>A manager&#39;s own trips,</strong> and approval by more than one person (A-02).</li>
+<li><strong>A trip-by-trip view, spend reporting or budget reporting</strong> for org leaders. The org report shows totals only.</li>
+<li><strong>Any integration with the agency or the online booking tool.</strong> The hand-off is a summary the traveler sends (A-05).</li>
+<li><strong>Country-specific approval rules</strong> and appendices (not public), and holiday calendars.</li>
+<li><strong>Working offline.</strong> The app says it is offline and saves nothing until the connection is back.</li>
+<li><strong>Coordinators, travel admins</strong> and booking on someone else&#39;s behalf.</li>
+</ul>
+<h2 id="how-it-works"><a class="anchor" href="#how-it-works" aria-label="Link to this section">#</a>How it works</h2>
+<ol>
+<li><strong>Join.</strong> A guest opens the room link and takes a seat: Traveler or Manager.</li>
+<li><strong>Request.</strong> The traveler submits a trip. The app shows any policy flags, with the guideline&#39;s own words.</li>
+<li><strong>The org&#39;s rule.</strong> Approval required: the trip waits for the manager. Notice only: it is cleared at once and the
+manager is told.</li>
+<li><strong>Decide.</strong> The manager approves, or declines with a reason. The traveler sees it within 2 seconds.</li>
+<li><strong>Hand off.</strong> The traveler sends the hand-off summary to the approved agency. Booking happens there.</li>
+<li><strong>Book.</strong> The traveler records the agency&#39;s confirmation. The trip is Booked.</li>
+<li><strong>Report.</strong> The org leader sees <a class="idl" href="#M-01">M-01</a>, <a class="idl" href="#M-02">M-02</a> and <a class="idl" href="#M-03">M-03</a> for the org.</li>
+</ol>
+<p><strong>Trip statuses</strong></p>
+<div class="tw"><table><tr><th>Status</th><th>Means</th><th>Who moves it there</th></tr>
+<tr><td>Waiting for manager</td><td>Submitted in an approval-required org</td><td>Traveler</td></tr>
+<tr><td>Cleared to book</td><td>Approved, or notice sent in a notice-only org</td><td>Manager (approval), the app (notice)</td></tr>
+<tr><td>Declined</td><td>The manager said no, with a reason</td><td>Manager</td></tr>
+<tr><td>Booked</td><td>The agency&#39;s confirmation is recorded</td><td>Traveler</td></tr>
+<tr><td>Cancelled</td><td>The traveler cancelled, with a reason</td><td>Traveler</td></tr></table></div>
+<p>There is no draft status: nothing is saved until the traveler submits.</p>
+<p><strong>What a change or a cancel does</strong></p>
+<p>&quot;Org rule&quot; is the rule in force when the traveler makes the change. When <a class="idl" href="#CC-08">CC-08</a> applies, it decides the change.</p>
+<div class="tw"><table><tr><th>Id</th><th>Trip status</th><th>Org rule</th><th>A change, with a reason</th><th>A cancel, with a reason</th></tr>
+<tr id="CC-01"><td class="idc">CC-01</td><td>Waiting for manager</td><td>Either</td><td>Stays &quot;Waiting for manager&quot;. The manager sees the new values within 2 seconds. The <a class="idl" href="#M-01">M-01</a> clock keeps running</td><td>&quot;Cancelled&quot;. Not counted in <a class="idl" href="#M-01">M-01</a></td></tr>
+<tr id="CC-02"><td class="idc">CC-02</td><td>Cleared to book</td><td>Approval required</td><td>Back to &quot;Waiting for manager&quot;. A new <a class="idl" href="#M-01">M-01</a> clock starts</td><td>&quot;Cancelled&quot;</td></tr>
+<tr id="CC-03"><td class="idc">CC-03</td><td>Cleared to book</td><td>Notice only</td><td>Stays &quot;Cleared to book&quot;. A new notice goes to the manager</td><td>&quot;Cancelled&quot;</td></tr>
+<tr id="CC-04"><td class="idc">CC-04</td><td>Booked</td><td>Approval required</td><td>Message &quot;Change the booking at the agency after your manager approves the change&quot;. Back to &quot;Waiting for manager&quot;, and a new <a class="idl" href="#M-01">M-01</a> clock starts. The earlier confirmation stays in the history, marked &quot;Replaced&quot;</td><td>Message &quot;Cancel the booking at the agency too&quot;. &quot;Cancelled&quot;. Leaves the Booked trips that <a class="idl" href="#M-02">M-02</a> counts</td></tr>
+<tr id="CC-05"><td class="idc">CC-05</td><td>Booked</td><td>Notice only</td><td>Message &quot;Change the booking at the agency too&quot;. &quot;Cleared to book&quot;, with a new notice. The earlier confirmation is marked &quot;Replaced&quot;</td><td>Message &quot;Cancel the booking at the agency too&quot;. &quot;Cancelled&quot;. Leaves the Booked trips that <a class="idl" href="#M-02">M-02</a> counts</td></tr>
+<tr id="CC-06"><td class="idc">CC-06</td><td>Declined</td><td>Either</td><td>Refused. The trip offers &quot;Revise and submit again&quot; instead (<a class="idl" href="#ST-02">ST-02</a>)</td><td>Refused</td></tr>
+<tr id="CC-07"><td class="idc">CC-07</td><td>Cancelled</td><td>Either</td><td>Refused</td><td>Refused</td></tr>
+<tr id="CC-08"><td class="idc">CC-08</td><td>Any status, once the start date has passed</td><td>Either</td><td>Refused, with &quot;This trip has started. It can&#39;t be changed here.&quot;</td><td>As the row for its status</td></tr>
+<tr id="CC-09"><td class="idc">CC-09</td><td>A trip with a confirmation in its history, cancelled under <a class="idl" href="#CC-01">CC-01</a> to <a class="idl" href="#CC-05">CC-05</a></td><td>Either</td><td>No effect on a change</td><td>Also shows &quot;Cancel the booking at the agency too&quot;</td></tr></table></div>
+<ul>
+<li>After every accepted change the history shows the old values, the new values and the reason.</li>
+<li>After every accepted cancel the manager sees the cancellation and its reason within 2 seconds, and the trip&#39;s
+record stays readable.</li>
+<li><strong>If the manager declines a change</strong> to a trip that was &quot;Cleared to book&quot; or &quot;Booked&quot;, the trip returns to the
+status and values of its last cleared submission (also when it was changed again while it waited), an earlier
+confirmation is no longer marked &quot;Replaced&quot;, and the history shows &quot;Change declined&quot; with the manager&#39;s reason. The
+decline still counts in <a class="idl" href="#M-01">M-01</a>. For <a class="idl" href="#M-02">M-02</a>, <a class="idl" href="#M-03">M-03</a> and the short-notice flag (<a class="idl" href="#PF-05">PF-05</a>) a declined change is set aside: the
+trip&#39;s latest submission is again the one it was last cleared on.</li>
+<li><strong>A cancel of a trip that has a confirmation in its history</strong> also shows &quot;Cancel the booking at the agency too&quot;
+(<a class="idl" href="#CC-09">CC-09</a>). It applies only to a cancel that is accepted; <a class="idl" href="#CC-06">CC-06</a> and <a class="idl" href="#CC-07">CC-07</a> still refuse.</li>
+</ul>
+<h2 id="requirements"><a class="anchor" href="#requirements" aria-label="Link to this section">#</a>Requirements</h2>
+<div class="tw"><table><tr><th>Id</th><th>Requirement</th><th>Priority</th><th>Traces to</th></tr>
+<tr id="REQ-01"><td class="idc">REQ-01</td><td>A traveler can submit a trip request: destination, dates, business reason, estimated cost in US dollars, travel class (for Business class: the longest flight segment in hours and whether there is a cost saving), and whether they will provide travel or lodging for a non-US government official</td><td>Must</td><td><a class="idl" href="#M-01">M-01</a>; How it works today, step 1</td></tr>
+<tr id="REQ-02"><td class="idc">REQ-02</td><td>On submit, the request follows the org&#39;s rule: under &quot;approval required&quot; it waits for the manager&#39;s decision; under &quot;notice only&quot; the manager is notified and the trip is cleared</td><td>Must</td><td><a class="idl" href="#M-01">M-01</a>; Constraints (each org chooses its approval rule)</td></tr>
+<tr id="REQ-03"><td class="idc">REQ-03</td><td>A manager can approve, or decline with a reason; the record of who decided, when and why is kept and cannot be edited</td><td>Must</td><td><a class="idl" href="#M-01">M-01</a>; Constraints (decision records)</td></tr>
+<tr id="REQ-04"><td class="idc">REQ-04</td><td>Each request is checked against the policy rules in code; each flag shows the guideline&#39;s exact words and section, or the SAMPLE label; a flag never blocks and never decides</td><td>Must</td><td>Constraints (policy checks quote the guidelines; flags never decide); G1 condition C3</td></tr>
+<tr id="REQ-05"><td class="idc">REQ-05</td><td>Traveler and manager see one record of each trip: its current status and its full history, updated without a reload, and they are told when the screen is not live</td><td>Must</td><td>Problem (&quot;one trusted record of a trip&quot;)</td></tr>
+<tr id="REQ-06"><td class="idc">REQ-06</td><td>A cleared trip produces a hand-off summary for the approved agency, or for the approved online booking tool the guidelines also name, and says plainly that booking happens there and not in the app</td><td>Must</td><td>Constraints (booking stays with the approved agency); A-05</td></tr>
+<tr id="REQ-07"><td class="idc">REQ-07</td><td>The traveler records the agency&#39;s confirmation (booking reference, booked date, total) and the trip becomes Booked</td><td>Must</td><td>How it works today, step 4; Problem (&quot;one trusted record of a trip&quot;)</td></tr>
+<tr id="REQ-08"><td class="idc">REQ-08</td><td>An org leader chooses the org&#39;s rule; a new rule applies to whatever is submitted after it (new requests, resubmissions, and changes to cleared or Booked trips), never to trips already waiting, and every change of rule is logged</td><td>Must</td><td>Constraints (each org chooses its approval rule); A-07</td></tr>
+<tr id="REQ-09"><td class="idc">REQ-09</td><td>An org report shows <a class="idl" href="#M-01">M-01</a>, <a class="idl" href="#M-02">M-02</a> and <a class="idl" href="#M-03">M-03</a> for the org, computed from the trip records; in MVP 1 from a seeded demo history, every row labeled, plus live requests</td><td>Must</td><td><a class="idl" href="#M-01">M-01</a>; A-08; Risks (a second measure for the trusted record); G1 condition C1</td></tr>
+<tr id="REQ-10"><td class="idc">REQ-10</td><td>A person joins a room from their own phone or laptop in one step, both from a shared screen and from a chat message, with no account and no app store, takes a seat, and keeps it</td><td>Must</td><td>Constraints (the walkthrough is remote, brief v6)</td></tr>
+<tr id="REQ-11"><td class="idc">REQ-11</td><td>Model calls are capped per guest and per day; the cap is checked on the server before every call; at the cap the app keeps working without the model. It applies whenever <a class="idl" href="#REQ-13">REQ-13</a> or <a class="idl" href="#REQ-14">REQ-14</a> is built</td><td>Must</td><td>Constraints (model spend is capped, plus a per-guest call limit)</td></tr>
+<tr id="REQ-12"><td class="idc">REQ-12</td><td>A traveler can change or cancel a trip with a business reason; a change goes back through the org&#39;s rule and the history is kept</td><td>Must</td><td>Constraints (trip changes and cancellations are in scope)</td></tr>
+<tr id="REQ-13"><td class="idc">REQ-13</td><td>A traveler can describe the trip in a sentence; the model extracts the fields and the traveler confirms each one before submitting; the model never approves, scores, flags or reads policy</td><td>Should</td><td>How it works today, step 1; A-11 (assumed, not in the brief; <a class="idl" href="#Q-07">Q-07</a>)</td></tr>
+<tr id="REQ-14"><td class="idc">REQ-14</td><td>The traveler can paste the agency&#39;s reply and the model extracts the confirmation fields for the traveler to confirm</td><td>Could</td><td><a class="idl" href="#M-03">M-03</a> (a confirmation that is quick to record gets recorded); A-11</td></tr>
+<tr id="REQ-15"><td class="idc">REQ-15</td><td>A booked total above the cleared estimate is flagged to the manager, as a SAMPLE rule</td><td>Could</td><td>Who it affects (managers own the &quot;economical fare&quot; discussion)</td></tr>
+<tr id="REQ-16"><td class="idc">REQ-16</td><td>In a notice-only org the manager can answer a notice with a comment; it never blocks</td><td>Could</td><td>Evidence (&quot;the best practice is that associates inform their managers&quot;)</td></tr>
+<tr id="REQ-17"><td class="idc">REQ-17</td><td>Each seat can see and do only what &quot;Who may do what&quot; allows; everything else is refused on the server, and records are permanent</td><td>Must</td><td>Problem (&quot;one trusted record of a trip&quot;); Constraints (decision records cannot be edited)</td></tr></table></div>
+<p><strong>Three notes on this table</strong></p>
+<ul>
+<li><strong>How <a class="idl" href="#REQ-10">REQ-10</a> is met in the walkthrough</strong> is the owner&#39;s decision of 2026-11-23: the join link is shown as a QR code
+on the shared screen and as a short link in the chat, and the app can be added to the home screen. ADR-008 lists
+the options considered.</li>
+<li><strong><a class="idl" href="#REQ-12">REQ-12</a> was a Should in the first draft.</strong> The owner made it a Must on 2026-11-28: the Cancelled status and the
+trip history depend on it, and the brief puts changes and cancellations in scope.</li>
+<li><strong>A decline needs a reason; an approval does not.</strong> A required reason on every approval would slow the decision
+<a class="idl" href="#M-01">M-01</a> measures. The &quot;why&quot; of an approval is the traveler&#39;s business reason plus the flags kept with the decision.</li>
+</ul>
+<h2 id="rules-and-limits"><a class="anchor" href="#rules-and-limits" aria-label="Link to this section">#</a>Rules and limits</h2>
+<p>The stories point at these tables by row id. Each row is a test case. Prefixes: <strong>RF</strong> request fields, <strong>CF</strong>
+confirmation fields, <strong>PF</strong> policy flags, <strong>NL</strong> numbers and limits. Three more tables with row ids sit where they
+are read first: <strong>WE</strong> worked examples (Goals and measures), <strong>PM</strong> who may do what (Users and jobs), <strong>CC</strong> what a
+change or a cancel does (How it works).</p>
+<p><strong>Request fields</strong></p>
+<div class="tw"><table><tr><th>Id</th><th>Field</th><th>Rule</th><th>Message when the rule is broken</th></tr>
+<tr id="RF-01"><td class="idc">RF-01</td><td>Destination</td><td>Required</td><td>&quot;Needed to submit&quot;</td></tr>
+<tr id="RF-02"><td class="idc">RF-02</td><td>Start date</td><td>Required</td><td>&quot;Needed to submit&quot;</td></tr>
+<tr id="RF-03"><td class="idc">RF-03</td><td>Start date</td><td>Today or later</td><td>&quot;Start date has passed&quot;</td></tr>
+<tr id="RF-04"><td class="idc">RF-04</td><td>End date</td><td>Required</td><td>&quot;Needed to submit&quot;</td></tr>
+<tr id="RF-05"><td class="idc">RF-05</td><td>End date</td><td>On or after the start date</td><td>&quot;End date is before the start date&quot;</td></tr>
+<tr id="RF-06"><td class="idc">RF-06</td><td>Business reason</td><td>Required</td><td>&quot;Add the business reason&quot;</td></tr>
+<tr id="RF-07"><td class="idc">RF-07</td><td>Estimated cost</td><td>A number above 0, in US dollars</td><td>&quot;Enter a cost above 0&quot;</td></tr>
+<tr id="RF-08"><td class="idc">RF-08</td><td>Travel class</td><td>One of Economy, Premium economy, Business (a sample list; the guidelines name only Business class)</td><td>&quot;Needed to submit&quot;</td></tr>
+<tr id="RF-09"><td class="idc">RF-09</td><td>Longest flight segment, in hours</td><td>Required when the class is Business</td><td>&quot;Needed for Business class&quot;</td></tr>
+<tr id="RF-10"><td class="idc">RF-10</td><td>Longest flight segment, in hours</td><td>When given: a number above 0</td><td>&quot;Enter hours above 0&quot;</td></tr>
+<tr id="RF-11"><td class="idc">RF-11</td><td>Is there a cost saving?</td><td>Answered when the class is Business</td><td>&quot;Needed for Business class&quot;</td></tr>
+<tr id="RF-12"><td class="idc">RF-12</td><td>Travel or lodging for a non-US government official?</td><td>Answered yes or no</td><td>&quot;Needed to submit&quot;</td></tr></table></div>
+<p><strong>Confirmation fields</strong></p>
+<div class="tw"><table><tr><th>Id</th><th>Field</th><th>Rule</th><th>Message when the rule is broken</th></tr>
+<tr id="CF-01"><td class="idc">CF-01</td><td>Booking reference</td><td>Required</td><td>&quot;Add the booking reference&quot;</td></tr>
+<tr id="CF-02"><td class="idc">CF-02</td><td>Booked date</td><td>Required</td><td>&quot;Add the booked date&quot;</td></tr>
+<tr id="CF-03"><td class="idc">CF-03</td><td>Booked date</td><td>Today or earlier</td><td>&quot;The booked date can&#39;t be in the future&quot;</td></tr>
+<tr id="CF-04"><td class="idc">CF-04</td><td>Total</td><td>A number above 0, in US dollars</td><td>&quot;Enter a total above 0&quot;</td></tr></table></div>
+<p><strong>Policy flags</strong></p>
+<div class="tw"><table><tr><th>Id</th><th>Flag</th><th>Fires when</th><th>The trip shows</th><th>Source</th></tr>
+<tr id="PF-01"><td class="idc">PF-01</td><td>Business class</td><td>Class is Business, the longest segment is 9 hours or less, and no cost saving is stated</td><td>&quot;Business class&quot; with the exact words &quot;Business Class travel may only be booked if the flight time on the longest segment is greater than 9 hours or if there is a cost saving.&quot;</td><td>Guidelines, section &quot;Air Travel&quot;</td></tr>
+<tr id="PF-02"><td class="idc">PF-02</td><td>Business class, cost saving stated</td><td>Class is Business, the longest segment is 9 hours or less, and the traveler states a cost saving</td><td>&quot;Business class: the traveler states a cost saving&quot; with the same exact words</td><td>Guidelines, section &quot;Air Travel&quot;</td></tr>
+<tr id="PF-03"><td class="idc">PF-03</td><td>Business class, long flight</td><td>Class is Business and the longest segment is more than 9 hours</td><td>Nothing (no Business-class flag)</td><td>Guidelines, section &quot;Air Travel&quot;</td></tr>
+<tr id="PF-04"><td class="idc">PF-04</td><td>Government official</td><td>The traveler answers yes to the government-official question</td><td>The exact words &quot;If the associate plans to provide travel and/or lodging for a non-US government official, additional approvals may be required.&quot; and the line &quot;This app flags it and does not decide it&quot;</td><td>Guidelines, section &quot;Travel Approval&quot;</td></tr>
+<tr id="PF-05"><td class="idc">PF-05</td><td>Short notice</td><td>The start date is fewer than 14 days after the date of the trip&#39;s latest submission</td><td>&quot;14 days is a sample threshold. SAMPLE: configurable, not Walmart policy&quot;, then &quot;The guidelines give no number here. They say:&quot; and the exact words &quot;Generally, airfare increases significantly closer to the travel date.&quot;</td><td>SAMPLE; the quote is from the Guidelines, section &quot;Advance Booking Requirements&quot;</td></tr></table></div>
+<p>The org&#39;s rule is also a sample: wherever the app shows it, it carries the label &quot;SAMPLE: configurable, not Walmart
+policy&quot;.</p>
+<p><strong>Numbers and limits</strong></p>
+<p>A criterion that uses one of these numbers cites its row. If the number in a criterion and the number here differ,
+this table is right and the criterion has a defect.</p>
+<div class="tw"><table><tr><th>Id</th><th>Limit</th><th>Value</th><th>Where the number comes from</th></tr>
+<tr id="NL-01"><td class="idc">NL-01</td><td>A change shows on the other person&#39;s screen</td><td>Within 2 seconds, no reload</td><td>The pass bar of the risk spike in ADR-000, which measured 0.1 to 0.9 seconds</td></tr>
+<tr id="NL-02"><td class="idc">NL-02</td><td>Model calls per guest per UTC day</td><td>10</td><td>Owner&#39;s number, 2026-11-28</td></tr>
+<tr id="NL-03"><td class="idc">NL-03</td><td>Model calls per UTC day, all rooms together</td><td>200</td><td>Owner&#39;s number, 2026-11-28</td></tr>
+<tr id="NL-04"><td class="idc">NL-04</td><td>Text sent to the model: a trip sentence</td><td>1 to 500 characters</td><td>Owner&#39;s number, 2026-11-28</td></tr>
+<tr id="NL-05"><td class="idc">NL-05</td><td>Text sent to the model: a pasted agency reply</td><td>1 to 4,000 characters</td><td>Owner&#39;s number, 2026-11-28</td></tr>
+<tr id="NL-06"><td class="idc">NL-06</td><td>A model call is abandoned</td><td>After 8 seconds</td><td>Owner&#39;s number, 2026-11-28, to be measured in the build (<a class="idl" href="#Q-14">Q-14</a>)</td></tr>
+<tr id="NL-07"><td class="idc">NL-07</td><td>The &quot;Not live&quot; notice appears</td><td>After 30 seconds without a live connection</td><td>Owner&#39;s number, 2026-11-28, to be measured in the build (<a class="idl" href="#Q-14">Q-14</a>)</td></tr>
+<tr id="NL-08"><td class="idc">NL-08</td><td>The first screen shows its first action</td><td>Within 3 seconds on a phone over cellular</td><td>Owner&#39;s number, 2026-11-28, to be measured in the build (<a class="idl" href="#Q-14">Q-14</a>)</td></tr>
+<tr id="NL-09"><td class="idc">NL-09</td><td>A room closes</td><td>30 days after it was opened</td><td>Owner&#39;s number, 2026-11-28</td></tr>
+<tr id="NL-10"><td class="idc">NL-10</td><td>New guests</td><td>30 per hour per network address</td><td>Owner&#39;s setting, 2026-11-23, made during the risk spike; Supabase counts it per network address. Enough for a panel joining at once (ADR-009, answering <a class="idl" href="#Q-12">Q-12</a>)</td></tr>
+<tr id="NL-11"><td class="idc">NL-11</td><td>Smallest screen</td><td>360 CSS pixels wide</td><td>Owner&#39;s number, 2026-11-28</td></tr>
+<tr id="NL-12"><td class="idc">NL-12</td><td>Model spend</td><td>$20 a month</td><td>The brief, Constraints. At the caps <a class="idl" href="#NL-02">NL-02</a> to <a class="idl" href="#NL-05">NL-05</a> the worst month is $4.65 on Claude Haiku 5.5 (ADR-003, answering <a class="idl" href="#Q-11">Q-11</a>)</td></tr>
+<tr id="NL-13"><td class="idc">NL-13</td><td>Short-notice threshold</td><td>14 days</td><td>SAMPLE: configurable, not Walmart policy (<a class="idl" href="#Q-10">Q-10</a>)</td></tr>
+<tr id="NL-14"><td class="idc">NL-14</td><td>Business-class threshold</td><td>Longest segment over 9 hours</td><td>Guidelines, section &quot;Air Travel&quot;</td></tr>
+<tr id="NL-15"><td class="idc">NL-15</td><td>A save is abandoned when the server does not answer</td><td>confirm — Eugene Tarasov, by 2026-12-02</td><td>To be set and measured in the build (<a class="idl" href="#Q-14">Q-14</a>)</td></tr>
+<tr id="NL-16"><td class="idc">NL-16</td><td>Longest free-text entry (business reason, approval and decline reasons, change and cancel reasons, comment, destination, booking reference)</td><td>500 characters, counted as Unicode characters the same way in the app and on the server</td><td>Stage 3 security checklist (ADR-009, answering <a class="idl" href="#Q-18">Q-18</a>)</td></tr>
+<tr id="NL-17"><td class="idc">NL-17</td><td>Seats in a room</td><td>24: the org-leader seat and 23 Traveler or Manager seats</td><td>Stage 3 decision on rooms (ADR-007, answering <a class="idl" href="#Q-13">Q-13</a>)</td></tr>
+<tr id="NL-18"><td class="idc">NL-18</td><td>Seats one browser holds in a room</td><td>3, one per window</td><td>Stage 3 decision on rooms (ADR-007, answering <a class="idl" href="#Q-13">Q-13</a>)</td></tr></table></div>
+<h2 id="user-stories"><a class="anchor" href="#user-stories" aria-label="Link to this section">#</a>User stories</h2>
+<div class="tw"><table><tr><th>Story</th><th>Title</th><th>Role</th><th>Requirement</th><th>Priority</th></tr>
+<tr><td><a class="idl" href="#ST-01">ST-01</a></td><td>Request a trip</td><td>Traveler</td><td><a class="idl" href="#REQ-01">REQ-01</a></td><td>Must</td></tr>
+<tr><td><a class="idl" href="#ST-02">ST-02</a></td><td>Know whether I wait or can book</td><td>Traveler</td><td><a class="idl" href="#REQ-02">REQ-02</a></td><td>Must</td></tr>
+<tr><td><a class="idl" href="#ST-03">ST-03</a></td><td>Decide a request</td><td>Manager</td><td><a class="idl" href="#REQ-03">REQ-03</a></td><td>Must</td></tr>
+<tr><td><a class="idl" href="#ST-04">ST-04</a></td><td>See policy flags with their source</td><td>Manager</td><td><a class="idl" href="#REQ-04">REQ-04</a></td><td>Must</td></tr>
+<tr><td><a class="idl" href="#ST-05">ST-05</a></td><td>Follow my trip without asking</td><td>Traveler</td><td><a class="idl" href="#REQ-05">REQ-05</a></td><td>Must</td></tr>
+<tr><td><a class="idl" href="#ST-06">ST-06</a></td><td>Hand the cleared trip to the agency</td><td>Traveler</td><td><a class="idl" href="#REQ-06">REQ-06</a></td><td>Must</td></tr>
+<tr><td><a class="idl" href="#ST-07">ST-07</a></td><td>Record the agency&#39;s confirmation</td><td>Traveler</td><td><a class="idl" href="#REQ-07">REQ-07</a></td><td>Must</td></tr>
+<tr><td><a class="idl" href="#ST-08">ST-08</a></td><td>Set my org&#39;s rule</td><td>Org leader</td><td><a class="idl" href="#REQ-08">REQ-08</a></td><td>Must</td></tr>
+<tr><td><a class="idl" href="#ST-09">ST-09</a></td><td>See my org&#39;s numbers</td><td>Org leader</td><td><a class="idl" href="#REQ-09">REQ-09</a></td><td>Must</td></tr>
+<tr><td><a class="idl" href="#ST-10">ST-10</a></td><td>Join from my own device</td><td>Guest</td><td><a class="idl" href="#REQ-10">REQ-10</a></td><td>Must</td></tr>
+<tr><td><a class="idl" href="#ST-11">ST-11</a></td><td>Open a room and invite others</td><td>Guest</td><td><a class="idl" href="#REQ-10">REQ-10</a></td><td>Must</td></tr>
+<tr><td><a class="idl" href="#ST-12">ST-12</a></td><td>Keep model spend capped</td><td>Product owner</td><td><a class="idl" href="#REQ-11">REQ-11</a></td><td>Must</td></tr>
+<tr><td><a class="idl" href="#ST-13">ST-13</a></td><td>Change a trip</td><td>Traveler</td><td><a class="idl" href="#REQ-12">REQ-12</a></td><td>Must</td></tr>
+<tr><td><a class="idl" href="#ST-14">ST-14</a></td><td>Describe my trip in a sentence</td><td>Traveler</td><td><a class="idl" href="#REQ-13">REQ-13</a></td><td>Should</td></tr>
+<tr><td><a class="idl" href="#ST-15">ST-15</a></td><td>Paste the agency&#39;s reply</td><td>Traveler</td><td><a class="idl" href="#REQ-14">REQ-14</a></td><td>Could</td></tr>
+<tr><td><a class="idl" href="#ST-16">ST-16</a></td><td>Know when a booking cost more</td><td>Manager</td><td><a class="idl" href="#REQ-15">REQ-15</a></td><td>Could</td></tr>
+<tr><td><a class="idl" href="#ST-17">ST-17</a></td><td>Comment on a notice</td><td>Manager</td><td><a class="idl" href="#REQ-16">REQ-16</a></td><td>Could</td></tr>
+<tr><td><a class="idl" href="#ST-18">ST-18</a></td><td>Come back to my seat</td><td>Guest</td><td><a class="idl" href="#REQ-10">REQ-10</a></td><td>Must</td></tr>
+<tr><td><a class="idl" href="#ST-19">ST-19</a></td><td>Cancel a trip</td><td>Traveler</td><td><a class="idl" href="#REQ-12">REQ-12</a></td><td>Must</td></tr>
+<tr><td><a class="idl" href="#ST-20">ST-20</a></td><td>Be refused what my seat may not do</td><td>Guest</td><td><a class="idl" href="#REQ-17">REQ-17</a></td><td>Must</td></tr>
+<tr><td><a class="idl" href="#ST-21">ST-21</a></td><td>Know when my screen is not live</td><td>Guest</td><td><a class="idl" href="#REQ-05">REQ-05</a></td><td>Must</td></tr></table></div>
+<h3 id="ST-01"><a class="anchor" href="#ST-01" aria-label="Link to this section">#</a>ST-01 — Request a trip</h3>
+<p><strong>As a</strong> traveler, <strong>I want</strong> to request a trip with its business reason, <strong>so that</strong> my manager has what they need to decide.</p>
+<p>Requirement: <a class="idl" href="#REQ-01">REQ-01</a> · Must</p>
+<p>Acceptance criteria:</p>
+<ul>
+<li id="AC-01.1" class="def"><strong>AC-01.1</strong> <strong>Given</strong> I hold a Traveler seat and every field meets its rules (<a class="idl" href="#RF-01">RF-01</a> to <a class="idl" href="#RF-12">RF-12</a>), <strong>When</strong> I submit, <strong>Then</strong> the trip appears in my list with the status the org&#39;s rule gives it, and its history shows &quot;Submitted&quot; with my persona and the time.</li>
+<li id="AC-01.2" class="def"><strong>AC-01.2</strong> <strong>Given</strong> one or more fields break a rule (<a class="idl" href="#RF-01">RF-01</a> to <a class="idl" href="#RF-12">RF-12</a>), <strong>When</strong> I submit, <strong>Then</strong> each such field shows the message of the rule it breaks, a field that meets its rules shows none, and no trip is created.</li>
+<li id="AC-01.3" class="def"><strong>AC-01.3</strong> <strong>Given</strong> any free-text field that <a class="idl" href="#NL-16">NL-16</a> lists (destination and business reason here; the approval or decline reason in <a class="idl" href="#ST-03">ST-03</a>, the booking reference in <a class="idl" href="#ST-07">ST-07</a>, the change reason in <a class="idl" href="#ST-13">ST-13</a>, the comment in <a class="idl" href="#ST-17">ST-17</a>, the cancel reason in <a class="idl" href="#ST-19">ST-19</a>) holds more than 500 characters (<a class="idl" href="#NL-16">NL-16</a>), <strong>When</strong> I save, <strong>Then</strong> that field shows &quot;Use 500 characters or fewer&quot; and nothing is saved, and the same entry sent straight to the server is refused with the same words.</li>
+</ul>
+<h3 id="ST-02"><a class="anchor" href="#ST-02" aria-label="Link to this section">#</a>ST-02 — Know whether I wait or can book</h3>
+<p><strong>As a</strong> traveler, <strong>I want</strong> my request to follow my org&#39;s rule, <strong>so that</strong> I know at once whether I wait or can book.</p>
+<p>Requirement: <a class="idl" href="#REQ-02">REQ-02</a> · Must</p>
+<p>Acceptance criteria:</p>
+<ul>
+<li id="AC-02.1" class="def"><strong>AC-02.1</strong> <strong>Given</strong> my org&#39;s rule is &quot;approval required&quot;, <strong>When</strong> I submit a trip, <strong>Then</strong> its status is &quot;Waiting for manager&quot; and it appears in the manager&#39;s list within 2 seconds (<a class="idl" href="#NL-01">NL-01</a>) without a reload.</li>
+<li id="AC-02.2" class="def"><strong>AC-02.2</strong> <strong>Given</strong> my org&#39;s rule is &quot;notice only&quot;, <strong>When</strong> I submit a trip, <strong>Then</strong> its status is &quot;Cleared to book&quot; at once, its history shows &quot;Notice sent to manager&quot; with the time, and the notice appears in the manager&#39;s list within 2 seconds (<a class="idl" href="#NL-01">NL-01</a>).</li>
+<li id="AC-02.3" class="def"><strong>AC-02.3</strong> <strong>Given</strong> my trip is &quot;Waiting for manager&quot;, <strong>When</strong> I open it, <strong>Then</strong> I see &quot;Waiting for your manager&quot; and no hand-off summary is offered.</li>
+<li id="AC-02.4" class="def"><strong>AC-02.4</strong> <strong>Given</strong> my trip was declined, <strong>When</strong> I revise it and submit again, <strong>Then</strong> a new submission starts with the status the org&#39;s rule gives it, its <a class="idl" href="#M-01">M-01</a> clock starts at the new submit time, and the history shows &quot;Resubmitted&quot; after the declined submission.</li>
+<li id="AC-02.5" class="def"><strong>AC-02.5</strong> <strong>Given</strong> my trip was declined, <strong>When</strong> I revise it and a value breaks a rule (<a class="idl" href="#RF-01">RF-01</a> to <a class="idl" href="#RF-12">RF-12</a>), <strong>Then</strong> that field shows the rule&#39;s message, nothing is submitted and the trip stays &quot;Declined&quot;.</li>
+</ul>
+<h3 id="ST-03"><a class="anchor" href="#ST-03" aria-label="Link to this section">#</a>ST-03 — Decide a request</h3>
+<p><strong>As a</strong> manager, <strong>I want</strong> to approve or decline a request with my reason on record, <strong>so that</strong> the traveler is not left waiting and the decision can be found later.</p>
+<p>Requirement: <a class="idl" href="#REQ-03">REQ-03</a> · Must</p>
+<p>Free text: the 500-character limit of <a class="idl" href="#NL-16">NL-16</a> applies, as <a class="idl" href="#ST-01">ST-01</a> states it.</p>
+<p>Acceptance criteria:</p>
+<ul>
+<li id="AC-03.1" class="def"><strong>AC-03.1</strong> <strong>Given</strong> a trip is &quot;Waiting for manager&quot; and I hold a Manager seat, <strong>When</strong> I approve it, <strong>Then</strong> its status becomes &quot;Cleared to book&quot;, its history shows &quot;Approved&quot; with my persona, the time and my reason if I gave one, and the trip stays in the manager&#39;s list with that decision.</li>
+<li id="AC-03.2" class="def"><strong>AC-03.2</strong> <strong>Given</strong> a first submission or a resubmission is &quot;Waiting for manager&quot; and I hold a Manager seat, <strong>When</strong> I decline it with a reason, <strong>Then</strong> its status becomes &quot;Declined&quot; and the traveler sees my reason on the trip.</li>
+<li id="AC-03.3" class="def"><strong>AC-03.3</strong> <strong>Given</strong> a trip is &quot;Waiting for manager&quot; and I hold a Manager seat, <strong>When</strong> I decline it with no reason, <strong>Then</strong> I see &quot;Add a reason for declining&quot; and the status does not change.</li>
+<li id="AC-03.4" class="def"><strong>AC-03.4</strong> <strong>Given</strong> another manager has already decided the trip, <strong>When</strong> I try to decide it, <strong>Then</strong> I see &quot;Already decided&quot; with that manager&#39;s persona and the time, and the first decision stands.</li>
+<li id="AC-03.5" class="def"><strong>AC-03.5</strong> <strong>Given</strong> a trip is &quot;Cleared to book&quot;, &quot;Booked&quot;, &quot;Declined&quot; or &quot;Cancelled&quot; and I hold a Manager seat, <strong>When</strong> I try to approve or decline it, <strong>Then</strong> the request is refused, the status does not change and no decision is recorded.</li>
+<li id="AC-03.6" class="def"><strong>AC-03.6</strong> <strong>Given</strong> a trip is &quot;Waiting for manager&quot; and its start date has passed, <strong>When</strong> I open it from a Manager seat, <strong>Then</strong> it shows &quot;Start date has passed&quot;, I can decline it, and an attempt to approve it is refused.</li>
+<li id="AC-03.7" class="def"><strong>AC-03.7</strong> <strong>Given</strong> the traveler changed or cancelled a trip after I opened it, <strong>When</strong> I approve or decline it from the values I still see, <strong>Then</strong> the decision is refused, I see &quot;This trip changed. Review it again.&quot; with the current values or status, and no decision is recorded.</li>
+</ul>
+<h3 id="ST-04"><a class="anchor" href="#ST-04" aria-label="Link to this section">#</a>ST-04 — See policy flags with their source</h3>
+<p><strong>As a</strong> manager, <strong>I want</strong> each policy flag to show the guideline&#39;s own words, <strong>so that</strong> I decide on the policy and not on the app&#39;s opinion.</p>
+<p>Requirement: <a class="idl" href="#REQ-04">REQ-04</a> · Must</p>
+<p>Depends on: <a class="idl" href="#Q-10">Q-10</a></p>
+<p>Acceptance criteria:</p>
+<ul>
+<li id="AC-04.1" class="def"><strong>AC-04.1</strong> <strong>Given</strong> a trip meets the &quot;Fires when&quot; of a row that shows a flag (<a class="idl" href="#PF-01">PF-01</a>, <a class="idl" href="#PF-02">PF-02</a>, <a class="idl" href="#PF-04">PF-04</a>, <a class="idl" href="#PF-05">PF-05</a>), <strong>When</strong> its traveler or the manager opens it, <strong>Then</strong> it shows what that row&#39;s &quot;The trip shows&quot; says, word for word, with the section name from the row&#39;s source.</li>
+<li id="AC-04.2" class="def"><strong>AC-04.2</strong> <strong>Given</strong> no row that shows a flag fires for a trip (<a class="idl" href="#PF-03">PF-03</a> shows none), <strong>When</strong> its traveler or the manager opens it, <strong>Then</strong> it shows &quot;No policy flags&quot;.</li>
+<li id="AC-04.3" class="def"><strong>AC-04.3</strong> <strong>Given</strong> a flagged trip is &quot;Waiting for manager&quot;, <strong>When</strong> the manager approves it, <strong>Then</strong> the approval is accepted and the history keeps the flags that were shown at the time of the decision.</li>
+<li id="AC-04.4" class="def"><strong>AC-04.4</strong> <strong>Given</strong> a rule that has neither the SAMPLE label nor a source, a section and a quote found word for word in the guidelines text, <strong>When</strong> the product is built, <strong>Then</strong> the build fails and names the rule.</li>
+</ul>
+<h3 id="ST-05"><a class="anchor" href="#ST-05" aria-label="Link to this section">#</a>ST-05 — Follow my trip without asking</h3>
+<p><strong>As a</strong> traveler, <strong>I want</strong> to see where my request stands without asking anyone, <strong>so that</strong> I stop chasing by email.</p>
+<p>Requirement: <a class="idl" href="#REQ-05">REQ-05</a> · Must</p>
+<p>Acceptance criteria:</p>
+<ul>
+<li id="AC-05.1" class="def"><strong>AC-05.1</strong> <strong>Given</strong> my trip is &quot;Waiting for manager&quot; and I have it open, <strong>When</strong> the manager decides, <strong>Then</strong> I see the new status and the reason within 2 seconds (<a class="idl" href="#NL-01">NL-01</a>) without reloading.</li>
+<li id="AC-05.2" class="def"><strong>AC-05.2</strong> <strong>Given</strong> a trip with several events, <strong>When</strong> its traveler or the manager opens it, <strong>Then</strong> the history lists every event (submitted, resubmitted, notice sent, approved, declined, change declined, commented, changed, cancelled, booked, confirmation replaced) in order, each with a persona and a time.</li>
+</ul>
+<h3 id="ST-06"><a class="anchor" href="#ST-06" aria-label="Link to this section">#</a>ST-06 — Hand the cleared trip to the agency</h3>
+<p><strong>As a</strong> traveler, <strong>I want</strong> a summary I can send to the agency, <strong>so that</strong> I book the trip that was cleared and nothing else.</p>
+<p>Requirement: <a class="idl" href="#REQ-06">REQ-06</a> · Must</p>
+<p>Depends on: <a class="idl" href="#Q-08">Q-08</a></p>
+<p>Acceptance criteria:</p>
+<ul>
+<li id="AC-06.1" class="def"><strong>AC-06.1</strong> <strong>Given</strong> my trip is &quot;Cleared to book&quot; or &quot;Booked&quot;, <strong>When</strong> I open it, <strong>Then</strong> I see a hand-off summary with my persona, destination, dates, business reason, travel class, estimated cost, how it was cleared and when (&quot;Approved by&quot; with the manager&#39;s persona and the time, or &quot;Notice sent to manager&quot; with the time), every policy flag on the trip with its exact words, and the line &quot;Booking happens at the approved agency or booking tool, not here&quot;.</li>
+<li id="AC-06.2" class="def"><strong>AC-06.2</strong> <strong>Given</strong> my trip carries the government-official flag (<a class="idl" href="#PF-04">PF-04</a>), <strong>When</strong> I open the hand-off summary, <strong>Then</strong> the summary carries the line &quot;Additional approvals may be required. This app does not give them.&quot;</li>
+<li id="AC-06.3" class="def"><strong>AC-06.3</strong> <strong>Given</strong> my trip is &quot;Cleared to book&quot; or &quot;Booked&quot;, <strong>When</strong> I choose &quot;Copy summary&quot;, <strong>Then</strong> the clipboard holds the same text as the summary on the screen and I see &quot;Copied&quot;.</li>
+<li id="AC-06.4" class="def"><strong>AC-06.4</strong> <strong>Given</strong> the browser refuses the copy, <strong>When</strong> I choose &quot;Copy summary&quot;, <strong>Then</strong> I see &quot;Couldn&#39;t copy. Select the text and copy it by hand.&quot; and the summary stays on the screen.</li>
+<li id="AC-06.5" class="def"><strong>AC-06.5</strong> <strong>Given</strong> my trip is &quot;Waiting for manager&quot;, &quot;Declined&quot; or &quot;Cancelled&quot;, <strong>When</strong> I open it, <strong>Then</strong> no hand-off summary is offered.</li>
+</ul>
+<h3 id="ST-07"><a class="anchor" href="#ST-07" aria-label="Link to this section">#</a>ST-07 — Record the agency&#39;s confirmation</h3>
+<p><strong>As a</strong> traveler, <strong>I want</strong> to record what the agency confirmed, <strong>so that</strong> the trip&#39;s record ends with the booking and not with an email.</p>
+<p>Requirement: <a class="idl" href="#REQ-07">REQ-07</a> · Must</p>
+<p>Free text: the 500-character limit of <a class="idl" href="#NL-16">NL-16</a> applies, as <a class="idl" href="#ST-01">ST-01</a> states it.</p>
+<p>Acceptance criteria:</p>
+<ul>
+<li id="AC-07.1" class="def"><strong>AC-07.1</strong> <strong>Given</strong> my trip is &quot;Cleared to book&quot; and every field meets its rules (<a class="idl" href="#CF-01">CF-01</a> to <a class="idl" href="#CF-04">CF-04</a>), <strong>When</strong> I record the confirmation, <strong>Then</strong> the status becomes &quot;Booked&quot; and the history shows &quot;Booked&quot; with the reference, the date, the total and my persona.</li>
+<li id="AC-07.2" class="def"><strong>AC-07.2</strong> <strong>Given</strong> my trip is &quot;Cleared to book&quot; and a field breaks a rule (<a class="idl" href="#CF-01">CF-01</a> to <a class="idl" href="#CF-04">CF-04</a>), <strong>When</strong> I record the confirmation, <strong>Then</strong> that field shows the rule&#39;s message and the status does not change.</li>
+<li id="AC-07.3" class="def"><strong>AC-07.3</strong> <strong>Given</strong> my trip is &quot;Cleared to book&quot;, <strong>When</strong> I record a booked date earlier than the date it was cleared, <strong>Then</strong> the trip becomes &quot;Booked&quot;, carries the label &quot;Booked before it was cleared&quot; and counts against <a class="idl" href="#M-02">M-02</a> in the org report.</li>
+<li id="AC-07.4" class="def"><strong>AC-07.4</strong> <strong>Given</strong> my own trip is in any status other than &quot;Cleared to book&quot;, <strong>When</strong> I try to record a confirmation, <strong>Then</strong> the request is refused and the status does not change.</li>
+<li id="AC-07.5" class="def"><strong>AC-07.5</strong> <strong>Given</strong> my trip is &quot;Cleared to book&quot; in a demo room, <strong>When</strong> I ask for the demo agency reply, <strong>Then</strong> I get a sample confirmation labeled &quot;Demo data: not a real booking&quot; with a reference, today&#39;s date as the booked date and the trip&#39;s estimated cost as the total, which I can record.</li>
+</ul>
+<h3 id="ST-08"><a class="anchor" href="#ST-08" aria-label="Link to this section">#</a>ST-08 — Set my org&#39;s rule</h3>
+<p><strong>As an</strong> org leader, <strong>I want</strong> to choose whether my org needs approval or notice only, <strong>so that</strong> the app follows my org&#39;s rule and not one global rule.</p>
+<p>Requirement: <a class="idl" href="#REQ-08">REQ-08</a> · Must</p>
+<p>Acceptance criteria:</p>
+<ul>
+<li id="AC-08.1" class="def"><strong>AC-08.1</strong> <strong>Given</strong> I hold the org-leader seat and the rule is &quot;approval required&quot;, <strong>When</strong> I change it to &quot;notice only&quot;, <strong>Then</strong> the next trip submitted is &quot;Cleared to book&quot; at once and the rule log shows the change with my persona and the time.</li>
+<li id="AC-08.2" class="def"><strong>AC-08.2</strong> <strong>Given</strong> two trips are &quot;Waiting for manager&quot;, <strong>When</strong> the rule changes to &quot;notice only&quot;, <strong>Then</strong> both stay &quot;Waiting for manager&quot; until a manager decides them.</li>
+<li id="AC-08.3" class="def"><strong>AC-08.3</strong> <strong>Given</strong> I hold a Traveler seat or a Manager seat, <strong>When</strong> I open a trip I may read, <strong>Then</strong> I see the org&#39;s current rule, the one a new request or a change would follow, with the label &quot;SAMPLE: configurable, not Walmart policy&quot;, and a trip still &quot;Waiting for manager&quot; after the rule became &quot;notice only&quot; also says &quot;Submitted when approval was required&quot;.</li>
+<li id="AC-08.4" class="def"><strong>AC-08.4</strong> <strong>Given</strong> rule changes have been made, <strong>When</strong> a Manager seat or the org-leader seat opens the rule log, <strong>Then</strong> it lists every change in order with a persona and a time.</li>
+</ul>
+<h3 id="ST-09"><a class="anchor" href="#ST-09" aria-label="Link to this section">#</a>ST-09 — See my org&#39;s numbers</h3>
+<p><strong>As an</strong> org leader, <strong>I want</strong> my org&#39;s time-to-decision and its guardrails in one place, <strong>so that</strong> I don&#39;t assemble them from spreadsheets.</p>
+<p>Requirement: <a class="idl" href="#REQ-09">REQ-09</a> · Must</p>
+<p>Acceptance criteria:</p>
+<ul>
+<li id="AC-09.1" class="def"><strong>AC-09.1</strong> <strong>Given</strong> a new room with only its seeded history and I hold the org-leader seat, <strong>When</strong> I open the org report, <strong>Then</strong> <a class="idl" href="#M-01">M-01</a>, <a class="idl" href="#M-02">M-02</a> and <a class="idl" href="#M-03">M-03</a> equal the expected values recorded with the seed, and I see the number of decisions behind <a class="idl" href="#M-01">M-01</a>, the number of requests waiting and the count of trips by status, each labeled &quot;Demo data&quot;.</li>
+<li id="AC-09.2" class="def"><strong>AC-09.2</strong> <strong>Given</strong> the org report is open, <strong>When</strong> a manager approves or declines a live request, <strong>Then</strong> within 2 seconds (<a class="idl" href="#NL-01">NL-01</a>) and without a reload the number of decisions is one higher and <a class="idl" href="#M-01">M-01</a> equals the median over the seeded decisions plus the new one.</li>
+<li id="AC-09.3" class="def"><strong>AC-09.3</strong> <strong>Given</strong> the data in a row of &quot;Worked examples&quot; (<a class="idl" href="#WE-01">WE-01</a> to <a class="idl" href="#WE-11">WE-11</a>), <strong>When</strong> the measure in that row is computed, <strong>Then</strong> the result is that row&#39;s expected value.</li>
+<li id="AC-09.4" class="def"><strong>AC-09.4</strong> <strong>Given</strong> I hold the org-leader seat, <strong>When</strong> I open the org report, <strong>Then</strong> it shows totals only, with no single trip&#39;s destination, business reason or cost.</li>
+<li id="AC-09.5" class="def"><strong>AC-09.5</strong> <strong>Given</strong> a seeded trip, <strong>When</strong> a Manager seat sees it in the team&#39;s list or opens it, <strong>Then</strong> it carries the label &quot;Demo data&quot;.</li>
+<li id="AC-09.6" class="def"><strong>AC-09.6</strong> <strong>Given</strong> the seed and the expected <a class="idl" href="#M-01">M-01</a>, <a class="idl" href="#M-02">M-02</a> and <a class="idl" href="#M-03">M-03</a> recorded with it, <strong>When</strong> the release checks run, <strong>Then</strong> they fail and name the measure if a computed value differs from the recorded one.</li>
+</ul>
+<h3 id="ST-10"><a class="anchor" href="#ST-10" aria-label="Link to this section">#</a>ST-10 — Join from my own device</h3>
+<p><strong>As a</strong> guest, <strong>I want</strong> to get into the room from my own phone or laptop in one step, <strong>so that</strong> I can try the app myself during a remote walkthrough.</p>
+<p>Requirement: <a class="idl" href="#REQ-10">REQ-10</a> · Must</p>
+<p>Acceptance criteria:</p>
+<ul>
+<li id="AC-10.1" class="def"><strong>AC-10.1</strong> <strong>Given</strong> a room&#39;s QR code is on a shared screen, <strong>When</strong> I scan it with a phone camera, <strong>Then</strong> the app opens in the phone&#39;s browser in that room and asks me to pick a seat, with no sign-up and no app store.</li>
+<li id="AC-10.2" class="def"><strong>AC-10.2</strong> <strong>Given</strong> a room&#39;s short link, <strong>When</strong> I open it on a laptop, <strong>Then</strong> the app opens in that same room and asks me to pick a seat.</li>
+<li id="AC-10.3" class="def"><strong>AC-10.3</strong> <strong>Given</strong> I have opened a room, <strong>When</strong> I pick the Traveler or the Manager seat, <strong>Then</strong> I get an invented persona that no other guest in the room holds, I am not asked for a name, an email or a phone number, and I land on that seat&#39;s first screen.</li>
+<li id="AC-10.4" class="def"><strong>AC-10.4</strong> <strong>Given</strong> I hold a seat in one window, this browser holds fewer than 3 seats in the room (<a class="idl" href="#NL-18">NL-18</a>) and fewer than 24 of the room&#39;s seats are taken (<a class="idl" href="#NL-17">NL-17</a>), <strong>When</strong> I open the room link in a second window on the same device, <strong>Then</strong> I am offered the Traveler and Manager seats, and each window keeps its own seat and persona.</li>
+<li id="AC-10.5" class="def"><strong>AC-10.5</strong> <strong>Given</strong> a link to a room that has closed or never existed, <strong>When</strong> I open it, <strong>Then</strong> I see &quot;This room has closed&quot; and no trip, persona or other room.</li>
+<li id="AC-10.6" class="def"><strong>AC-10.6</strong> <strong>Given</strong> the limit of 30 new guests for this hour (<a class="idl" href="#NL-10">NL-10</a>) is used up, <strong>When</strong> I open a room link or the app with no room link, <strong>Then</strong> I see &quot;Too many people joined in the last hour. Try again in a few minutes.&quot;, no seat is taken, no room is created, and guests who already hold a seat keep working.</li>
+<li id="AC-10.7" class="def"><strong>AC-10.7</strong> <strong>Given</strong> a room&#39;s 24 seats are all taken (<a class="idl" href="#NL-17">NL-17</a>), <strong>When</strong> I open its link in a browser that holds none of them, open it in a second window of a browser that holds one of them, or choose &quot;Take a new seat&quot; in a browser that holds fewer than 3 (<a class="idl" href="#NL-18">NL-18</a>), <strong>Then</strong> I see &quot;This room is full. Ask the person who invited you to open a new room.&quot;, no seat is taken, nothing is created, and &quot;Continue as&quot; still lists what <a class="idl" href="#AC-18.2">AC-18.2</a> and <a class="idl" href="#AC-18.7">AC-18.7</a> give.</li>
+</ul>
+<h3 id="ST-11"><a class="anchor" href="#ST-11" aria-label="Link to this section">#</a>ST-11 — Open a room and invite others</h3>
+<p><strong>As a</strong> guest who opens a room, <strong>I want</strong> my own room and a way to bring others into it, <strong>so that</strong> everyone I invite sees the same trips and nobody else does.</p>
+<p>Requirement: <a class="idl" href="#REQ-10">REQ-10</a> · Must</p>
+<p>Acceptance criteria:</p>
+<ul>
+<li id="AC-11.1" class="def"><strong>AC-11.1</strong> <strong>Given</strong> I open the app with no room link and this device has opened no room that is still open, <strong>When</strong> it loads, <strong>Then</strong> a new room is created with its own seeded demo history, I hold its org-leader seat and the org&#39;s rule is &quot;approval required&quot;.</li>
+<li id="AC-11.2" class="def"><strong>AC-11.2</strong> <strong>Given</strong> I opened a room and hold its org-leader seat in this window, <strong>When</strong> I choose to invite others, <strong>Then</strong> I see the room&#39;s QR code, its short link and &quot;Copy link&quot;, and both the code and the link open this same room. From a Traveler or Manager seat, including the opener&#39;s own other windows, the invite screen is not offered (<a class="idl" href="#PM-20">PM-20</a>).</li>
+<li id="AC-11.3" class="def"><strong>AC-11.3</strong> <strong>Given</strong> a guest joined my room by link, <strong>When</strong> they pick a seat or ask for the org-leader seat directly, <strong>Then</strong> the org-leader seat is not offered and the direct request is refused.</li>
+<li id="AC-11.4" class="def"><strong>AC-11.4</strong> <strong>Given</strong> a room was opened 30 days ago (<a class="idl" href="#NL-09">NL-09</a>), <strong>When</strong> anyone opens its link, <strong>Then</strong> they see &quot;This room has closed&quot; and the room&#39;s trips, personas and history have been deleted.</li>
+<li id="AC-11.5" class="def"><strong>AC-11.5</strong> <strong>Given</strong> I see the room&#39;s short link on the invite screen, <strong>When</strong> I choose &quot;Copy link&quot;, <strong>Then</strong> the clipboard holds that short link and I see &quot;Copied&quot;.</li>
+<li id="AC-11.6" class="def"><strong>AC-11.6</strong> <strong>Given</strong> the browser refuses the copy, <strong>When</strong> I choose &quot;Copy link&quot;, <strong>Then</strong> I see &quot;Couldn&#39;t copy. Select the text and copy it by hand.&quot; and the short link stays on the screen.</li>
+</ul>
+<h3 id="ST-12"><a class="anchor" href="#ST-12" aria-label="Link to this section">#</a>ST-12 — Keep model spend capped</h3>
+<p><strong>As the</strong> product owner, <strong>I want</strong> every model call checked against a cap on the server first, <strong>so that</strong> open guest access can&#39;t run up the model bill.</p>
+<p>Requirement: <a class="idl" href="#REQ-11">REQ-11</a> · Must</p>
+<p>Acceptance criteria:</p>
+<ul>
+<li id="AC-12.1" class="def"><strong>AC-12.1</strong> <strong>Given</strong> I have made fewer than 10 model calls in the current UTC day (<a class="idl" href="#NL-02">NL-02</a>) and all guests together fewer than 200 (<a class="idl" href="#NL-03">NL-03</a>), <strong>When</strong> I ask the assistant to read my text, <strong>Then</strong> the call is made and both counts rise by one on the server.</li>
+<li id="AC-12.2" class="def"><strong>AC-12.2</strong> <strong>Given</strong> I have made 10 model calls in the current UTC day (<a class="idl" href="#NL-02">NL-02</a>), <strong>When</strong> I ask the assistant again, <strong>Then</strong> no model call is made, I see &quot;The assistant is resting. Fill the form by hand.&quot; and the text I typed is still there.</li>
+<li id="AC-12.3" class="def"><strong>AC-12.3</strong> <strong>Given</strong> all guests together have made 200 model calls in the current UTC day (<a class="idl" href="#NL-03">NL-03</a>), <strong>When</strong> any guest, including a brand-new one, asks the assistant, <strong>Then</strong> no model call is made and they see the same message.</li>
+<li id="AC-12.4" class="def"><strong>AC-12.4</strong> <strong>Given</strong> a cap has been reached, <strong>When</strong> a request is sent straight to the server without the app&#39;s screens, <strong>Then</strong> no model call is made and the request is refused.</li>
+<li id="AC-12.5" class="def"><strong>AC-12.5</strong> <strong>Given</strong> a new day has started in UTC, <strong>When</strong> I ask the assistant, <strong>Then</strong> my count starts from 0 and the call is made.</li>
+<li id="AC-12.6" class="def"><strong>AC-12.6</strong> <strong>Given</strong> my text is empty or longer than its limit (<a class="idl" href="#NL-04">NL-04</a> for a trip sentence, <a class="idl" href="#NL-05">NL-05</a> for a pasted reply), <strong>When</strong> I ask the assistant, <strong>Then</strong> no model call is made, no count rises and I see &quot;Use 1 to 500 characters&quot; for a trip sentence or &quot;Use 1 to 4,000 characters&quot; for a pasted reply.</li>
+</ul>
+<h3 id="ST-13"><a class="anchor" href="#ST-13" aria-label="Link to this section">#</a>ST-13 — Change a trip</h3>
+<p><strong>As a</strong> traveler, <strong>I want</strong> to change a trip with the reason on record, <strong>so that</strong> the record stays true when plans move.</p>
+<p>Requirement: <a class="idl" href="#REQ-12">REQ-12</a> · Must</p>
+<p>Free text: the 500-character limit of <a class="idl" href="#NL-16">NL-16</a> applies, as <a class="idl" href="#ST-01">ST-01</a> states it.</p>
+<p>Held until: CR-01 (see &quot;Known defect, held on purpose&quot; under Open questions). <a class="idl" href="#ST-13">ST-13</a> is built only after CR-01 changes its criterion on a declined change.</p>
+<p>Acceptance criteria:</p>
+<ul>
+<li id="AC-13.1" class="def"><strong>AC-13.1</strong> <strong>Given</strong> my trip matches a row where a change is accepted (<a class="idl" href="#CC-01">CC-01</a> to <a class="idl" href="#CC-05">CC-05</a>), <strong>When</strong> I change it and give a business reason, <strong>Then</strong> the result is that row&#39;s &quot;A change&quot; cell, and the history shows the old values, the new values and the reason.</li>
+<li id="AC-13.2" class="def"><strong>AC-13.2</strong> <strong>Given</strong> my trip matches a row where a change is refused (<a class="idl" href="#CC-06">CC-06</a> to <a class="idl" href="#CC-08">CC-08</a>), <strong>When</strong> I try to change it, <strong>Then</strong> the request is refused as that row says and nothing changes.</li>
+<li id="AC-13.3" class="def"><strong>AC-13.3</strong> <strong>Given</strong> I change a trip, <strong>When</strong> I give no business reason, <strong>Then</strong> I see &quot;Add the business reason&quot; and nothing changes.</li>
+<li id="AC-13.4" class="def"><strong>AC-13.4</strong> <strong>Given</strong> I change a trip, <strong>When</strong> a new value breaks a rule (<a class="idl" href="#RF-01">RF-01</a> to <a class="idl" href="#RF-12">RF-12</a>), <strong>Then</strong> that field shows the rule&#39;s message and nothing changes.</li>
+<li id="AC-13.5" class="def"><strong>AC-13.5</strong> <strong>Given</strong> I changed any field of a trip, <strong>When</strong> its traveler or the manager opens it, <strong>Then</strong> its policy flags are the ones the new values give (<a class="idl" href="#PF-01">PF-01</a> to <a class="idl" href="#PF-05">PF-05</a>).</li>
+<li id="AC-13.6" class="def"><strong>AC-13.6</strong> <strong>Given</strong> a Booked trip I changed is &quot;Cleared to book&quot; again, <strong>When</strong> I record a new confirmation, <strong>Then</strong> its status becomes &quot;Booked&quot;, it carries the label &quot;Booked before it was cleared&quot; only when the new booked date is earlier than the date it was last cleared, and <a class="idl" href="#M-02">M-02</a> in the org report counts it by that same comparison.</li>
+<li id="AC-13.7" class="def"><strong>AC-13.7</strong> <strong>Given</strong> I changed a trip that was &quot;Cleared to book&quot; or &quot;Booked&quot; and it is &quot;Waiting for manager&quot;, <strong>When</strong> the manager declines the change with a reason, <strong>Then</strong> the trip shows the status and values of its last cleared submission, the history shows &quot;Change declined&quot; with the reason, and an earlier confirmation is no longer marked &quot;Replaced&quot;.</li>
+</ul>
+<h3 id="ST-14"><a class="anchor" href="#ST-14" aria-label="Link to this section">#</a>ST-14 — Describe my trip in a sentence</h3>
+<p><strong>As a</strong> traveler, <strong>I want</strong> to type the trip the way I would in an email, <strong>so that</strong> asking in the app costs me no more than asking by email.</p>
+<p>Requirement: <a class="idl" href="#REQ-13">REQ-13</a> · Should</p>
+<p>Depends on: <a class="idl" href="#Q-07">Q-07</a>, <a class="idl" href="#Q-14">Q-14</a></p>
+<p>Acceptance criteria:</p>
+<ul>
+<li id="AC-14.1" class="def"><strong>AC-14.1</strong> <strong>Given</strong> today is 2026-12-01 and I type &quot;Bentonville, Dec 8 to 10, supplier review, about $900&quot;, <strong>When</strong> I ask the assistant to fill the form and the model returns the recorded answer for that sentence, <strong>Then</strong> the form shows destination &quot;Bentonville&quot;, start date 2026-12-08, end date 2026-12-10, business reason &quot;supplier review&quot; and estimated cost 900, each marked &quot;Check this&quot;, and nothing is submitted.</li>
+<li id="AC-14.2" class="def"><strong>AC-14.2</strong> <strong>Given</strong> the assistant filled a field I have not confirmed, <strong>When</strong> I submit, <strong>Then</strong> I see &quot;Confirm the highlighted fields&quot; and no trip is created.</li>
+<li id="AC-14.3" class="def"><strong>AC-14.3</strong> <strong>Given</strong> my sentence names no cost, <strong>When</strong> the assistant fills the form, <strong>Then</strong> the estimated-cost field stays empty and says &quot;Not found in your sentence&quot;.</li>
+<li id="AC-14.4" class="def"><strong>AC-14.4</strong> <strong>Given</strong> the model returns an error or does not answer within 8 seconds (<a class="idl" href="#NL-06">NL-06</a>), <strong>When</strong> I am waiting, <strong>Then</strong> I see &quot;The assistant couldn&#39;t read that. Fill the form by hand.&quot;, my sentence is still there and the form can be filled by hand.</li>
+<li id="AC-14.5" class="def"><strong>AC-14.5</strong> <strong>Given</strong> a trip whose fields were filled by the assistant and confirmed by me, <strong>When</strong> its policy flags are shown, <strong>Then</strong> they are the same flags the same fields give when typed by hand.</li>
+<li id="AC-14.6" class="def"><strong>AC-14.6</strong> <strong>Given</strong> I ask the assistant to fill the form, <strong>When</strong> the request reaches the model, <strong>Then</strong> it contains the sentence I typed and no persona, room or trip data.</li>
+</ul>
+<h3 id="ST-15"><a class="anchor" href="#ST-15" aria-label="Link to this section">#</a>ST-15 — Paste the agency&#39;s reply</h3>
+<p><strong>As a</strong> traveler, <strong>I want</strong> to paste the agency&#39;s reply and have the confirmation fields filled, <strong>so that</strong> I don&#39;t retype a booking reference.</p>
+<p>Requirement: <a class="idl" href="#REQ-14">REQ-14</a> · Could</p>
+<p>Depends on: <a class="idl" href="#Q-07">Q-07</a>, <a class="idl" href="#Q-14">Q-14</a></p>
+<p>Acceptance criteria:</p>
+<ul>
+<li id="AC-15.1" class="def"><strong>AC-15.1</strong> <strong>Given</strong> my trip is &quot;Cleared to book&quot; and I paste a reply that contains a booking reference, a booked date and a total, <strong>When</strong> I ask the assistant to read it and the model returns the recorded answer for that reply, <strong>Then</strong> the three fields are filled, each marked &quot;Check this&quot;, and nothing is recorded until I confirm them.</li>
+<li id="AC-15.2" class="def"><strong>AC-15.2</strong> <strong>Given</strong> I paste a reply with no booking reference, <strong>When</strong> the assistant reads it, <strong>Then</strong> the reference field stays empty and says &quot;Not found in the reply&quot;.</li>
+<li id="AC-15.3" class="def"><strong>AC-15.3</strong> <strong>Given</strong> the model returns an error or does not answer within 8 seconds (<a class="idl" href="#NL-06">NL-06</a>), <strong>When</strong> I am waiting, <strong>Then</strong> I see &quot;The assistant couldn&#39;t read that. Fill the fields by hand.&quot;, my pasted text is still there and the fields can be filled by hand.</li>
+<li id="AC-15.4" class="def"><strong>AC-15.4</strong> <strong>Given</strong> the assistant filled a field I have not confirmed, <strong>When</strong> I record the confirmation, <strong>Then</strong> I see &quot;Confirm the highlighted fields&quot; and the status does not change.</li>
+</ul>
+<h3 id="ST-16"><a class="anchor" href="#ST-16" aria-label="Link to this section">#</a>ST-16 — Know when a booking cost more</h3>
+<p><strong>As a</strong> manager, <strong>I want</strong> to know when a booking cost more than the estimate I saw, <strong>so that</strong> the &quot;economical fare&quot; discussion happens on facts.</p>
+<p>Requirement: <a class="idl" href="#REQ-15">REQ-15</a> · Could</p>
+<p>Acceptance criteria:</p>
+<ul>
+<li id="AC-16.1" class="def"><strong>AC-16.1</strong> <strong>Given</strong> a trip was last cleared, by approval or by notice, with an estimated cost of $900, <strong>When</strong> the traveler records a total of $1,050, <strong>Then</strong> the manager sees the flag &quot;Booked total is above the cleared estimate&quot; labeled &quot;SAMPLE: configurable, not Walmart policy&quot; and the trip stays &quot;Booked&quot;.</li>
+<li id="AC-16.2" class="def"><strong>AC-16.2</strong> <strong>Given</strong> a trip was last cleared with an estimated cost of $900, <strong>When</strong> the traveler records a total of $900 or less, <strong>Then</strong> no such flag is shown.</li>
+</ul>
+<h3 id="ST-17"><a class="anchor" href="#ST-17" aria-label="Link to this section">#</a>ST-17 — Comment on a notice</h3>
+<p><strong>As a</strong> manager in a notice-only org, <strong>I want</strong> to answer a notice with a comment, <strong>so that</strong> I can raise a concern without turning notice into approval.</p>
+<p>Requirement: <a class="idl" href="#REQ-16">REQ-16</a> · Could</p>
+<p>Free text: the 500-character limit of <a class="idl" href="#NL-16">NL-16</a> applies, as <a class="idl" href="#ST-01">ST-01</a> states it.</p>
+<p>Acceptance criteria:</p>
+<ul>
+<li id="AC-17.1" class="def"><strong>AC-17.1</strong> <strong>Given</strong> a notice is in my list in a notice-only org, <strong>When</strong> I add a comment to it, <strong>Then</strong> the traveler sees the comment within 2 seconds (<a class="idl" href="#NL-01">NL-01</a>) and the trip stays &quot;Cleared to book&quot;.</li>
+<li id="AC-17.2" class="def"><strong>AC-17.2</strong> <strong>Given</strong> a notice is in my list, <strong>When</strong> I send an empty comment, <strong>Then</strong> I see &quot;Write a comment first&quot; and nothing is sent.</li>
+</ul>
+<h3 id="ST-18"><a class="anchor" href="#ST-18" aria-label="Link to this section">#</a>ST-18 — Come back to my seat</h3>
+<p><strong>As a</strong> guest, <strong>I want</strong> to get my seat back after a reload or a closed window, <strong>so that</strong> a slip of the finger doesn&#39;t lose my trips.</p>
+<p>Requirement: <a class="idl" href="#REQ-10">REQ-10</a> · Must</p>
+<p>Depends on: <a class="idl" href="#Q-13">Q-13</a></p>
+<p>Acceptance criteria:</p>
+<ul>
+<li id="AC-18.1" class="def"><strong>AC-18.1</strong> <strong>Given</strong> I hold a seat, <strong>When</strong> I reload the page, <strong>Then</strong> I keep my seat, my persona and my trips.</li>
+<li id="AC-18.2" class="def"><strong>AC-18.2</strong> <strong>Given</strong> I closed the window that held my seat, <strong>When</strong> I open the room link again on the same device, <strong>Then</strong> I am offered &quot;Continue as&quot; with my persona and get the same seat and trips back.</li>
+<li id="AC-18.3" class="def"><strong>AC-18.3</strong> <strong>Given</strong> I opened a room and closed its window, <strong>When</strong> I open the app with no room link on the same device before the room closes, <strong>Then</strong> I am offered my room and its org-leader seat before any new room is created.</li>
+<li id="AC-18.4" class="def"><strong>AC-18.4</strong> <strong>Given</strong> a phone browser that can install web apps and I have joined a room, <strong>When</strong> I look for a way to install the app, <strong>Then</strong> I am offered &quot;Add to Home Screen&quot;, which opens the browser&#39;s own prompt where it has one and shows the written steps where it does not, and if I decline the app keeps working in the browser.</li>
+<li id="AC-18.5" class="def"><strong>AC-18.5</strong> <strong>Given</strong> I added the app to my home screen from a room, <strong>When</strong> I open it from the home screen, <strong>Then</strong> it opens that same room and offers &quot;Continue as&quot; with my persona, and no new room is created.</li>
+<li id="AC-18.6" class="def"><strong>AC-18.6</strong> <strong>Given</strong> I open the room link in a browser that holds none of my seats (another device, or cleared site data), <strong>When</strong> the app opens, <strong>Then</strong> no &quot;Continue as&quot; is offered, I pick a seat and get a new persona, and my earlier persona&#39;s trips stay in the room and in the manager&#39;s list but I cannot open them.</li>
+<li id="AC-18.7" class="def"><strong>AC-18.7</strong> <strong>Given</strong> this browser holds more than one seat in the room, <strong>When</strong> I open the room link in a new window, <strong>Then</strong> &quot;Continue as&quot; lists each seat it holds that no open window is using, with its role and persona, newest first, and offers &quot;Take a new seat&quot; only while it holds fewer than 3 (<a class="idl" href="#NL-18">NL-18</a>); when all 3 are open in other windows I see &quot;This browser already holds 3 seats in this room. Use one of its windows.&quot;</li>
+</ul>
+<h3 id="ST-19"><a class="anchor" href="#ST-19" aria-label="Link to this section">#</a>ST-19 — Cancel a trip</h3>
+<p><strong>As a</strong> traveler, <strong>I want</strong> to cancel a trip with the reason on record, <strong>so that</strong> nobody plans around a trip that isn&#39;t happening.</p>
+<p>Requirement: <a class="idl" href="#REQ-12">REQ-12</a> · Must</p>
+<p>Free text: the 500-character limit of <a class="idl" href="#NL-16">NL-16</a> applies, as <a class="idl" href="#ST-01">ST-01</a> states it.</p>
+<p>Acceptance criteria:</p>
+<ul>
+<li id="AC-19.1" class="def"><strong>AC-19.1</strong> <strong>Given</strong> my trip is &quot;Waiting for manager&quot;, &quot;Cleared to book&quot; or &quot;Booked&quot; (<a class="idl" href="#CC-01">CC-01</a> to <a class="idl" href="#CC-05">CC-05</a>), <strong>When</strong> I cancel it and give a business reason, <strong>Then</strong> the result is that row&#39;s &quot;A cancel&quot; cell, plus <a class="idl" href="#CC-09">CC-09</a> when the trip has a confirmation in its history, the manager sees the cancellation and the reason within 2 seconds (<a class="idl" href="#NL-01">NL-01</a>), and the trip&#39;s record stays readable.</li>
+<li id="AC-19.2" class="def"><strong>AC-19.2</strong> <strong>Given</strong> my trip is &quot;Declined&quot; or &quot;Cancelled&quot; (<a class="idl" href="#CC-06">CC-06</a>, <a class="idl" href="#CC-07">CC-07</a>), <strong>When</strong> I try to cancel it, <strong>Then</strong> the request is refused and nothing changes.</li>
+<li id="AC-19.3" class="def"><strong>AC-19.3</strong> <strong>Given</strong> I cancel a trip, <strong>When</strong> I give no business reason, <strong>Then</strong> I see &quot;Add the business reason&quot; and nothing changes.</li>
+</ul>
+<h3 id="ST-20"><a class="anchor" href="#ST-20" aria-label="Link to this section">#</a>ST-20 — Be refused what my seat may not do</h3>
+<p><strong>As a</strong> guest in any seat, <strong>I want</strong> the app to refuse what my seat may not see or do, <strong>so that</strong> every trip&#39;s record can be trusted.</p>
+<p>Requirement: <a class="idl" href="#REQ-17">REQ-17</a> · Must</p>
+<p>Acceptance criteria:</p>
+<ul>
+<li id="AC-20.1" class="def"><strong>AC-20.1</strong> <strong>Given</strong> my seat&#39;s cell in a row of &quot;Who may do what&quot; (<a class="idl" href="#PM-01">PM-01</a> to <a class="idl" href="#PM-20">PM-20</a>) says &quot;no&quot;, <strong>When</strong> I use the app&#39;s screens, <strong>Then</strong> that action is not offered, and a link opened directly to a screen for it shows &quot;Your seat can&#39;t do this&quot; and none of the data. A seeded trip opened from a Traveler seat is another traveler&#39;s trip: <a class="idl" href="#AC-20.2">AC-20.2</a> applies and the message is &quot;You can&#39;t open this trip&quot;.</li>
+<li id="AC-20.2" class="def"><strong>AC-20.2</strong> <strong>Given</strong> my seat&#39;s cell says &quot;own&quot; and the trip belongs to another traveler, <strong>When</strong> I try that action, <strong>Then</strong> the request is refused, nothing changes, and for a read I see &quot;You can&#39;t open this trip&quot; and none of its details.</li>
+<li id="AC-20.3" class="def"><strong>AC-20.3</strong> <strong>Given</strong> my seat&#39;s cell says &quot;yes&quot;, &quot;own&quot; or &quot;team&quot; and the trip or record is within that reach, <strong>When</strong> I do that action, <strong>Then</strong> the request is not refused on account of my seat, and its result is the one the action&#39;s own story gives (a refusal for another reason still applies, for example: a decision already made in <a class="idl" href="#AC-03.4">AC-03.4</a>, the trip&#39;s status in <a class="idl" href="#AC-03.5">AC-03.5</a>, <a class="idl" href="#AC-03.6">AC-03.6</a>, <a class="idl" href="#AC-07.4">AC-07.4</a>, <a class="idl" href="#AC-13.2">AC-13.2</a> or <a class="idl" href="#AC-19.2">AC-19.2</a>, a stale screen in <a class="idl" href="#AC-03.7">AC-03.7</a>, or a cap or a text limit in <a class="idl" href="#AC-12.2">AC-12.2</a>, <a class="idl" href="#AC-12.3">AC-12.3</a> or <a class="idl" href="#AC-12.6">AC-12.6</a>).</li>
+<li id="AC-20.4" class="def"><strong>AC-20.4</strong> <strong>Given</strong> my seat&#39;s cell in a row of &quot;Who may do what&quot; (<a class="idl" href="#PM-01">PM-01</a> to <a class="idl" href="#PM-20">PM-20</a>) says &quot;no&quot; and the action sends a request to the server, <strong>When</strong> that request is sent straight to the server, <strong>Then</strong> the request is refused, nothing changes and none of the data is returned. <a class="idl" href="#PM-17">PM-17</a> for a Manager and <a class="idl" href="#PM-20">PM-20</a> for a Traveler or a Manager send no request: they are screens built from data the seat may already read, so <a class="idl" href="#AC-20.1">AC-20.1</a> alone covers them.</li>
+</ul>
+<h3 id="ST-21"><a class="anchor" href="#ST-21" aria-label="Link to this section">#</a>ST-21 — Know when my screen is not live</h3>
+<p><strong>As a</strong> guest in any seat, <strong>I want</strong> to be told when I am offline or my screen has stopped updating, <strong>so that</strong> I don&#39;t act on a stale status.</p>
+<p>Requirement: <a class="idl" href="#REQ-05">REQ-05</a> · Must</p>
+<p>Depends on: <a class="idl" href="#Q-14">Q-14</a></p>
+<p>Acceptance criteria:</p>
+<ul>
+<li id="AC-21.1" class="def"><strong>AC-21.1</strong> <strong>Given</strong> my connection drops, <strong>When</strong> I try to save anything, <strong>Then</strong> I see &quot;You&#39;re offline. Nothing is saved until you&#39;re back.&quot;, nothing is recorded, what I typed stays on the screen and nothing is sent later without my action.</li>
+<li id="AC-21.2" class="def"><strong>AC-21.2</strong> <strong>Given</strong> I have a trip or a list open, <strong>When</strong> the live connection has been lost for 30 seconds (<a class="idl" href="#NL-07">NL-07</a>), <strong>Then</strong> I see &quot;Not live. Reconnecting.&quot; and, once it is back, the current status without a reload and the notice is gone.</li>
+<li id="AC-21.3" class="def"><strong>AC-21.3</strong> <strong>Given</strong> I have a trip or a list open, <strong>When</strong> the live connection is lost and returns in under 30 seconds (<a class="idl" href="#NL-07">NL-07</a>), <strong>Then</strong> no notice is shown and the screen shows the current status without a reload.</li>
+<li id="AC-21.4" class="def"><strong>AC-21.4</strong> <strong>Given</strong> I am online and the server answers a save with an error or gives no answer within the time in <a class="idl" href="#NL-15">NL-15</a>, <strong>When</strong> I am waiting, <strong>Then</strong> I see &quot;Couldn&#39;t save. Try again.&quot;, what I typed stays on the screen, the status shown is the last one the server confirmed, and trying again makes one record.</li>
+</ul>
+<h2 id="non-functional-requirements"><a class="anchor" href="#non-functional-requirements" aria-label="Link to this section">#</a>Non-functional requirements</h2>
+<ul>
+<li><strong>Accessibility:</strong> WCAG 2.2 level AA.<ul>
+<li>Every action works by keyboard and with a screen reader.</li>
+<li>A status or a flag is never shown by color alone.</li>
+<li>At 200% zoom no text is cut off or overlaps and no screen scrolls sideways.</li>
+<li>An automated accessibility scan reports 0 violations on every screen.</li>
+</ul>
+</li>
+<li><strong>Privacy:</strong> no real personal data.<ul>
+<li>Guests get invented personas and are never asked for a name, an email or a phone number.</li>
+<li>Free-text fields say &quot;Demo: don&#39;t enter real personal data&quot;.</li>
+<li>Only the text the traveler typed or pasted for the assistant is sent to the model, within <a class="idl" href="#NL-04">NL-04</a> and <a class="idl" href="#NL-05">NL-05</a>.</li>
+<li>A room and everything in it is deleted when the room closes (<a class="idl" href="#NL-09">NL-09</a>).</li>
+<li>How long decision records are kept in real use is the brief&#39;s open item (<a class="idl" href="#Q-16">Q-16</a>).</li>
+</ul>
+</li>
+<li><strong>Security:</strong> the server decides, never the screen.<ul>
+<li>Every read and write is checked on the server against the room and the seat (&quot;Who may do what&quot;).</li>
+<li>Nothing can be read without joining a room, and the room link is the only key: its code is 16 characters from
+a 32-letter alphabet, about 80 bits, made at random by the server, so it cannot be guessed (ADR-007).</li>
+<li>No secret reaches the browser.</li>
+<li>The model caps (<a class="idl" href="#NL-02">NL-02</a>, <a class="idl" href="#NL-03">NL-03</a>) are enforced on the server. &quot;Per guest&quot; means per guest sign-in; a new sign-in
+gets a new count, which is why the total exists. When the total is used up the assistant rests for every room
+until the next UTC day, and every form still works by hand.</li>
+<li>New guests are rate-limited per network address (<a class="idl" href="#NL-10">NL-10</a>).</li>
+<li>A free-text entry longer than <a class="idl" href="#NL-16">NL-16</a> is refused on the server (<a class="idl" href="#AC-01.3">AC-01.3</a>).</li>
+</ul>
+</li>
+<li><strong>Reliability:</strong> the same request sent twice, by a double tap or a retry after a lost reply, makes one record and
+one history entry.</li>
+<li><strong>Brand:</strong> Walmart palette colors as design tokens only. No Walmart logo, wordmark or Spark. DM Sans as the
+typeface. Every screen&#39;s footer says &quot;Independent work, not affiliated with Walmart.&quot; (the brief&#39;s constraint).</li>
+<li><strong>Performance:</strong> <a class="idl" href="#NL-01">NL-01</a>, <a class="idl" href="#NL-06">NL-06</a>, <a class="idl" href="#NL-07">NL-07</a> and <a class="idl" href="#NL-08">NL-08</a>. At 360 CSS pixels wide (<a class="idl" href="#NL-11">NL-11</a>) and on a laptop no screen scrolls
+sideways and every action can be reached.</li>
+</ul>
+<h2 id="assumptions-and-risks"><a class="anchor" href="#assumptions-and-risks" aria-label="Link to this section">#</a>Assumptions and risks</h2>
+<p>The brief holds assumptions A-01 to A-08. This document adds three, each an open question below.</p>
+<div class="tw"><table><tr><th>Id</th><th>Assumption</th><th>If it is wrong</th></tr>
+<tr><td>A-09</td><td>Managers record their decision in the app instead of replying by email</td><td>Two records again. <a class="idl" href="#M-03">M-03</a> does not show it, because a trip left waiting is not counted; the number of requests waiting in the org report does</td></tr>
+<tr><td>A-10</td><td>Today nothing checks a trip against policy before it is booked</td><td>The policy flags repeat what the agency or the booking tool already does</td></tr>
+<tr><td>A-11</td><td>Travelers keep asking by email, and skip recording the booking, unless doing it in the app is as quick</td><td><a class="idl" href="#REQ-13">REQ-13</a> and <a class="idl" href="#REQ-14">REQ-14</a> have no reason to exist</td></tr></table></div>
+<div class="tw"><table><tr><th>Risk</th><th>What this document does about it</th></tr>
+<tr><td>A flag is read as a decision</td><td>Flags never block; the hand-off summary says which approvals the app does not give (<a class="idl" href="#ST-06">ST-06</a>)</td></tr>
+<tr><td>A guest can&#39;t join during the walkthrough because the new-guest limit is used up, or the room is full</td><td>A clear message (<a class="idl" href="#ST-10">ST-10</a>); the sign-in limit counts per network address, so a panel joining at once fits it (ADR-009); one room holds 10 panelists on two devices each (<a class="idl" href="#NL-17">NL-17</a>, <a class="idl" href="#Q-20">Q-20</a>)</td></tr>
+<tr><td>A screen goes stale and nobody notices</td><td>The &quot;Not live&quot; notice (<a class="idl" href="#ST-21">ST-21</a>)</td></tr>
+<tr><td>The model is slow, wrong or capped</td><td>Every form works by hand; the traveler confirms every field (<a class="idl" href="#ST-12">ST-12</a>, <a class="idl" href="#ST-14">ST-14</a>)</td></tr>
+<tr><td>A closed window loses a seat</td><td>&quot;Continue as&quot; on the same device (<a class="idl" href="#ST-18">ST-18</a>)</td></tr>
+<tr><td>The guest who opened the room loses the org-leader seat (new device, cleared data)</td><td>The room keeps its last rule and its report cannot be opened; the opener starts a new room. Accepted for MVP 1</td></tr></table></div>
+<h2 id="open-questions"><a class="anchor" href="#open-questions" aria-label="Link to this section">#</a>Open questions</h2>
+<p>The walkthrough date is set by the panel&#39;s coordinator and is not known yet. 2026-12-04 is the placeholder recorded at
+gate G1; every panel-owned date below moves to the walkthrough date when it is known. The two dry runs under
+Dependencies are on the owner&#39;s own schedule; if the walkthrough is set sooner, they move to the two days before it.</p>
+<p>A story that says &quot;Depends on: Q-nn&quot; can change with that answer. Until the answer comes, the story is built exactly
+as written here, and an answer that changes it comes in as a change to this document (after gate G4, as a change
+request). Nobody fills a gap by guessing. Only a value that &quot;Numbers and limits&quot; still shows as an open confirm waits
+for its answer: <a class="idl" href="#NL-15">NL-15</a> in <a class="idl" href="#AC-21.4">AC-21.4</a>.</p>
+<p><strong>Known defect, held on purpose (owner&#39;s decision, 2026-11-29).</strong> One rare sequence reads wrong: a Booked trip is
+changed and the change approved, then changed again and that change declined; <a class="idl" href="#AC-13.7">AC-13.7</a> and the note under &quot;What a
+change or a cancel does&quot; would un-mark the confirmation the approved change had replaced. It is condition C5 #1 of gate
+G2 (carried as C6). It is fixed after gate G4 as the first change request, CR-01, with a test named for the sequence. <a class="idl" href="#ST-13">ST-13</a> is built
+after CR-01; no other story depends on it. A build agent does not stop on it: it is known and owned.</p>
+<p><strong>For the panel</strong></p>
+<div class="tw"><table><tr><th>Id</th><th>Question</th><th>Owner</th><th>Answer by</th></tr>
+<tr id="Q-01"><td class="idc">Q-01</td><td>When is the walkthrough?</td><td>The panel&#39;s coordinator, relayed by Eugene Tarasov</td><td>2026-12-04, the day the owner checks again if no date has come</td></tr>
+<tr id="Q-02"><td class="idc">Q-02</td><td><a class="idl" href="#M-01">M-01</a> baseline: how many business days does a request wait today? An estimate, labeled as one (the brief&#39;s open item)</td><td>The panel, asked by Eugene Tarasov in the walkthrough</td><td>2026-12-04</td></tr>
+<tr id="Q-03"><td class="idc">Q-03</td><td>A-01: is today&#39;s process really email and a team spreadsheet?</td><td>The panel, asked by Eugene Tarasov in the walkthrough</td><td>2026-12-04</td></tr>
+<tr id="Q-04"><td class="idc">Q-04</td><td>A-03: is waiting before booking the main cost? If not, <a class="idl" href="#M-03">M-03</a> carries the case</td><td>The panel, asked by Eugene Tarasov in the walkthrough</td><td>2026-12-04</td></tr>
+<tr id="Q-05"><td class="idc">Q-05</td><td>A-09: will managers decide in the app instead of replying by email? (G1 condition C2)</td><td>The panel, asked by Eugene Tarasov in the walkthrough</td><td>2026-12-04</td></tr>
+<tr id="Q-06"><td class="idc">Q-06</td><td>A-10: does anything check a trip against policy before it is booked today?</td><td>The panel, asked by Eugene Tarasov in the walkthrough</td><td>2026-12-04</td></tr>
+<tr id="Q-07"><td class="idc">Q-07</td><td>A-11: will travelers keep asking by email, and skip recording the booking, unless doing it in the app is as quick?</td><td>The panel, asked by Eugene Tarasov in the walkthrough</td><td>2026-12-04</td></tr>
+<tr id="Q-08"><td class="idc">Q-08</td><td>The guidelines also name an &quot;approved online booking tool (e.g., GetThere, KDS, etc.)&quot;. Does the team book through the agency or the tool, and does the tool already ask for approval?</td><td>The panel, asked by Eugene Tarasov in the walkthrough</td><td>2026-12-04</td></tr>
+<tr id="Q-09"><td class="idc">Q-09</td><td>How often does each role do its job: trips per traveler, requests per manager?</td><td>The panel, asked by Eugene Tarasov in the walkthrough</td><td>2026-12-04</td></tr>
+<tr id="Q-10"><td class="idc">Q-10</td><td>What is the real advance-booking number? The app uses a labeled sample of 14 days (<a class="idl" href="#NL-13">NL-13</a>)</td><td>The panel, asked by Eugene Tarasov in the walkthrough</td><td>2026-12-04</td></tr></table></div>
+<p><strong>For the product owner</strong></p>
+<div class="tw"><table><tr><th>Id</th><th>Question</th><th>Owner</th><th>Answer by</th></tr>
+<tr id="Q-13"><td class="idc">Q-13</td><td>Does a seat survive from the browser into the installed app on iPhone and Android? Measured on the owner&#39;s iPhone and one Android phone; if a phone does not keep it, <a class="idl" href="#AC-18.5">AC-18.5</a> comes back as a change. (Its other three parts are answered below.)</td><td>Eugene Tarasov, in the Stage 5 build</td><td>2026-12-02</td></tr>
+<tr id="Q-20"><td class="idc">Q-20</td><td>How many panelists join, and on how many devices each? Up to 10 on two devices each fit one room (<a class="idl" href="#NL-17">NL-17</a>); more needs a second room or a higher <a class="idl" href="#NL-17">NL-17</a></td><td>Eugene Tarasov, relayed from the panel&#39;s coordinator</td><td>2026-12-04</td></tr>
+<tr id="Q-14"><td class="idc">Q-14</td><td>Are 8, 30 and 3 seconds (<a class="idl" href="#NL-06">NL-06</a>, <a class="idl" href="#NL-07">NL-07</a>, <a class="idl" href="#NL-08">NL-08</a>) right once measured, what is the save time limit (<a class="idl" href="#NL-15">NL-15</a>), and on which phone and network are they measured?</td><td>Eugene Tarasov, in the Stage 5 build</td><td>2026-12-02</td></tr>
+<tr id="Q-15"><td class="idc">Q-15</td><td>By when is <a class="idl" href="#M-01">M-01</a> judged: 30 days after MVP 1 is in use? (the brief&#39;s open item)</td><td>Eugene Tarasov</td><td>2026-12-04</td></tr>
+<tr id="Q-16"><td class="idc">Q-16</td><td>How long are decision records kept in real use? (the brief&#39;s open item)</td><td>Eugene Tarasov</td><td>2026-12-04</td></tr>
+<tr id="Q-17"><td class="idc">Q-17</td><td>May this public repo quote the scenario sentence, and in which wording?</td><td>Eugene Tarasov</td><td>2026-12-04</td></tr></table></div>
+<p><strong>Answered in Stage 3 (2026-11-29)</strong></p>
+<div class="tw"><table><tr><th>Id</th><th>Question</th><th>Owner</th><th>Answered on</th><th>Answer</th></tr>
+<tr id="Q-11"><td class="idc">Q-11</td><td>Do the model caps and text limits (<a class="idl" href="#NL-02">NL-02</a> to <a class="idl" href="#NL-05">NL-05</a>) keep the worst month under $20 (<a class="idl" href="#NL-12">NL-12</a>) at the current price list?</td><td>Eugene Tarasov, in the Stage 3 tool decision</td><td>2026-11-29</td><td>Yes: $4.65 at the caps on Claude Haiku 5.5, if the model id is pinned, output is capped at 400 tokens, the instructions stay under 1,500 tokens and a call is counted before it is sent with retries off (ADR-003)</td></tr>
+<tr id="Q-12"><td class="idc">Q-12</td><td>Is the limit of 30 new guests per hour (<a class="idl" href="#NL-10">NL-10</a>) counted per network address or for the whole app, and is it enough for a panel that joins at once?</td><td>Eugene Tarasov, in the Stage 3 security checklist</td><td>2026-11-29</td><td>Per network address; yes, enough: even with every panelist behind one address on a phone and a laptop, a panel of up to 15 fits the burst of 30 (ADR-009). The room is the tighter bound: its 24 seats (<a class="idl" href="#NL-17">NL-17</a>), less the owner&#39;s three windows, hold 10 panelists on two devices each (ADR-007). Panel size: <a class="idl" href="#Q-20">Q-20</a></td></tr>
+<tr id="Q-18"><td class="idc">Q-18</td><td>What is the longest free-text entry the server accepts (<a class="idl" href="#NL-16">NL-16</a>)?</td><td>Eugene Tarasov, in the Stage 3 security checklist</td><td>2026-11-29</td><td>500 characters; a longer entry shows &quot;Use 500 characters or fewer&quot; (<a class="idl" href="#NL-16">NL-16</a>, <a class="idl" href="#AC-01.3">AC-01.3</a>, ADR-009)</td></tr>
+<tr id="Q-19"><td class="idc">Q-19</td><td><a class="idl" href="#Q-13">Q-13</a>&#39;s other three parts: the room code, the seats in a room and the next guest, and &quot;Continue as&quot; on a device with several seats</td><td>Eugene Tarasov, in the Stage 3 decision on rooms</td><td>2026-11-29</td><td>16 characters (about 80 bits); 24 seats, then &quot;This room is full …&quot; (<a class="idl" href="#NL-17">NL-17</a>, <a class="idl" href="#AC-10.7">AC-10.7</a>); a browser holds 3 seats and &quot;Continue as&quot; lists the ones no open window uses (<a class="idl" href="#NL-18">NL-18</a>, <a class="idl" href="#AC-18.7">AC-18.7</a>). ADR-007</td></tr></table></div>
+<h2 id="dependencies"><a class="anchor" href="#dependencies" aria-label="Link to this section">#</a>Dependencies</h2>
+<ul>
+<li><strong>The policy rules file,</strong> with every quote copied from the PDF text and not from the brief (G1 condition C3): owed
+by the builder, needed 2026-11-30.</li>
+<li><strong>The seeded demo history,</strong> with fixed submit and decision times (calendar dates in the org&#39;s time zone, not
+offsets from the day the room opens), every seeded request already decided, and every seeded start date already
+passed. The <a class="idl" href="#M-01">M-01</a>, <a class="idl" href="#M-02">M-02</a> and <a class="idl" href="#M-03">M-03</a> values it must produce are worked out by hand from the seed rows, recorded next to
+it with the working shown, and checked by someone other than the builder (G1 condition C1): owed by the builder,
+needed 2026-11-30.</li>
+<li><strong>The recorded model answers</strong> that <a class="idl" href="#ST-14">ST-14</a> and <a class="idl" href="#ST-15">ST-15</a> replay, so those tests don&#39;t depend on a live model: owed by the
+builder, needed 2026-12-02.</li>
+<li><strong>The tool decision</strong> that checks the model caps and text limits against the $20 monthly limit (<a class="idl" href="#Q-11">Q-11</a>): done
+2026-11-29 in ADR-003.</li>
+<li><strong>The guidelines PDF</strong> stays public and unchanged, and its fingerprint is checked again at release: owed by the
+product owner, needed 2026-12-03.</li>
+<li><strong>A scan test,</strong> in which the room&#39;s QR code is read from a video-call screen share by a second device: owed by the
+product owner, needed before the walkthrough; planned for the first dry run, 2026-12-06.</li>
+<li><strong>An offline snapshot of the org report and a recording of a full dry-run pass,</strong> as fallbacks (G1 condition C1):
+owed by the product owner, needed before the walkthrough; planned for the second dry run, 2026-12-07.</li>
+<li><strong>The model account</strong> with its $20 monthly limit, and a back end that stays awake until the walkthrough: owed by the
+product owner, in place since 2026-11-23.</li>
+</ul>
+<h2 id="trace-to-the-brief-and-gate-g1"><a class="anchor" href="#trace-to-the-brief-and-gate-g1" aria-label="Link to this section">#</a>Trace to the brief and gate G1</h2>
+<div class="tw"><table><tr><th>From</th><th>Where this document carries it</th></tr>
+<tr><td>G1 condition C1: <a class="idl" href="#M-01">M-01</a> from a seeded demo history, a live request adds one point, a test checks a known value, offline fallbacks</td><td><a class="idl" href="#REQ-09">REQ-09</a> and <a class="idl" href="#ST-09">ST-09</a>; the seed, the snapshot and the recording under Dependencies</td></tr>
+<tr><td>G1 condition C2: A-09, managers decide in the app</td><td>Assumptions and risks; <a class="idl" href="#Q-05">Q-05</a>; <a class="idl" href="#ST-03">ST-03</a> gives no way to decide outside the app</td></tr>
+<tr><td>G1 condition C3: rules copy their quotes from the PDF text</td><td><a class="idl" href="#REQ-04">REQ-04</a>, <a class="idl" href="#ST-04">ST-04</a> and &quot;Policy flags&quot;; the rules file under Dependencies</td></tr>
+<tr><td>G1 addendum, 2026-11-28: the trusted-record measure, target 90%</td><td><a class="idl" href="#M-03">M-03</a> in Goals and measures; <a class="idl" href="#REQ-09">REQ-09</a> and <a class="idl" href="#ST-09">ST-09</a></td></tr>
+<tr><td>G1 addendum, 2026-11-28: the 4 Checks of the brief v6 review</td><td><a class="idl" href="#Q-03">Q-03</a>, <a class="idl" href="#Q-05">Q-05</a>, <a class="idl" href="#Q-06">Q-06</a> and <a class="idl" href="#Q-08">Q-08</a>; <a class="idl" href="#REQ-06">REQ-06</a> names the tool next to the agency</td></tr>
+<tr><td>Brief v6, Constraints: the walkthrough is remote</td><td><a class="idl" href="#REQ-10">REQ-10</a>; <a class="idl" href="#ST-10">ST-10</a>, <a class="idl" href="#ST-11">ST-11</a> and <a class="idl" href="#ST-18">ST-18</a></td></tr></table></div>
+<h2 id="terms"><a class="anchor" href="#terms" aria-label="Link to this section">#</a>Terms</h2>
+<div class="tw"><table><tr><th>Term</th><th>Meaning</th></tr>
+<tr><td>Org rule</td><td>&quot;Approval required&quot; or &quot;notice only&quot;, chosen by the org leader</td></tr>
+<tr><td>Cleared</td><td>Approved by the manager, or, in a notice-only org, submitted with the notice sent</td></tr>
+<tr><td>Submission</td><td>One pass of a trip through the org&#39;s rule: the first submit, a resubmit after a decline, or a change to a &quot;Cleared to book&quot; or &quot;Booked&quot; trip. Its date is the day the traveler made it, in the org&#39;s time zone. A change to a trip that is still &quot;Waiting for manager&quot; is not a new submission</td></tr>
+<tr><td>Room</td><td>One demo space with its own org, team, seeded history and trips. Nothing in a room is visible outside it</td></tr>
+<tr><td>Guest</td><td>A person using the app without an account</td></tr>
+<tr><td>Seat</td><td>Traveler, Manager or Org leader. A seat belongs to a window; one browser holds up to 3 seats in a room (<a class="idl" href="#NL-18">NL-18</a>), one per window</td></tr>
+<tr><td>Persona</td><td>The invented name that comes with a seat. No two guests in a room hold the same one</td></tr>
+<tr><td>The org&#39;s time zone</td><td>Fixed per room by the seed. The demo org uses US Central time, a sample setting (owner&#39;s decision, 2026-11-28). &quot;Today&quot;, &quot;in the past&quot; and &quot;in the future&quot; mean the date in that zone. The one exception is the model-call cap, whose day is the UTC day</td></tr>
+<tr><td>Seeded history</td><td>Demo trips with fixed dates that exist when a room opens, every one labeled &quot;Demo data&quot;</td></tr></table></div>
+</article></div></main>
+<footer><span><b>As of 5 Dec 2026</b></span><span>Source of truth: <a href="https://github.com/ezhenya22/ai-sdlc">the repository</a>. Pages are generated from its files by <code>scripts/build-site.ts</code>.</span><span>Eugene Tarasov</span><span class="sp">Independent work, not affiliated with Walmart.</span></footer>
+<script src="../../site/site.js"></script><script src="../../site/phone.js"></script>
+</body></html>

@@ -1,0 +1,98 @@
+<!doctype html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gate G4: MVP 1 scope and program plan locked · travel · AI-SDLC</title><meta name="description" content="An AI-assisted software development lifecycle, the skills that power it, and one app built with it.">
+<link rel="stylesheet" href="../../site/site.css"><link rel="stylesheet" href="../../site/phone.css"></head><body>
+<div id="prog"></div>
+<header class="band doc"><div class="in">
+<div class="bar"><a class="logo" href="../../index.html"><i></i>AI-SDLC</a><span class="rule"></span><span class="kick">AI-SDLC · Decisions</span><span class="asof">As of 5 Dec 2026</span><span class="by">Eugene Tarasov</span>
+<div class="theme" role="group" aria-label="Theme"><button type="button" data-t="auto">Auto</button><button type="button" data-t="light">Day</button><button type="button" data-t="dark">Night</button></div></div>
+<h1>Gate G4: MVP 1 scope and program plan locked · travel</h1>
+</div></header>
+<nav class="tabs" aria-label="Pages"><div class="in"><a href="../../index.html"><b>Overview</b><small>One page</small></a><a href="../../site/app.html"><b>Product</b><small>Turn it by hand</small></a><a href="../../site/lifecycle.html"><b>Lifecycle</b><small>Timeline, charts</small></a><a href="../../site/skills.html"><b>Skills</b><small>Make and check</small></a><a href="../../site/docs/index.html" aria-current="page"><b>Documents</b><small>PRD, records</small></a><a href="../../site/how-i-decide.html"><b>Decisions</b><small>Gates, doors</small></a><a href="../../site/architecture.html"><b>Architecture</b><small>One board</small></a><a href="../../program/dashboard/index.html"><b>Program</b><small>Critical path</small></a><a href="../../site/present/index.html"><b>Deck</b><small>Walkthrough</small></a></div></nav>
+<main><div class="doc"><aside class="toc"><b>Contents · 6 sections</b><input type="search" placeholder="Filter sections" aria-label="Filter sections"><a class="l2" href="#the-owner-39-s-words">The owner&#39;s words</a><a class="l2" href="#what-the-owner-decided">What the owner decided</a><a class="l2" href="#what-the-owner-decided-or-overturned">What the owner decided or overturned</a><a class="l2" href="#review-history-before-the-gate">Review history before the gate</a><a class="l2" href="#condition-c1-of-g3-carried-cr-01-raised-right-after-this-gate">Condition C1 of G3 carried: CR-01, raised right after this gate</a><a class="l2" href="#conditions-carried-forward">Conditions carried forward</a></aside>
+<article><div class="meta"><span class="chip">8 min read</span><a class="chip" href="https://github.com/ezhenya22/ai-sdlc/blob/main/docs/travel/gates/G4.md">Source: docs/travel/gates/G4.md</a></div><div class="tw"><table><tr><th></th><th></th></tr>
+<tr><td>Date</td><td>2026-11-29 (the owner&#39;s answers, late evening Pacific; the build machine&#39;s clock read 2026-11-30)</td></tr>
+<tr><td>Decided by</td><td>Eugene Tarasov (product owner)</td></tr>
+<tr><td>Documents</td><td><a class="file" href="../../site/docs/mvp-slice.html"><code>docs/travel/03-mvp-slice.md</code></a> v2 · <a class="file" href="https://github.com/ezhenya22/ai-sdlc/blob/main/program/plan.yaml"><code>program/plan.yaml</code></a> (5 workstreams, 22 milestones, 14 dependencies, CR-01 proposed) · <a class="file" href="../../program/dashboard/index.html"><code>program/dashboard/index.html</code></a> · PRD <a class="file" href="../../site/docs/prd.html"><code>docs/travel/01-prd.md</code></a> v7 (G2 addendum 3)</td></tr>
+<tr><td>Reviews at the gate</td><td>Slice: <a class="file" href="https://github.com/ezhenya22/ai-sdlc/blob/main/docs/travel/reviews/03-mvp-slice.review.md"><code>docs/travel/reviews/03-mvp-slice.review.md</code></a>: Ready · Fix 0 · Check 5 · 9 of 9 criteria (3 rounds). Plan: <a class="file" href="https://github.com/ezhenya22/ai-sdlc/blob/main/program/reviews/plan.review.md"><code>program/reviews/plan.review.md</code></a>: Ready · Fix 0 · 7 of 7 criteria, and run-program&#39;s check_plan: Rules pass · Fix 0 · judgments 10 of 10 kept (2 rounds). PRD v7: Ready · Fix 0 · Check 0 (2 rounds)</td></tr>
+<tr><td>Computed at the gate</td><td><code>critical_path.py</code>: go-live MS-17 · target 2026-12-03 · forecast 2026-12-03 · 0 d · <strong>On track</strong> after the owner&#39;s answers (it read At risk before them: DEP-12 had no promise, MS-22 no date)</td></tr>
+<tr><td>Decision</td><td><strong>Approved. Scope and plan locked. The slice moves to <code>status: approved</code>. After G4 every new requirement is a change request with its impact computed by <code>change_impact.py</code>.</strong></td></tr></table></div>
+<h2 id="the-owner-39-s-words"><a class="anchor" href="#the-owner-39-s-words" aria-label="Link to this section">#</a>The owner&#39;s words</h2>
+<p>Everything was put to him on one local page per round, each question with a proposed answer and the reason. His
+answers, pasted from the pages:</p>
+<blockquote>
+<p>Round 1: {&quot;R0&quot;:&quot;OK&quot;,&quot;R1&quot;:&quot;OK&quot;,&quot;R2&quot;:{&quot;ST-08&quot;:&quot;OK&quot;,&quot;ST-12&quot;:&quot;OK&quot;,&quot;ST-19&quot;:&quot;OK&quot;,&quot;ST-21&quot;:&quot;OK&quot;},&quot;R3&quot;:&quot;OK&quot;,&quot;R4&quot;:&quot;OK&quot;}</p>
+<p>Rounds 2 and 3: {&quot;S1&quot;:&quot;OK&quot;,&quot;S2&quot;:&quot;OK&quot;,&quot;S3&quot;:&quot;OK&quot;,&quot;S4&quot;:&quot;OK&quot;,&quot;S5&quot;:&quot;OK&quot;,&quot;P1&quot;:&quot;OK&quot;,&quot;P2&quot;:&quot;OK&quot;,&quot;P3&quot;:&quot;OK&quot;,&quot;P4&quot;:&quot;OK&quot;}</p>
+<p>Gate G4: {&quot;G1&quot;:&quot;OK&quot;,&quot;G2&quot;:&quot;OK&quot;,&quot;G3&quot;:&quot;OK&quot;,&quot;G4&quot;:&quot;OK&quot;,&quot;G5&quot;:&quot;OK&quot;}</p>
+</blockquote>
+<p>At the start of the session, on the Fable re-check: &quot;run stage 4 here. I&#39;ll do the fable check in another window,
+unless fable check can hold off till later, as i&#39;m almost out of week&#39;s use of fable tokens (93% used, resets Dec 1s
+in two days)&quot;. It was held until the reset.</p>
+<p><strong>What this record cannot show.</strong> Every answer is &quot;OK&quot; to a proposal. The record shows what was proposed and that he
+accepted it; it does not show how long he looked at each item.</p>
+<h2 id="what-the-owner-decided"><a class="anchor" href="#what-the-owner-decided" aria-label="Link to this section">#</a>What the owner decided</h2>
+<div class="tw"><table><tr><th>#</th><th>Question</th><th>Decided</th><th>What it changes</th></tr>
+<tr><td>R0</td><td>PRD v7 (G3 condition C1)</td><td>Approved</td><td>G2 addendum 3</td></tr>
+<tr><td>R1</td><td>The cut</td><td>12 stories in, 9 out. Twice his &quot;about 6&quot; guidance of 2026-11-28; the reason given: the 6 smallest break G1 condition C1 (ST-09) and the live record (ST-05), and nothing measured says 12 won&#39;t fit</td><td>Slice: Stories in / out</td></tr>
+<tr><td>R2</td><td>The Musts that wait</td><td>ST-08, ST-19, ST-21 → Release 2; ST-12 → Release 2 with ST-14, each with the reason as written in the slice</td><td>Slice: Stories out</td></tr>
+<tr><td>R3</td><td>ST-13</td><td>Held for CR-01 (G2 condition C6); joins MVP 1 as a 13th story only if he accepts CR-01&#39;s computed impact</td><td>Slice; CR-01 below</td></tr>
+<tr><td>R4 → P3</td><td>The drop order</td><td>First ST-09 → ST-05 → ST-18 (R4); <strong>corrected at P3</strong> after the reviewer&#39;s Fix to ST-18 → ST-05, ST-09 never drops</td><td>Slice: Cut line, Build order</td></tr>
+<tr><td>S1</td><td>Build order</td><td>The reverse of the drop order; ST-04 (golden thread) 4th; the forecast checkpoint after 3 merged stories</td><td>Slice; plan MS-02 to MS-14</td></tr>
+<tr><td>S2</td><td>Workstreams</td><td>WS-01 Product, WS-02 App build, WS-03 Platform operations (all held by him), WS-04 UAT helper, WS-05 Interview panel (America/Chicago, inferred from the company&#39;s head office: confirm from the invite); evening hours</td><td>Plan: workstreams</td></tr>
+<tr><td>S3</td><td>Risks and owners</td><td>As in the slice&#39;s Risks table</td><td>Slice</td></tr>
+<tr><td>S4 → G2</td><td>UAT runner</td><td>The UAT helper (did not build it), named by 2026-12-01; if none, he runs every step, the end-to-end pass and the seed check, and the waiver is recorded at G5 with the reason (he holds Build lead; the fresh-context review-code records are the independent check)</td><td>Slice: release criteria; plan DEP-09, DEP-12</td></tr>
+<tr><td>S5</td><td>The Stage 5 skills</td><td><strong>Go.</strong> A parallel session in a git worktree builds build-story, review-code, release-gate and the reader migration (<a class="file" href="../../site/docs/prompt-05a-build-skills.html"><code>sdlc/prompts/05a-build-skills.md</code></a>)</td><td>Plan DEP-01 promised 2026-11-30</td></tr>
+<tr><td>P1</td><td>DEP-02 slip (1 d)</td><td>CI and tests pulled to 2026-11-30</td><td>Plan; ADR-009 date note</td></tr>
+<tr><td>P2</td><td>DEP-10 slip (2 d, critical)</td><td>The caps test runs at the room&#39;s maximum, 24 seats; Q-20 only confirms the panel fits, needed 2026-12-04 before the walkthrough</td><td>Plan DEP-05, DEP-10</td></tr>
+<tr><td>P4</td><td>The dates</td><td>His commitments: 30 Nov G4 + skills + CI + ST-11, ST-10, ST-01 · 1 Dec forecast + ST-04, ST-02, ST-03 · 2 Dec six stories + his own items · 3 Dec UAT → G5 → MVP 1 live · 6 and 7 Dec dry runs · walkthrough open</td><td>Plan: milestone dates</td></tr>
+<tr><td>G1</td><td>Lock the scope</td><td>Locked, including the five Musts that wait</td><td>Slice <code>status: approved</code></td></tr>
+<tr><td>G2</td><td>DEP-09 and DEP-12</td><td>Helper named and seed values hand-checked by 2026-12-01, and the wider waiver</td><td>Plan; slice</td></tr>
+<tr><td>G3</td><td>MS-22, DEP-14</td><td>Rollout written with 0 Fix by 2026-12-02; the guidelines PDF fingerprint checked by him on 2026-12-03</td><td>Plan; the board reads On track</td></tr>
+<tr><td>G4</td><td>An early timeslot</td><td>If the slot falls before 2026-12-08, the dry runs move to the two days before it and the freeze starts 24 hours before it, as a change request</td><td>Condition C3 below</td></tr>
+<tr><td>G5</td><td>Approve G4</td><td>Approved</td><td>This record</td></tr></table></div>
+<h2 id="what-the-owner-decided-or-overturned"><a class="anchor" href="#what-the-owner-decided-or-overturned" aria-label="Link to this section">#</a>What the owner decided or overturned</h2>
+<div class="tw"><table><tr><th>What the draft said</th><th>What the owner decided</th><th>His words or his reason</th></tr>
+<tr><td>Every proposal in the four rounds above</td><td>Accepted as proposed</td><td>&quot;OK&quot; to each (the JSON above)</td></tr>
+<tr><td>The maker&#39;s own drop order, which he had accepted in round 1</td><td>Replaced by the corrected order after the checker&#39;s Fix</td><td>&quot;OK&quot; to P3</td></tr></table></div>
+<p>Nothing was overturned by the owner. <strong>The checkers overturned the maker five times</strong> this stage; the largest is the
+drop order he had already approved (below).</p>
+<h2 id="review-history-before-the-gate"><a class="anchor" href="#review-history-before-the-gate" aria-label="Link to this section">#</a>Review history before the gate</h2>
+<div class="tw"><table><tr><th>Artifact</th><th>Round</th><th>Fix</th><th>Check</th><th>What the fresh-context reviewer caught</th></tr>
+<tr><td>PRD v7</td><td>1</td><td>0</td><td>2</td><td>&quot;a &#39;Copy link&#39; button&quot; named a control (J2); the invite screen given to the person, not the seat (J9)</td></tr>
+<tr><td>PRD v7</td><td>2</td><td>0</td><td>0</td><td>Both closed</td></tr>
+<tr><td>Slice v1</td><td>1</td><td>1</td><td>6</td><td>The drop order: ST-09 can&#39;t drop (ST-07 and ST-20 need it; G1 C1&#39;s fallbacks come from ST-09&#39;s own screen) and ST-05 can&#39;t take the live update with it (AC-02.1) (J4 Fix); a drop fallback that fails G1 C1 (J1); &quot;Release 1&quot; undefined; a role owning nothing; &quot;matches its prototype screen&quot; naming no artifact; release criteria with no list of readiness lines and a looser axe bar than the PRD; nine permission rows with no screen</td></tr>
+<tr><td>Slice v2</td><td>2</td><td>1</td><td>1</td><td>Two dependencies that live only in the criteria: AC-01.1 needs a Traveler seat (ST-10), AC-04.3 needs ST-03&#39;s approve; no evidence for &quot;the screen matches&quot;</td></tr>
+<tr><td>Slice v2</td><td>3</td><td>0</td><td>1</td><td>The UAT waiver covered only the end-to-end pass (closed at G2)</td></tr>
+<tr><td>Plan</td><td>1</td><td>0</td><td>4</td><td>The walkthrough milestone owned by the panel but holding the owner&#39;s outcome; dry runs named as activities; need dates equal to their milestone&#39;s date (DEP-12); no rollout milestone before G5. Outside the rubric: readiness lines the G5 criteria need blocked go-live instead of G5</td></tr>
+<tr><td>Plan</td><td>2</td><td>0</td><td>2</td><td>DEP-12&#39;s need date (closed at G2); DEP-14&#39;s promise had no owner&#39;s word (closed at G3)</td></tr></table></div>
+<p>One reviewer per artifact, fresh context, never this session; later rounds re-asked the same reviewer against the
+files on disk. Every judgment merged with 0 rejected quotes, after one re-ask: review-doc and run-program apply
+different quote rules to the same plan, and the first plan judgments were rejected 7 of 10 by review-doc (a
+correction for the Stage 5a session).</p>
+<p>Before the gate, G3&#39;s conditions C1 and C2 were closed in this session (G3 addendum): PRD v7, the four frames and
+the prototype (wireframes v4, prototype v2, both rule passes Fix 0).</p>
+<h2 id="condition-c1-of-g3-carried-cr-01-raised-right-after-this-gate"><a class="anchor" href="#condition-c1-of-g3-carried-cr-01-raised-right-after-this-gate" aria-label="Link to this section">#</a>Condition C1 of G3 carried: CR-01, raised right after this gate</h2>
+<p><a class="file" href="https://github.com/ezhenya22/ai-sdlc/blob/main/program/plan.yaml"><code>program/plan.yaml</code></a> CR-01 (proposed, raised by the Product owner): fix the declined-change defect (G2 condition C6)
+and build ST-13 in MVP 1 as MS-23, one story&#39;s slot (1 day) after ST-07, before UAT. <code>change_impact.py</code> printed:</p>
+<pre><code>CR-01 … (proposed)
+  applied: new MS-23 (1 d) before MS-15
+  go-live MS-17: forecast 2026-12-03 → 2026-12-03 (no change); target 2026-12-03
+  milestones that move: 1
+    MS-23  —          → 2026-12-03    new  ST-13 accepted: Change a trip (with the CR-01 criterion)
+</code></pre>
+<p><strong>Read with this caveat.</strong> &quot;No change&quot; is what the plan&#39;s dates give, not free work: the plan gives UAT (MS-15) 0
+days of its own, because DEP-05&#39;s need date is UAT&#39;s own date, so a story finishing on 2026-12-03 slides into the
+same evening&#39;s UAT (61 → 68 steps) without moving a date. The owner decides CR-01 after the measured forecast
+(MS-14, 2026-12-01), or live in Act 4. Undecided at this gate.</p>
+<h2 id="conditions-carried-forward"><a class="anchor" href="#conditions-carried-forward" aria-label="Link to this section">#</a>Conditions carried forward</h2>
+<div class="tw"><table><tr><th>Id</th><th>Condition</th><th>Owner</th><th>Needed by</th></tr>
+<tr><td>C1</td><td>CR-01: decide it from <code>change_impact.py</code>&#39;s output and the measured forecast at MS-14</td><td>Eugene Tarasov</td><td>2026-12-01, or live in the walkthrough</td></tr>
+<tr><td>C2</td><td>The forecast after 3 merged stories (MS-14): measured agent time and tokens per story; if 12 won&#39;t fit, drop ST-18 then ST-05 as change requests; a bigger miss is a change request that moves the date</td><td>Eugene Tarasov</td><td>2026-12-01</td></tr>
+<tr><td>C3</td><td>An early timeslot (before 2026-12-08) is a change request that moves the dry runs and the freeze (G4 answer)</td><td>Eugene Tarasov</td><td>when the timeslot arrives</td></tr>
+<tr><td>C4</td><td>The plan models UAT with 0 days (dates-based durations): give UAT its own day, or accept the same-evening UAT knowingly, when CR-01 or the forecast is decided</td><td>Eugene Tarasov</td><td>2026-12-01</td></tr></table></div>
+<p>Carried unchanged: G3 C4 (the prototype on a phone over cellular, 2026-12-02); the owner&#39;s items in the plan
+(DEP-07 spend limit, DEP-11 Q-13 test, DEP-09 UAT helper, DEP-10 Q-20, DEP-13 timeslot); the supported-browser line
+(ADR-007, 2026-12-02); the panel-day location (2026-12-04).</p>
+</article></div></main>
+<footer><span><b>As of 5 Dec 2026</b></span><span>Source of truth: <a href="https://github.com/ezhenya22/ai-sdlc">the repository</a>. Pages are generated from its files by <code>scripts/build-site.ts</code>.</span><span>Eugene Tarasov</span><span class="sp">Independent work, not affiliated with Walmart.</span></footer>
+<script src="../../site/site.js"></script><script src="../../site/phone.js"></script>
+</body></html>

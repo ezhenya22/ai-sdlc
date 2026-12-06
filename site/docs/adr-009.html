@@ -1,0 +1,131 @@
+<!doctype html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ADR-009 — A static app reads through row-level security and writes only through one database function per action; one Edge Function calls the model · AI-SDLC</title><meta name="description" content="An AI-assisted software development lifecycle, the skills that power it, and one app built with it.">
+<link rel="stylesheet" href="../../site/site.css"><link rel="stylesheet" href="../../site/phone.css"></head><body>
+<div id="prog"></div>
+<header class="band doc"><div class="in">
+<div class="bar"><a class="logo" href="../../index.html"><i></i>AI-SDLC</a><span class="rule"></span><span class="kick">AI-SDLC · Decisions</span><span class="asof">As of 5 Dec 2026</span><span class="by">Eugene Tarasov</span>
+<div class="theme" role="group" aria-label="Theme"><button type="button" data-t="auto">Auto</button><button type="button" data-t="light">Day</button><button type="button" data-t="dark">Night</button></div></div>
+<h1>ADR-009 — A static app reads through row-level security and writes only through one database function per action; one Edge Function calls the model</h1>
+</div></header>
+<nav class="tabs" aria-label="Pages"><div class="in"><a href="../../index.html"><b>Overview</b><small>One page</small></a><a href="../../site/app.html"><b>Product</b><small>Turn it by hand</small></a><a href="../../site/lifecycle.html"><b>Lifecycle</b><small>Timeline, charts</small></a><a href="../../site/skills.html"><b>Skills</b><small>Make and check</small></a><a href="../../site/docs/index.html" aria-current="page"><b>Documents</b><small>PRD, records</small></a><a href="../../site/how-i-decide.html"><b>Decisions</b><small>Gates, doors</small></a><a href="../../site/architecture.html"><b>Architecture</b><small>One board</small></a><a href="../../program/dashboard/index.html"><b>Program</b><small>Critical path</small></a><a href="../../site/present/index.html"><b>Deck</b><small>Walkthrough</small></a></div></nav>
+<main><div class="doc"><aside class="toc"><b>Contents · 10 sections</b><input type="search" placeholder="Filter sections" aria-label="Filter sections"><a class="l2" href="#context">Context</a><a class="l2" href="#options">Options</a><a class="l2" href="#decision">Decision</a><a class="l3" href="#the-system-on-one-page">The system on one page</a><a class="l3" href="#q-12-the-limit-of-30-new-guests-per-hour">Q-12: the limit of 30 new guests per hour</a><a class="l3" href="#q-18-the-longest-free-text-entry-nl-16">Q-18: the longest free-text entry (NL-16)</a><a class="l2" href="#door-and-cost-to-reverse">Door and cost to reverse</a><a class="l2" href="#consequences">Consequences</a><a class="l2" href="#requirements-served">Requirements served</a><a class="l2" href="#infra-readiness">Infra readiness</a></aside>
+<article><div class="meta"><span class="chip">Version: 1</span><span class="chip ok">Status: approved</span><span class="chip">Approved: 2026-11-29</span><span class="chip">Owner: Eugene Tarasov (product owner)</span><span class="chip">11 min read</span><a class="chip" href="https://github.com/ezhenya22/ai-sdlc/blob/main/docs/travel/adr/ADR-009-architecture-and-infra-readiness.md">Source: docs/travel/adr/ADR-009-architecture-and-infra-readiness.md</a></div><h2 id="context"><a class="anchor" href="#context" aria-label="Link to this section">#</a>Context</h2>
+<p>The tool choices are made: Supabase (ADR-002), Claude Haiku 5.5 (ADR-003), GitHub Pages (ADR-004), the test stack
+(ADR-005), rules as sourced data (ADR-006), rooms and seats (ADR-007) and joining by link (ADR-008). What is left is
+how the pieces talk. The PRD&#39;s hardest lines for that: &quot;Every read and write is checked on the server against the room
+and the seat&quot;; a second decision on a decided trip is refused and &quot;the first decision stands&quot; (AC-03.4); a decision
+from a stale screen is refused (AC-03.7); &quot;the same request sent twice ... makes one record and one history entry&quot;
+(Reliability); a change shows on the other screen within 2 seconds (NL-01). This record also answers Q-12 (the
+new-guest limit) and Q-18 (the free-text limit) in its security lines.</p>
+<h2 id="options"><a class="anchor" href="#options" aria-label="Link to this section">#</a>Options</h2>
+<div class="tw"><table><tr><th>Option</th><th>Seat and status checked on the server for every action (REQ-17, CC rows)</th><th>Races: first decision stands, stale screen refused (AC-03.4, AC-03.7)</th><th>A retry makes one record (Reliability)</th><th>Live within 2 seconds (NL-01)</th></tr>
+<tr><td>A. Reads through row-level security; every write is one database function per action that checks the seat against &quot;Who may do what&quot; and the trip&#39;s status against &quot;What a change or a cancel does&quot;, in one transaction, with a request key; tables accept no direct writes; one Edge Function only for the model</td><td>Yes: one function per action, one place per rule</td><td>Yes: the function locks the trip row and compares the version the screen saw</td><td>Yes: a unique request key per action</td><td>Yes: Realtime sends the table change to every seat allowed to read it</td></tr>
+<tr><td>B. The app writes tables directly, guarded by row-level security policies only</td><td>Seat yes; status rules are hard to state as row policies</td><td>No: two managers&#39; writes can both pass a policy check</td><td>Only with extra constraints on every table</td><td>Yes</td></tr>
+<tr><td>C. Every write goes through Edge Functions with the service key; rules in TypeScript</td><td>Yes, in code</td><td>Yes, if each function locks rows</td><td>Yes, with a request key</td><td>At risk: a function&#39;s cold start sits in front of every write, and the service key bypasses row-level security</td></tr></table></div>
+<h2 id="decision"><a class="anchor" href="#decision" aria-label="Link to this section">#</a>Decision</h2>
+<p><strong>Chosen: A.</strong> Writes go only through one database function per action, and reads through row-level security, because
+only a function inside the transaction can check the seat, the status and the version the screen saw at once, and
+it keeps every rule in the one place every request passes through.</p>
+<h3 id="the-system-on-one-page"><a class="anchor" href="#the-system-on-one-page" aria-label="Link to this section">#</a>The system on one page</h3>
+<div class="tw"><table><tr><th>Part</th><th>What it is</th><th>What it may do</th></tr>
+<tr><td>App</td><td>React + TypeScript + Vite, installable web app, on GitHub Pages (ADR-004)</td><td>Read through row-level security; call the action functions; call the model function; never holds a secret</td></tr>
+<tr><td>Sign-in</td><td>Supabase anonymous sign-in, one per browser (ADR-007)</td><td>Gives each guest an id; 30 new guests per hour per network address</td></tr>
+<tr><td>Data</td><td>Postgres: rooms, seats, trips, submissions (with their flags), history, rule log, comments, model-call counts, policy rules</td><td>No direct insert, update or delete for any guest; history, decisions, rule log and comments are never updated or deleted (PM-15)</td></tr>
+<tr><td>Action functions</td><td><code>submit_trip</code>, <code>decide_trip</code>, <code>change_trip</code>, <code>cancel_trip</code>, <code>record_booking</code>, <code>set_org_rule</code>, <code>comment_notice</code>, <code>join_room</code>, <code>org_report</code>…</td><td>Check seat (PM) and status (CC) and the screen&#39;s version; compute flags (ADR-006); write once per request key</td></tr>
+<tr><td>Live updates</td><td>Supabase Realtime on table changes, filtered by the same row-level security</td><td>Pushes a change to every seat allowed to read it</td></tr>
+<tr><td>Model function</td><td>One Edge Function, <code>extract</code> (ADR-003)</td><td>Checks and counts the caps, then calls Claude Haiku 5.5 with the key it holds; returns fields only</td></tr>
+<tr><td>Room close job</td><td>A daily database job</td><td>Deletes rooms 30 days old (NL-09) with their trips, seats and anonymous guests</td></tr></table></div>
+<h3 id="q-12-the-limit-of-30-new-guests-per-hour"><a class="anchor" href="#q-12-the-limit-of-30-new-guests-per-hour" aria-label="Link to this section">#</a>Q-12: the limit of 30 new guests per hour</h3>
+<ul>
+<li><strong>Counted per network address, not for the whole app.</strong> Supabase limits anonymous sign-ins per IP address (&quot;Limited
+by: IP Address&quot;, 30 per hour by default, with &quot;a burst capacity equal to the configured limit&quot;); the project&#39;s
+setting reads 30 (<code>supabase-settings.json</code>, read 2026-11-29). There is no whole-app limit on sign-ins; the whole-app
+bounds are the model total (NL-03), 24 seats a room (ADR-007) and deletion after 30 days (NL-09).</li>
+<li><strong>Enough for a panel that joins at once: yes.</strong> Each panelist joins from their own network, so each address sees one
+or two sign-ins. In the worst case, every panelist behind one office address on a phone and a laptop, a panel of up
+to 15 makes 30 sign-ins, the burst limit; a panel of 8 makes 16
+(panel size: confirm — Eugene Tarasov, by 2026-12-04; PRD Q-20). One browser counts once, however many windows it opens (ADR-007).</li>
+<li>What changes in the PRD: NL-10 says &quot;per network address&quot; and cites this record. AC-10.6&#39;s message stays.</li>
+</ul>
+<h3 id="q-18-the-longest-free-text-entry-nl-16"><a class="anchor" href="#q-18-the-longest-free-text-entry-nl-16" aria-label="Link to this section">#</a>Q-18: the longest free-text entry (NL-16)</h3>
+<ul>
+<li><strong>500 characters</strong> for each free-text field NL-16 lists, counted as Unicode characters the same way in the app
+(<code>[...text].length</code>) and in the database (<code>char_length</code>), so an emoji counts once in both.</li>
+<li>The field says nothing until the limit is passed; then it shows <strong>&quot;Use 500 characters or fewer&quot;</strong>, the same words
+the server returns when a longer entry is sent straight to it, and nothing is saved.</li>
+<li>Why 500: it matches the trip sentence limit (NL-04), it is ample for a reason or a booking reference, and it bounds
+what one guest can store per entry.</li>
+<li>What changes in the PRD: NL-16 reads &quot;500 characters&quot; and cites this record; the message and when it shows go into
+PRD v6 as a criterion (G2 condition C5, item 3, asks for the value, the unit and the message) and pass gate G2
+there. This record decides how the limit is enforced, not that it exists.</li>
+</ul>
+<h2 id="door-and-cost-to-reverse"><a class="anchor" href="#door-and-cost-to-reverse" aria-label="Link to this section">#</a>Door and cost to reverse</h2>
+<ul>
+<li>Door: one-way from the first Stage 5 story. Every story writes through these functions and every server test attacks
+them; the data model is shaped by them.</li>
+<li>Cost to reverse: about 4 hours after MVP 1 — about 3 hours of agent time to move the rules into another write path
+and rerun the attack tests, and about 1 hour of the owner&#39;s review. Before Stage 5: about 15 minutes. Claude&#39;s
+estimate; basis: skill build times of 16 to 25 minutes each on 2026-11-28, used as a proxy until story build times are
+measured.</li>
+</ul>
+<h2 id="consequences"><a class="anchor" href="#consequences" aria-label="Link to this section">#</a>Consequences</h2>
+<ul>
+<li>Easier: each rule of &quot;Who may do what&quot; and &quot;What a change or a cancel does&quot; lives in one function, so its test is one
+attack on one function.</li>
+<li>Easier: the races in AC-03.4 and AC-03.7 are settled by a row lock and a version number, not by timing.</li>
+<li>Harder: business rules are written in SQL; the reviewer of each story reads SQL as well as TypeScript.</li>
+<li>Harder: every action needs its own function and its own attack test, about ten functions for MVP 1.</li>
+<li>Harder: preview deploys don&#39;t exist on Pages, so the release freeze carries more weight on walkthrough day.</li>
+<li>Revisit when: an action needs work outside the database (an email, an agency call), or the database&#39;s CPU on the
+Free plan becomes the bottleneck.</li>
+</ul>
+<h2 id="requirements-served"><a class="anchor" href="#requirements-served" aria-label="Link to this section">#</a>Requirements served</h2>
+<ul>
+<li>REQ-03 — decisions are written once by <code>decide_trip</code>, and never updated or deleted.</li>
+<li>REQ-05 — Realtime delivers each change to the seats allowed to read it.</li>
+<li>REQ-10 — <code>join_room</code> hands out seats within the room&#39;s limits; the sign-in limit is set per network address.</li>
+<li>REQ-11 — the model function checks the caps on the server before every call.</li>
+<li>REQ-17 — no table accepts a direct write, and every action function checks the seat and the status.</li>
+</ul>
+<h2 id="infra-readiness"><a class="anchor" href="#infra-readiness" aria-label="Link to this section">#</a>Infra readiness</h2>
+<div class="tw"><table><tr><th>Area</th><th>Item</th><th>Plan</th><th>Status</th><th>Evidence</th><th>Owner</th><th>By</th></tr>
+<tr><td>CloudOps</td><td>hosting</td><td>A GitHub Actions workflow builds the app and the generated site and publishes both to Pages at <code>eugenetarasov.com/ai-sdlc</code> (the domain and HTTPS were proven in the spike); first LIVE deploy 2026-12-03, read back</td><td>done</td><td>docs/travel/infra/deploy-2026-12-03.md</td><td>Eugene Tarasov</td><td>2026-12-03</td></tr>
+<tr><td>CloudOps</td><td>region</td><td>Supabase project in us-east-2 (East US, Ohio), read back from the Management API</td><td>done</td><td>docs/travel/infra/supabase-settings.json</td><td>Eugene Tarasov</td><td>2026-11-29</td></tr>
+<tr><td>CloudOps</td><td>cost-caps</td><td>Supabase stays on the Free plan, which has no bill that can grow; the Claude Console organization spend limit is $20 a month (the Default workspace has no own limit, so $20 applies), read back by the owner 2026-12-03</td><td>done</td><td>docs/travel/infra/cost-caps.md</td><td>Eugene Tarasov</td><td>2026-12-03</td></tr>
+<tr><td>CloudOps</td><td>keep-alive</td><td>A daily scheduled workflow writes one heartbeat row so the Free project does not pause after a week</td><td>done</td><td>.github/workflows/keepalive.yml</td><td>Eugene Tarasov</td><td>2026-11-23</td></tr>
+<tr><td>DevOps</td><td>ci</td><td>On every push: type check, <code>vitest run</code>, <code>npx playwright test</code> with the axe scan, <a class="file" href="https://github.com/ezhenya22/ai-sdlc/blob/main/scripts/check-sources.ts"><code>scripts/check-sources.ts</code></a>, <a class="file" href="https://github.com/ezhenya22/ai-sdlc/blob/main/scripts/trace.ts"><code>scripts/trace.ts</code></a> (in <code>app.yml</code>), the skills&#39; self-tests (in <code>skills.yml</code>)</td><td>done</td><td>.github/workflows/app.yml</td><td>Eugene Tarasov</td><td>2026-11-30</td></tr>
+<tr><td>DevOps</td><td>tests</td><td>One test per criterion and table row, named by its id; Playwright at 360 CSS pixels and laptop size, in real time; the trace reports N of N</td><td>done</td><td>app/playwright.config.ts</td><td>Eugene Tarasov</td><td>2026-11-30</td></tr>
+<tr><td>DevOps</td><td>preview-deploys</td><td>GitHub Pages publishes one site per repository and offers no preview address per change, so each change is checked by the CI run and a local preview build before it is merged (ADR-004)</td><td>n/a</td><td>—</td><td>Eugene Tarasov</td><td>—</td></tr>
+<tr><td>DevOps</td><td>release-freeze</td><td>No merge to main from 24 hours before the walkthrough except a fix the owner approves in writing; the deploy workflow skips a push in the freeze unless its message carries <code>freeze-exception:</code> and a reason; wired and live, freeze_from set once the walkthrough time is known (DEP-13)</td><td>done</td><td>docs/travel/infra/release-freeze.md</td><td>Eugene Tarasov</td><td>2026-12-03</td></tr>
+<tr><td>SecOps</td><td>row-level-security</td><td>Every &quot;no&quot; cell of &quot;Who may do what&quot; (PM-01 to PM-20) sent straight to the server is refused and returns no data; a seat the sign-in does not hold is refused (AC-20.4)</td><td>done</td><td>app/tests/security/st20-seats.test.ts</td><td>Eugene Tarasov</td><td>2026-12-01</td></tr>
+<tr><td>SecOps</td><td>secrets</td><td>The model key only in the Supabase project&#39;s secrets (stored 2026-11-23); <code>.env</code> gitignored; the shared scanner <a class="file" href="https://github.com/ezhenya22/ai-sdlc/blob/main/.claude/skills/_shared/secret_scan.py"><code>.claude/skills/_shared/secret_scan.py</code></a> fails CI when the repo or the built app holds a key pattern</td><td>done</td><td>.github/workflows/app.yml</td><td>Eugene Tarasov</td><td>2026-12-02</td></tr>
+<tr><td>SecOps</td><td>abuse-caps</td><td>New guests: 30 per hour per network address (Q-12, above), read back from the live project (AC-10.6); model: 10 per guest and 200 a day counted before the call, retries off (ADR-003), returns with ST-12 (MVP 1 makes no model calls); free text: 500 characters refused on the server (Q-18, above); 24 seats a room; tested by requests sent straight to the server, at the room&#39;s maximum</td><td>done</td><td>app/tests/security/caps.test.ts</td><td>Eugene Tarasov</td><td>2026-12-02</td></tr>
+<tr><td>SecOps</td><td>threat-model</td><td>Eleven threats, each with what answers it and the test that proves it</td><td>done</td><td>docs/travel/infra/threat-model.md</td><td>Eugene Tarasov</td><td>2026-11-29</td></tr>
+<tr><td>SecOps</td><td>dependency-scan</td><td>Dependabot alerts on the repo and <code>npm audit --audit-level=high</code> in CI; a high finding fails the CI run, and a story merges only on a green run</td><td>done</td><td>.github/dependabot.yml</td><td>Eugene Tarasov</td><td>2026-12-02</td></tr></table></div>
+<p>Date change after approval (owner&#39;s decision, 2026-11-30, gate G4 answer P1): <code>ci</code> and <code>tests</code> moved from 2026-12-01 to
+2026-11-30, so CI exists before the first story (ST-11) merges. The decision itself is unchanged.</p>
+<p>Secrets and dependency-scan after approval (owner&#39;s decision, 2026-12-02: &quot;decide what&#39;s right&quot;): the <code>secrets</code> line
+uses the scanner review-code and release-gate already use (<a class="file" href="https://github.com/ezhenya22/ai-sdlc/blob/main/.claude/skills/_shared/secret_scan.py"><code>.claude/skills/_shared/secret_scan.py</code></a>, one pattern list)
+instead of a second one in <a class="file" href="https://github.com/ezhenya22/ai-sdlc/blob/main/scripts/check-secrets.ts"><code>scripts/check-secrets.ts</code></a>; app.yml runs it on the repository before <code>npm ci</code> and on
+<code>dist</code> after the build. &quot;Blocks the merge&quot; means: the CI run fails, and a story is merged (locally, fast-forward,
+after review-code) only on a green run. GitHub branch protection is not used: one owner merges locally, and an
+admin can bypass it, so it would add a setting without adding a check. Door: two-way; cost to reverse: one repository
+setting. Both lines were due 2026-12-01 and landed 2026-12-02 (DEP-03).</p>
+<p>Row-level-security and abuse-caps after approval (2026-12-02, Stage 6): ST-20 built the attack tests as
+<a class="file" href="https://github.com/ezhenya22/ai-sdlc/blob/main/app/tests/security/st20-seats.test.ts"><code>app/tests/security/st20-seats.test.ts</code></a> (merged 2026-12-01, DEP-04), so the evidence names that file instead of the
+planned <code>rls-attack.test.ts</code>. <a class="file" href="https://github.com/ezhenya22/ai-sdlc/blob/main/app/tests/security/caps.test.ts"><code>app/tests/security/caps.test.ts</code></a> runs the caps at a full room: 23 guests, each its own
+sign-in, take seats at once; the 25th and a second seat are refused; 12 travelers submit at once with one 501-character
+reason refused. The model caps in the same line are not tested in MVP 1: ST-12 moved to Release 2 with the first story
+that calls the model (owner&#39;s decision, 2026-11-29). Door: two-way.</p>
+<p>Evidence path and status after approval (owner&#39;s decision, 2026-11-30, &quot;ci_file: OK&quot;): the app&#39;s CI lives in
+<a class="file" href="https://github.com/ezhenya22/ai-sdlc/blob/main/.github/workflows/app.yml"><code>.github/workflows/app.yml</code></a>, not <code>ci.yml</code>, beside the skills&#39; own <code>skills.yml</code>; the decision is unchanged. <code>ci</code> and
+<code>tests</code> read done on 2026-11-30: both workflows green on GitHub for the scaffolding (DEP-02) and for ST-11.
+Live updates after approval (owner&#39;s decision, 2026-11-30, &quot;A: room signal + re-read&quot;): the &quot;Live updates&quot; line of the
+Architecture table above (&quot;Supabase Realtime on table changes, filtered by the same row-level security&quot;) cannot work
+with one sign-in holding several seats (ADR-007), because Realtime sees the sign-in, not the window&#39;s seat. It is
+replaced by ADR-011: a private room signal with no trip data, then a re-read through the window&#39;s seat. The rest of
+this record is unchanged.</p>
+</article></div></main>
+<footer><span><b>As of 5 Dec 2026</b></span><span>Source of truth: <a href="https://github.com/ezhenya22/ai-sdlc">the repository</a>. Pages are generated from its files by <code>scripts/build-site.ts</code>.</span><span>Eugene Tarasov</span><span class="sp">Independent work, not affiliated with Walmart.</span></footer>
+<script src="../../site/site.js"></script><script src="../../site/phone.js"></script>
+</body></html>

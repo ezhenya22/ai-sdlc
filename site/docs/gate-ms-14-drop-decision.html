@@ -1,0 +1,47 @@
+<!doctype html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MS-14 — The drop decision after the first three merged stories · AI-SDLC</title><meta name="description" content="An AI-assisted software development lifecycle, the skills that power it, and one app built with it.">
+<link rel="stylesheet" href="../../site/site.css"><link rel="stylesheet" href="../../site/phone.css"></head><body>
+<div id="prog"></div>
+<header class="band doc"><div class="in">
+<div class="bar"><a class="logo" href="../../index.html"><i></i>AI-SDLC</a><span class="rule"></span><span class="kick">AI-SDLC · Decisions</span><span class="asof">As of 5 Dec 2026</span><span class="by">Eugene Tarasov</span>
+<div class="theme" role="group" aria-label="Theme"><button type="button" data-t="auto">Auto</button><button type="button" data-t="light">Day</button><button type="button" data-t="dark">Night</button></div></div>
+<h1>MS-14 — The drop decision after the first three merged stories</h1>
+</div></header>
+<nav class="tabs" aria-label="Pages"><div class="in"><a href="../../index.html"><b>Overview</b><small>One page</small></a><a href="../../site/app.html"><b>Product</b><small>Turn it by hand</small></a><a href="../../site/lifecycle.html"><b>Lifecycle</b><small>Timeline, charts</small></a><a href="../../site/skills.html"><b>Skills</b><small>Make and check</small></a><a href="../../site/docs/index.html" aria-current="page"><b>Documents</b><small>PRD, records</small></a><a href="../../site/how-i-decide.html"><b>Decisions</b><small>Gates, doors</small></a><a href="../../site/architecture.html"><b>Architecture</b><small>One board</small></a><a href="../../program/dashboard/index.html"><b>Program</b><small>Critical path</small></a><a href="../../site/present/index.html"><b>Deck</b><small>Walkthrough</small></a></div></nav>
+<main><div class="doc"><aside class="toc"><b>Contents · 3 sections</b><input type="search" placeholder="Filter sections" aria-label="Filter sections"><a class="l2" href="#the-forecast-it-rests-on">The forecast it rests on</a><a class="l2" href="#what-the-owner-decided-answer-accept-all-three">What the owner decided (answer: &quot;Accept all three&quot;)</a><a class="l2" href="#decided-on-2026-12-01">Decided on 2026-12-01</a></aside>
+<article><div class="meta"><span class="chip">2 min read</span><span class="chip">3 linked ids</span><a class="chip" href="https://github.com/ezhenya22/ai-sdlc/blob/main/docs/travel/gates/MS-14-drop-decision.md">Source: docs/travel/gates/MS-14-drop-decision.md</a></div><p>Date: 2026-11-30 (evening, Pacific) · Decided by: Eugene Tarasov (product owner) · Prepared by: the Stage 5 build
+session (forecast computed by a script from <a class="file" href="https://github.com/ezhenya22/ai-sdlc/blob/main/metrics/run_metrics.json"><code>metrics/run_metrics.json</code></a>).</p>
+<h2 id="the-forecast-it-rests-on"><a class="anchor" href="#the-forecast-it-rests-on" aria-label="Link to this section">#</a>The forecast it rests on</h2>
+<div class="tw"><table><tr><th>Story</th><th>Build, agent minutes</th><th>Review, agent minutes</th><th>Total</th><th>Review rounds</th></tr>
+<tr id="ST-11"><td class="idc">ST-11</td><td>18</td><td>13</td><td>31</td><td>3 (+ a second independent read of round 1)</td></tr>
+<tr id="ST-10"><td class="idc">ST-10</td><td>26</td><td>7</td><td>33</td><td>2</td></tr>
+<tr id="ST-01"><td class="idc">ST-01</td><td>44</td><td>18</td><td>62</td><td>5</td></tr></table></div>
+<p>Mean 42 agent minutes a story. The 9 stories left: about 6.3 hours at the mean, 9.3 hours if each is like <a class="idl" href="#ST-01">ST-01</a>.
+Plan days: 2026-12-01 three stories (2.1 to 3.1 hours), 2026-12-02 six stories (4.2 to 6.2 hours).</p>
+<h2 id="what-the-owner-decided-answer-accept-all-three"><a class="anchor" href="#what-the-owner-decided-answer-accept-all-three" aria-label="Link to this section">#</a>What the owner decided (answer: &quot;Accept all three&quot;)</h2>
+<ol>
+<li><strong>No story drops today.</strong> The drop order of the slice stands, armed with a time: on 2026-12-02 at 3:00 PM PT, if
+ST-20 is not merged, ST-18 drops by change request; if ST-20 is still not merged at 6:00 PM PT, ST-05 drops too.
+Each drop is a CR with its computed impact, as the slice&#39;s change control says.</li>
+<li><strong>CR-01 stays held for MVP 1</strong> (proposed, not approved): with 0 days of float and 0 planned UAT days (PR23), it
+would add one more hard story to 2026-12-02. It is shown in the walkthrough as the change request it is.</li>
+<li><strong>Four on-screen phrases the PRD does not fix</strong> (<a class="idl" href="#ST-01">ST-01</a> review J2) stay as written: &quot;Your trip was not sent. Check
+your connection and submit again.&quot;, &quot;Your trips couldn&#39;t be loaded. Check your connection and try again.&quot;, &quot;This
+trip couldn&#39;t be loaded. Check your connection and try again.&quot;, and &quot;Choose a class&quot;.</li>
+</ol>
+<p>Also decided the same evening, to go faster: a story merges as soon as a fresh review-code run reads Ready with 0 Fix,
+and the owner sees the story pages afterwards in a batch (&quot;Yes, merge on Ready 0 Fix&quot;).</p>
+<h2 id="decided-on-2026-12-01"><a class="anchor" href="#decided-on-2026-12-01" aria-label="Link to this section">#</a>Decided on 2026-12-01</h2>
+<ul>
+<li><strong>DEP-12 (G1 condition C1):</strong> the owner worked out the seed&#39;s measures by hand from the seed rows and found no
+difference: &quot;weekday hours = 6/24/24/5/28/33/44/4/3/24; M-01 = 1.0 business days; M-02 = 86%; M-03 = 89%&quot;. Signed in
+<a class="file" href="https://github.com/ezhenya22/ai-sdlc/blob/main/supabase/seed/expected.md"><code>supabase/seed/expected.md</code></a>.</li>
+<li><strong>DEP-09 (UAT helper):</strong> &quot;i run uat myself&quot;. The slice&#39;s rule applies: the owner runs every UAT step and the end-to-end
+pass, the waiver of the non-builder rule is recorded in the G5 record with this reason (he also holds the Build lead
+role), and the fresh-context review-code records stand as the independent check (owner&#39;s decision at G4, 2026-11-29).</li>
+<li><strong>Fable audit (05f):</strong> run once the owner&#39;s tokens reset; not run yet.</li>
+</ul>
+</article></div></main>
+<footer><span><b>As of 5 Dec 2026</b></span><span>Source of truth: <a href="https://github.com/ezhenya22/ai-sdlc">the repository</a>. Pages are generated from its files by <code>scripts/build-site.ts</code>.</span><span>Eugene Tarasov</span><span class="sp">Independent work, not affiliated with Walmart.</span></footer>
+<script src="../../site/site.js"></script><script src="../../site/phone.js"></script>
+</body></html>

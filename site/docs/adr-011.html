@@ -1,0 +1,62 @@
+<!doctype html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ADR-011 — Live updates are a private &amp;amp;quot;something changed in this room&amp;amp;quot; signal, after which each window re-reads through its own seat · AI-SDLC</title><meta name="description" content="An AI-assisted software development lifecycle, the skills that power it, and one app built with it.">
+<link rel="stylesheet" href="../../site/site.css"><link rel="stylesheet" href="../../site/phone.css"></head><body>
+<div id="prog"></div>
+<header class="band doc"><div class="in">
+<div class="bar"><a class="logo" href="../../index.html"><i></i>AI-SDLC</a><span class="rule"></span><span class="kick">AI-SDLC · Decisions</span><span class="asof">As of 5 Dec 2026</span><span class="by">Eugene Tarasov</span>
+<div class="theme" role="group" aria-label="Theme"><button type="button" data-t="auto">Auto</button><button type="button" data-t="light">Day</button><button type="button" data-t="dark">Night</button></div></div>
+<h1>ADR-011 — Live updates are a private &amp;quot;something changed in this room&amp;quot; signal, after which each window re-reads through its own seat</h1>
+</div></header>
+<nav class="tabs" aria-label="Pages"><div class="in"><a href="../../index.html"><b>Overview</b><small>One page</small></a><a href="../../site/app.html"><b>Product</b><small>Turn it by hand</small></a><a href="../../site/lifecycle.html"><b>Lifecycle</b><small>Timeline, charts</small></a><a href="../../site/skills.html"><b>Skills</b><small>Make and check</small></a><a href="../../site/docs/index.html" aria-current="page"><b>Documents</b><small>PRD, records</small></a><a href="../../site/how-i-decide.html"><b>Decisions</b><small>Gates, doors</small></a><a href="../../site/architecture.html"><b>Architecture</b><small>One board</small></a><a href="../../program/dashboard/index.html"><b>Program</b><small>Critical path</small></a><a href="../../site/present/index.html"><b>Deck</b><small>Walkthrough</small></a></div></nav>
+<main><div class="doc"><aside class="toc"><b>Contents · 6 sections</b><input type="search" placeholder="Filter sections" aria-label="Filter sections"><a class="l2" href="#context">Context</a><a class="l2" href="#options">Options</a><a class="l2" href="#decision">Decision</a><a class="l2" href="#door-and-cost-to-reverse">Door and cost to reverse</a><a class="l2" href="#consequences">Consequences</a><a class="l2" href="#requirements-served">Requirements served</a></aside>
+<article><div class="meta"><span class="chip">Version: 1</span><span class="chip ok">Status: approved</span><span class="chip">Approved: 2026-11-30</span><span class="chip">Owner: Eugene Tarasov (product owner)</span><span class="chip">4 min read</span><a class="chip" href="https://github.com/ezhenya22/ai-sdlc/blob/main/docs/travel/adr/ADR-011-live-updates-room-signal-and-reread.md">Source: docs/travel/adr/ADR-011-live-updates-room-signal-and-reread.md</a></div><h2 id="context"><a class="anchor" href="#context" aria-label="Link to this section">#</a>Context</h2>
+<p>A change must show on the other person&#39;s screen within 2 seconds, with no reload (NL-01; AC-02.1, AC-05.1, AC-09.2).
+ADR-009 chose &quot;Supabase Realtime on table changes, filtered by the same row-level security&quot;. That cannot work as
+written. One browser holds one guest sign-in and up to 3 seats, one per window (ADR-007), so since ST-01 every read
+names its window&#39;s seat in an <code>x-seat</code> request header and the read rules check it (<code>acting_seat()</code>). Realtime
+authorizes a subscriber with the sign-in&#39;s token claims only: postgres_changes sets the role and the JWT claims before
+it checks a change (supabase/realtime, <code>apply_rls.sql</code>), and a private Broadcast policy sees the topic, <code>auth.uid()</code>
+and the claims, plus the WebSocket upgrade headers, which a browser cannot set. With the seat rules of ST-01,
+postgres_changes would deliver nothing to any window. It fails closed, so nothing leaks, but the live updates would
+quietly not happen. Research by a sub-agent on 2026-11-30, from the Supabase docs and source; nothing was measured live.</p>
+<h2 id="options"><a class="anchor" href="#options" aria-label="Link to this section">#</a>Options</h2>
+<div class="tw"><table><tr><th>Option</th><th>Leaks a row a seat may not read</th><th>Within 2 seconds (NL-01)</th><th>Where &quot;who may read&quot; lives</th><th>Moving parts</th><th>Door</th></tr>
+<tr><td>A. A trigger sends a private Broadcast <code>room:<room id></code> with no trip data (<code>{kind, at}</code>); its policy lets a sign-in join only a room where it holds a seat; each window then re-reads through its own seat</td><td>No: the only read path stays the seat-checked one</td><td>One push (0.1 to 0.9 s measured in ADR-000) plus one read; measured by the ST-02 tests</td><td>One place: the read rules</td><td>A trigger, a policy, a re-read on signal</td><td>Two-way</td></tr>
+<tr><td>B. A trigger works out which seats may read a change and pushes the row to per-seat topics</td><td>Only if the trigger&#39;s choice drifts from the read rules</td><td>One push</td><td>Two places: the read rules and the trigger</td><td>A trigger with fan-out logic, a policy, a merge in the client</td><td>Two-way, harder to undo</td></tr>
+<tr><td>C. One sign-in per window, so the sign-in is the seat; Realtime on table changes as documented</td><td>No</td><td>One push</td><td>One place</td><td>A rewrite of ADR-007, the seat binding and the client</td><td>One-way: loses &quot;Continue as&quot; across windows and the installed app (AC-18.2, AC-18.5), and each window counts against the 30-per-hour limit (NL-10)</td></tr></table></div>
+<h2 id="decision"><a class="anchor" href="#decision" aria-label="Link to this section">#</a>Decision</h2>
+<p><strong>Chosen: A.</strong> A private room signal with no trip data, then a re-read through the window&#39;s seat. It is the only option
+that keeps &quot;who may read&quot; in one place, the read rules every other read already passes through. The owner chose it on
+2026-11-30 (&quot;A: room signal + re-read&quot;).</p>
+<h2 id="door-and-cost-to-reverse"><a class="anchor" href="#door-and-cost-to-reverse" aria-label="Link to this section">#</a>Door and cost to reverse</h2>
+<ul>
+<li>Door: two-way</li>
+<li>Cost to reverse: about 1 hour — drop the trigger and the policy, and move the live update to another channel; the
+read rules and the screens stay. Claude&#39;s estimate; basis: ST-10&#39;s build time of 26 agent minutes for a change of
+similar size.</li>
+</ul>
+<h2 id="consequences"><a class="anchor" href="#consequences" aria-label="Link to this section">#</a>Consequences</h2>
+<ul>
+<li>Easier: no row ever travels outside the seat-checked read. The org leader&#39;s window learns only that something changed
+in its room, then reads what its seat may read: no trip.</li>
+<li>Easier: a test that attacks it is short. A sign-in with no seat in the room is refused the channel, every message
+carries only <code>kind</code> and <code>at</code>, and the org leader&#39;s re-read returns no trip.</li>
+<li>Harder: each change costs every open window of the room one read. The Free plan allows 200 connections and 100
+messages a second (supabase.com/docs/guides/realtime/limits); a room has at most 24 seats (NL-17).</li>
+<li>Harder: whether one push plus one read stays within 2 seconds is measured by the ST-02 tests, not assumed.</li>
+<li>Harder: a channel&#39;s access is checked when it is joined and kept for the connection; a guest who loses a seat keeps
+receiving room signals until the connection ends. The signals carry no data, so the re-read returns nothing new.</li>
+<li>Changes ADR-009: its &quot;Live updates&quot; line (&quot;Supabase Realtime on table changes, filtered by the same row-level
+security&quot;) is replaced by this record; ADR-009 carries a dated note that points here.</li>
+<li>Revisit when: a measured live update takes more than 2 seconds, or company sign-in replaces guests (A-02), which
+makes the sign-in the seat.</li>
+</ul>
+<h2 id="requirements-served"><a class="anchor" href="#requirements-served" aria-label="Link to this section">#</a>Requirements served</h2>
+<ul>
+<li>REQ-05 — a change to a trip reaches every open window of the room within NL-01, and each window shows only what its seat may read.</li>
+<li>REQ-17 — the seat rule stays on the server, in the read rules, for live updates too.</li>
+</ul>
+</article></div></main>
+<footer><span><b>As of 5 Dec 2026</b></span><span>Source of truth: <a href="https://github.com/ezhenya22/ai-sdlc">the repository</a>. Pages are generated from its files by <code>scripts/build-site.ts</code>.</span><span>Eugene Tarasov</span><span class="sp">Independent work, not affiliated with Walmart.</span></footer>
+<script src="../../site/site.js"></script><script src="../../site/phone.js"></script>
+</body></html>

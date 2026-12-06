@@ -1,0 +1,35 @@
+/* Design tokens for the generated site and the presenter boards (scripts/build-site.ts).
+   Color: the six colors of Walmart's public swatch set, as tokens only (no logo, no wordmark, no Spark):
+   True Blue #0053E2 · Spark Yellow #FFC220 · White · Bentonville Blue #001E60 · Everyday Blue #4DBDF5 · Sky Blue #A9DDF7.
+   Every other value is a tint or shade of those six, for surfaces and rules. Status colors (green, amber, red) are
+   outside that palette on purpose: a chip has to say on track, at risk, gap.
+   Type: DM Sans (OFL) for reading; IBM Plex Sans Condensed (OFL) with tabular figures for numbers and labels. */
+@font-face { font-family: 'DM Sans'; src: url('assets/dm-sans-latin.woff2') format('woff2'); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: 'Plex Cond'; src: url('assets/plex-cond-600-latin.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+@font-face { font-family: 'Plex Cond'; src: url('assets/plex-cond-700-latin.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+:root { color-scheme: light;
+  --band:#001E60; --band-line:#2F58B8; --band-tile:#0A2C78; --band-muted:#C9DBF7; --hd-bg:#0053E2; --tile-c:#E3EEFF; --spark:#FFC220; --band-on:#001E60;
+  --ground:#E4F1FB; --panel:#FFFFFF; --panel2:#F3F8FD; --line:#CFE0F3; --line2:#A9C6E8; --th-bg:#E1EEFB; --chip-bg:#E8F1FB;
+  --ink:#001E60; --ink2:#2E4479; --muted:#566894; --faint:#8696B8; --link:#0053E2; --kicker:#001E60;
+  --red:#b3332e; --red-bg:#fdeeec; --red-border:#eec4c0; --green:#1d6b4c; --green-bg:#e9f6f0; --green-border:#b7dfcd;
+  --amber:#8a5d12; --amber-bg:#fdf3e2; --amber-border:#e6d2a8;
+  --sh-panel:0 1px 2px rgba(0,30,96,.06),0 8px 22px rgba(0,30,96,.07);
+  --c1:#0053E2; --c2:#001E60; --c3:#4DBDF5; --c4:#FFC220; --track:#D3E9F9;
+  --f-sans:'DM Sans',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif; --f-num:'Plex Cond','DM Sans',-apple-system,sans-serif; --f-mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+  --r:14px; }
+:root[data-theme="dark"] { color-scheme: dark;
+  --band:#000B2B; --band-line:#2F58B8; --band-tile:#001E60; --band-muted:#9DB5E0; --hd-bg:#0A47C2; --tile-c:#C9DBF7;
+  --ground:#00123F; --panel:#001E60; --panel2:#082B74; --line:#1C3F8E; --line2:#2F58B8; --th-bg:#0E3690; --chip-bg:#0E3690;
+  --ink:#FFFFFF; --ink2:#D3E2FA; --muted:#9DB5E0; --faint:#6F8AC0; --link:#8CC4FF; --kicker:#FFC220;
+  --red:#ff8a7c; --red-bg:#3a1a2a; --red-border:#6a2a3a; --green:#3fd0a4; --green-bg:#06304a; --green-border:#1d5f6a;
+  --amber:#f3a65a; --amber-bg:#33264a; --amber-border:#7a5a3a;
+  --sh-panel:0 1px 0 rgba(0,0,0,.35),0 8px 22px rgba(0,0,0,.3);
+  --c1:#4DBDF5; --c2:#FFFFFF; --c3:#5B93FF; --c4:#FFC220; --track:#0E3690; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { color-scheme: dark;
+  --band:#000B2B; --band-line:#2F58B8; --band-tile:#001E60; --band-muted:#9DB5E0; --hd-bg:#0A47C2; --tile-c:#C9DBF7;
+  --ground:#00123F; --panel:#001E60; --panel2:#082B74; --line:#1C3F8E; --line2:#2F58B8; --th-bg:#0E3690; --chip-bg:#0E3690;
+  --ink:#FFFFFF; --ink2:#D3E2FA; --muted:#9DB5E0; --faint:#6F8AC0; --link:#8CC4FF; --kicker:#FFC220;
+  --red:#ff8a7c; --red-bg:#3a1a2a; --red-border:#6a2a3a; --green:#3fd0a4; --green-bg:#06304a; --green-border:#1d5f6a;
+  --amber:#f3a65a; --amber-bg:#33264a; --amber-border:#7a5a3a;
+  --sh-panel:0 1px 0 rgba(0,0,0,.35),0 8px 22px rgba(0,0,0,.3);
+  --c1:#4DBDF5; --c2:#FFFFFF; --c3:#5B93FF; --c4:#FFC220; --track:#0E3690; } }

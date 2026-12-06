@@ -1,0 +1,116 @@
+<!doctype html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Business travel requests: problem brief · AI-SDLC</title><meta name="description" content="An AI-assisted software development lifecycle, the skills that power it, and one app built with it.">
+<link rel="stylesheet" href="../../site/site.css"><link rel="stylesheet" href="../../site/phone.css"></head><body>
+<div id="prog"></div>
+<header class="band doc"><div class="in">
+<div class="bar"><a class="logo" href="../../index.html"><i></i>AI-SDLC</a><span class="rule"></span><span class="kick">AI-SDLC · Definition and requirements</span><span class="asof">As of 5 Dec 2026</span><span class="by">Eugene Tarasov</span>
+<div class="theme" role="group" aria-label="Theme"><button type="button" data-t="auto">Auto</button><button type="button" data-t="light">Day</button><button type="button" data-t="dark">Night</button></div></div>
+<h1>Business travel requests: problem brief</h1>
+</div></header>
+<nav class="tabs" aria-label="Pages"><div class="in"><a href="../../index.html"><b>Overview</b><small>One page</small></a><a href="../../site/app.html"><b>Product</b><small>Turn it by hand</small></a><a href="../../site/lifecycle.html"><b>Lifecycle</b><small>Timeline, charts</small></a><a href="../../site/skills.html"><b>Skills</b><small>Make and check</small></a><a href="../../site/docs/index.html" aria-current="page"><b>Documents</b><small>PRD, records</small></a><a href="../../site/how-i-decide.html"><b>Decisions</b><small>Gates, doors</small></a><a href="../../site/architecture.html"><b>Architecture</b><small>One board</small></a><a href="../../program/dashboard/index.html"><b>Program</b><small>Critical path</small></a><a href="../../site/present/index.html"><b>Deck</b><small>Walkthrough</small></a></div></nav>
+<main><div class="doc"><aside class="toc"><b>Contents · 9 sections</b><input type="search" placeholder="Filter sections" aria-label="Filter sections"><a class="l2" href="#problem">Problem</a><a class="l2" href="#who-it-affects">Who it affects</a><a class="l2" href="#how-it-works-today">How it works today</a><a class="l2" href="#evidence">Evidence</a><a class="l2" href="#success-metric">Success metric</a><a class="l2" href="#constraints">Constraints</a><a class="l2" href="#out-of-scope">Out of scope</a><a class="l2" href="#assumptions-to-confirm">Assumptions to confirm</a><a class="l2" href="#risks">Risks</a></aside>
+<article><div class="meta"><span class="chip">Version: 6</span><span class="chip ok">Status: approved</span><span class="chip">Owner: Eugene Tarasov (product owner)</span><span class="chip">7 min read</span><span class="chip">1 linked ids</span><a class="chip" href="https://github.com/ezhenya22/ai-sdlc/blob/main/docs/travel/00-brief.md">Source: docs/travel/00-brief.md</a></div><h2 id="problem"><a class="anchor" href="#problem" aria-label="Link to this section">#</a>Problem</h2>
+<p>Associates who travel for work must follow their country&#39;s approval rules; even where approval is not required, the
+guidelines call it &quot;the best practice&quot; to inform their manager before booking. The scenario premise is that &quot;today it all runs on email and spreadsheets&quot;, so a request can
+sit in an inbox while, in the policy&#39;s words, &quot;airfare increases significantly closer to the travel date&quot;. Nobody has
+one trusted record of a trip: the traveler can&#39;t see where a request stands, the manager has no history of what they
+approved and why, and org leaders can&#39;t see their org&#39;s travel without collecting it by hand.</p>
+<h2 id="who-it-affects"><a class="anchor" href="#who-it-affects" aria-label="Link to this section">#</a>Who it affects</h2>
+<ul>
+<li>Traveling associates in a corporate team (primary): they wait, and they carry the risk of booking out of policy. How
+many and how often: confirm — the panel (asked by Eugene Tarasov in the walkthrough), by 2026-12-04.</li>
+<li>Their managers (secondary): they approve or are notified, and they own the &quot;economical fare&quot; discussion with the traveler.
+How many: confirm — the panel (asked by Eugene Tarasov in the walkthrough), by 2026-12-04.</li>
+<li>Org leadership (third): each org sets its own approval rule (A-07) and, we assume, needs org-level reporting on its
+travel (A-08).
+Number of orgs in the first rollout: confirm — the panel (asked by Eugene Tarasov in the walkthrough), by 2026-12-04.</li>
+</ul>
+<h2 id="how-it-works-today"><a class="anchor" href="#how-it-works-today" aria-label="Link to this section">#</a>How it works today</h2>
+<p>Assumed from the scenario premise, not observed (A-01):</p>
+<ol>
+<li>The traveler emails their manager: where, when, why, rough cost.</li>
+<li>The manager answers when they get to it, and the traveler follows up.</li>
+<li>The traveler or a team admin adds a row to a team spreadsheet (trip, dates, approved yes/no).</li>
+<li>The traveler books through &quot;the agency approved by Global Travel&quot;.</li>
+</ol>
+<p>Where it breaks: the request waits while fares rise; nobody checks the trip against policy before booking; the
+spreadsheet drifts from the emails, so no one can see a trip&#39;s status; a change restarts the thread and the &quot;clear
+business reason&quot; gets lost; org reporting means merging spreadsheets.</p>
+<h2 id="evidence"><a class="anchor" href="#evidence" aria-label="Link to this section">#</a>Evidence</h2>
+<ul>
+<li>Approval is set per country, not globally: &quot;It is the responsibility of the associate to know country level travel
+approval requirements and abide by them. Even if an official approval is not required by local policy, the best
+practice is that associates inform their managers about their intent to book travel or incur expenses, prior to
+doing so.&quot; (Guidelines, Travel Approval)</li>
+<li>Waiting has a cost, but the policy gives its direction, not its size: &quot;Generally, airfare increases significantly closer to the travel
+date.&quot; The advance-booking days are in the &quot;Walmart GTS Appendix&quot;, which the PDF links only to an internal Walmart site. (Guidelines, Advance Booking
+Requirements)</li>
+<li>Public fare studies disagree on the best booking window, so this brief does not use them.</li>
+<li>Days a request waits today: confirm — the panel (asked by Eugene Tarasov in the walkthrough), by 2026-12-04. It will be the panel&#39;s estimate of the span from request to
+decision (the same span the app measures), labeled as an estimate, not measured.</li>
+<li>Source note: the guidelines URL first given (public.walmart.com, <code>en_in</code> path) returned 404 on 2026-11-23. The
+sources above are the same document as a PDF: &quot;Version: 1.0 … Updated: June 9, 2017&quot;, 3 pages, identical on both hosts.</li>
+</ul>
+<h2 id="success-metric"><a class="anchor" href="#success-metric" aria-label="Link to this section">#</a>Success metric</h2>
+<div class="tw"><table><tr><th>Id</th><th>Metric</th><th>Baseline</th><th>Target</th><th>By</th></tr>
+<tr id="M-01"><td class="idc">M-01</td><td>Median business days from request submitted to the manager&#39;s decision, in orgs that require approval; reported per org</td><td>confirm — the panel (asked by Eugene Tarasov in the walkthrough), by 2026-12-04 (method under Evidence)</td><td>1 business day or less (owner&#39;s target, not a Walmart figure)</td><td>30 days after MVP 1 is in use: confirm — Eugene Tarasov, by 2026-12-04</td></tr></table></div>
+<p>Orgs that require notice only have no wait to measure: the notice goes out when the request is submitted. Whether their
+managers are notified before booking becomes a guardrail in the PRD.</p>
+<h2 id="constraints"><a class="anchor" href="#constraints" aria-label="Link to this section">#</a>Constraints</h2>
+<ul>
+<li>Booking stays with the approved agency: &quot;All associates must reserve and purchase airline tickets, hotel rooms, and
+rental cars through the agency approved by Global Travel.&quot; and &quot;Use of external websites … or suppliers&#39; direct
+websites to book travel is prohibited, unless they are pre-approved by the Global Travel team.&quot; The app hands off;
+it never books.</li>
+<li>Each org&#39;s leadership chooses its approval rule (owner&#39;s decision, 2026-11-23): manager approval required, or
+manager notified only, on top of country rules. Every rule
+the app applies is labeled <code>SAMPLE: configurable, not Walmart policy</code> unless it quotes the guidelines.</li>
+<li>Policy checks quote the guidelines word for word, e.g. &quot;Business Class travel may only be booked if the flight time on
+the longest segment is greater than 9 hours or if there is a cost saving.&quot;</li>
+<li>Trips where the associate plans to provide &quot;travel and/or lodging for a non-US government official&quot; may need
+&quot;additional approvals&quot;: the app flags them and never decides.</li>
+<li>Trip changes and cancellations are in scope (owner&#39;s decision, 2026-11-23): a change goes back through the org&#39;s
+rule and keeps its reason, because &quot;Changes or cancellations to travel bookings should only be made when there is a
+clear business reason.&quot;</li>
+<li>Decision records (who decided, when, why) are kept and cannot be edited.
+Retention period: confirm — Eugene Tarasov, by 2026-12-04.</li>
+<li>Demo data only, no real people. Walmart colors as tokens only, no logo, DM Sans, &quot;not affiliated&quot; footer.</li>
+<li>The walkthrough is remote: people try MVP 1 on their own phones and laptops, as guests in a demo room with invented
+personas, with no accounts and no app store (owner&#39;s decision, 2026-11-23).</li>
+<li>MVP 1 is due before the walkthrough. MVP 1 date: confirm — Eugene Tarasov, by 2026-11-30.</li>
+<li>Model spend is capped at $20/month for the organization, plus a per-guest call limit in the app (owner&#39;s decision,
+2026-11-23).</li>
+</ul>
+<h2 id="out-of-scope"><a class="anchor" href="#out-of-scope" aria-label="Link to this section">#</a>Out of scope</h2>
+<ul>
+<li>Booking and payment: booking stays with the approved agency, and &quot;If associates are issued corporate credit cards,
+it is required that they are used for all travel and expense purchases.&quot;</li>
+<li>Expense reports and reimbursement: a different job, after the trip.</li>
+<li>Group and event travel: the policy routes it through the agency&#39;s &quot;group booking process&quot;.</li>
+<li>Travel documents, driving permits and traveler security tracking: owned by the traveler and Global Travel.</li>
+<li>Coordinators and travel admins as users: not in the first group.</li>
+</ul>
+<h2 id="assumptions-to-confirm"><a class="anchor" href="#assumptions-to-confirm" aria-label="Link to this section">#</a>Assumptions to confirm</h2>
+<div class="tw"><table><tr><th>Id</th><th>Assumption</th><th>Owner</th><th>Confirm by</th></tr>
+<tr><td>A-01</td><td>Today requests and approvals run on email and a team spreadsheet, as in the steps above (scenario premise, not measured)</td><td>Eugene Tarasov</td><td>2026-12-04</td></tr>
+<tr><td>A-02</td><td>One approver is enough: the traveler&#39;s direct manager</td><td>The panel, asked by Eugene Tarasov in the walkthrough</td><td>2026-12-04</td></tr>
+<tr><td>A-03</td><td>Waiting before booking is the main cost of today&#39;s process</td><td>The panel, asked by Eugene Tarasov in the walkthrough</td><td>2026-12-04</td></tr>
+<tr><td>A-04</td><td>Every org&#39;s approval rule fits one of two modes: approval required, or notice only</td><td>The panel, asked by Eugene Tarasov in the walkthrough</td><td>2026-12-04</td></tr>
+<tr><td>A-05</td><td>The approved agency accepts an approved trip as a handoff (a summary or an email), with no integration needed</td><td>The panel, asked by Eugene Tarasov in the walkthrough</td><td>2026-12-04</td></tr>
+<tr><td>A-06</td><td>The June 9, 2017 guidelines (Version 1.0) still reflect the current global policy, and this copy (approved by the &quot;Director, Global Travel - Asia&quot;, its appendix link points to a WMGTS India appendix file) is the global text, not a regional one; if a US version exists, it replaces this source</td><td>The panel, asked by Eugene Tarasov in the walkthrough</td><td>2026-12-04</td></tr>
+<tr><td>A-07</td><td>Org leaders want to choose their org&#39;s approval rule (the app lets them; this checks they want to)</td><td>The panel, asked by Eugene Tarasov in the walkthrough</td><td>2026-12-04</td></tr>
+<tr><td>A-08</td><td>Org leaders need org-level reporting on their org&#39;s travel, and today they assemble it by hand from team spreadsheets</td><td>The panel, asked by Eugene Tarasov in the walkthrough</td><td>2026-12-04</td></tr></table></div>
+<h2 id="risks"><a class="anchor" href="#risks" aria-label="Link to this section">#</a>Risks</h2>
+<ul>
+<li>The source is from 2017 and the original link is dead, so a policy check could quote a superseded rule.</li>
+<li>If managers keep approving by email, there are two records again and the spreadsheet comes back.</li>
+<li>An org misconfigures its rule, and trips are cleared without an approval the org requires.</li>
+<li>People take the app for a booking channel. The handoff has to say plainly that booking happens at the agency.</li>
+<li>Policy flags get read as decisions. Flags inform; the manager decides.</li>
+<li>Waiting turns out not to be the main cost (A-03): <a class="idl" href="#M-01">M-01</a> improves but users see no change. The PRD then adds a second
+measure for the trusted record.</li>
+</ul>
+</article></div></main>
+<footer><span><b>As of 5 Dec 2026</b></span><span>Source of truth: <a href="https://github.com/ezhenya22/ai-sdlc">the repository</a>. Pages are generated from its files by <code>scripts/build-site.ts</code>.</span><span>Eugene Tarasov</span><span class="sp">Independent work, not affiliated with Walmart.</span></footer>
+<script src="../../site/site.js"></script><script src="../../site/phone.js"></script>
+</body></html>
