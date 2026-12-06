@@ -18,7 +18,7 @@ for (const [w, h] of [[1440, 900], [390, 844]]) {
     const wideEl = over > 2 ? await p.evaluate(() => { let worst = null, max = 0; for (const el of document.querySelectorAll('body *')) { const r = el.getBoundingClientRect(); if (r.right - innerWidth > max && !el.closest('.tw')) { max = r.right - innerWidth; worst = el.tagName + '.' + el.className; } } return worst + ' +' + Math.round(max); }) : '';
     if (w === 1440) for (const href of await p.evaluate(() => [...document.querySelectorAll('a[href]')].map((a) => a.href))) { const u = href.split('#')[0]; if (u.startsWith(base)) links.set(u, path); }
     const band = await p.evaluate(() => { const b = document.querySelector('.band .in'); return b ? Math.round(b.getBoundingClientRect().width) : -1; });
-    if (band >= 0 && band < Math.min(w, 1240) - 4) { bad++; console.log(`[${w}] ${path || 'index'}: HEADER SQUEEZED to ${band}px`); }
+    if (band >= 0 && band < Math.min(w, 1520) - 4) { bad++; console.log(`[${w}] ${path || 'index'}: HEADER SQUEEZED to ${band}px`); }
     if (errs.length || failed.length || over > 2) { bad++; console.log(`[${w}] ${path || 'index'}:`, errs.length ? 'ERR ' + errs.join(' | ') : '', failed.length ? 'FAILED ' + [...new Set(failed)].join(', ') : '', over > 2 ? `OVERFLOW ${over}px (${wideEl})` : ''); }
     await p.close();
   }

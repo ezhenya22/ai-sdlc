@@ -357,10 +357,10 @@ export function docs(d: Data, workflowsSource: string): { pages: Record<string, 
   const pages: Record<string, string> = {};
   const name = (doc: Doc) => doc.out.split('/').pop()!.replace(/\.html$/, '');
   for (const doc of rendered) {
-    const toc = doc.toc.filter((t) => t.level <= 3).map((t) => `<a class="l${t.level}" href="#${t.id}">${t.text}</a>`).join('');
+    const toc = doc.toc.filter((t) => t.level <= 3).map((t) => `<a class="l${t.level}" href="#${t.id}" title="${esc(t.text)}">${t.text}</a>`).join('');
     const minutes = Math.max(1, Math.round(doc.words / 220));
     pages[doc.out] = shell(d, doc.out, { kicker: `AI-SDLC · ${doc.kicker}`, title: esc(doc.title), tab: 'site/docs/index.html' },
-      `<div class="doc${doc.toc.length ? '' : ' solo'}">${doc.toc.length ? `<aside class="toc" aria-label="Contents"><details open><summary>Contents · ${doc.toc.length} sections</summary><input type="search" placeholder="Filter sections" aria-label="Filter sections">${toc}</details></aside>` : ''}
+      `<div class="doc${doc.toc.length ? '' : ' solo'}">${doc.toc.length ? `<aside class="toc" aria-label="Contents"><details open><summary>Contents · ${doc.toc.length} sections</summary><div class="tochead"><input type="search" placeholder="Filter sections" aria-label="Filter sections"></div>${toc}</details></aside>` : ''}
 <article><div class="meta">${doc.meta.map(([k, v]) => `<span class="chip${k === 'Status' && /approved/.test(v) ? ' ok' : ''}">${esc(k)}: ${esc(v)}</span>`).join('')}<span class="chip">${minutes} min read</span>${doc.ids.length ? `<span class="chip">${doc.ids.length} linked ids</span>` : ''}<a class="chip" href="${gh(doc.path)}">Source: ${esc(doc.path)}</a></div>${doc.html}</article></div>`);
   }
   const groups = new Map<string, Doc[]>();

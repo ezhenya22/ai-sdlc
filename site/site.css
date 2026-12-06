@@ -4,6 +4,8 @@
    "as of <date>" on anything that can go stale, print styles on every page. No glass, no gradient text, no modals,
    a shadow on panels only. Nothing moves unless a person moves it. */
 @import url('tokens.css');
+/* One page width for the band, the tabs, the content and the footer. Wide enough that a contents list reads on one line. */
+:root { --page: 1520px; }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 96px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
@@ -20,7 +22,7 @@ code { font: .88em var(--f-mono); background: var(--chip-bg); padding: 1px 6px; 
 
 /* the band: navy in both themes; kicker, title, one line, and a KPI strip with exactly one hero */
 .band { background: var(--band); color: #fff; }
-.band .in { max-width: 1240px; margin: 0 auto; padding: 16px 24px 26px; }
+.band .in { max-width: var(--page); margin: 0 auto; padding: 16px 24px 26px; }
 .band .bar { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; font-size: 13.5px; }
 .band .logo { display: inline-flex; align-items: center; gap: 9px; font: 700 18px var(--f-num); color: #fff; text-decoration: none; letter-spacing: .02em; }
 .band .logo i { width: 9px; height: 22px; border-radius: 3px; background: var(--spark); display: inline-block; }
@@ -42,11 +44,11 @@ code { font: .88em var(--f-mono); background: var(--chip-bg); padding: 1px 6px; 
 
 /* card tabs: a label and what is behind it; sticky */
 .tabs { position: sticky; top: 0; z-index: 20; background: var(--ground); border-bottom: 1px solid var(--line); }
-.tabs .in { max-width: 1240px; margin: 0 auto; padding: 10px 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: 8px; }
+.tabs .in { max-width: var(--page); margin: 0 auto; padding: 10px 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: 8px; }
 .tabs a { display: block; text-decoration: none; color: var(--ink); border: 1.5px solid var(--line); border-radius: 11px; padding: 7px 12px 8px; background: var(--panel); min-width: 0; }
 .tabs a b { display: block; font-size: 15px; line-height: 1.2; } .tabs a small { display: block; font-size: 12.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .tabs a:hover { border-color: var(--c1); } .tabs a[aria-current="page"] { border-color: var(--spark); border-bottom-width: 4px; padding-bottom: 5.5px; background: var(--panel2); }
-main { max-width: 1240px; margin: 0 auto; padding: 30px 24px 70px; }
+main { max-width: var(--page); margin: 0 auto; padding: 30px 24px 70px; }
 
 /* sections */
 .sec { margin-top: 54px; } .sec:first-child { margin-top: 0; }
@@ -142,16 +144,18 @@ svg text { font-family: var(--f-num); fill: var(--ink2); } svg .v { fill: var(--
 
 /* documents: contents on the left, scroll-spy, anchors, id links */
 #prog { position: fixed; left: 0; top: 0; height: 4px; width: 0; background: var(--spark); z-index: 30; }
-.doc { display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 34px; align-items: start; } .doc.solo { grid-template-columns: minmax(0, 1fr); max-width: 940px; }
+.doc { display: grid; grid-template-columns: 370px minmax(0, 1fr); gap: 34px; align-items: start; } .doc.solo { grid-template-columns: minmax(0, 1fr); max-width: 940px; }
 .toc { position: sticky; top: 96px; max-height: calc(100vh - 120px); overflow: auto; font-size: 14.5px; padding-right: 6px; }
 .toc summary { display: block; font: 700 13px var(--f-num); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; cursor: default; pointer-events: none; } .toc summary::before { content: none !important; } .toc a { display: block; color: var(--ink2); text-decoration: none; padding: 4px 10px; border-left: 3px solid var(--line); line-height: 1.3; }
-.toc a.l3 { padding-left: 22px; font-size: 13.5px; } .toc a:hover { color: var(--link); } .toc a.on { border-left-color: var(--c1); color: var(--ink); font-weight: 700; background: var(--panel2); }
+.toc a { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .toc a.l3 { padding-left: 22px; font-size: 13.5px; }
+/* the label and the filter stay at the top of the list while it scrolls */
+.toc summary { position: sticky; top: 0; z-index: 2; background: var(--ground); margin: 0; padding: 2px 0 8px; } .toc .tochead { position: sticky; top: 26px; z-index: 1; background: var(--ground); padding-bottom: 2px; } .toc a:hover { color: var(--link); } .toc a.on { border-left-color: var(--c1); color: var(--ink); font-weight: 700; background: var(--panel2); }
 .toc input { width: 100%; font: inherit; padding: 6px 10px; border: 1px solid var(--line2); border-radius: 10px; background: var(--panel); color: var(--ink); margin-bottom: 10px; }
 .meta { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0 22px; }
 article { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 30px 36px 40px; box-shadow: var(--sh-panel); min-width: 0; }
 article h2 { margin: 40px 0 10px; padding-top: 8px; border-top: 1px solid var(--line); } article h2:first-child { margin-top: 0; border: 0; padding: 0; }
 article h3 { margin: 26px 0 8px; font-size: 19px; } article h4 { margin: 18px 0 6px; }
-article p, article li { font-size: 16.5px; line-height: 1.6; } article li { margin: 4px 0; } article .tw { margin: 12px 0 18px; } article td, article th { font-size: 14.5px; }
+article p, article li { font-size: 16.5px; line-height: 1.6; } article > p, article > ul, article > ol, article > blockquote { max-width: 86ch; } article li { margin: 4px 0; } article .tw { margin: 12px 0 18px; } article td, article th { font-size: 14.5px; }
 article { overflow-wrap: break-word; } article code { overflow-wrap: anywhere; }
 article pre { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--panel2); border: 1px solid var(--line); border-left: 4px solid var(--c1); border-radius: 10px; padding: 14px 16px; font: 14px/1.6 var(--f-mono); margin: 12px 0 18px; }
 article pre code { background: none; padding: 0; font: inherit; }
@@ -162,12 +166,14 @@ a.idl { font: 600 .9em var(--f-num); text-decoration: none; background: var(--ch
 td.idc { font: 700 14px var(--f-num); white-space: nowrap; } a.file { text-decoration: none; } a.file code { color: var(--link); }
 .doclist { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
 
-footer { max-width: 1240px; margin: 0 auto; padding: 16px 24px 44px; color: var(--muted); font-size: 13.5px; border-top: 1px solid var(--line2); display: flex; gap: 6px 18px; flex-wrap: wrap; } footer b { color: var(--ink2); } footer .sp { margin-left: auto; }
+footer { max-width: var(--page); margin: 0 auto; padding: 16px 24px 44px; color: var(--muted); font-size: 13.5px; border-top: 1px solid var(--line2); display: flex; gap: 6px 18px; flex-wrap: wrap; } footer b { color: var(--ink2); } footer .sp { margin-left: auto; }
 
+@media (max-width: 1280px) { .doc { grid-template-columns: 300px minmax(0, 1fr); gap: 26px; } }
 @media (max-width: 980px) { .pair, .pair.w, .stagebox, .doc { grid-template-columns: minmax(0, 1fr); }
   /* narrow windows: the contents list is a bar that stays on top and opens on a tap */
   .tabs { position: static; } .doc { gap: 12px; }
   .toc { position: sticky; top: 0; z-index: 15; max-height: none; overflow: visible; background: var(--ground); padding: 8px 0; }
+  .toc .tochead, .toc summary { position: static; background: none; padding: 0; }
   .toc details { background: var(--panel); border: 1.5px solid var(--c1); border-radius: 12px; padding: 8px 12px; } .toc details[open] { max-height: 70vh; overflow: auto; box-shadow: var(--sh-panel); }
   .toc summary { pointer-events: auto; cursor: pointer; margin: 0; color: var(--ink); font-size: 14px; } .toc summary::before { content: "▸ " !important; color: var(--c1); } .toc details[open] > summary::before { content: "▾ " !important; } .toc details[open] > summary { margin-bottom: 8px; } .tile, .tile.s2, .tile.s4, .tile.s5, .tile.s6, .tile.s7, .tile.s8 { grid-column: span 6; } article { padding: 20px; } }
 @media (max-width: 980px) { .kpis { grid-template-columns: 1fr 1fr; } .kpis .kpi.hero { grid-column: span 2; } }

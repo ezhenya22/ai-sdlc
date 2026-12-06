@@ -508,7 +508,7 @@ body{background:var(--ground);color:var(--ink);font:14px/1.45 var(--f-sans);text
 a{color:var(--link);text-underline-offset:3px}h1,h2{margin:0;line-height:1.2;text-wrap:balance}p{margin:0}
 code{font:.9em var(--f-mono);background:var(--chip-bg);padding:1px 4px;border-radius:5px;white-space:nowrap}
 [hidden]{display:none!important}.muted{color:var(--muted)}
-.in{max-width:1240px;margin:0 auto;padding-left:24px;padding-right:24px}
+.in{max-width:1520px;margin:0 auto;padding-left:24px;padding-right:24px}
 
 /* the band: navy in both themes. Logo, rule, kicker, title, one line, and a KPI strip with exactly one hero */
 .band{background:var(--band);color:var(--band-ink)}.band .in{padding-top:14px;padding-bottom:20px}
@@ -553,7 +553,7 @@ code{font:.9em var(--f-mono);background:var(--chip-bg);padding:1px 4px;border-ra
 .site a:focus-visible,.tabs a:focus-visible,.seg button:focus-visible,.fbar .reset:focus-visible{outline:3px solid var(--c1);outline-offset:2px}
 
 /* views and panels: the title on the left, how to read it and where it comes from on the right */
-main{max-width:1240px;margin:0 auto;padding:16px 24px 26px}
+main{max-width:1520px;margin:0 auto;padding:16px 24px 26px}
 .js .view{display:none}.js .view.on{display:block}
 .view>*+*{margin-top:14px}
 .pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}.pair.w{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
@@ -646,7 +646,7 @@ svg .mark.bad{fill:var(--red);font-weight:700}svg .opentxt{font-style:italic;fil
 .legend i.lane{width:4px;height:13px;border-radius:1px;background:var(--lane);vertical-align:-2px}
 .legend.lanes{margin:10px 0 0}
 
-footer{max-width:1240px;margin:0 auto;padding:14px 24px 40px;color:var(--muted);font-size:13px;border-top:1px solid var(--line2);display:flex;gap:6px 18px;flex-wrap:wrap}
+footer{max-width:1520px;margin:0 auto;padding:14px 24px 40px;color:var(--muted);font-size:13px;border-top:1px solid var(--line2);display:flex;gap:6px 18px;flex-wrap:wrap}
 footer b{color:var(--ink2)}footer .sp{margin-left:auto}
 
 @media (max-width:980px){.pair,.pair.w,.grid3,.eng{grid-template-columns:minmax(0,1fr)}.eng .a,.eng .deps,.eng .next{grid-column:1;grid-row:auto}
