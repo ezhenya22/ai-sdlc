@@ -334,3 +334,17 @@ change_requests:
           after: [MS-09]
           stories: [ST-13]
         before: [MS-15]
+  - id: CR-02
+    title: "Show the travel rules while the traveler fills the request, and a line of help under each field that needs explaining (the owner at UAT step 17, 2026-12-03: 'these tips should show for traveler during booking so that the know what is allowed and what is not allowed..basically know the rules. It is also not clear what is cost saving..therefore make sure to add info below fields that require explanation')"
+    raised_by: Product owner
+    raised: 2026-12-05
+    status: proposed
+    changes:
+      - new_milestone:
+          id: MS-24
+          title: "CR-02 accepted: rules and field help on the request form"
+          workstream: WS-02
+          owner: Build lead
+          days: 1    # one story's slot in this plan's own pacing; measured stories took 60 to 107 minutes
+          after: [MS-05]
+        before: [MS-15]
