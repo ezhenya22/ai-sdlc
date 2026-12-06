@@ -1151,7 +1151,7 @@ def path_to_green(res, plan):
                 by = ref - dt.timedelta(days=win)
                 if n['kind'] == 'DEP':
                     text = (f'{nid} {n["title"]}: owed by {ws_label(ws, n["from"])} to {ws_label(ws, n["owed_to"])}. '
-                            f'Forecast {ref}; it must land by {by} to win back {days(win)}.')
+                            f'Forecast {ref}; it must finish by {by} to win back {days(win)}.')
                 else:
                     text = f'{nid} {n["title"]}: forecast {ref}; it must finish by {by} to win back {days(win)}.'
                 out.append({'id': nid, 'days': win, 'movable': True, 'text': text})

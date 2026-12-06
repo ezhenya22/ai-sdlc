@@ -87,7 +87,7 @@ export function renderDoc(path: string, out: string, kicker: string, pages: Reco
 
   let html = marked.parse(body, { renderer, gfm: true, async: false }) as string;
   // every other mention of an id this document defines becomes a link to it (never inside a tag, a link or a heading)
-  html = html.replace(/(<a\b[\s\S]*?<\/a>|<h[1-6]\b[\s\S]*?<\/h[1-6]>|<[^>]+>)|([^<]+)/g, (_m, tag, text) => {
+  html = html.replace(/(<a\b[\s\S]*?<\/a>|<h[1-6]\b[\s\S]*?<\/h[1-6]>|<pre\b[\s\S]*?<\/pre>|<code\b[\s\S]*?<\/code>|<[^>]+>)|([^<]+)/g, (_m, tag, text) => {
     if (tag) return tag;
     return (text as string).replace(ID_RX, (id) => (defined.has(id) ? `<a class="idl" href="#${id}">${id}</a>` : id));
   });
