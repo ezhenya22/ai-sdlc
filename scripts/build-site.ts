@@ -125,7 +125,18 @@ export function load() {
     scope: js('site/data/scope.json', { skills: [], stories_in: [], stories_out: [], workflows: {}, rollout: {}, prompts: [], release_criteria: [] } as any),
     thread: js('site/data/thread.json', { stops: [] } as any),
     showcase: js('site/data/showcase.json', { steps: [] } as any),
+    live: liveRun(),
   };
+}
+/** The newest automated run of the UAT checklist on the live app: its date and the slowest live update it measured. */
+function liveRun(): { on: string; slowestMs: number } | null {
+  const dir = 'docs/travel/release/checks';
+  if (!existsSync(join(ROOT, dir))) return null;
+  const file = readdirSync(join(ROOT, dir)).filter((f) => /^live-checklist-.*\.json$/.test(f)).sort().pop();
+  if (!file) return null;
+  const run = js(`${dir}/${file}`, { steps: [] } as any);
+  const ms = (run.steps as any[]).filter((x) => [21, 34, 53].includes(x.n)).map((x) => Number(String(x.note).match(/(\d+) ms/)?.[1] ?? 0));
+  return ms.length ? { on: String(run.ran_on ?? ''), slowestMs: Math.max(...ms) } : null;
 }
 export type Data = ReturnType<typeof load>;
 export const hours = (min: number) => Math.round(min / 60);
@@ -235,7 +246,7 @@ function appPage(d: Data): string {
     kicker: 'AI-SDLC · The product', title: 'A travel request: ask, decide, book.',
     lede: 'Built on Walmart\'s public travel guidelines, on demo data. Guests join from their own devices. The app never books a trip itself.',
     kpis: [
-      { hero: true, label: 'Live update', value: '2 s', line: 'a request reaches the manager, no reload' },
+      { hero: true, label: 'A request reaches the manager', value: 'in under 2 sec', line: d.live ? `with no reload. That is the limit in the requirements. Measured on the live app, ${dm(d.live.on)}: ${(d.live.slowestMs / 1000).toFixed(1)} sec at the slowest` : 'with no reload. That is the limit in the requirements' },
       { label: 'Stories live', value: d.scope.stories_in.length, line: `of 21 in the PRD. ${d.scope.stories_out.length} wait, each with a reason` },
       { label: 'Sign-ups', value: 0, line: 'join by QR code or link, with an invented name' },
       { label: 'Accessibility', value: n.axe.violations, line: `violations on ${n.axe.pages} scanned pages` },
