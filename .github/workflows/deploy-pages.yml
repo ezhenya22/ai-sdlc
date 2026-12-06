@@ -81,7 +81,7 @@ jobs:
         run: |
           mkdir _site
           cp index.html .nojekyll README.md _site/
-          cp -R docs program sdlc policy _site/
+          cp -R docs program sdlc policy site _site/
           cp -R dist/app _site/app
           test -f _site/app/index.html && grep -q '/ai-sdlc/app/' _site/app/index.html
 

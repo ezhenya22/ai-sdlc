@@ -1,0 +1,136 @@
+{
+ "_meta": {
+  "written_on": "2026-12-05",
+  "written_by": "the Stage 6 session, from the files named in each line; short forms for the presenter boards",
+  "laid_out_by": "scripts/build-site.ts"
+ },
+ "story": "ST-04",
+ "quote": "Business Class travel may only be booked if the flight time on the longest segment is greater than 9 hours or if there is a cost saving.",
+ "quote_source": "Walmart's public Global Travel and Expenses Guidelines, section \"Air Travel\" (policy/rules.yaml, rule PF-01)",
+ "stops": [
+  {
+   "name": "Policy sentence",
+   "what": "One sentence in the public guidelines, kept as data with its section and exact quote (`policy/rules.yaml`)."
+  },
+  {
+   "name": "Requirement",
+   "what": "REQ-04 and story ST-04 in the PRD: see each policy flag with its source. Four criteria, each with an id."
+  },
+  {
+   "name": "Wireframe",
+   "what": "One low-fidelity frame for the story, accepted at gate G3 before the other 20 frames were drawn."
+  },
+  {
+   "name": "Decision",
+   "what": "ADR-006: rules are sourced data and the database computes the flags. A two-way door, about 1 hour to reverse."
+  },
+  {
+   "name": "Tests first",
+   "what": "Tests named `AC-04.1` to `AC-04.4`, written and committed before the code."
+  },
+  {
+   "name": "Code",
+   "what": "One migration computes the flags when a trip is submitted. Built in 24 agent-minutes."
+  },
+  {
+   "name": "Review",
+   "what": "A fresh-context reviewer: Ready after 2 rounds, 8 minutes, 7 findings."
+  },
+  {
+   "name": "Trace and UAT",
+   "what": "The trace reads 12 of 12 stories. Then the owner tests it by hand on the live app (UAT steps 17 to 20)."
+  }
+ ],
+ "drafted": [
+  "The story and its four criteria, from the brief",
+  "The frame, the decision record and its options",
+  "The tests, then the code: 24 agent-minutes"
+ ],
+ "caught": [
+  "Planning review: AC-04.3 needs a later story's approve step, missing from the build order",
+  "Code review, round 1: the builder's self-check and the reviewer read one rule about a deferred test two ways",
+  "The trace read 5 of 6 until the deferred criterion's result was read from the story that closed it"
+ ],
+ "decided": [
+  "The frame: each flag shows a title, the guideline's own words, then its section (accepted at gate G3)",
+  "The scope that defers AC-04.3 to the story that closes it (approved at gate G4)",
+  "Hands-on on the live app: the flags passed, and a request for help text on the form became change request CR-02"
+ ],
+ "wrong": "On 2026-12-01 the agent diagnosed a sign-in throttle on the test database. The owner read the setting and a probe of 120 direct sign-ups all succeeded. The diagnosis was withdrawn and logged. New rule: a cause is stated only after a probe that could disprove it.",
+ "change_request": "CR-02, help lines on the request form, raised at hands-on testing. Computed cost: 1 day on the critical path, 6 milestones move. Accepted, then deferred the same day when the walkthrough date arrived.",
+ "gate_lines": {
+  "G1": "Kept one success metric in the brief and turned down a second.",
+  "G2": "Sent PRD v2 back although it had passed its review with 0 Fix: too wordy to read.",
+  "G3": "Accepted the ST-04 frame before the other 20 were drawn. Nothing overturned here: the checkers had overturned the maker first.",
+  "G4": "12 stories in, 9 out. The checker overturned a drop order I had already approved."
+ },
+ "rollout_short": {
+  "pilot": "One room, demo data only. The first people who did not build it join from their own phones and laptops.",
+  "comms": "A QR code on the shared screen and a short link in the chat. No sign-up, no app store.",
+  "training": "Live and guided in the first five minutes.",
+  "go_no_go": [
+   "hands-on testing passed",
+   "0 Fix in every review record",
+   "every 2-second live check passes",
+   "no seat sees what it may not"
+  ],
+  "rollback": "The owner decides. Turning the pilot off takes minutes: one repository switch and a redeploy of the previous version.",
+  "wave2": "The same plan format as a labeled sample: four engineering teams in three time zones, roles instead of names."
+ },
+ "arch_board": {
+  "browser": [
+   {
+    "name": "Browser app (PWA)",
+    "what": "React + TypeScript, installable. Holds only the publishable key, never a secret.",
+    "adr": "ADR-009"
+   },
+   {
+    "name": "GitHub Pages",
+    "what": "Static files only, over HTTPS, at one fixed address.",
+    "adr": "ADR-004"
+   },
+   {
+    "name": "GitHub Actions",
+    "what": "CI runs on a separate TEST project. Changes reach LIVE only on the owner's word.",
+    "adr": "ADR-010"
+   }
+  ],
+  "backend": [
+   {
+    "name": "Anonymous sign-in",
+    "what": "No sign-up. One guest identity per browser.",
+    "adr": "ADR-007"
+   },
+   {
+    "name": "Tables with row-level security",
+    "what": "Every read is filtered by room and seat.",
+    "adr": "ADR-002"
+   },
+   {
+    "name": "Action functions",
+    "what": "Every write is one database function: seat, status and version checked in one transaction.",
+    "adr": "ADR-009"
+   },
+   {
+    "name": "Live signal",
+    "what": "A private \"something changed\" signal with no trip data. Each window re-reads through its own seat.",
+    "adr": "ADR-011"
+   },
+   {
+    "name": "Policy rules as data",
+    "what": "Each rule with its quote and section. The database computes the flags.",
+    "adr": "ADR-006"
+   },
+   {
+    "name": "Model function",
+    "what": "Extraction only. A stub in MVP 1: no model calls yet.",
+    "adr": "ADR-003"
+   }
+  ],
+  "flows": [
+   "reads: through row-level security",
+   "writes: one database function per action",
+   "live: a signal, then a re-read"
+  ]
+ }
+}

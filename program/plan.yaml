@@ -247,24 +247,27 @@ dependencies:
     owed_to: WS-01
     what: The deploy workflow publishes the app and the generated site to eugenetarasov.com/ai-sdlc (ADR-009 hosting)
     need: 2026-12-03
-    promise: 2026-12-02
-    status: promised
+    promise: 2026-12-03
+    status: resolved
+    note: "Deployed 2026-12-03 on the owner's word and read back: docs/travel/infra/deploy-2026-12-03.md. The generated site pages joined the deploy on 2026-12-05."
     blocks: [MS-16]
   - id: DEP-07
     from: WS-01
     owed_to: WS-03
     what: The model workspace spend limit at or below $20 a month, read back (ADR-009 cost-caps)
     need: 2026-12-03
-    promise: 2026-12-02
-    status: promised
+    promise: 2026-12-03
+    status: resolved
+    note: "Read back by the owner 2026-12-03: organization spend limit $20 a month; docs/travel/infra/cost-caps.md."
     blocks: [MS-16]
   - id: DEP-08
     from: WS-03
     owed_to: WS-01
     what: The release freeze in the deploy workflow, from 24 hours before the walkthrough (ADR-009 release-freeze)
     need: 2026-12-03
-    promise: 2026-12-03
-    status: promised
+    promise: 2026-12-05
+    status: resolved
+    note: "freeze_from set 2026-12-05 to 2026-12-10 2:00 PM Central, 24 hours before the walkthrough; docs/travel/infra/release-freeze.md."
     blocks: [MS-16, MS-20]
   - id: DEP-09
     from: WS-01
@@ -280,8 +283,9 @@ dependencies:
     owed_to: WS-03
     what: The panel's size, people and devices (PRD Q-20), confirming the panel fits in one room's 24 seats
     need: 2026-12-04
-    promise: 2026-12-04
-    status: promised
+    promise: 2026-12-05
+    status: resolved
+    note: "Calendar invite read by the owner 2026-12-05: 6 invited guests besides the owner. At two devices each that is 12 seats, within one room's 24. Devices per guest are not confirmed."
     blocks: [MS-20]
   - id: DEP-11
     from: WS-01

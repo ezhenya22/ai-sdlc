@@ -1,0 +1,498 @@
+{
+ "_meta": {
+  "extracted_on": "2026-12-05",
+  "extracted_by": "a fresh-context agent, read-only; every value is taken from the sources, none invented",
+  "sources": [
+   "docs/travel/adr/ADR-000 to ADR-011",
+   "supabase/README.md",
+   ".github/workflows/",
+   "app/src/lib/"
+  ],
+  "laid_out_by": "scripts/build-site.ts"
+ },
+ "adrs": [
+  {
+   "id": "ADR-000",
+   "title": "Prove the live path before framing the problem",
+   "file": "docs/travel/adr/ADR-000-risk-spike-before-framing.md",
+   "status": "approved",
+   "date": "2026-11-23",
+   "decision": "Run a one-day risk spike before Stage 1 whose only output is evidence: the domain serves over HTTPS, and one row written on phone A appears on phone B within 2 seconds over cellular.",
+   "options": [
+    "B. A one-day spike first: domain, hosting, database, a two-screen realtime \"hello\"",
+    "A. Follow the lifecycle strictly: frame, define, ..., build infra on Day 5",
+    "C. Skip live; show a recording"
+   ],
+   "tradeoff": "It breaks the stage order, and the spike's tools (Supabase, GitHub Pages, the domain) reach Stage 3 already measured, so they start the tool decisions with a head start.",
+   "door": "two-way",
+   "cost_to_reverse": "about 15 minutes: delete spike/ and its spike_pings table",
+   "why_this_tool": "",
+   "kind": "decision",
+   "door_note": "The spike is throwaway; nothing in it is assumed by the PRD.",
+   "serves": "lifecycle"
+  },
+  {
+   "id": "ADR-001",
+   "title": "Run the lifecycle in Claude Code, with each skill as files in this repo",
+   "file": "docs/travel/adr/ADR-001-agent-harness-claude-code-skills.md",
+   "status": "approved",
+   "date": "2026-11-29",
+   "decision": "Claude Code runs every stage of the lifecycle, and each skill is a folder of files in this repo.",
+   "options": [
+    "A. Claude Code, skills as folders in the repo (SKILL.md + tools + tests)",
+    "B. A custom agent on the Claude Agent SDK, with its own orchestrator",
+    "C. An IDE coding agent that reads rules files from the repo"
+   ],
+   "tradeoff": "A person must be at the terminal: nothing in the lifecycle runs on a schedule without a person, except the keep-alive job.",
+   "door": "two-way",
+   "cost_to_reverse": "about 2 hours: an agent rewrites the twelve SKILL.md files into another agent's format (about 1 hour), the 481 checks rerun in minutes, the owner reads the diff (about 1 hour)",
+   "why_this_tool": "It is the only option that already does all four jobs with no new code, and the assignment grades the skills, not an orchestrator.",
+   "kind": "tool-choice",
+   "door_note": "Only the SKILL.md header and the way a skill is invoked are specific to Claude Code.",
+   "serves": "lifecycle"
+  },
+  {
+   "id": "ADR-002",
+   "title": "Keep trips, seats and their rules in Supabase (Postgres with row-level security, Realtime, anonymous sign-in)",
+   "file": "docs/travel/adr/ADR-002-backend-supabase.md",
+   "status": "approved",
+   "date": "2026-11-29",
+   "decision": "Keep trips, seats and their rules in Supabase: Postgres with row-level security, Realtime, anonymous sign-in and one Edge Function.",
+   "options": [
+    "A. Supabase: Postgres with row-level security, Realtime, anonymous sign-in, one Edge Function",
+    "B. Firebase: Firestore with security rules, anonymous auth, listeners",
+    "C. Our own server: a small Node service with Postgres and WebSockets on a hosting provider"
+   ],
+   "tradeoff": "Every server rule is written in Supabase's terms (auth.uid(), its client calls, its Edge Function runtime), the rules live in SQL as well as in the app, and the Free plan pauses a project after 1 week of inactivity.",
+   "door": "one-way",
+   "cost_to_reverse": "about 4 hours after MVP 1 (about 2 hours of agent time to rewrite sign-in, seats, the trip tables' rules, realtime and the cap function, then about 2 hours to rerun the tests and for the owner to review); before Stage 5: about 15 minutes",
+   "why_this_tool": "It is the only option already measured against NL-01 (live within 2 seconds) and attacked for REQ-17, and row-level security puts the seat rule in the one place every request passes through.",
+   "kind": "tool-choice",
+   "door_note": "One-way from the first Stage 5 story.",
+   "serves": "REQ-03, REQ-05, REQ-09, REQ-10, REQ-11, REQ-17"
+  },
+  {
+   "id": "ADR-003",
+   "title": "Use Claude Haiku 5.5 for extraction only, pinned, with the worst month bounded in code",
+   "file": "docs/travel/adr/ADR-003-model-claude-haiku-extraction-only.md",
+   "status": "approved",
+   "date": "2026-11-29",
+   "decision": "Use Claude Haiku 5.5, pinned by id (claude-haiku-5-5), for extraction only, with the worst month bounded in code.",
+   "options": [
+    "A. Claude Haiku 5.5 (claude-haiku-5-5), pinned",
+    "B. Claude Haiku 4.5",
+    "C. No model: every form is filled by hand (the no-build option)"
+   ],
+   "tradeoff": "How well Haiku 5.5 reads a real agency reply is not measured until the recorded answers are made in Stage 5, and a future price change can break the spend bound.",
+   "door": "two-way",
+   "cost_to_reverse": "about 45 minutes: change the id, re-record the answers ST-14 and ST-15 replay (about 30 minutes of agent time), rerun the tests, the owner checks the new recorded answers (about 15 minutes)",
+   "why_this_tool": "At the caps its worst month is $4.65, 23% of the $20 limit; the same month on Haiku 4.5 is $46.50.",
+   "kind": "tool-choice",
+   "door_note": "The model is one pinned id in one Edge Function, and the tests replay recorded answers instead of calling the model.",
+   "serves": "REQ-11, REQ-13, REQ-14"
+  },
+  {
+   "id": "ADR-004",
+   "title": "Serve the app and the site from GitHub Pages, with site pages generated by a script and no site framework",
+   "file": "docs/travel/adr/ADR-004-hosting-github-pages-generated-pages.md",
+   "status": "approved",
+   "date": "2026-11-29",
+   "decision": "GitHub Pages serves both the app and the generated site, with the site pages made by one script and no site framework.",
+   "options": [
+    "A. GitHub Pages; the app is a Vite build, the site pages come from one script in scripts/",
+    "B. GitHub Pages with Astro for the site",
+    "C. A host with preview deploys (Netlify or Vercel), app and site"
+   ],
+   "tradeoff": "No preview address per change: every change is checked by CI and a local preview build before it is merged.",
+   "door": "two-way",
+   "cost_to_reverse": "about 2 hours: about 30 minutes of agent time for a new deploy config, a DNS change at the registrar, and waiting for a new certificate",
+   "why_this_tool": "One script is enough to turn files that already exist into pages, and the address and certificate are already proven.",
+   "kind": "tool-choice",
+   "door_note": "The host can change without changing the address.",
+   "serves": "REQ-10"
+  },
+  {
+   "id": "ADR-005",
+   "title": "Test with Vitest for rules and the server, Playwright in real time on phone and laptop sizes, and axe for accessibility",
+   "file": "docs/travel/adr/ADR-005-test-stack-vitest-playwright-axe.md",
+   "status": "approved",
+   "date": "2026-11-29",
+   "decision": "Test with Vitest for the rules and the server attacks, Playwright for two screens in real time at phone and laptop sizes, and axe inside Playwright.",
+   "options": [
+    "A. Vitest + Playwright + axe (@axe-core/playwright)",
+    "B. Jest + Cypress + axe (cypress-axe)",
+    "C. Playwright alone, rules tested through the screens"
+   ],
+   "tradeoff": "Server attacks run against the hosted project, so tests can't run offline, and realtime tests take real seconds, so the full run is slower than a virtual-time one.",
+   "door": "two-way",
+   "cost_to_reverse": "about 3 hours: about 2 hours of agent time to port the test files to another runner's syntax, then a full run and the owner's check of the trace (about 1 hour)",
+   "why_this_tool": "Against Jest + Cypress it is the only option where one test holds both screens; against Playwright alone it is the only one that tests the rule rows and server attacks without driving a screen.",
+   "kind": "tool-choice",
+   "door_note": "Tests are named by criterion id; the ids and the cases move to any runner.",
+   "serves": "REQ-04, REQ-05, REQ-09, REQ-17"
+  },
+  {
+   "id": "ADR-006",
+   "title": "Keep each policy rule as data with its quote and section, compute flags in the database, and fail the build on an unsourced rule",
+   "file": "docs/travel/adr/ADR-006-policy-rules-as-sourced-data.md",
+   "status": "approved",
+   "date": "2026-11-29",
+   "decision": "Each policy rule is a row of data carrying its own quote, section and source; a script proves every quote against the PDF text before anything is built, and the database computes the flags.",
+   "options": [
+    "A. Rules as data in policy/rules.yaml; a check script matches each quote against the PDF's text; flags computed by one database function at submit and kept with the submission",
+    "B. Rules written in the app's TypeScript, quotes as strings in the screens",
+    "C. The model reads the guidelines and flags each trip",
+    "D. The same policy/rules.yaml and check script; flags computed in TypeScript inside a submit Edge Function"
+   ],
+   "tradeoff": "The flag logic is in SQL, so the PF tests run against the hosted database rather than in memory.",
+   "door": "two-way",
+   "cost_to_reverse": "about 1 hour: about 30 minutes of agent time to move the flag function from SQL into the app or an Edge Function, then the PF tests rerun and the owner checks one flag on screen",
+   "why_this_tool": "",
+   "kind": "decision",
+   "door_note": "The rules file is the source; the database rows are generated from it, and the check script stands alone.",
+   "serves": "REQ-04, REQ-17, REQ-03"
+  },
+  {
+   "id": "ADR-007",
+   "title": "Rooms carry an 80-bit code and hold 24 seats; a browser holds up to 3 seats, kept per window and offered back with \"Continue as\"",
+   "file": "docs/travel/adr/ADR-007-rooms-and-seats.md",
+   "status": "approved",
+   "date": "2026-11-29",
+   "decision": "A room code is 16 characters from a 32-letter alphabet (about 80 bits) made in the database, a room holds 24 seats, one guest sign-in per browser holds up to 3 seats in a room, and \"Continue as\" offers the seats this browser holds that no open window is using.",
+   "options": [
+    "A. 16-character code from a 32-letter alphabet (80 bits); 24 seats a room; one guest sign-in per browser holding up to 3 seats; the window's seat in the tab's own storage",
+    "B. 6-character code (about 30 bits), unlimited seats, one seat per browser",
+    "C. A sign-in per window (no shared browser identity), each holding one seat",
+    "D. The room's database UUID in the link (about 122 bits); seats as in A"
+   ],
+   "tradeoff": "\"Continue as\" depends on the browser's window locks (Web Locks), the installed-app question is answered only by a test on real phones, and a 16-character code makes the short link about 55 characters.",
+   "door": "one-way",
+   "cost_to_reverse": "about 30 minutes for the limits (two values and their tests); about 2 hours for the code format",
+   "why_this_tool": "",
+   "kind": "decision",
+   "door_note": "Room codes are inside every link, QR code and room already handed out; the seat limits (24 a room, 3 a browser) are only two values and cheap to change.",
+   "serves": "REQ-10, REQ-17"
+  },
+  {
+   "id": "ADR-008",
+   "title": "Guests join by a QR code on the shared screen or a link in the chat, both carrying the room, into an installable web app",
+   "file": "docs/travel/adr/ADR-008-join-qr-link-installable-app.md",
+   "status": "approved",
+   "date": "2026-11-29",
+   "decision": "The room travels in the link, shown as a QR code on the shared screen for phones and pasted as text in the chat for laptops, into an installable web app.",
+   "options": [
+    "A. A QR code on the shared screen and the same link pasted in the chat, both carrying the room; the app is an installable web app",
+    "B. One address for everyone plus a short room code typed on a join screen",
+    "C. A link in the chat only"
+   ],
+   "tradeoff": "The QR code must be readable from a shared video screen (a measured test, planned for the dry run of 2026-12-06), and the link is long, so it is pasted, never read aloud.",
+   "door": "two-way",
+   "cost_to_reverse": "about 30 minutes: about 15 minutes of agent time to add or remove a join screen and its test, and about 15 minutes for the owner to rehearse the change",
+   "why_this_tool": "",
+   "kind": "decision",
+   "door_note": "Both ways in open the same link; dropping one costs nothing to the other.",
+   "serves": "REQ-10"
+  },
+  {
+   "id": "ADR-009",
+   "title": "A static app reads through row-level security and writes only through one database function per action; one Edge Function calls the model",
+   "file": "docs/travel/adr/ADR-009-architecture-and-infra-readiness.md",
+   "status": "approved",
+   "date": "2026-11-29",
+   "decision": "The static app reads through row-level security and writes only through one database function per action; one Edge Function calls the model.",
+   "options": [
+    "A. Reads through row-level security; every write is one database function per action, in one transaction, with a request key; tables accept no direct writes; one Edge Function only for the model",
+    "B. The app writes tables directly, guarded by row-level security policies only",
+    "C. Every write goes through Edge Functions with the service key; rules in TypeScript"
+   ],
+   "tradeoff": "Business rules are written in SQL, and every action needs its own function and its own attack test, about ten functions for MVP 1.",
+   "door": "one-way",
+   "cost_to_reverse": "about 4 hours after MVP 1 (about 3 hours of agent time to move the rules into another write path and rerun the attack tests, and about 1 hour of the owner's review); before Stage 5: about 15 minutes",
+   "why_this_tool": "",
+   "kind": "architecture",
+   "door_note": "One-way from the first Stage 5 story.",
+   "serves": "REQ-03, REQ-05, REQ-10, REQ-11, REQ-17"
+  },
+  {
+   "id": "ADR-010",
+   "title": "Run database tests and CI against a second Supabase project used only for tests",
+   "file": "docs/travel/adr/ADR-010-test-database-second-project.md",
+   "status": "approved",
+   "date": "2026-11-30",
+   "decision": "Run database tests and CI against a second free Supabase project (ai-sdlc-test, us-east-2) used only for tests.",
+   "options": [
+    "B. A second cloud project ai-sdlc-test in us-east-2, used only by tests and CI",
+    "A. A local Supabase stack (supabase start) in CI",
+    "C. A test schema in the one project"
+   ],
+   "tradeoff": "The same migrations must be applied to two projects, and the test project must be emptied regularly or the 2-second live-update check (NL-01) drifts toward its limit.",
+   "door": "two-way",
+   "cost_to_reverse": "about 15 minutes: change one address and three GitHub secrets and rerun CI, plus the owner's check",
+   "why_this_tool": "",
+   "kind": "decision",
+   "door_note": "",
+   "serves": "REQ-10, REQ-17"
+  },
+  {
+   "id": "ADR-011",
+   "title": "Live updates are a private \"something changed in this room\" signal, after which each window re-reads through its own seat",
+   "file": "docs/travel/adr/ADR-011-live-updates-room-signal-and-reread.md",
+   "status": "approved",
+   "date": "2026-11-30",
+   "decision": "A live update is a private room signal with no trip data, after which each window re-reads through its own seat.",
+   "options": [
+    "A. A trigger sends a private Broadcast room:<room id> with no trip data ({kind, at}); a sign-in may join only a room where it holds a seat; each window then re-reads through its own seat",
+    "B. A trigger works out which seats may read a change and pushes the row to per-seat topics",
+    "C. One sign-in per window, so the sign-in is the seat; Realtime on table changes as documented"
+   ],
+   "tradeoff": "Each change costs every open window of the room one read, and a guest who loses a seat keeps receiving the (data-free) room signals until the connection ends.",
+   "door": "two-way",
+   "cost_to_reverse": "about 1 hour: drop the trigger and the policy, and move the live update to another channel; the read rules and the screens stay",
+   "why_this_tool": "",
+   "kind": "decision",
+   "door_note": "",
+   "serves": "REQ-05, REQ-17"
+  }
+ ],
+ "architecture": {
+  "components": [
+   {
+    "name": "Browser app (PWA)",
+    "what": "React + TypeScript + Vite installable web app; holds only the publishable key, never a secret.",
+    "adr": "ADR-009"
+   },
+   {
+    "name": "GitHub Pages",
+    "what": "Serves the built app at eugenetarasov.com/ai-sdlc/app/ and the generated lifecycle site at eugenetarasov.com/ai-sdlc/, static files only, over HTTPS.",
+    "adr": "ADR-004"
+   },
+   {
+    "name": "Anonymous sign-in",
+    "what": "Supabase anonymous sign-in, one per browser, holding up to 3 seats in a room; 30 new guests per hour per network address.",
+    "adr": "ADR-007"
+   },
+   {
+    "name": "Postgres tables (row-level security)",
+    "what": "Postgres: rooms, seats, trips, submissions (with their flags), history, rule log, comments, model-call counts, policy rules; a daily job deletes rooms 30 days old.",
+    "adr": "ADR-009"
+   },
+   {
+    "name": "Action functions (database)",
+    "what": "One database function per action (submit_trip, decide_trip, change_trip, cancel_trip, record_booking, set_org_rule, comment_notice, join_room, org_report); each checks seat, status and the screen's version and writes once per request key.",
+    "adr": "ADR-009"
+   },
+   {
+    "name": "Live updates (private room signal)",
+    "what": "Supabase Realtime private Broadcast channel room:<room id> that carries only \"something changed\" ({kind, at}), open to sign-ins that hold a seat in the room.",
+    "adr": "ADR-011"
+   },
+   {
+    "name": "Model function (Edge Function extract)",
+    "what": "The one Edge Function: checks and counts the caps, then calls Claude Haiku 5.5 with the key it holds and returns fields only; a stub until a story needs it (MVP 1 makes no model calls).",
+    "adr": "ADR-003"
+   },
+   {
+    "name": "Policy rules as data",
+    "what": "policy/rules.yaml rows with quote, section and source or SAMPLE label; scripts/check-sources.ts fails the build on an unsourced rule; compute_flags() runs in the database.",
+    "adr": "ADR-006"
+   },
+   {
+    "name": "GitHub Actions (CI, deploy, keep-alive)",
+    "what": "Four workflows: app.yml (app CI against the TEST project), skills.yml (the skills' self-tests), deploy-pages.yml (build against LIVE and publish to Pages), keepalive.yml (daily heartbeat row).",
+    "adr": "ADR-009"
+   }
+  ],
+  "flows": [
+   {
+    "from": "GitHub Pages",
+    "to": "Browser app (PWA)",
+    "label": "static files of the built app, opened from a QR code or link https://eugenetarasov.com/ai-sdlc/app/?r=<room code>",
+    "adr": "ADR-008"
+   },
+   {
+    "from": "Browser app (PWA)",
+    "to": "Anonymous sign-in",
+    "label": "one guest sign-in per browser, no account",
+    "adr": "ADR-007"
+   },
+   {
+    "from": "Browser app (PWA)",
+    "to": "Postgres tables (row-level security)",
+    "label": "every read goes through row-level security and names its window's seat in an x-seat request header",
+    "adr": "ADR-009"
+   },
+   {
+    "from": "Browser app (PWA)",
+    "to": "Action functions (database)",
+    "label": "every write = one database function called with .rpc(...)",
+    "adr": "ADR-009"
+   },
+   {
+    "from": "Action functions (database)",
+    "to": "Postgres tables (row-level security)",
+    "label": "checks seat, status and the screen's version in one transaction, computes flags, writes once per request key",
+    "adr": "ADR-009"
+   },
+   {
+    "from": "Postgres tables (row-level security)",
+    "to": "Live updates (private room signal)",
+    "label": "a trigger sends a private Broadcast on room:<room id> with {kind, at}, no trip data",
+    "adr": "ADR-011"
+   },
+   {
+    "from": "Live updates (private room signal)",
+    "to": "Browser app (PWA)",
+    "label": "\"changed\" signal; each window then re-reads through its own seat",
+    "adr": "ADR-011"
+   },
+   {
+    "from": "Browser app (PWA)",
+    "to": "Model function (Edge Function extract)",
+    "label": "a typed sentence or a pasted agency reply goes in, fields only come back",
+    "adr": "ADR-003"
+   },
+   {
+    "from": "Model function (Edge Function extract)",
+    "to": "Postgres tables (row-level security)",
+    "label": "counts each model call in a table before it is sent (10 per guest and 200 a day)",
+    "adr": "ADR-003"
+   },
+   {
+    "from": "Policy rules as data",
+    "to": "Postgres tables (row-level security)",
+    "label": "a generated migration writes the rules into the policy_rules table",
+    "adr": "ADR-006"
+   },
+   {
+    "from": "GitHub Actions (CI, deploy, keep-alive)",
+    "to": "GitHub Pages",
+    "label": "deploy workflow builds the app against the LIVE project and publishes app and site",
+    "adr": "ADR-009"
+   },
+   {
+    "from": "GitHub Actions (CI, deploy, keep-alive)",
+    "to": "Postgres tables (row-level security)",
+    "label": "CI applies migrations and runs tests on the TEST project only; a daily keep-alive writes one heartbeat row",
+    "adr": "ADR-010"
+   }
+  ],
+  "rules": [
+   "Tables grant no insert, update or delete to anon or authenticated; every write the app makes is one database function per action (ADR-009).",
+   "Every read goes through row-level security keyed on the room and the seat (ADR-002, ADR-009).",
+   "Each action function checks the seat, the trip's status and the version the screen saw in one transaction and writes once per request key; history, decisions, rule log and comments are never updated or deleted (ADR-009).",
+   "The app never holds a secret, only the publishable key; the model key lives only in the Supabase project's secrets (ADR-009).",
+   "Live updates carry no trip data: a private room signal, then each window re-reads through its own seat (ADR-011).",
+   "The model extracts fields only and never approves, scores, flags or reads policy; policy flags are computed in the database from sourced rules, and the build fails on an unsourced rule (ADR-003, ADR-006)."
+  ],
+  "environments": "LIVE is the Supabase project ai-sdlc (us-east-2) that the panel joins, with a guest limit of 30 per hour per network address; TEST is a second free project ai-sdlc-test (us-east-2) used only by tests and CI, with a guest limit of 2000 (ADR-010). CI applies migrations and runs tests on TEST only and holds only test-project secrets; migrations reach LIVE only at the deploy step, on the owner's word, and the deploy workflow builds the app against LIVE (ADR-010).",
+  "infra_readiness": {
+   "done": 12,
+   "planned": 0,
+   "na": 1,
+   "total": 13,
+   "lines": [
+    {
+     "area": "CloudOps",
+     "item": "hosting",
+     "status": "done",
+     "evidence": "docs/travel/infra/deploy-2026-12-03.md",
+     "by": "2026-12-03"
+    },
+    {
+     "area": "CloudOps",
+     "item": "region",
+     "status": "done",
+     "evidence": "docs/travel/infra/supabase-settings.json",
+     "by": "2026-11-29"
+    },
+    {
+     "area": "CloudOps",
+     "item": "cost-caps",
+     "status": "done",
+     "evidence": "docs/travel/infra/cost-caps.md",
+     "by": "2026-12-03"
+    },
+    {
+     "area": "CloudOps",
+     "item": "keep-alive",
+     "status": "done",
+     "evidence": ".github/workflows/keepalive.yml",
+     "by": "2026-11-23"
+    },
+    {
+     "area": "DevOps",
+     "item": "ci",
+     "status": "done",
+     "evidence": ".github/workflows/app.yml",
+     "by": "2026-11-30"
+    },
+    {
+     "area": "DevOps",
+     "item": "tests",
+     "status": "done",
+     "evidence": "app/playwright.config.ts",
+     "by": "2026-11-30"
+    },
+    {
+     "area": "DevOps",
+     "item": "preview-deploys",
+     "status": "n/a",
+     "evidence": "",
+     "by": ""
+    },
+    {
+     "area": "DevOps",
+     "item": "release-freeze",
+     "status": "done",
+     "evidence": "docs/travel/infra/release-freeze.md",
+     "by": "2026-12-03"
+    },
+    {
+     "area": "SecOps",
+     "item": "row-level-security",
+     "status": "done",
+     "evidence": "app/tests/security/st20-seats.test.ts",
+     "by": "2026-12-01"
+    },
+    {
+     "area": "SecOps",
+     "item": "secrets",
+     "status": "done",
+     "evidence": ".github/workflows/app.yml",
+     "by": "2026-12-02"
+    },
+    {
+     "area": "SecOps",
+     "item": "abuse-caps",
+     "status": "done",
+     "evidence": "app/tests/security/caps.test.ts",
+     "by": "2026-12-02"
+    },
+    {
+     "area": "SecOps",
+     "item": "threat-model",
+     "status": "done",
+     "evidence": "docs/travel/infra/threat-model.md",
+     "by": "2026-11-29"
+    },
+    {
+     "area": "SecOps",
+     "item": "dependency-scan",
+     "status": "done",
+     "evidence": ".github/dependabot.yml",
+     "by": "2026-12-02"
+    }
+   ]
+  }
+ },
+ "notes": [
+  "docs/travel/adr/README.md (generated index, file dated 2026-11-30) says 'infra-readiness lines still open: 7 of 13'; the ADR-009 table as it reads today (file dated 2026-12-03) has 12 done, 0 planned, 1 n/a. The README index looks stale.",
+  "ADR-009's 'The system on one page' table still says 'Supabase Realtime on table changes, filtered by the same row-level security' (and its REQ-05 line says Realtime delivers each change to the seats allowed to read it); a dated note at the end of ADR-009 says that line is replaced by ADR-011. ADR-002 (REQ-05 line) also still says Realtime pushes a trip's new status and history.",
+  "ADR-000's body says 'Status: Accepted, 23 Nov 2026'; its front matter and the README say 'approved'. The JSON uses the front matter.",
+  "Dates are the front matter's approved_on. ADR-009 and ADR-010 carry notes added after approval (through 2026-12-03 and 2026-12-02).",
+  "Open 'confirm' items past their date in the text, with no answer recorded in the ADRs: ADR-007 phone storage test and supported browsers (by 2026-12-02), panel size in ADR-007 and ADR-009 (by 2026-12-04), ADR-010 option A start-up time (by 2026-12-01).",
+  "The Edge Function extract is 'a stub until a story needs it' (supabase/README.md) and MVP 1 makes no model calls (ADR-009 abuse-caps line); the model flows on the board are decided, not live.",
+  ".github/workflows/skills.yml header still names the app's CI as 'ci.yml'; ADR-009 says it lives in app.yml.",
+  "Extra keys beyond the requested shape: adrs[].kind, adrs[].door_note, adrs[].serves (from the README index), infra_readiness.total, lines[].evidence, lines[].by, and this notes list."
+ ]
+}

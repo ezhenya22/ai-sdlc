@@ -1,0 +1,376 @@
+{
+ "_meta": {
+  "extracted_on": "2026-12-05",
+  "extracted_by": "a fresh-context agent, read-only; every value is taken from the sources, none invented",
+  "sources": [
+   "sdlc/LIFECYCLE.md",
+   "docs/travel/03-mvp-slice.md",
+   "docs/travel/05-rollout.md",
+   "docs/travel/01-prd.md",
+   ".claude/skills/*/SKILL.md",
+   "sdlc/prompts/"
+  ],
+  "laid_out_by": "scripts/build-site.ts"
+ },
+ "skills": [
+  {
+   "name": "frame-problem",
+   "stage": "1 Frame",
+   "kind": "maker",
+   "one_line": "Interviews the product owner, reads the sources and writes a one-page problem brief: who struggles, how it works today, evidence, one success metric with baseline and target, constraints, out of scope, and assumptions with owner and date.",
+   "why": "Most wasted builds trace back to a problem nobody wrote down or a success measure that counts activity instead of outcomes, so both go on one page before anyone writes a requirement.",
+   "checked_by": "review-doc",
+   "outputs": "docs/<app>/00-brief.md"
+  },
+  {
+   "name": "write-prd",
+   "stage": "2 Define",
+   "kind": "maker",
+   "one_line": "From the approved brief, interviews the product owner and writes the PRD: requirements with priorities, user stories with Given-When-Then acceptance criteria, non-functional requirements, non-goals, open questions and dependencies, each with an id.",
+   "why": "Every later stage leans on the PRD, so it must be written in a shape a script can trace: ids on everything, one requirement per story line, criteria a test can prove.",
+   "checked_by": "review-doc",
+   "outputs": "docs/<app>/01-prd.md"
+  },
+  {
+   "name": "log-decision",
+   "stage": "3 Design + prototype",
+   "kind": "maker",
+   "one_line": "Interviews the product owner in short batches and records each design or tool decision as an ADR: context, at least two real options in a tradeoff table, the decision, door type (one-way or two-way), cost to reverse, consequences and the requirements it serves; architecture ADRs add an infra-readiness checklist.",
+   "why": "Decisions made in chat are lost by the next session, and a decision nobody wrote down can't be challenged, reversed on purpose or traced to the requirement it serves.",
+   "checked_by": "review-doc",
+   "outputs": "docs/<app>/adr/ADR-nnn-<slug>.md; docs/<app>/adr/README.md (index written by a script)"
+  },
+  {
+   "name": "draw-wireframes",
+   "stage": "3 Design + prototype",
+   "kind": "maker",
+   "one_line": "From the approved PRD, draws one lo-fi wireframe per user story on a phone viewport, grayscale and system font only, with every state the story's acceptance criteria need, tagged with story and criterion ids so a script computes coverage N of M.",
+   "why": "A drawing is the cheapest place to find a missing state: a frame per story shows the owner in minutes whether every acceptance criterion has a screen, and coverage is counted by a script, not claimed.",
+   "checked_by": "review-doc",
+   "outputs": "docs/<app>/02-wireframes.md; docs/<app>/wireframes/ST-nn-<slug>.html"
+  },
+  {
+   "name": "build-prototype",
+   "stage": "3 Design + prototype",
+   "kind": "maker",
+   "one_line": "Turns the approved PRD and the wireframe frames into a clickable static prototype (HTML, CSS and JS only, no backend, no network, demo data only) where every screen carries story ids, plus a G3 walkthrough script with one path per story and at least one failure path.",
+   "why": "A PRD read aloud gets nods, a screen gets corrections; G3 is the cheapest place to find out a story is wrong, so the prototype shows every story, including what happens when it goes wrong, and stays traceable and static.",
+   "checked_by": "review-doc",
+   "outputs": "docs/<app>/prototype/ (index.html, styles.css, app.js, manifest.webmanifest, icon.svg); docs/<app>/prototype/WALKTHROUGH.md"
+  },
+  {
+   "name": "slice-mvp",
+   "stage": "4 Plan MVP 1",
+   "kind": "maker",
+   "one_line": "From the approved PRD and the prototype that passed G3, interviews the product owner and writes the MVP 1 slice: stories in and out with a reason for every out, the cut line, a build order that respects dependencies, risks with owners, the definition of done, release criteria for G5 including UAT, and the change-control rule after G4.",
+   "why": "Every PRD is bigger than the first release, and a cut that isn't written down with its reasons is re-argued in every standup, so the cut, the build order and the finish line go on one page a script can check.",
+   "checked_by": "review-doc",
+   "outputs": "docs/<app>/03-mvp-slice.md"
+  },
+  {
+   "name": "plan-program",
+   "stage": "4 Plan MVP 1, and the program rail (every stage)",
+   "kind": "maker",
+   "one_line": "Drafts the program plan from the PRD, the ADRs and the slice's build order: workstreams with an owner role and a time zone, milestones with a committed date or an open confirm, dependencies worded as owed to a team and needed by a date, and change requests after G4; it also drafts the rollout document at Stage 6.",
+   "why": "A product team rarely ships alone, and when other teams' promises live in meetings and chat nobody can compute whether go-live holds, so the promises go into one file a script can compute from.",
+   "checked_by": "run-program",
+   "outputs": "program/plan.yaml; docs/<app>/05-rollout.md (Stage 6); CR-nn entries in the plan (after G4)"
+  },
+  {
+   "name": "run-program",
+   "stage": "4 Plan MVP 1, and the program rail (Stage 4 to release)",
+   "kind": "checker",
+   "one_line": "Checks the program plan and the rollout document in code, computes the critical path, slip, needs-attention list and change-request impact, renders one static dashboard with exec, eng lead and owner views, and drafts one nudge digest per owner; it never edits the plan and never sends anything.",
+   "why": "Status written by hand drifts from the truth and the person writing it is the worst judge of it, so the program view is computed: the same plan and records always give the same critical path, slip and page.",
+   "checked_by": "",
+   "outputs": "program/dashboard/index.html; program/dashboard/snapshot.json; program/nudges/outbox/<date>/<role>.md"
+  },
+  {
+   "name": "build-story",
+   "stage": "5 Build",
+   "kind": "maker",
+   "one_line": "The only maker that writes app code: builds one story at a time in the slice's build order from its story pack, writes failing tests named by acceptance-criterion id first and then the code, saves the test reports and a 360 CSS pixel screenshot of each new screen, self-checks until 0 Fix and writes a build record with status \"ready for review\".",
+   "why": "Agent-written code is fast and confident but nothing about it proves it does what the criterion says, so the builder proves it with a test named for each criterion, written before the code and passing in a saved report, and never grades itself.",
+   "checked_by": "review-code",
+   "outputs": "code and tests under app/ and supabase/; docs/<app>/build/ST-nn.build.json and .build.md; test reports and screenshots under docs/<app>/build/ST-nn/; commits on story/ST-nn"
+  },
+  {
+   "name": "review-code",
+   "stage": "5 Build",
+   "kind": "checker",
+   "one_line": "Checks one built story before it is merged, in a fresh context and never the session that wrote the code: a rule pass in code (K01-K28), then eight judgment criteria (J1-J8) answered with quotes the script finds, every finding graded Fix, Check or Note, with a computed status; it never edits the code.",
+   "why": "A generator never grades its own work: the session that built a story believes its own tests and summary, so a different session decides whether the story is ready to merge, with scripts deciding whatever a script can.",
+   "checked_by": "",
+   "outputs": "docs/<app>/reviews/code/ST-nn.review.md and .review.json (also ST-nn.rules.md and .json for the rule pass)"
+  },
+  {
+   "name": "review-doc",
+   "stage": "1 Frame to 4 Plan MVP 1 (the checker for every lifecycle document, before G1 to G5)",
+   "kind": "checker",
+   "one_line": "Checks a lifecycle document before its gate (brief, PRD, ADRs, wireframes, prototype, MVP slice, program plan or rollout): deterministic rule checks in code, then judgment criteria a fresh-context reviewer answers with word-for-word quotes the script verifies, every finding graded Fix, Check or Note, with a computed status; it never edits the document.",
+   "why": "A generator never grades its own work: the skill that wrote a document is the worst judge of it, so a separate checker decides whether it is ready for its gate, and the model must prove each judgment with a quote.",
+   "checked_by": "",
+   "outputs": "reviews/<name>.review.md and .review.json (also .rules.md and .rules.json for the rule pass)"
+  },
+  {
+   "name": "release-gate",
+   "stage": "6 Release",
+   "kind": "checker",
+   "one_line": "The checker for gate G5: reads the slice's own release criteria and verifies each one against evidence files (UAT record, review-code records, test reports, the trace, the metric test, infra-readiness lines, Playwright, axe, npm audit, the rollout's review), reporting met, met (checked parts), gap or waived per criterion; it never says go.",
+   "why": "At the last gate the pressure to say \"it's fine\" is highest and the builders are the worst judges of readiness, so the gate gets a checker that reads files, not people's word, and never says go.",
+   "checked_by": "",
+   "outputs": "docs/<app>/release/G5-evidence.md and G5-evidence.json"
+  }
+ ],
+ "stories_in": [
+  {
+   "id": "ST-11",
+   "title": "Open a room and invite others",
+   "build_order": 1
+  },
+  {
+   "id": "ST-10",
+   "title": "Join from my own device",
+   "build_order": 2
+  },
+  {
+   "id": "ST-01",
+   "title": "Request a trip",
+   "build_order": 3
+  },
+  {
+   "id": "ST-04",
+   "title": "See policy flags with their source",
+   "build_order": 4
+  },
+  {
+   "id": "ST-02",
+   "title": "Know whether I wait or can book",
+   "build_order": 5
+  },
+  {
+   "id": "ST-03",
+   "title": "Decide a request",
+   "build_order": 6
+  },
+  {
+   "id": "ST-09",
+   "title": "See my org's numbers",
+   "build_order": 7
+  },
+  {
+   "id": "ST-06",
+   "title": "Hand the cleared trip to the agency",
+   "build_order": 8
+  },
+  {
+   "id": "ST-07",
+   "title": "Record the agency's confirmation",
+   "build_order": 9
+  },
+  {
+   "id": "ST-20",
+   "title": "Be refused what my seat may not do",
+   "build_order": 10
+  },
+  {
+   "id": "ST-05",
+   "title": "Follow my trip without asking",
+   "build_order": 11
+  },
+  {
+   "id": "ST-18",
+   "title": "Come back to my seat",
+   "build_order": 12
+  }
+ ],
+ "stories_out": [
+  {
+   "id": "ST-08",
+   "title": "Set my org's rule",
+   "reason": "A new room starts as \"approval required\", which is the path the panel watches; switching to \"notice only\" adds a second path to build and test and changes nothing in the walkthrough.",
+   "priority": "Must",
+   "comes_back": "Release 2"
+  },
+  {
+   "id": "ST-12",
+   "title": "Keep model spend capped",
+   "reason": "MVP 1 makes no model calls because ST-14 and ST-15 wait, so the cap comes back with the first story that calls the model.",
+   "priority": "Must",
+   "comes_back": "Release 2, with ST-14"
+  },
+  {
+   "id": "ST-13",
+   "title": "Change a trip",
+   "reason": "Held on purpose for CR-01: the rare declined-change defect is fixed through the change-request path after G4, and ST-13 is built only after it.",
+   "priority": "Must",
+   "comes_back": "CR-01 after G4: if the owner accepts its computed impact, ST-13 joins MVP 1 as a 13th story; otherwise Release 2"
+  },
+  {
+   "id": "ST-19",
+   "title": "Cancel a trip",
+   "reason": "A cancel is not on the request, approve, book path the panel watches; its statuses and history rules are already written in the PRD, so it is built as written later.",
+   "priority": "Must",
+   "comes_back": "Release 2"
+  },
+  {
+   "id": "ST-21",
+   "title": "Know when my screen is not live",
+   "reason": "It depends on open question Q-14 and on one open number (NL-15); on panel day the fallbacks for a lost connection are the second window and the recording.",
+   "priority": "Must",
+   "comes_back": "Release 2"
+  },
+  {
+   "id": "ST-14",
+   "title": "Describe my trip in a sentence",
+   "reason": "The model is a Should and MVP 1 proves the path without it; it also needs ST-12's cap first.",
+   "priority": "Should",
+   "comes_back": "Release 2"
+  },
+  {
+   "id": "ST-15",
+   "title": "Paste the agency's reply",
+   "reason": "A Could that needs the model and ST-12's cap; recording the confirmation by hand (ST-07) closes the path.",
+   "priority": "Could",
+   "comes_back": "Release 2"
+  },
+  {
+   "id": "ST-16",
+   "title": "Know when a booking cost more",
+   "reason": "A Could and a SAMPLE rule; the golden thread already shows how a flag carries its source.",
+   "priority": "Could",
+   "comes_back": "Release 2"
+  },
+  {
+   "id": "ST-17",
+   "title": "Comment on a notice",
+   "reason": "A Could that only exists in a \"notice only\" org, and ST-08 waits.",
+   "priority": "Could",
+   "comes_back": "Release 2"
+  }
+ ],
+ "cut_line": "In: every step a guest takes on the request, approve, book path in a room the panel joins from their own devices, plus what keeps that path honest (the server refuses what a seat may not do) and the M-01 report G1 asked for. Out: second paths (notice only, change, cancel), the model, and notices about the connection; the line serves M-01 (a decision within 1 business day), so the stories in are the ones that start, stop and show its clock.",
+ "drop_order": "Agreed before the build: after the first 3 stories are merged, their measured agent time and tokens forecast all 12; if the forecast misses the MVP 1 date (2026-12-03), ST-18 drops first, then ST-05, each recorded as a change request with its impact, and the other 10 stories never drop (the build runs in the reverse of this order). The slice does not say whether a drop happened.",
+ "release_criteria": [
+  {
+   "id": "RC-1",
+   "text": "UAT passes: one step per acceptance criterion of every in-story, run by a non-builder, plus one end-to-end pass."
+  },
+  {
+   "id": "RC-2",
+   "text": "The trace reads 12 of 12 stories (fewer only after a change request drops one), and every acceptance criterion of each in-story has a passing test."
+  },
+  {
+   "id": "RC-3",
+   "text": "The M-01 unit test computes M-01 from the seeded history and equals its known value."
+  },
+  {
+   "id": "RC-4",
+   "text": "Every infra-readiness line in ADR-009 except preview-deploys (n/a) reads done with its evidence file (12 of 12), and npm audit reports 0 high findings."
+  },
+  {
+   "id": "RC-5",
+   "text": "Playwright passes at 360 CSS pixels and at laptop size, and the axe accessibility scan reports 0 violations on every screen."
+  },
+  {
+   "id": "RC-6",
+   "text": "If no UAT helper is named by 2026-12-01, the product owner runs every UAT step and the end-to-end pass and hand-checks the seed values; the waiver of the non-builder rule is recorded in the G5 record and shown on the program board, and the fresh-context review-code records stand as the independent check."
+  },
+  {
+   "id": "RC-7",
+   "text": "Go / no-go at G5: the product owner."
+  }
+ ],
+ "prompts": [
+  {
+   "file": "sdlc/prompts/01-frame.md",
+   "title": "Stage 1 kickoff prompt (verbatim, 23 Nov 2026)"
+  },
+  {
+   "file": "sdlc/prompts/02-define.md",
+   "title": "Stage 2 kickoff prompt (verbatim, 28 Nov 2026)"
+  },
+  {
+   "file": "sdlc/prompts/03a-decide.md",
+   "title": "Stage 3a kickoff prompt: decisions and the PRD edit (verbatim, 29 Nov 2026)"
+  },
+  {
+   "file": "sdlc/prompts/03b-prototype.md",
+   "title": "Stage 3b kickoff prompt: wireframes, prototype and gate G3 (verbatim, 29 Nov 2026)"
+  },
+  {
+   "file": "sdlc/prompts/04-plan.md",
+   "title": "Stage 4 kickoff: G3's open items, the MVP 1 slice, the program plan and gate G4 (29 Nov 2026)"
+  },
+  {
+   "file": "sdlc/prompts/05-build.md",
+   "title": "Stage 5 kickoff prompt: the build, first three stories (30 Nov 2026)"
+  },
+  {
+   "file": "sdlc/prompts/05a-build-skills.md",
+   "title": "Stage 5a kickoff prompt: the Stage 5 and Stage 6 skills, built in parallel (30 Nov 2026)"
+  },
+  {
+   "file": "sdlc/prompts/05f-fable-audit.md",
+   "title": "Stage 5f prompt: an adversarial audit of the three Stage 5 skills, run in Fable (drafted 30 Nov 2026)"
+  },
+  {
+   "file": "sdlc/prompts/06-release.md",
+   "title": "Stage 6 kickoff prompt: release, UAT and G5 (2 Dec 2026)"
+  },
+  {
+   "file": "sdlc/prompts/07-cr-02.md",
+   "title": "CR-02 kickoff prompts: rules and field help on the request form (5 Dec 2026)"
+  }
+ ],
+ "workflows": {
+  "maker_checker_gate": [
+   "A maker skill drafts the stage's document or code.",
+   "A different skill, the checker, checks it: a generator never grades its own work.",
+   "Wherever a verdict can be computed (coverage, traceability, policy, a score), a script computes it; the model judges only what a script can't and must quote the evidence, which a script checks.",
+   "A person decides at the gate.",
+   "The gate record holds the decider's own words, the review at the gate, the conditions carried forward, and what the owner decided or overturned against the draft, each with the reason.",
+   "Every run ends with a report that says what it did not do.",
+   "Every checker finding and every correction a person makes is appended to sdlc/corrections.jsonl."
+  ],
+  "review_loop": [
+   "Rule pass: a script runs the deterministic checks; a Fix here goes back to the maker before any judging.",
+   "The judging is handed to a fresh-context reviewer, never the session that made the work.",
+   "The reviewer answers every criterion of the rubric with a verdict (pass, check or fix) and a word-for-word quote; a check or a fix also carries a one-sentence finding and a suggested change.",
+   "A script merges the answers and rejects any judgment whose quote it can't find; a rejected judgment is re-asked, never dropped.",
+   "Findings are graded Fix, Check or Note, and the status is computed, never stated: Ready only when the rule pass has 0 Fix and every criterion has an accepted judgment, otherwise Needs work.",
+   "The checker never edits the work: a Needs-work round goes back to the maker, and the next review counts what is new and resolved since the last run.",
+   "Ready is not the decision: a person merges the story or decides at the gate (G2 asks for a PRD with no Fix findings; a story is done only when review-code reports 0 Fix)."
+  ],
+  "change_control": [
+   "After G4, a new requirement is not added to the slice.",
+   "It becomes a change request CR-nn in program/plan.yaml, written from the requester's words with status proposed.",
+   "run-program computes its critical-path impact: the go-live shift in days and the milestones that move.",
+   "The owner decides: accept and move a date, swap it for a story of the same size, or defer it.",
+   "Only after the owner's words is the change folded into the milestones (status applied) or rejected.",
+   "Engineers are never asked to absorb it silently.",
+   "A change request that drops a story also amends the slice's summary, release criteria, UAT plan and end-to-end line."
+  ],
+  "learn_loop": [
+   "Every checker finding and every correction a person makes is appended to sdlc/corrections.jsonl.",
+   "When a correction repeats, it becomes a rule in the skill that should have prevented it.",
+   "The rule carries the date and the quote that caused it.",
+   "The corrections are the backlog for the skills."
+  ]
+ },
+ "rollout": {
+  "pilot": "MVP 1 runs on demo data only, and the pilot is the walkthrough session: the interview panel, the first real users who did not build the app, join one room on eugenetarasov.com/ai-sdlc/app/ from their own phones and laptops, opened by the product owner with a seeded demo org. A room holds 24 seats; active use ends with the 90-minute session and the room closes by itself 30 days after it opened.",
+  "comms": "At walkthrough start the room's QR code goes on the shared screen and its short link in the meeting chat (\"open it on your phone, no sign-up, no app store\"), the product owner says aloud to pick Traveler or Manager and that every name and record is demo data, and a thank-you note with the site link follows within 1 day.",
+  "training": "Live and guided on the shared screen in act 1 (minutes 0 to 5): the panel as travelers submit a trip and read its policy flags with their source, and as managers approve or decline with a reason and see the traveler's screen update within 2 seconds.",
+  "go_no_go": [
+   "UAT passed: 61 of 61 steps plus the end-to-end pass.",
+   "Every story reviewed by a fresh context: 0 Fix in 12 of 12 review records.",
+   "Live updates fast enough: every 2-second check (NL-01) passes in the release run, 0 misses.",
+   "No seat sees what it may not: 0 failures of the PM-01 to PM-20 cases.",
+   "The pilot room held the panel: 0 refused joins below 24 seats during the walkthrough.",
+   "The metric can be computed: M-01 shown in the org report with its baseline confirmed."
+  ],
+  "rollback": "The product owner decides, and turning the pilot off takes minutes: set the repository variable DEPLOY_LIVE to \"off\" and redeploy the previous Pages deployment, or, if the app misbehaves during the walkthrough, switch to the recorded full pass and the offline org-report snapshot.",
+  "wave2": "Wave 2 is a labeled scale-out seed (\"DEMO DATA — roles, not people\") in .claude/skills/run-program/examples/wave2-seed.yaml: the app rolled out to three more orgs by four invented engineering teams in three time zones (America/Chicago, America/Los_Angeles, Asia/Kolkata), plus CloudOps, SecOps, UAT and enablement. It is shown to explain how the program would scale and is not a commitment, a real team or a real person."
+ }
+}
