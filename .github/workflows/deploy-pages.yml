@@ -59,7 +59,7 @@ jobs:
           [ -n "$URL" ] && [ -n "$KEY" ] || { echo "SUPABASE_LIVE_URL or SUPABASE_LIVE_PUBLISHABLE_KEY is not set"; exit 1; }
           case "$URL" in https://nmbvqcwzulhdktzhcpbf.supabase.co*) ;; *) echo "SUPABASE_LIVE_URL is not the live project"; exit 1;; esac
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         if: steps.freeze.outputs.skip != 'true'
         with:
           node-version: '22'
