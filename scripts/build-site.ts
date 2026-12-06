@@ -78,11 +78,15 @@ export function load() {
   const uatRows = uat.split('\n').filter((l) => /^\| (\d+|ST-)/.test(l));
   const dates = [snapshot.built, g5.checked_on, ...metrics.map((r) => r.date)].filter(Boolean).sort();
   const num = (v: unknown) => (typeof v === 'number' ? v : 0);
+  // The lifecycle's own rule (run-program, build_dashboard.py): a defect counts as caught by a checker only on a run
+  // whose skill is a checker. A maker's run is never counted, so nothing is counted twice.
+  const CHECKERS = new Set(['review-doc', 'review-code', 'release-gate', 'run-program']);
+  const caught = (r: any) => (CHECKERS.has(r.skill) ? num(r.defects_caught) : 0);
   const byStage = new Map<string, { minutes: number; defects: number; runs: number; from: string; to: string }>();
   for (const r of metrics) {
     const k = String(r.stage ?? '');
     const s = byStage.get(k) ?? { minutes: 0, defects: 0, runs: 0, from: r.date, to: r.date };
-    s.minutes += num(r.minutes); s.defects += num(r.defects_caught); s.runs += 1;
+    s.minutes += num(r.minutes); s.defects += caught(r); s.runs += 1;
     if (r.date < s.from) s.from = r.date;
     if (r.date > s.to) s.to = r.date;
     byStage.set(k, s);
@@ -102,7 +106,10 @@ export function load() {
     numbers: {
       runs: metrics.length,
       minutes: metrics.reduce((a, r) => a + num(r.minutes), 0),
-      defects: metrics.reduce((a, r) => a + num(r.defects_caught), 0),
+      defects: metrics.reduce((a, r) => a + caught(r), 0),
+      checkerRuns: metrics.filter((r) => CHECKERS.has(r.skill)).length,
+      // review runs logged under a stage-specific skill name (review-doc-G3 …): shown as a note, never added in
+      uncounted: metrics.filter((r) => /^review-(doc|code)-/.test(String(r.skill))).reduce((a, r) => a + num(r.defects_caught), 0),
       metricsTo: (metrics.map((r) => r.date).sort().pop() ?? '') as string,
       corrections: rd('sdlc/corrections.jsonl').split('\n').filter((l) => l.trim()).length,
       unit: { passed: vit.numPassedTests ?? 0, total: vit.numTotalTests ?? 0 },
@@ -195,7 +202,7 @@ function landing(d: Data): string {
     kpis: [
       { hero: true, label: 'Stories traced', value: `${d.trace.covered} of ${d.trace.total}`, line: 'every criterion has a passing test' },
       { label: 'Tests passing', value: n.unit.total + n.browser.passed, line: `${n.unit.total} unit · ${n.browser.passed} browser, ${dm(n.browser.on)}` },
-      { label: 'Defects caught', value: n.defects, line: 'by checkers, before a person had to' },
+      { label: 'Defects caught', value: n.defects, line: `by checkers, in ${n.checkerRuns} review runs` },
       { label: 'Agent time', value: `${hours(n.minutes)} h`, line: `measured over ${n.runs} runs, to ${dm(n.metricsTo)}` },
       { label: 'Gates decided', value: `${Object.keys(d.snapshot.gates ?? {}).length} of 5`, line: 'by a person. Go / no-go is open' },
     ],
@@ -255,7 +262,7 @@ function lifecyclePage(d: Data): string {
     lede: 'A maker never grades its own work. The model writes, code counts. Nothing is done until it is read back.',
     kpis: [
       { hero: true, label: 'Agent time', value: `${hours(n.minutes)} h`, line: `${n.minutes.toLocaleString('en-US')} minutes over ${n.runs} runs, measured` },
-      { label: 'Defects caught', value: n.defects, line: 'by checkers, before a person had to' },
+      { label: 'Defects caught', value: n.defects, line: `by checkers, in ${n.checkerRuns} review runs` },
       { label: 'Corrections', value: n.corrections, line: 'logged. Repeats become rules' },
       { label: 'Build', value: `${hours(build?.minutes ?? 0)} h`, line: `${d.stories.size} stories, tests first, each reviewed` },
       { label: 'Gates', value: 5, line: `${Object.keys(d.snapshot.gates ?? {}).length} decided. A person at each one` },
@@ -265,7 +272,7 @@ ${sec('The run', 'Three weeks on one calendar', '', panel('Stages and gates', `F
 ${sec('The lifecycle', 'Stage, maker, checker, gate', 'Every stage has one skill that makes and a different one that checks. A person decides at the gate.',
     `<div class="tw"><table><thead><tr><th>#</th><th>Stage</th><th>Maker skill</th><th>Checker</th><th>Gate (a person decides)</th><th>Output</th></tr></thead><tbody>${stages}</tbody></table></div><p class="src">Parsed from <a href="{{rel:site/docs/lifecycle.html}}"><code>sdlc/LIFECYCLE.md</code></a>.</p>`)}
 ${sec('What it cost and what it caught', 'Measured, not estimated', 'Every run logs its minutes and what its checker found.',
-    `<div class="pair">${panel('Where the agent time went', 'Minutes per stage. Navy is the build.', `<figure class="viz">${stageMinutes(d)}</figure>`)}${panel('Where the checkers earned their keep', 'Defects caught per stage, before a gate or a merge.', `<figure class="viz">${stageDefects(d)}</figure>`)}</div>
+    `<div class="pair">${panel('Where the agent time went', 'Minutes per stage. Navy is the build.', `<figure class="viz">${stageMinutes(d)}</figure>`)}${panel('Where the checkers earned their keep', 'Defects caught in checker runs, per stage, before a gate or a merge.', `<figure class="viz">${stageDefects(d)}</figure>${n.uncounted ? `<p class="src">Counted by the lifecycle's own rule: runs whose skill is a checker. ${n.uncounted} more findings sit in review runs logged under a stage-specific name (design and plan reviews) and are not counted.</p>` : ''}`)}</div>
 <div style="margin-top:16px">${panel('Twelve stories, one at a time', 'Blue is build time, yellow is the fresh-context review. In build order.', `<figure class="viz">${storyBars(d, { width: 1100 })}</figure>`)}</div><p class="src">All three charts: <code>metrics/run_metrics.json</code>, ${n.runs} runs, to ${dm(n.metricsTo)}.</p>`)}
 ${sec('Workflows', 'Four loops run the lifecycle', '', `<div class="pair">${loops}</div>`, 'loops')}
 ${sec('Prompts', 'Each stage started from a saved prompt', 'Word for word, so a run can be repeated.', `<div class="tw"><table><thead><tr><th>File</th><th>What it starts</th></tr></thead><tbody>${prompts}</tbody></table></div><p class="src">Session logs stay out of the repository. An excerpt is published only after the owner has read it. None is published yet.</p>`)}`);

@@ -52,6 +52,13 @@ describe('build-site: pages from the repository in place', () => {
     expect(d.asof).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     expect(out['index.html']).toContain(`As of ${dmy(d.asof)}`);
   });
+  it('defects are counted by the lifecycle\'s own rule, the same one the program dashboard uses: checker runs only', () => {
+    const runs: any[] = JSON.parse(readFileSync('metrics/run_metrics.json', 'utf8'));
+    const checkers = runs.filter((r) => ['review-doc', 'review-code', 'release-gate', 'run-program'].includes(r.skill));
+    expect(d.numbers.defects).toBe(checkers.reduce((a, r) => a + (typeof r.defects_caught === 'number' ? r.defects_caught : 0), 0));
+    expect(d.numbers.checkerRuns).toBe(checkers.length);
+    expect(readFileSync('program/dashboard/index.html', 'utf8')).toContain(`${d.numbers.defects} defects caught by checkers`);
+  });
   it('the build is the same twice: nothing reads the clock', () => {
     expect(build(load())).toEqual(out);
   });

@@ -21,7 +21,7 @@ data.
 
 ## The run, measured
 
-61 logged runs, 25 hours of agent time, 301 defects caught by checkers before a person had to
+61 logged runs, 25 hours of agent time, 137 defects caught by checkers in 26 review runs
 (`metrics/run_metrics.json`). 12 of 12 stories traced: every acceptance criterion has a passing test.
 
 ## What is where
