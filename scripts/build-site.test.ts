@@ -59,6 +59,10 @@ describe('build-site: pages from the repository in place', () => {
     expect(d.numbers.checkerRuns).toBe(checkers.length);
     expect(readFileSync('program/dashboard/index.html', 'utf8')).toContain(`${d.numbers.defects} defects caught by checkers`);
   });
+  it('no element carries two layout classes that fight: the header is never the document grid', () => {
+    for (const [p, h] of html) expect(h, p).not.toMatch(/<header class="[^"]*\bdoc\b/);
+    expect(out['site/docs/prd.html']).toContain('<aside class="toc" aria-label="Contents"><details open><summary>Contents');
+  });
   it('the build is the same twice: nothing reads the clock', () => {
     expect(build(load())).toEqual(out);
   });

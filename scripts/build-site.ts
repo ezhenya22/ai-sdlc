@@ -157,7 +157,7 @@ export function shell(d: Data, here: string, h: Head, body: string): string {
 <title>${esc(h.title.replace(/<[^>]+>/g, ''))} · AI-SDLC</title><meta name="description" content="An AI-assisted software development lifecycle, the skills that power it, and one app built with it.">
 <link rel="stylesheet" href="${rel('site/site.css')}"><link rel="stylesheet" href="${rel('site/phone.css')}"></head><body>
 <div id="prog"></div>
-<header class="band${h.kpis ? '' : ' doc'}"><div class="in">
+<header class="band${h.kpis ? '' : ' slim'}"><div class="in">
 <div class="bar"><a class="logo" href="${rel('index.html')}"><i></i>AI-SDLC</a><span class="rule"></span><span class="kick">${esc(h.kicker)}</span><span class="asof">As of ${esc(dmy(d.asof))}</span><span class="by">${BY}</span>
 <div class="theme" role="group" aria-label="Theme"><button type="button" data-t="auto">Auto</button><button type="button" data-t="light">Day</button><button type="button" data-t="dark">Night</button></div></div>
 <h1>${h.title}</h1>${h.lede ? `<p class="lede">${h.lede}</p>` : ''}${kpis}${h.acts ? `<div class="acts">${fill(h.acts)}</div>` : ''}
@@ -360,7 +360,7 @@ export function docs(d: Data, workflowsSource: string): { pages: Record<string, 
     const toc = doc.toc.filter((t) => t.level <= 3).map((t) => `<a class="l${t.level}" href="#${t.id}">${t.text}</a>`).join('');
     const minutes = Math.max(1, Math.round(doc.words / 220));
     pages[doc.out] = shell(d, doc.out, { kicker: `AI-SDLC · ${doc.kicker}`, title: esc(doc.title), tab: 'site/docs/index.html' },
-      `<div class="doc${doc.toc.length ? '' : ' solo'}">${doc.toc.length ? `<aside class="toc"><b>Contents · ${doc.toc.length} sections</b><input type="search" placeholder="Filter sections" aria-label="Filter sections">${toc}</aside>` : ''}
+      `<div class="doc${doc.toc.length ? '' : ' solo'}">${doc.toc.length ? `<aside class="toc" aria-label="Contents"><details open><summary>Contents · ${doc.toc.length} sections</summary><input type="search" placeholder="Filter sections" aria-label="Filter sections">${toc}</details></aside>` : ''}
 <article><div class="meta">${doc.meta.map(([k, v]) => `<span class="chip${k === 'Status' && /approved/.test(v) ? ' ok' : ''}">${esc(k)}: ${esc(v)}</span>`).join('')}<span class="chip">${minutes} min read</span>${doc.ids.length ? `<span class="chip">${doc.ids.length} linked ids</span>` : ''}<a class="chip" href="${gh(doc.path)}">Source: ${esc(doc.path)}</a></div>${doc.html}</article></div>`);
   }
   const groups = new Map<string, Doc[]>();

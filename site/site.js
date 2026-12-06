@@ -16,6 +16,10 @@
   if (prog) addEventListener('scroll', () => { const h = document.documentElement; prog.style.width = (100 * h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight)) + '%'; }, { passive: true });
   const toc = document.querySelector('.toc');
   if (toc) {
+    // In a narrow window the contents list is a bar on top: closed until tapped, and it closes again after a jump.
+    const fold = toc.querySelector('details'), narrow = () => matchMedia('(max-width: 980px)').matches;
+    if (fold && narrow()) fold.removeAttribute('open');
+    toc.addEventListener('click', (e) => { if (fold && narrow() && e.target.closest('a')) fold.removeAttribute('open'); });
     const links = [...toc.querySelectorAll('a')], byId = new Map(links.map((a) => [a.getAttribute('href').slice(1), a]));
     const heads = [...byId.keys()].map((id) => document.getElementById(id)).filter(Boolean);
     const spy = () => { let cur = heads[0]; for (const h of heads) { if (h.getBoundingClientRect().top < 130) cur = h; else break; } links.forEach((a) => a.classList.remove('on')); const a = cur && byId.get(cur.id); if (a) { a.classList.add('on'); if (a.offsetTop < toc.scrollTop || a.offsetTop > toc.scrollTop + toc.clientHeight - 40) toc.scrollTop = a.offsetTop - 80; } };
