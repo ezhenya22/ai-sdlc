@@ -60,7 +60,7 @@ export function timeline(title: string, lanes: Lane[], marks: Mark[], opts: { wi
     return `<text x="${left - 10}" y="${y + rowH / 2}" text-anchor="end" dominant-baseline="middle" font-size="${fs}" class="v">${esc(l.label)}</text>` +
       `<rect x="${(x1 + 1).toFixed(1)}" y="${y + 6}" width="${w.toFixed(1)}" height="${rowH - 13}" rx="5" fill="${l.color ?? 'var(--c1)'}"/>` +
       (l.note ? (w > l.note.length * fs * 0.56 + 16
-        ? `<text x="${(x1 + 10).toFixed(1)}" y="${y + rowH / 2}" dominant-baseline="middle" font-size="${fs - 1}" style="fill:#fff;font-weight:700">${esc(l.note)}</text>`
+        ? `<text x="${(x1 + 10).toFixed(1)}" y="${y + rowH / 2}" dominant-baseline="middle" font-size="${fs - 1}" style="fill:var(--panel);font-weight:700">${esc(l.note)}</text>`
         : `<text x="${(x1 + w + 8).toFixed(1)}" y="${y + rowH / 2}" dominant-baseline="middle" font-size="${fs - 1}" fill="var(--muted)" style="paint-order:stroke;stroke:var(--panel);stroke-width:5px">${esc(l.note)}</text>`) : '');
   }).join('');
   const ms = marks.map((m, i) => {

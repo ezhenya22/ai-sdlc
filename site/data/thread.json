@@ -69,7 +69,7 @@
   "comms": "A QR code on the shared screen and a short link in the chat. No sign-up, no app store.",
   "training": "Live and guided in the first five minutes.",
   "go_no_go": [
-   "hands-on testing passed",
+   "Hands-on testing passed",
    "0 Fix in every review record",
    "every 2-second live check passes",
    "no seat sees what it may not"
@@ -134,5 +134,12 @@
   ]
  },
  "live_on": "2026-12-03",
- "walkthrough_on": "2026-12-11"
+ "walkthrough_on": "2026-12-11",
+ "cut_short": {
+  "ST-08": "A new room starts as \"approval required\", the path the panel watches. \"Notice only\" is a second path.",
+  "ST-12": "MVP 1 makes no model calls, so the spend cap comes back with the first story that calls the model.",
+  "ST-13": "Held on purpose for CR-01: a rare defect goes through the change-request path first.",
+  "ST-19": "A cancel is not on the request, approve, book path. Its rules are already written in the PRD.",
+  "ST-21": "It depends on one open question and one open number. On panel day the fallback is a second window."
+ }
 }

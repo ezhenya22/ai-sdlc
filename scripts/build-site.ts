@@ -202,7 +202,7 @@ function landing(d: Data): string {
     acts: `<a class="btn sun" href="{{rel:app/}}">Open the live app</a><a class="btn alt" href="{{rel:site/present/index.html}}">Start the deck</a><a class="btn alt" href="${REPO}">Source on GitHub</a>`,
   }, `
 ${sec('The product', 'A travel request: ask, decide, book', 'A traveler asks, a manager decides, the traveler hands the approved trip to the agency. Each policy flag quotes the guideline word for word.',
-    `<div class="pair w"><div class="panel"><div class="ph"><h3>The path in four moves</h3><span class="sub">Captured on the live app, ${dm(d.showcase._meta?.captured_on ?? d.asof)}. Demo data.</span></div>
+    `<div class="pair w c"><div class="panel"><div class="ph"><h3>The path in four moves</h3><span class="sub">Captured on the live app, ${dm(d.showcase._meta?.captured_on ?? d.asof)}. Demo data.</span></div>
 <ol class="flow two"><li><b>Ask</b>One form, every field checked.</li><li><b>Flag</b>The guideline's own words.</li><li><b>Decide</b>On the manager's screen within 2 seconds.</li><li><b>Book</b>Hand-off, then the confirmation.</li></ol>
 <p style="margin-top:16px"><a class="btn" href="{{rel:site/app.html}}">See every screen</a></p></div>
 <div><div class="trio">${phone(`{{rel:${s[3]?.file ?? ''}}}`, 'The request form', { w: 190, ry: 26, rx: 4 })}${phone(`{{rel:${s[5]?.file ?? ''}}}`, 'A trip with its policy flag', { w: 230, ry: -18, rx: 5 })}${phone(`{{rel:${s[11]?.file ?? ''}}}`, 'The org report', { w: 190, ry: -34, rx: 4 })}</div><p class="hint">Drag a phone to turn it. Double-click puts it back.</p></div></div>`)}

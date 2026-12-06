@@ -78,7 +78,7 @@ a.tile h3::after { content: " →"; color: var(--c1); }
 
 /* panels and pairs */
 .panel { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 20px 22px; box-shadow: var(--sh-panel); min-width: 0; }
-.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; } .pair.w { grid-template-columns: 1.4fr 1fr; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; } .pair.w { grid-template-columns: 1.4fr 1fr; } .pair.c { align-items: center; }
 .panel > h3 { margin-bottom: 10px; } .panel ul, .panel ol { margin: 6px 0 0; padding-left: 20px; } .panel li { margin: 5px 0; }
 .src { font-size: 12.5px; color: var(--muted); margin-top: 10px; }
 
