@@ -17,6 +17,9 @@ The page shows the state as of `today`: a gate decision or a metrics entry dated
 The burndown counts outcomes (stories on accepted milestones, gates passed), never ticket updates.
 This tool is run by hand (or by a job the host sets up); no workflow in this repo rebuilds the page yet.
 Nothing is sent; the page is written to disk and nobody is notified.
+The look is the site's design system: the token values of site/tokens.css are written into this file for both themes,
+the two font families load from the site's own font files (system fonts stand in when they are not there), and the
+page links back to the site by relative path. It makes no other request.
 """
 import argparse
 import datetime as dt
@@ -251,50 +254,90 @@ def diff(prev, cur):
 
 
 # ── SVG ──────────────────────────────────────────────────────────────────────
+LANES = 6          # lane tokens --lane1 … --lane6: a workstream keeps one color everywhere on the page
+
+
+def lane_of(ws):
+    """Workstream id → lane class (ln1 … ln6), in plan order."""
+    return {wid: f'ln{i % LANES + 1}' for i, wid in enumerate(ws)}
+
+
 def gantt_svg(plan, res, today):
     ws, ms, deps, _ = P.index(plan)
     nodes, crit = res['nodes'], set(res['critical'])
+    lanes = lane_of(ws)
     rows = []
     for wid, w in ws.items():
-        rows.append(('ws', wid, w))
+        rows.append(('ws', wid, w, wid))
         mine = sorted((n for n in nodes.values() if n['kind'] == 'MS' and n['workstream'] == wid),
                       key=lambda n: (n['pd'] or n.get('fd') or dt.date.max, n['id']))
-        rows += [('MS', n['id'], n) for n in mine]
+        rows += [('MS', n['id'], n, wid) for n in mine]
         owed = sorted((n for n in nodes.values() if n['kind'] == 'DEP' and n['from'] == wid),
                       key=lambda n: (n['pd'] or dt.date.max, n['id']))
-        rows += [('DEP', n['id'], n) for n in owed]
+        rows += [('DEP', n['id'], n, wid) for n in owed]
     dates = [today] + [d for n in nodes.values() for d in (n['pd'], n.get('fd'), n.get('start_pd'), n.get('promise'),
                                                          n.get('done'), n.get('resolved')) if d]
     d0, d1 = min(dates) - dt.timedelta(days=3), max(dates) + dt.timedelta(days=4)
     span = max(1, (d1 - d0).days)
-    LW, W, RH, TOP = 340, 1220, 19, 30
-    H = TOP + RH * len(rows) + 8
-    x = lambda d: LW + (W - LW - 10) * (d - d0).days / span  # noqa: E731
+    # 1150 units wide: the chart's width inside its panel on a 1240px page, so 12 units of text are 12px there
+    LW, W, RH, TOP = 336, 1150, 24, 46
+    H = TOP + RH * len(rows) + 10
+    PW = W - LW - 12
+    x = lambda d: LW + PW * (d - d0).days / span  # noqa: E731
+    dia = lambda cx, cy, r=6: f'M{cx:.1f},{cy - r:.1f} l{r},{r} l-{r},{r} l-{r},-{r} z'  # noqa: E731
+
+    def mark(xr, xl, cy, text, cls=''):
+        """A direct label right of its mark; left of the mark when it would run past the right edge."""
+        cls += on_crit
+        wide = 7 * len(text) + 8
+        if xr + wide > W - 2 and xl - wide > LW:
+            return f'<text class="mark{cls}" text-anchor="end" x="{xl - 7:.1f}" y="{cy + 4:.1f}">{E(text)}</text>'
+        return f'<text class="mark{cls}" x="{xr + 7:.1f}" y="{cy + 4:.1f}">{E(text)}</text>'
+
     out = [f'<svg class="gantt" viewBox="0 0 {W} {H}" role="img" aria-label="Timeline derived from the plan" '
-           f'xmlns="http://www.w3.org/2000/svg">']
+           f'xmlns="http://www.w3.org/2000/svg">',
+           '<defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">'
+           '<line class="hatch-ln" x1="1.5" y1="0" x2="1.5" y2="6"/></pattern>'
+           f'<clipPath id="lab"><rect x="0" y="0" width="{LW - 10}" height="{H}"/></clipPath></defs>']
+    if PW / span >= 4:                               # weekends tinted, while a day is wide enough to see
+        d = d0
+        while d < d1:
+            if d.weekday() >= 5:
+                out.append(f'<rect class="wk" x="{x(d):.1f}" y="{TOP - 6}" width="{PW / span:.1f}" height="{H - TOP + 2}"/>')
+            d += dt.timedelta(days=1)
+    for i, (kind, rid, n, wid) in enumerate(rows):   # row bands under the grid and every mark
+        y = TOP + i * RH
+        if kind == 'ws':
+            out.append(f'<rect class="wsrow" x="0" y="{y}" width="{W}" height="{RH}"/>')
+        elif rid in crit:
+            out.append(f'<rect class="critrow" x="0" y="{y}" width="{W}" height="{RH}"/>')
+        out.append(f'<rect class="lane {lanes[wid]}" x="0" y="{y}" width="{6 if kind == "ws" else 3}" height="{RH}"/>')
     step = 7 if span <= 120 else 14 if span <= 240 else 28
     d = d0 + dt.timedelta(days=(7 - d0.weekday()) % 7)
     while d <= d1:
         out.append(f'<line class="grid" x1="{x(d):.1f}" y1="{TOP - 6}" x2="{x(d):.1f}" y2="{H - 4}"/>'
-                   f'<text class="tick" x="{x(d) + 2:.1f}" y="{TOP - 10}">{d:%b} {d.day}</text>')
+                   f'<text class="tick" x="{x(d) + 3:.1f}" y="{TOP - 11}">{d:%b} {d.day}</text>')
         d += dt.timedelta(days=step)
-    tx = x(today)
-    out.append(f'<line class="today" x1="{tx:.1f}" y1="{TOP - 20}" x2="{tx:.1f}" y2="{H - 4}"/>'
-               f'<text class="tick today-t" x="{tx + 3:.1f}" y="{TOP - 20}">today {today}</text>')
-    k = 0
-    for i, (kind, rid, n) in enumerate(rows):
+    tx, tag = x(today), f'today {today}'
+    tw = 7 * len(tag) + 12
+    tag_x = tx - tw if tx + tw > W - 2 else tx
+    out.append(f'<line class="today" x1="{tx:.1f}" y1="4" x2="{tx:.1f}" y2="{H - 4}"/>'
+               f'<rect class="today-tag" x="{tag_x:.1f}" y="3" width="{tw}" height="18" rx="4"/>'
+               f'<text class="today-t" x="{tag_x + 6:.1f}" y="16">{tag}</text>')
+    k, on_crit = 0, ''
+    for i, (kind, rid, n, wid) in enumerate(rows):
         y = TOP + i * RH
         cy = y + RH / 2
+        on_crit = ' oncrit' if kind != 'ws' and rid in crit else ''    # the label's halo takes the row's color
         if kind == 'ws':
-            out.append(f'<rect class="wsrow" x="0" y="{y}" width="{W}" height="{RH}"/>'
-                       f'<text class="wslabel" x="6" y="{cy + 4:.1f}">{E(rid)} {E(str(n.get("name") or ""))} · {E(str(n.get("owner")))} · '
+            out.append(f'<text class="wslabel" x="14" y="{cy + 4:.1f}">{E(rid)} {E(str(n.get("name") or ""))} · {E(str(n.get("owner")))} · '
                        f'{E(str(n.get("time_zone")))}</text>')
             continue
         k += 1
         title = n['title'] if len(n['title']) <= 40 else n['title'][:39] + '…'
         cls = ' crit' if rid in crit else ''
         tag = ' · critical (zero or negative float)' if rid in crit else ''
-        out.append(f'<text class="rowlabel{cls}" x="6" y="{cy + 4:.1f}"><tspan class="num">T{k}</tspan> '
+        out.append(f'<text class="rowlabel{cls}" clip-path="url(#lab)" x="12" y="{cy + 4:.1f}"><tspan class="num">T{k}</tspan> '
                    f'{E(rid)} {E(title)}</text>')
         if kind == 'MS':
             if not n['pd'] and not n['done']:
@@ -306,27 +349,33 @@ def gantt_svg(plan, res, today):
                 continue
             if not n['pd']:                          # done without ever having a committed date: only the done mark
                 b = x(n['done'])
-                out.append(f'<path class="done" d="M{b:.1f},{cy - 6:.1f} l6,6 l-6,6 l-6,-6 z"><title>{E(rid)} {E(n["title"])} · '
+                out.append(f'<path class="done{cls}" d="{dia(b, cy)}"><title>{E(rid)} {E(n["title"])} · '
                            f'done {n["done"]} (it never had a committed date)</title></path>'
-                           f'<text class="mark" x="{b + 8:.1f}" y="{cy + 4:.1f}">✓ done {n["done"]}</text>')
+                           + mark(b + 6, b - 6, cy, f'✓ done {n["done"]}'))
                 continue
             a, b = x(n['start_pd'] or n['pd']), x(n['pd'])
             tip = (f'{rid} {n["title"]} · owner {n["owner"]} · planned {n["start_pd"]} → {n["pd"]} · forecast {n.get("fd")}'
                    + (f' · float {n["float"]} d' if n['float'] is not None else '') + tag
                    + (f' · done {n["done"]}' if n['done'] else ''))
-            state = 'done' if n['done'] else ('critbar' if rid in crit else 'bar')
+            ahead = not n['done'] and (n['start_pd'] or n['pd']) > today    # its window opens after today: hatched
+            state = f'done{cls}' if n['done'] else 'critbar' if rid in crit else 'bar soon' if ahead else 'bar'
+            fill = ' fill="url(#hatch)"' if state == 'bar soon' else ''
             if b - a < 3:
-                out.append(f'<path class="{state}" d="M{b:.1f},{cy - 6:.1f} l6,6 l-6,6 l-6,-6 z"><title>{E(tip)}</title></path>')
+                out.append(f'<path class="{state}"{fill} d="{dia(b, cy)}"><title>{E(tip)}</title></path>')
+                a, right = b - 6, b + 6
             else:
-                out.append(f'<rect class="{state}" x="{a:.1f}" y="{y + 4}" width="{b - a:.1f}" height="{RH - 8}" rx="3">'
+                out.append(f'<rect class="{state}"{fill} x="{a:.1f}" y="{y + 5}" width="{b - a:.1f}" height="{RH - 10}" rx="4">'
                            f'<title>{E(tip)}</title></rect>')
+                right = b
             if n['done']:
-                out.append(f'<text class="mark" x="{b + 8:.1f}" y="{cy + 4:.1f}">✓ done {n["done"]}</text>')
+                out.append(mark(right, a, cy, f'✓ done {n["done"]}'))
             elif n.get('fd') and n['fd'] > n['pd']:
                 s = (n['fd'] - n['pd']).days
-                out.append(f'<rect class="slip" x="{b:.1f}" y="{y + 4}" width="{x(n["fd"]) - b:.1f}" height="{RH - 8}" rx="2">'
+                out.append(f'<rect class="slip" x="{b:.1f}" y="{y + 5}" width="{x(n["fd"]) - b:.1f}" height="{RH - 10}" rx="3">'
                            f'<title>{E(rid)} forecast {n["fd"]}, {s} days after its date {n["pd"]}</title></rect>'
-                           f'<text class="mark bad" x="{x(n["fd"]) + 4:.1f}" y="{cy + 4:.1f}">+{s} d</text>')
+                           + mark(x(n['fd']), a, cy, f'+{s} d', ' bad'))
+            else:
+                out.append(mark(right, a, cy, f'due {n["pd"]}'))
         else:
             need, pr = n['pd'], n['promise']
             if not need:
@@ -337,27 +386,33 @@ def gantt_svg(plan, res, today):
                    + (f' · float {n["float"]} d' if n['float'] is not None else '') + tag)
             if n['status'] == 'resolved':
                 rx = x(n['resolved'] or need)
-                out.append(f'<path class="dep-need" d="M{nx:.1f},{cy - 5:.1f} l5,5 l-5,5 l-5,-5 z"><title>{E(tip)}</title></path>'
-                           f'<text class="mark good" x="{rx - 4:.1f}" y="{cy + 4:.1f}">✓</text>'
-                           f'<text class="mark" x="{nx + 9:.1f}" y="{cy + 4:.1f}">resolved {n["resolved"] or ""}</text>')
+                if abs(rx - nx) >= 3:
+                    out.append(f'<line class="deprule" x1="{min(nx, rx):.1f}" y1="{cy:.1f}" x2="{max(nx, rx):.1f}" y2="{cy:.1f}"/>'
+                               f'<circle class="dep-res" cx="{rx:.1f}" cy="{cy:.1f}" r="4"/>')
+                out.append(f'<path class="dep-need res{cls}" d="{dia(nx, cy, 5)}"><title>{E(tip)}</title></path>'
+                           + mark(max(nx, rx) + 5, min(nx, rx) - 5, cy, f'✓ resolved {n["resolved"] or ""}'.rstrip()))
                 continue
             if pr and pr > need:
-                out.append(f'<line class="sliprule" x1="{nx:.1f}" y1="{cy:.1f}" x2="{x(pr):.1f}" y2="{cy:.1f}"/>'
-                           f'<text class="mark bad" x="{x(pr) + 7:.1f}" y="{cy + 4:.1f}">slip {(pr - need).days} d</text>')
+                out.append(f'<line class="sliprule" x1="{nx:.1f}" y1="{cy:.1f}" x2="{x(pr):.1f}" y2="{cy:.1f}"/>')
             elif pr:
                 out.append(f'<line class="deprule" x1="{min(nx, x(pr)):.1f}" y1="{cy:.1f}" x2="{max(nx, x(pr)):.1f}" y2="{cy:.1f}"/>')
-            depcls = 'dep-need crit' if rid in crit else 'dep-need'
-            out.append(f'<path class="{depcls}" d="M{nx:.1f},{cy - 6:.1f} l6,6 l-6,6 l-6,-6 z"><title>{E(tip)}</title></path>')
+            out.append(f'<path class="dep-need{cls}" d="{dia(nx, cy)}"><title>{E(tip)}</title></path>')
             if pr:
-                out.append(f'<circle class="dep-promise" cx="{x(pr):.1f}" cy="{cy:.1f}" r="4"><title>{E(tip)}</title></circle>')
+                out.append(f'<circle class="dep-promise" cx="{x(pr):.1f}" cy="{cy:.1f}" r="3"><title>{E(tip)}</title></circle>')
+            lo, hi = (min(nx, x(pr)), max(nx, x(pr))) if pr else (nx, nx)
+            if pr and pr > need:
+                out.append(mark(hi + 4, lo - 6, cy, f'slip {(pr - need).days} d', ' bad'))
+            elif pr:
+                out.append(mark(hi + 6, lo - 6, cy, f'needed {need}'))
             else:
-                out.append(f'<text class="mark bad" x="{nx + 9:.1f}" y="{cy + 4:.1f}">no promise</text>')
+                out.append(mark(hi + 6, lo - 6, cy, 'no promise', ' bad'))
     out.append('</svg>')
     return '\n'.join(out)
 
 
 def burndown_svg(series, today):
-    W, H, L, B, T, R = 560, 220, 34, 26, 22, 86
+    # 500 units wide: the chart's width in its panel on a 1240px page, so 12 units of text are 12px there
+    W, H, L, B, T, R = 500, 236, 34, 28, 26, 96
     pts = [d for s in ('planned', 'forecast', 'actual') for d, _ in series[s]]
     if not pts or not series['total']:
         return '<p class="muted">No outcomes in the plan yet (no stories on milestones, no gates).</p>'
@@ -388,84 +443,282 @@ def burndown_svg(series, today):
         out.append(f'<path class="{cls}" d="{step(s)}"/>')
         lx, lv = s[-1]
         if name == 'actual':                         # ends at today, mid-chart: its label sits above the today line
-            ax, anchor = (x(lx) + 4, 'start') if x(lx) < W - R - 90 else (x(lx) - 4, 'end')
-            out.append(f'<text class="dl" x="{ax:.1f}" y="{T - 5}" text-anchor="{anchor}">actual {lv} left · today {today}</text>')
+            room = W - x(lx)                         # the label goes right of the line when it fits there, else left
+            ax, anchor = (x(lx) + 4, 'start') if room >= 226 or room >= x(lx) else (x(lx) - 4, 'end')
+            out.append(f'<circle class="end" cx="{x(lx):.1f}" cy="{y(lv):.1f}" r="4"/>')
+            out.append(f'<text class="dl" x="{ax:.1f}" y="{T - 8}" text-anchor="{anchor}">actual {lv} left · today {today}</text>')
         else:                                        # planned and forecast end at the right: labels in the right gutter
             gutter.append([y(lv) + 4, f'{name} {lv}'])
         for d, v in s:
             out.append(f'<circle class="hit" cx="{x(d):.1f}" cy="{y(v):.1f}" r="6"><title>{name}: {v} of {tot} outcomes left on {d}</title></circle>')
     gutter.sort()
     for i in range(len(gutter) - 2, -1, -1):         # never closer than one text line: push the upper label up
-        if gutter[i + 1][0] - gutter[i][0] < 12:
-            gutter[i][0] = gutter[i + 1][0] - 12
+        if gutter[i + 1][0] - gutter[i][0] < 15:
+            gutter[i][0] = gutter[i + 1][0] - 15
     for ly, text in gutter:
-        out.append(f'<text class="dl" x="{W - R + 6}" y="{ly:.1f}">{text}</text>')
+        out.append(f'<text class="dl" x="{W - R + 8}" y="{ly:.1f}">{text}</text>')
     out.append('</svg>')
     return '\n'.join(out)
 
 
 # ── page ─────────────────────────────────────────────────────────────────────
-CSS = """
-:root{--wm-blue:#0053e2;--wm-navy:#001e60;--wm-yellow:#ffc220;
---bg:#f5f7fb;--panel:#fff;--ink:#0e1630;--muted:#4c5873;--line:#d8dfeb;--chip:#eef2fa;
---accent:var(--wm-blue);--accent2:var(--wm-navy);--hi:var(--wm-yellow);--hi-ink:var(--wm-navy);
---good:#1c7a3a;--warn:#955700;--bad:#b3261e;--bar:var(--wm-blue);--done:#a3afc6;--crit:var(--wm-yellow);--crit-stroke:var(--wm-navy)}
-@media (prefers-color-scheme:dark){:root{--bg:#0a1024;--panel:#111a33;--ink:#e8edf9;--muted:#a6b2cb;--line:#27324f;--chip:#1a2547;
---accent:#78a8ff;--accent2:#ffc220;--hi-ink:#0a1024;--good:#62c98e;--warn:#f2b552;--bad:#ff8a80;--bar:#4f8cff;--done:#4f5c7a;--crit-stroke:#ffc220}}
+# The look is the site's design system. The token values below are the ones in site/tokens.css, written here so the
+# page stays one file: change a color there, change it here, re-render. Hex values live in these two blocks only;
+# every rule and every tag below names a token. Lane, selected-control and on-band status tokens are added for this page.
+SITE = '../..'     # from program/dashboard/ up to the site root: font files and the links back to the site
+BYLINE = 'Eugene Tarasov'
+SITE_PAGES = [('index.html', 'Overview'), ('site/app.html', 'Product'), ('site/lifecycle.html', 'Lifecycle'),
+              ('site/skills.html', 'Skills'), ('site/docs/index.html', 'Documents'), ('site/how-i-decide.html', 'Decisions'),
+              ('site/architecture.html', 'Architecture'), (None, 'Program'), ('site/present/index.html', 'Deck')]
+VIEW_IDS = ['exec', 'eng', 'owner', 'timeline', 'sources']
+
+FONTS = ''.join(
+    f'@font-face{{font-family:"{fam}";src:url("{SITE}/site/assets/{f}") format("woff2");font-weight:{w};font-display:swap}}\n'
+    for fam, f, w in (('DM Sans', 'dm-sans-latin.woff2', '400 700'), ('Plex Cond', 'plex-cond-600-latin.woff2', '600'),
+                      ('Plex Cond', 'plex-cond-700-latin.woff2', '700')))
+
+LIGHT = """color-scheme:light;
+--band:#001e60;--band-line:#2f58b8;--band-tile:#0a2c78;--band-muted:#c9dbf7;--band-ink:#ffffff;--band-on:#001e60;--spark:#ffc220;
+--band-red:#ff8a7c;--band-green:#3fd0a4;--band-amber:#f3a65a;
+--ground:#e4f1fb;--panel:#ffffff;--panel2:#f3f8fd;--line:#cfe0f3;--line2:#a9c6e8;--th-bg:#e1eefb;--chip-bg:#e8f1fb;
+--ink:#001e60;--ink2:#2e4479;--muted:#566894;--faint:#8696b8;--link:#0053e2;
+--red:#b3332e;--red-bg:#fdeeec;--red-border:#eec4c0;--green:#1d6b4c;--green-bg:#e9f6f0;--green-border:#b7dfcd;
+--amber:#8a5d12;--amber-bg:#fdf3e2;--amber-border:#e6d2a8;
+--sh-panel:0 1px 2px rgba(0,30,96,.06),0 8px 22px rgba(0,30,96,.07);
+--c1:#0053e2;--c2:#001e60;--c3:#4dbdf5;--c4:#ffc220;--track:#d3e9f9;
+--lane1:#0053e2;--lane2:#4dbdf5;--lane3:#001e60;--lane4:#2f58b8;--lane5:#a9c6e8;--lane6:#566894;
+--sel-bg:#001e60;--sel-ink:#ffffff;--crit-row:#fff1c9;"""
+
+DARK = """color-scheme:dark;
+--band:#000b2b;--band-line:#2f58b8;--band-tile:#001e60;--band-muted:#9db5e0;
+--ground:#00123f;--panel:#001e60;--panel2:#082b74;--line:#1c3f8e;--line2:#2f58b8;--th-bg:#0e3690;--chip-bg:#0e3690;
+--ink:#ffffff;--ink2:#d3e2fa;--muted:#9db5e0;--faint:#6f8ac0;--link:#8cc4ff;
+--red:#ff8a7c;--red-bg:#3a1a2a;--red-border:#6a2a3a;--green:#3fd0a4;--green-bg:#06304a;--green-border:#1d5f6a;
+--amber:#f3a65a;--amber-bg:#33264a;--amber-border:#7a5a3a;
+--sh-panel:0 1px 0 rgba(0,0,0,.35),0 8px 22px rgba(0,0,0,.3);
+--c1:#4dbdf5;--c2:#ffffff;--c3:#5b93ff;--c4:#ffc220;--track:#0e3690;
+--lane1:#4dbdf5;--lane2:#5b93ff;--lane3:#ffffff;--lane4:#a9ddf7;--lane5:#6f8ac0;--lane6:#c9dbf7;
+--sel-bg:#ffc220;--sel-ink:#001e60;--crit-row:#4a3f12;"""
+
+BASE_CSS = """
+:root{--f-sans:"DM Sans",system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+--f-num:"Plex Cond","DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--f-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;--r:12px}
 *{box-sizing:border-box}html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:13px/1.4 "DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
-*,*::before,*::after{animation:none!important;transition:none!important}
-header{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding:10px 20px;background:var(--panel);border-bottom:3px solid var(--wm-blue)}
-header h1{font-size:17px;margin:0}header .sub{color:var(--muted)}
-.label{background:var(--hi);color:var(--wm-navy);font-weight:700;padding:2px 8px;border-radius:4px;font-size:12px}
-.pill{font-weight:700;padding:3px 10px;border-radius:999px;border:2px solid currentColor}
-.s-off{color:var(--bad)}.s-risk{color:var(--warn)}.s-on{color:var(--good)}.s-unk{color:var(--muted)}
-.tabs{display:flex;gap:4px;padding:8px 20px 0;flex-wrap:wrap}
-.tabs label{padding:6px 12px;border:1px solid var(--line);border-bottom:none;border-radius:6px 6px 0 0;background:var(--chip);cursor:pointer;font-weight:600}
-input[name=tab]{position:absolute;opacity:0;pointer-events:none}
-.view{display:none;padding:14px 20px;background:var(--panel);border-top:1px solid var(--line);min-height:560px}
-#t1:checked~main #v1,#t2:checked~main #v2,#t3:checked~main #v3,#t4:checked~main #v4,#t5:checked~main #v5{display:block}
-#t1:checked~.tabs label[for=t1],#t2:checked~.tabs label[for=t2],#t3:checked~.tabs label[for=t3],#t4:checked~.tabs label[for=t4],#t5:checked~.tabs label[for=t5]{background:var(--panel);color:var(--accent);border-color:var(--accent)}
-input[name=tab]:focus-visible+label{outline:2px solid var(--accent)}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px 22px}.eng{display:grid;grid-template-columns:0.95fr 1.65fr 0.8fr;gap:14px 18px}
-.tight li{padding:2px 0;font-size:12px}.deps td{font-size:12px;padding:2px 5px;line-height:1.3}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 22px}
-h2{font-size:14px;margin:0 0 6px;color:var(--accent2)}h3{font-size:13px;margin:10px 0 4px}
-.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:14px}
-.kpi{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--bg)}
-.kpi>b{display:block;font-size:20px;line-height:1.2}.kpi>span{color:var(--muted);font-size:12px}
-ol.n{list-style:none;padding:0;margin:0}ol.n li{display:flex;gap:8px;padding:4px 0;border-bottom:1px solid var(--line)}
-.num{display:inline-block;min-width:28px;text-align:center;font-weight:700;font-size:11px;background:var(--wm-navy);color:#fff;border-radius:4px;padding:1px 4px;height:18px}
-@media (prefers-color-scheme:dark){.num{background:var(--hi);color:var(--wm-navy)}}
-.chip{font-size:11px;font-weight:700;padding:1px 6px;border-radius:4px;background:var(--chip);white-space:nowrap}
-.c-overdue{color:var(--bad)}.c-nopromise{color:var(--warn)}.c-due{color:var(--accent)}
-.muted{color:var(--muted)}.bad{color:var(--bad);fill:var(--bad)}.good{color:var(--good);fill:var(--good)}
-table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:4px 6px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-size:12px;color:var(--muted);font-weight:600}
-.stages{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 8px}.stage{flex:1;min-width:92px;border:1px solid var(--line);border-radius:6px;padding:6px;background:var(--bg)}
-.stage.passed{border-color:var(--good)}.stage b{display:block}
-svg text{fill:var(--ink);font:11px "DM Sans",system-ui,sans-serif}
-.gantt{width:100%;height:auto}.grid{stroke:var(--line);stroke-width:1}.tick{fill:var(--muted)!important;font-size:10px!important}
-.today{stroke:var(--accent);stroke-width:1.5;stroke-dasharray:4 3}.today-t{fill:var(--accent)!important}
-.wsrow{fill:var(--chip)}.wslabel{font-weight:700;fill:var(--accent2)!important}
-.rowlabel .num{fill:var(--muted)}.rowlabel.crit{font-weight:700}
-.bar{fill:var(--bar)}.critbar{fill:var(--crit);stroke:var(--crit-stroke);stroke-width:1.5}.done{fill:var(--done)}
-.slip{fill:none;stroke:var(--bad);stroke-width:1.5;stroke-dasharray:3 2}.sliprule{stroke:var(--bad);stroke-width:2}
-.deprule{stroke:var(--muted);stroke-width:1.5}.dep-need{fill:var(--panel);stroke:var(--ink);stroke-width:1.5}
-.dep-need.crit{fill:var(--crit);stroke:var(--crit-stroke)}.dep-promise{fill:var(--ink)}
-.mark{font-size:10px!important}.opentxt{font-style:italic;fill:var(--warn)!important}
-.burn{width:100%;max-width:560px;height:auto}.l-plan,.l-fc,.l-act{fill:none;stroke-width:2}
-.l-plan{stroke:var(--muted);stroke-dasharray:2 3}.l-fc{stroke:var(--accent2);stroke-dasharray:6 3}.l-act{stroke:var(--accent)}
-.hit{fill:transparent}.dl{font-size:10px!important}
-.legend{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin:6px 0}
-.sw{display:inline-block;width:18px;height:10px;border-radius:2px;vertical-align:middle;margin-right:4px}
-footer{padding:10px 20px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
-code{font-size:12px}
-@media (max-width:900px){.eng,.grid2,.grid3{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}}
-@media print{.view{display:block!important;page-break-after:always}.tabs{display:none}}
+body{background:var(--ground);color:var(--ink);font:14px/1.45 var(--f-sans);text-wrap:pretty;-webkit-font-smoothing:antialiased}
+a{color:var(--link);text-underline-offset:3px}h1,h2{margin:0;line-height:1.2;text-wrap:balance}p{margin:0}
+code{font:.9em var(--f-mono);background:var(--chip-bg);padding:1px 4px;border-radius:5px;white-space:nowrap}
+[hidden]{display:none!important}.muted{color:var(--muted)}
+.in{max-width:1240px;margin:0 auto;padding-left:24px;padding-right:24px}
+
+/* the band: navy in both themes. Logo, rule, kicker, title, one line, and a KPI strip with exactly one hero */
+.band{background:var(--band);color:var(--band-ink)}.band .in{padding-top:14px;padding-bottom:20px}
+.bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{display:inline-flex;align-items:center;gap:9px;font:700 18px var(--f-num);color:var(--band-ink);text-decoration:none;letter-spacing:.02em}
+.logo i{width:9px;height:22px;border-radius:3px;background:var(--spark)}
+.bar .rule{width:1px;height:22px;background:var(--band-line)}
+.kick{font:700 12.5px var(--f-num);letter-spacing:.1em;text-transform:uppercase;color:var(--spark)}
+.label{font:700 12px/1.6 var(--f-num);letter-spacing:.05em;background:var(--spark);color:var(--band-on);padding:0 9px;border-radius:4px}
+.bar .asof{margin-left:auto}.bar .asof,.bar .by{color:var(--band-muted);font:600 13px var(--f-num)}
+.theme{display:inline-flex;border:1px solid var(--band-line);border-radius:999px;overflow:hidden}
+.theme button{all:unset;cursor:pointer;font:600 12.5px var(--f-num);color:var(--band-muted);padding:4px 11px}
+.theme button[aria-pressed="true"]{background:var(--spark);color:var(--band-on)}
+.theme button:focus-visible{outline:2px solid var(--band-ink);outline-offset:-2px}
+.band h1{font-size:clamp(26px,3vw,36px);font-weight:500;letter-spacing:-.015em;margin-top:16px}
+.lede{font-size:16px;line-height:1.4;color:var(--band-muted);max-width:900px;margin-top:6px}
+.kpis{display:grid;grid-template-columns:1.45fr 1.2fr repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}
+.kpi{border:1px solid var(--band-line);border-radius:12px;padding:11px 14px 10px;background:var(--band-tile);min-width:0}
+.kpi span{display:block;font:700 11.5px/1.2 var(--f-num);letter-spacing:.1em;text-transform:uppercase;color:var(--band-muted)}
+.kpi b{display:block;font:700 28px/1.25 var(--f-num);font-variant-numeric:tabular-nums;white-space:nowrap}
+.kpi i{display:block;font-style:normal;font-size:12.5px;line-height:1.3;color:var(--band-muted)}
+.kpi.long b{font-size:20px;line-height:1.15;white-space:normal;margin:5px 0 4px}
+.kpi.hero{border-color:var(--spark);border-top-width:4px}.kpi.hero span{color:var(--spark)}.kpi.hero b{font-size:40px;line-height:1.12}
+.kpi.s-off b{color:var(--band-red)}.kpi.s-risk b{color:var(--band-amber)}.kpi.s-on b{color:var(--band-green)}.kpi.s-unk b{color:var(--band-muted)}
+
+/* one navigation in two rows: the site's pages (links, light), then this board's five views (card tabs, sticky) */
+.site{border-bottom:1px solid var(--line)}
+.site .in{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding-top:9px;padding-bottom:9px}
+.navk{font:700 11.5px var(--f-num);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-right:6px}
+.site a{font-size:13.5px;font-weight:600;color:var(--ink2);text-decoration:none;padding:3px 11px;border:1px solid var(--line);border-radius:9px;background:var(--panel);transition:border-color .12s ease-out}
+.site a[aria-current="page"]{color:var(--ink);font-weight:700;border-color:var(--spark);border-bottom-width:3px;padding-bottom:1px;background:var(--panel2)}
+.site .hint{margin-left:auto;font:600 12.5px var(--f-num);color:var(--muted)}
+.tabs{position:sticky;top:0;z-index:20;background:var(--ground);border-bottom:1px solid var(--line)}
+.tabs .in{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.3fr);gap:8px;padding-top:9px;padding-bottom:9px}
+.tabs a{position:relative;display:block;text-decoration:none;color:var(--ink);border:1.5px solid var(--line);border-radius:11px;padding:7px 12px 8px;background:var(--panel);min-width:0;transition:border-color .12s ease-out}
+.tabs a b{display:block;font-size:15px;line-height:1.2;padding-right:38px}
+.tabs a small{display:block;font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tabs a .n{position:absolute;top:7px;right:10px;font:700 12.5px/1.5 var(--f-num);font-variant-numeric:tabular-nums;background:var(--chip-bg);border:1px solid var(--line2);border-radius:999px;padding:0 8px}
+.tabs a .n.hot{background:var(--red-bg);border-color:var(--red-border);color:var(--red)}
+.site a:hover,.tabs a:hover{border-color:var(--c1)}
+.tabs a[aria-selected="true"]{border-color:var(--spark);border-bottom-width:4px;padding-bottom:5.5px;background:var(--panel2)}
+.site a:focus-visible,.tabs a:focus-visible,.seg button:focus-visible,.fbar .reset:focus-visible{outline:3px solid var(--c1);outline-offset:2px}
+
+/* views and panels: the title on the left, how to read it and where it comes from on the right */
+main{max-width:1240px;margin:0 auto;padding:16px 24px 26px}
+.js .view{display:none}.js .view.on{display:block}
+.view>*+*{margin-top:14px}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}.pair.w{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+.grid3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr);gap:14px;align-items:start}
+.eng{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr);gap:14px;align-items:start}
+.eng .a{grid-column:1;grid-row:1}.eng .deps{grid-column:2;grid-row:1/span 2}.eng .next{grid-column:1;grid-row:2}
+.stack{display:grid;gap:14px;min-width:0}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;box-shadow:var(--sh-panel);min-width:0}
+.panel.lead{border-left:4px solid var(--spark)}
+.ph{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 14px;margin-bottom:10px}
+.ph h2{font-size:16px;font-weight:700;white-space:nowrap}.ph .sub{flex:1 1 190px;min-width:0;font-size:12.5px;line-height:1.35;color:var(--muted);text-align:right}
+.src{font-size:12.5px;color:var(--muted);margin-top:10px}
+.read{background:var(--green-bg);border:1px solid var(--green-border);border-left:4px solid var(--green);border-radius:8px;padding:8px 13px;font-size:13.5px;margin-bottom:10px}
+.read b{color:var(--green)}
+.callout{border-left:5px solid var(--spark);background:var(--panel2);border-radius:0 9px 9px 0;padding:9px 14px;margin-bottom:10px}
+
+/* numbered lists: every item carries a number a reader can point at */
+ol.n{list-style:none;padding:0;margin:0}
+ol.n li{display:flex;gap:9px;align-items:baseline;padding:6px 0;border-bottom:1px solid var(--line)}ol.n li:last-child{border-bottom:0;padding-bottom:0}
+ol.n li>span:last-child{min-width:0;overflow-wrap:anywhere}
+.num{flex:none;display:inline-block;min-width:31px;text-align:center;font:700 12px/1.55 var(--f-num);font-variant-numeric:tabular-nums;background:var(--th-bg);color:var(--ink);border-radius:5px;padding:0 5px}
+ol.n b,td b{font-family:var(--f-num);font-variant-numeric:tabular-nums}
+
+/* chips: a color always means the same thing */
+.chip{display:inline-block;border-radius:999px;padding:0 9px;font:700 12px/1.6 var(--f-num);font-variant-numeric:tabular-nums;background:var(--chip-bg);color:var(--ink);border:1px solid var(--line2);white-space:nowrap}
+.chip.ok{background:var(--green-bg);border-color:var(--green-border);color:var(--green)}
+.chip.gap,.chip.c-overdue{background:var(--red-bg);border-color:var(--red-border);color:var(--red)}
+.chip.warn,.chip.c-due,.chip.c-nopromise{background:var(--amber-bg);border-color:var(--amber-border);color:var(--amber)}
+.chip.proposed{background:transparent;border:1px dashed var(--line2);color:var(--muted)}
+.chip.soon{background:repeating-linear-gradient(135deg,var(--chip-bg) 0 4px,var(--panel) 4px 8px);color:var(--ink2)}
+.chip.crit{background:var(--spark);border-color:var(--spark);color:var(--band-on)}
+.key{display:flex;gap:6px 8px;flex-wrap:wrap;align-items:center;margin-top:16px}
+
+/* tables: dense, a sticky head inside its own scroll box, numbers right-aligned in the numeral face */
+.tw{border:1px solid var(--line);border-radius:10px;background:var(--panel);overflow-x:auto}
+.tw.scroll{max-height:660px;overflow:auto}.tw.scroll th{position:sticky;top:0;z-index:2}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;vertical-align:top;padding:6px 10px;border-bottom:1px solid var(--line);font-size:13.5px;line-height:1.35}
+th{background:var(--th-bg);font:700 11.5px/1.4 var(--f-num);letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+td.r,th.r{text-align:right}td.r,td.d{font-family:var(--f-num);font-variant-numeric:tabular-nums;white-space:nowrap}
+td.bad{color:var(--red);font-weight:700}td .muted{font-size:12.5px}
+.ln1{--lane:var(--lane1)}.ln2{--lane:var(--lane2)}.ln3{--lane:var(--lane3)}.ln4{--lane:var(--lane4)}.ln5{--lane:var(--lane5)}.ln6{--lane:var(--lane6)}
+td.lane{border-left:4px solid var(--lane)}
+.fbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.fbar input{font:inherit;padding:5px 12px;border:1px solid var(--line2);border-radius:999px;background:var(--panel);color:var(--ink);width:220px}
+.seg{display:inline-flex;border:1px solid var(--line2);border-radius:999px;overflow:hidden}
+.seg button,.fbar .reset{all:unset;cursor:pointer;padding:4px 12px;font:600 13px var(--f-num);color:var(--ink2)}
+.seg button[aria-pressed="true"]{background:var(--sel-bg);color:var(--sel-ink)}
+.fbar .reset{color:var(--link);padding:4px 2px}
+.count{font:600 13px var(--f-num);font-variant-numeric:tabular-nums;color:var(--muted);margin-left:auto}.count.on{color:var(--amber);font-weight:700}
+html:not(.js) .fbar input,html:not(.js) .seg,html:not(.js) .fbar .reset{display:none}
+
+/* the gate strip: green top edge = passed, hatched = not passed yet */
+.stages{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.stage{position:relative;border:1px solid var(--line);border-radius:9px;padding:11px 8px 8px;background:var(--panel2);font-size:12.5px;line-height:1.35;min-width:0;overflow:hidden;overflow-wrap:break-word}
+.stage::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:repeating-linear-gradient(135deg,var(--muted) 0 3px,var(--panel2) 3px 6px)}
+.stage.passed::before{background:var(--green)}.stage b{display:block;font:700 18px/1.2 var(--f-num)}
+.stage .st{display:block;margin-top:3px;font:600 12.5px/1.35 var(--f-num);font-variant-numeric:tabular-nums}.stage.passed .st{color:var(--green)}
+
+/* charts: hand-built SVG, colors from the tokens, a direct label on every mark */
+svg{display:block;width:100%;height:auto}
+svg text{font-family:var(--f-num);font-size:12px;font-variant-numeric:tabular-nums;fill:var(--ink2)}
+.grid{stroke:var(--line);stroke-width:1}.wk{fill:var(--panel2)}.tick{fill:var(--muted)}
+.today{stroke:var(--ink);stroke-width:1.5}.today-tag{fill:var(--ink)}svg .today-t{fill:var(--panel);font-weight:700}
+.wsrow{fill:var(--th-bg)}svg .wslabel{font-weight:700;font-size:12.5px;fill:var(--ink)}
+rect.lane{fill:var(--lane)}.critrow{fill:var(--crit-row)}
+svg .rowlabel{font-size:12.5px}.rowlabel .num{fill:var(--muted);font-weight:700}svg .rowlabel.crit{font-weight:700;fill:var(--ink)}
+.bar{fill:var(--c1)}.bar.soon{fill:url(#hatch);stroke:var(--c1);stroke-width:1}.hatch-ln{stroke:var(--c1);stroke-width:2.4}
+.critbar{fill:var(--spark);stroke:var(--ink);stroke-width:1.5}
+.done{fill:var(--line2)}.done.crit{stroke:var(--spark);stroke-width:2}
+.slip{fill:none;stroke:var(--red);stroke-width:1.5;stroke-dasharray:3 2}.sliprule{stroke:var(--red);stroke-width:2}
+.deprule{stroke:var(--muted);stroke-width:1.5}
+.dep-need{fill:var(--panel);stroke:var(--ink);stroke-width:1.5}.dep-need.crit{fill:var(--spark)}
+.dep-need.res{fill:var(--line2);stroke:var(--line2)}.dep-need.res.crit{stroke:var(--spark);stroke-width:2}
+.dep-promise{fill:var(--ink)}.dep-res{fill:var(--line2)}
+svg .mark{paint-order:stroke;stroke:var(--panel);stroke-width:4px;stroke-linejoin:round}svg .mark.oncrit{stroke:var(--crit-row)}
+svg .mark.bad{fill:var(--red);font-weight:700}svg .opentxt{font-style:italic;fill:var(--amber)}
+.burn{max-width:560px}.l-plan,.l-fc,.l-act{fill:none;stroke-width:2}
+.l-plan{stroke:var(--muted);stroke-dasharray:2 4}.l-fc{stroke:var(--ink);stroke-dasharray:7 4}.l-act{stroke:var(--c1);stroke-width:3}
+.hit{fill:transparent}.end{fill:var(--c1)}svg .dl{fill:var(--ink);font-weight:700}
+.legend{display:flex;gap:5px 16px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-bottom:8px}
+.legend i{display:inline-block;width:20px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.sw-bar{background:var(--c1)}.sw-crit{background:var(--spark);border:1.5px solid var(--ink)}.sw-done{background:var(--line2)}
+.sw-soon{background:repeating-linear-gradient(135deg,var(--c1) 0 2px,var(--panel) 2px 5px);border:1px solid var(--c1)}
+.sw-slip{border:1.5px dashed var(--red)}
+.legend i.sw-act{height:0;border-top:3px solid var(--c1);border-radius:0;vertical-align:4px}
+.legend i.sw-fc{height:0;border-top:2px dashed var(--ink);border-radius:0;vertical-align:4px}
+.legend i.sw-plan{height:0;border-top:2px dotted var(--muted);border-radius:0;vertical-align:4px}
+.legend i.lane{width:4px;height:13px;border-radius:1px;background:var(--lane);vertical-align:-2px}
+.legend.lanes{margin:10px 0 0}
+
+footer{max-width:1240px;margin:0 auto;padding:14px 24px 40px;color:var(--muted);font-size:13px;border-top:1px solid var(--line2);display:flex;gap:6px 18px;flex-wrap:wrap}
+footer b{color:var(--ink2)}footer .sp{margin-left:auto}
+
+@media (max-width:980px){.pair,.pair.w,.grid3,.eng{grid-template-columns:minmax(0,1fr)}.eng .a,.eng .deps,.eng .next{grid-column:1;grid-row:auto}
+.kpis{grid-template-columns:1fr 1fr}.kpi.hero{grid-column:span 2}.tabs .in{grid-template-columns:1fr 1fr}.stages{grid-template-columns:1fr 1fr}
+.ph .sub{text-align:left}.bar .asof{margin-left:0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 """
 
-JS = """document.addEventListener('keydown',function(e){if(e.target&&/INPUT|TEXTAREA/.test(e.target.tagName)&&e.target.type!=='radio')return;
-var k=parseInt(e.key,10);if(k>=1&&k<=5){var r=document.getElementById('t'+k);if(r){r.checked=true;}}});"""
+PRINT_CSS = """.site,.tabs,.theme,.fbar,.key{display:none!important}
+.view{display:block!important;break-before:page}.view:first-child{break-before:auto}
+.view::before{content:attr(aria-label);display:block;font:700 20px var(--f-num);margin-bottom:10px}
+body{background:var(--panel)}main{padding:12px 0 0;max-width:none}
+.band{background:none;color:var(--ink);border-bottom:2px solid var(--ink)}.band .in{padding-top:0}
+.logo,.kpi b{color:var(--ink)}.kick,.kpi.hero span{color:var(--ink)}.lede,.kpi span,.kpi i,.bar .asof,.bar .by{color:var(--ink2)}
+.kpi{background:none;border-color:var(--line2)}.kpi.hero{border-color:var(--ink)}
+.kpi.s-off b{color:var(--red)}.kpi.s-risk b{color:var(--amber)}.kpi.s-on b{color:var(--green)}.kpi.s-unk b{color:var(--muted)}
+.panel{box-shadow:none;break-inside:avoid}.tw.scroll{max-height:none;overflow:visible}.tw.scroll th{position:static}
+a{color:inherit;text-decoration:none}*{animation:none!important;transition:none!important}"""
+
+CSS = (FONTS + ':root{' + LIGHT + '}\n:root[data-theme="dark"]{' + DARK + '}\n'
+       + '@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){' + DARK + '}}' + BASE_CSS
+       + '@media print{:root,:root[data-theme],:root:not([data-theme="light"]){' + LIGHT + '}\n' + PRINT_CSS + '}\n')
+
+# Runs in <head>, before the first paint: marks the page as scripted and applies the saved theme (default: Day).
+HEAD_JS = ("(function(){var r=document.documentElement,m=null;r.className='js';try{m=localStorage.getItem('aisdlc.theme');}catch(e){}"
+           "if(m==='auto')r.removeAttribute('data-theme');else r.setAttribute('data-theme',m==='dark'?'dark':'light');})();")
+
+JS = """(function(){
+var root=document.documentElement,KEY='aisdlc.theme',each=function(l,f){Array.prototype.forEach.call(l,f);};
+/* Theme: Auto follows the system, Day and Night are fixed. The choice is kept on this device, shared with the site. */
+function setTheme(m,save){if(m!=='auto'&&m!=='dark')m='light';
+if(m==='auto')root.removeAttribute('data-theme');else root.setAttribute('data-theme',m);
+each(document.querySelectorAll('.theme button'),function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-t')===m));});
+if(save){try{localStorage.setItem(KEY,m);}catch(e){}}}
+var saved=null;try{saved=localStorage.getItem(KEY);}catch(e){}
+setTheme(saved||'light',false);
+document.addEventListener('click',function(e){var b=e.target.closest('.theme button');if(b)setTheme(b.getAttribute('data-t'),true);});
+/* Views: each has a URL hash, one history entry per switch, and Back returns to the view and the scroll it left. */
+var ids=__IDS__,nav=document.querySelector('.tabs'),main=document.querySelector('main'),
+tabs=Array.prototype.slice.call(nav.querySelectorAll('[role=tab]')),backY=null,focusNext=false;
+function cur(){var h=location.hash.slice(1);return ids.indexOf(h)>=0?h:ids[0];}
+function show(id){tabs.forEach(function(a){var on=a.getAttribute('data-tab')===id;a.setAttribute('aria-selected',String(on));
+a.tabIndex=on?0:-1;if(on&&focusNext)a.focus();});focusNext=false;
+ids.forEach(function(v){document.getElementById('v-'+v).classList.toggle('on',v===id);});}
+function go(id,focus){focusNext=!!focus;if(id===cur()){show(id);return;}
+try{history.replaceState({y:window.pageYOffset},'');}catch(e){}
+location.hash=id;show(id);}
+window.addEventListener('popstate',function(e){backY=e.state&&typeof e.state.y==='number'?e.state.y:null;});
+window.addEventListener('hashchange',function(){show(cur());var top=main.offsetTop-nav.offsetHeight;
+if(backY!==null)window.scrollTo(0,backY);else if(window.pageYOffset>top)window.scrollTo(0,top);backY=null;});
+nav.addEventListener('click',function(e){var a=e.target.closest('[role=tab]');
+if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button)return;e.preventDefault();go(a.getAttribute('data-tab'));});
+document.addEventListener('keydown',function(e){if(e.metaKey||e.ctrlKey||e.altKey)return;var t=e.target;
+if(t&&/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))return;
+var k=parseInt(e.key,10);if(k>=1&&k<=ids.length){go(ids[k-1]);return;}
+if(!t||!t.getAttribute||t.getAttribute('role')!=='tab')return;
+var i=ids.indexOf(cur()),n=ids.length,j=e.key==='ArrowRight'?(i+1)%n:e.key==='ArrowLeft'?(i+n-1)%n:e.key==='Home'?0:e.key==='End'?n-1:-1;
+if(j>=0){e.preventDefault();go(ids[j],true);}else if(e.key===' '){e.preventDefault();go(t.getAttribute('data-tab'),true);}});
+show(cur());
+/* One filter function per table: the count reads "showing N of M" at rest and "filtered: N of M" when narrowed. */
+each(document.querySelectorAll('.fbar[data-for]'),function(bar){var t=document.getElementById(bar.getAttribute('data-for'));if(!t)return;
+var rows=Array.prototype.slice.call(t.tBodies[0].rows),box=bar.querySelector('input'),count=bar.querySelector('.count'),
+segs=bar.querySelectorAll('.seg button'),none=document.getElementById(bar.getAttribute('data-for')+'-none'),seg='';
+function apply(){var q=box.value.trim().toLowerCase(),n=0;
+rows.forEach(function(r){var ok=(!seg||(' '+r.getAttribute('data-seg')+' ').indexOf(' '+seg+' ')>=0)&&(!q||r.getAttribute('data-s').indexOf(q)>=0);r.hidden=!ok;if(ok)n++;});
+var f=!!(seg||q);count.textContent=(f?'filtered: ':'showing ')+n+' of '+rows.length;count.classList.toggle('on',f);if(none)none.hidden=n>0;
+each(segs,function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-seg')===seg));});}
+box.addEventListener('input',apply);
+each(segs,function(b){b.addEventListener('click',function(){var s=b.getAttribute('data-seg');seg=s===seg?'':s;apply();});});
+bar.querySelector('.reset').addEventListener('click',function(){box.value='';seg='';apply();});
+apply();});
+})();""".replace('__IDS__', json.dumps(VIEW_IDS))
 
 
 def ol(items, prefix, empty, cap=MAX_ROWS, cls='n'):
@@ -475,6 +728,12 @@ def ol(items, prefix, empty, cap=MAX_ROWS, cls='n'):
     li = ''.join(f'<li><span class="num">{prefix}{i}</span><span>{t}</span></li>' for i, t in enumerate(shown, 1))
     more = f'<li class="muted">+{extra} more not shown (cap {cap} per list); the plan and its tools have all of them</li>' if extra > 0 else ''
     return f'<ol class="{cls}">{li}{more}</ol>'
+
+
+def panel(title, sub, body, cls=''):
+    """One panel: its title on the left; on the right one line on how to read it and where it comes from (HTML)."""
+    return (f'<div class="panel{" " + cls if cls else ""}"><div class="ph"><h2>{E(title)}</h2>'
+            f'<span class="sub">{sub}</span></div>{body}</div>')
 
 
 def status_class(s):
@@ -504,8 +763,11 @@ def render(plan, text, plan_rel, res, today, gates, confirms, metrics, prev, rea
     crit = set(res['critical'])
     cfl = nodes[gl['id']]['float'] if gl['id'] in nodes else None
     cnt = check_f.counts()
+    app = str(plan.get('app') or plan.get('product') or '')
+    lanes = lane_of(ws)
+    plan_code = f'<code>{E(plan_rel)}</code>'
 
-    # Exec
+    # The KPI strip (in the band, above every view): one hero tile, the status
     shift = gl['shift_days']
     shift_s = '—' if shift is None else ('on target' if shift == 0 else f'{shift:+d} d')
     if not gl.get('in_plan'):
@@ -521,7 +783,7 @@ def render(plan, text, plan_rel, res, today, gates, confirms, metrics, prev, rea
         go_kpi = ('Go-live forecast', f'{E(gl["forecast"])} or later',
                   f'target {E(gl["target"])} · {E("at least " + shift_s if shift and shift > 0 else shift_s)} · a floor: open dates on the way')
     else:
-        go_kpi = ('Go-live forecast', E(gl['forecast']), f'target {E(gl["target"])} · {E(shift_s)}')
+        go_kpi = ('Go-live forecast', E(gl['forecast']), f'target {E(gl["target"])} · {E(shift_s)}, computed from the plan')
     more = len(res['critical_branches']) + res.get('critical_branches_more', 0)
     path_sub = (f'float {cfl} d'.replace('-', '−') if cfl is not None else 'float unknown') + \
         (f' · {more} more critical chain{"s" if more != 1 else ""}' if more else '')
@@ -530,13 +792,19 @@ def render(plan, text, plan_rel, res, today, gates, confirms, metrics, prev, rea
         gate_sub = 'read from gate records' if gates else 'no gate records found'
     else:
         gate_sub = 'from the plan\'s done dates; gate records not read'
-    kpis = [('Status', f'<span class="{status_class(status)}">{E(status)}</span>', E(why)),
-            go_kpi,
-            (path_label, f'{len(cpath)} items', path_sub),
-            ('Outcomes done', f'{bd["done"]} of {bd["total"]}', 'stories accepted + plan gates passed'),
-            ('Gates passed', f'{gpass} of {len(P.GATES)}', gate_sub),
-            ('Plan check', f'Fix {cnt["Fix"]} · Check {cnt["Check"]}', 'PR rules, check_plan.py')]
-    kpi_html = ''.join(f'<div class="kpi"><span>{E(k)}</span><b>{v}</b><span>{s}</span></div>' for k, v, s in kpis)
+    kpis = [('Status', E(status), E(why), f'hero {status_class(status)}'),
+            go_kpi + ('',),
+            (path_label, f'{len(cpath)} items', path_sub, ''),
+            ('Outcomes done', f'{bd["done"]} of {bd["total"]}', 'stories accepted + plan gates passed', ''),
+            ('Gates passed', f'{gpass} of {len(P.GATES)}', gate_sub, ''),
+            ('Plan check', f'Fix {cnt["Fix"]}', f'Check {cnt["Check"]} · PR rules, check_plan.py', '')]
+
+    def tile(k, v, s, cls):
+        long = ' long' if not cls and len(html.unescape(v)) > 10 else ''    # a value in words, not one number: smaller, may wrap
+        return f'<div class="kpi{" " + cls if cls else ""}{long}"><span>{E(k)}</span><b>{v}</b><i>{s}</i></div>'
+    kpi_html = ''.join(tile(*k) for k in kpis)
+
+    # Exec
     ptg_items = [E(p['text']) for p in ptg]
     if shift is not None and shift > 0 and not gl.get('done'):
         later = ' or later' if gl['uncertain'] else ''
@@ -596,33 +864,51 @@ def render(plan, text, plan_rel, res, today, gates, confirms, metrics, prev, rea
             st_s, cls = (f'planned {pm["pd"]}' if pm['pd'] else 'planned, date open'), ''
         else:
             st_s, cls = 'no record', ''
-        stage_html += f'<div class="stage{cls}"><b>{g}</b><span class="muted">{E(P.STAGE_OF_GATE[g])}</span><br>{E(st_s)}</div>'
+        stage_html += (f'<div class="stage{cls}"><b>{g}</b><span class="muted">{E(P.STAGE_OF_GATE[g])}</span>'
+                       f'<span class="st">{"✓ " if cls else ""}{E(st_s)}</span></div>')
     met = metrics_line(metrics, plan.get('app') or plan.get('product'), bool(label)) if records_read else \
         'Lifecycle records not read (--no-records).'
     met = f'{met.rstrip(".")}. {trace_line(trace)}'
-    exec_html = f'''<div class="kpis">{kpi_html}</div>
-<div class="grid2"><div><h2>Path to green</h2>{ol(ptg_items, "E", ptg_empty)}
-<h2 style="margin-top:12px">Decisions needed</h2>{ol(decisions, "D", "No decision is waiting.")}</div>
-<div><h2>Lifecycle progress</h2><div class="stages">{stage_html}</div><p class="muted">{E(met)}</p>
-<h2>Burndown: outcomes left</h2>
-<div class="legend"><span><i class="sw" style="background:var(--accent)"></i>actual</span><span><i class="sw" style="background:var(--accent2)"></i>forecast</span><span><i class="sw" style="background:var(--muted)"></i>planned</span><span>{bd["total"]} outcomes = {sum(1 for o in oc if o["id"].startswith("ST-"))} stories + {sum(1 for o in oc if o["id"].startswith("G"))} gates</span></div>
-{burndown_svg(bd, today)}</div></div>'''
+    n_st, n_g = (sum(1 for o in oc if o['id'].startswith(p)) for p in ('ST-', 'G'))
+    gate_src = (f'Green edge = passed, hatched = not passed yet. From <code>docs/{E(app)}/gates/</code>.' if records_read
+                else 'Green edge = done in the plan, hatched = not yet. Gate records not read.')
+    burn_legend = ('<div class="legend"><span><i class="sw-act"></i>actual</span><span><i class="sw-fc"></i>forecast</span>'
+                   '<span><i class="sw-plan"></i>planned</span></div>')
+    exec_html = ('<div class="pair w"><div class="stack">'
+                 + panel('Path to green', f'What has to move for go-live to meet its target. Computed from {plan_code}.',
+                         ol(ptg_items, 'E', ptg_empty), 'lead')
+                 + panel('Decisions needed', f'Open change requests, critical slips and answers owed within {P.ATTENTION_DAYS} days.',
+                         ol(decisions, 'D', 'No decision is waiting.'))
+                 + '</div><div class="stack">'
+                 + panel('Lifecycle progress', gate_src, f'<div class="stages">{stage_html}</div><p class="src">{E(met)}</p>')
+                 + panel('Burndown: outcomes left',
+                         f'{bd["total"]} outcomes = {n_st} stories + {n_g} gates. A step down = a milestone accepted or a gate passed.',
+                         burn_legend + burndown_svg(bd, today))
+                 + '</div></div>')
 
     # Eng lead
     chip = {'overdue': 'c-overdue', 'no promise': 'c-nopromise', 'due in 14 days': 'c-due'}
     att_items = [f'<span class="chip {chip[a["category"]]}">{E(a["category"])}</span> <b>{E(a["id"])}</b> {E(a["text"])}' for a in att]
+    dep_nodes = sorted((n for n in nodes.values() if n['kind'] == 'DEP'), key=lambda n: (n['pd'] or dt.date.max, n['id']))
+    dep_chip = {'resolved': ' ok', 'blocked': ' gap'}
     dep_rows = ''
-    for i, n in enumerate(sorted((n for n in nodes.values() if n['kind'] == 'DEP'), key=lambda n: (n['pd'] or dt.date.max, n['id'])), 1):
+    for i, n in enumerate(dep_nodes, 1):
         slip = (n['promise'] - n['pd']).days if n['promise'] and n['pd'] and n['promise'] > n['pd'] else 0
         prom = str(n['promise']) if n['promise'] else (n.get('promise_raw') or 'none')
-        crit_s = f' · <b>critical</b> (float {n["float"]} d)'.replace('-', '−') if n['id'] in crit else ''
-        what = n['title'] if len(n['title']) <= 44 else n['title'][:43] + '…'
+        crit_s = (f' <span class="chip crit">critical · float {n["float"]} d</span>'.replace('float -', 'float −')
+                  if n['id'] in crit else '')
+        what = n['title'] if len(n['title']) <= 54 else n['title'][:53] + '…'
         if not n['promise'] and n.get('promise_raw'):
             cp = P.confirm_parts(n['promise_raw'])
             prom = f'open, by {cp[1]}' if cp else 'none'
-        dep_rows += (f'<tr><td><span class="num">L{i}</span></td><td><b>{E(n["id"])}</b> <span title="{E(n["title"])}">{E(what)}</span><br>'
-                     f'<span class="muted">owed to {E(P.ws_label(ws, n["owed_to"]))}, needed {E(str(n["pd"] or "no date"))} · by {E(P.ws_label(ws, n["from"]))}{crit_s}</span></td>'
-                     f'<td>{E(prom)}</td><td class="{"bad" if slip else ""}">{slip} d</td><td>{E(n["status"])}</td></tr>')
+        owed, by = P.ws_label(ws, n['owed_to']), P.ws_label(ws, n['from'])
+        seg = ' '.join(s for s, on in (('open', n['status'] != 'resolved'), ('crit', n['id'] in crit)) if on)
+        search = ' '.join(str(v) for v in (n['id'], n['title'], owed, by, n['pd'] or '', prom, n['status'])).lower()
+        dep_rows += (f'<tr data-seg="{seg}" data-s="{E(search)}"><td class="lane {lanes.get(n["from"], "")}"><span class="num">L{i}</span></td>'
+                     f'<td><b>{E(n["id"])}</b> <span title="{E(n["title"])}">{E(what)}</span><br>'
+                     f'<span class="muted">owed to {E(owed)}, needed {E(str(n["pd"] or "no date"))} · by {E(by)}</span>{crit_s}</td>'
+                     f'<td class="d">{E(prom)}</td><td class="r{" bad" if slip else ""}">{slip} d</td>'
+                     f'<td><span class="chip{dep_chip.get(n["status"], "")}">{E(n["status"])}</span></td></tr>')
     agenda = []
     for n in sorted(nodes.values(), key=lambda n: n['id']):
         evs = []
@@ -637,10 +923,31 @@ def render(plan, text, plan_rel, res, today, gates, confirms, metrics, prev, rea
     agenda += [(pc['date'], f'{pc["id"]} answer due from {pc["who"]}') for pc in plan_confirms if pc['date'] and today <= pc['date'] <= horizon]
     agenda_items = [f'<b>{d}</b> {E(t)}' for d, t in sorted(agenda)]
     blk_items = [E(b['text']) for b in blk]
-    eng_html = f'''<div class="eng"><div><h2>Needs attention (each item once)</h2>{ol(att_items, "A", "Nothing overdue, unpromised or due in 14 days.", cls="n tight")}
-<h2 style="margin-top:12px">Blocked</h2>{ol(blk_items, "B", "Nothing is blocked by a late or slipping dependency.", cls="n tight")}</div>
-<div><h2>Dependencies (each once)</h2><table class="deps"><tr><th></th><th>What · owed to · needed · by</th><th>Promise</th><th>Slip</th><th>Status</th></tr>{dep_rows}</table></div>
-<div><h2>Next {P.ATTENTION_DAYS} days</h2><p class="muted">{today} to {horizon}</p>{ol(agenda_items, "N", "Nothing dated in the next 14 days.", cap=14, cls="n tight")}</div></div>'''
+    owing = [w for w in ws if any(n['from'] == w for n in dep_nodes)]
+    lane_key = ('<div class="legend lanes"><span>Left edge = the workstream that owes it:</span>'
+                + ''.join(f'<span><i class="lane {lanes[w]}"></i>{E(P.ws_label(ws, w))}</span>' for w in owing) + '</div>') if owing else ''
+    if dep_nodes:
+        deps_body = (f'<div class="fbar" data-for="deps"><input type="search" placeholder="Filter dependencies" aria-label="Filter dependencies">'
+                     '<div class="seg" role="group" aria-label="Show"><button type="button" data-seg="open" aria-pressed="false">Open</button>'
+                     '<button type="button" data-seg="crit" aria-pressed="false">Critical</button></div>'
+                     '<button type="button" class="reset">Reset</button>'
+                     f'<span class="count" aria-live="polite">showing {len(dep_nodes)} of {len(dep_nodes)}</span></div>'
+                     '<div class="tw scroll"><table id="deps"><thead><tr><th>#</th><th>What · owed to · needed · by</th><th>Promise</th>'
+                     f'<th class="r">Slip</th><th>Status</th></tr></thead><tbody>{dep_rows}</tbody></table></div>'
+                     f'<p class="muted src" id="deps-none" hidden>No dependency matches the filter.</p>{lane_key}')
+    else:
+        deps_body = '<p class="muted">No dependencies in the plan.</p>'
+    eng_html = ('<div class="eng"><div class="stack a">'
+                + panel('Needs attention', 'Each item once: overdue, then no promise, then due in 14 days.',
+                        ol(att_items, 'A', 'Nothing overdue, unpromised or due in 14 days.'))
+                + panel('Blocked', 'Milestones that wait on a late or slipping dependency.',
+                        ol(blk_items, 'B', 'Nothing is blocked by a late or slipping dependency.'))
+                + '</div>'
+                + panel('Dependencies (each once)', f'Sorted by need date. Slip = promise minus need, in days. From {plan_code}.',
+                        deps_body, 'deps')
+                + panel(f'Next {P.ATTENTION_DAYS} days', f'{today} to {horizon}: due dates, need dates, promises.',
+                        ol(agenda_items, 'N', 'Nothing dated in the next 14 days.', cap=14), 'next')
+                + '</div>')
 
     # Owner
     gate_rows = ''
@@ -651,15 +958,16 @@ def render(plan, text, plan_rel, res, today, gates, confirms, metrics, prev, rea
                   + (f', done {pm["done"]}' if pm['done'] else '')
                   if pm and pm['pd'] else (f'{pm["id"]}: {pm["open"]}' if pm else 'not in this plan'))
         if not records_read:
-            rec_s = 'gate records not read'
+            rec_h = '<span class="muted">gate records not read</span>'
         elif rec and rec['passed']:
             again = f' · last decision {rec["last_decided"]}' if rec['last_decided'] != rec['date'] else ''
-            rec_s = f'passed {rec["date"]}{again} · {rec["decision"][:60]}'
+            rec_h = f'<span class="chip ok">passed {E(rec["date"])}</span>{E(again)} · {E(rec["decision"][:60])}'
         elif rec:
-            rec_s = f'not passed ({rec["why_not"]})' + (f' · {rec["decision"][:60]}' if rec['decision'] else '')
+            rec_h = (f'<span class="chip">not passed ({E(rec["why_not"])})</span>'
+                     + (f' · {E(rec["decision"][:60])}' if rec['decision'] else ''))
         else:
-            rec_s = 'no gate record'
-        gate_rows += f'<tr><td><b>{g}</b></td><td>{E(P.STAGE_OF_GATE[g])}</td><td>{E(rec_s)}</td><td>{E(plan_s)}</td></tr>'
+            rec_h = '<span class="chip soon">no gate record</span>'
+        gate_rows += f'<tr><td><b>{g}</b></td><td>{E(P.STAGE_OF_GATE[g])}</td><td>{rec_h}</td><td>{E(plan_s)}</td></tr>'
     conf_all = [(c['date'], 0, c['file'], c['line'],
                  f'<span class="chip {"c-overdue" if c["date"] < today else "c-due"}">{c["date"]}</span> '
                  f'<b>{E(c["who"])}</b> · <code>{E(c["file"])}:{c["line"]}</code> {E(c["text"])}') for c in confirms]
@@ -667,21 +975,30 @@ def render(plan, text, plan_rel, res, today, gates, confirms, metrics, prev, rea
                   f'<span class="chip {"c-overdue" if pc["date"] and pc["date"] < today else "c-due"}">{pc["date"]}</span> '
                   f'<b>{E(pc["who"])}</b> · <code>plan {E(pc["id"])}</code> {E(pc["title"])}') for pc in plan_confirms]
     conf_items = [c[4] for c in sorted(conf_all, key=lambda c: c[:4])]     # one list, oldest date first
+    cr_chip = {'proposed': ' proposed', 'approved': ' ok', 'applied': ' ok'}
     cr_items = []
     for c in impacts:
         s = c['go_live_shift_days']
         moved = ', '.join(f'{m["id"]} {m["days"]:+d} d' if not m['new'] else f'{m["id"]} new' for m in c['milestones_moved']) or 'nothing moves'
-        cr_items.append(f'<b>{E(c["cr"])}</b> {E(c["title"])} <span class="chip">{E(str(c["status"]))}</span><br>'
+        cr_items.append(f'<b>{E(c["cr"])}</b> {E(c["title"])} <span class="chip{cr_chip.get(c["status"], "")}">{E(str(c["status"]))}</span><br>'
                         f'<span class="muted">raised by {E(str(c["raised_by"]))} on {E(str(c["raised"]))} · computed: go-live '
                         f'{E((("at least " if c.get("floor_note") and s > 0 else "") + f"{s:+d} d") if s is not None else CI.shift_words(c))}'
                         f' · {E(moved)}</span>')
     for cid, c in crs.items():
         if c.get('status') not in ('proposed', 'approved'):
-            cr_items.append(f'<b>{E(cid)}</b> {E(str(c.get("title")))} <span class="chip">{E(str(c.get("status")))}</span>'
+            cr_items.append(f'<b>{E(cid)}</b> {E(str(c.get("title")))} <span class="chip{cr_chip.get(c.get("status"), "")}">{E(str(c.get("status")))}</span>'
                             f' <span class="muted">decided by {E(str(c.get("decided_by")))} on {E(str(c.get("decided")))}</span>')
-    owner_html = f'''<div class="grid2"><div><h2>Gates</h2><table><tr><th>Gate</th><th>Stage</th><th>Record</th><th>Plan</th></tr>{gate_rows}</table>
-<h2 style="margin-top:12px">Change requests (impact computed by change_impact.py)</h2>{ol(cr_items, "R", "No change requests.")}</div>
-<div><h2>Open confirms ({len(conf_items)})</h2>{ol(conf_items, "O", "No open confirm items found.")}</div></div>'''
+    owner_html = ('<div class="pair"><div class="stack">'
+                  + panel('Gates', 'Record = the decision on file. Plan = the gate\'s milestone.',
+                          '<div class="tw"><table><thead><tr><th>Gate</th><th>Stage</th><th>Record</th><th>Plan</th></tr></thead>'
+                          f'<tbody>{gate_rows}</tbody></table></div>')
+                  + panel('Change requests', 'Go-live shift and milestones that move, computed by <code>change_impact.py</code>.',
+                          ol(cr_items, 'R', 'No change requests.'))
+                  + '</div>'
+                  + panel(f'Open confirms ({len(conf_items)})',
+                          f'Oldest date first. Every <code>confirm — who, by when</code> in <code>docs/{E(app)}/*.md</code> and the plan.',
+                          ol(conf_items, 'O', 'No open confirm items found.'))
+                  + '</div>')
 
     # Timeline
     path_s = ' → '.join(cpath) or 'none'
@@ -691,36 +1008,70 @@ def render(plan, text, plan_rel, res, today, gates, confirms, metrics, prev, rea
         also += f'; +{res["critical_branches_more"]} more'
     also_s = f' <b>Also critical</b> (zero or negative float): {E(also)}.'.replace('float -', 'float −') if also else ''
     head = 'Driving chain' if res.get('float_basis') == 'earliest' else 'Critical path'
-    tl_html = f'''<div class="legend"><span><i class="sw" style="background:var(--bar)"></i>milestone: left edge = last predecessor's date, right edge = its date</span>
-<span><i class="sw" style="background:var(--crit);outline:1.5px solid var(--crit-stroke)"></i>critical: zero or negative float</span><span><i class="sw" style="background:var(--done)"></i>done</span>
-<span><i class="sw" style="border:1.5px dashed var(--bad)"></i>forecast past its date</span><span>◇ need date · ● promise · red = slip</span></div>
-{gantt_svg(plan, res, today)}
-<p><b>{head}</b> (computed): {E(path_s)} · {E(CPATH.go_live_line(gl))}.{also_s} Durations are calendar days.</p>'''
+    tl_html = panel('Timeline', f'Derived from {plan_code}: no bar is typed. Durations are calendar days.',
+                    f'<p class="callout"><b>{head}</b> (computed): {E(path_s)} · {E(CPATH.go_live_line(gl))}.{also_s}</p>'
+                    '<p class="read"><b>How to read it.</b> A bar runs from its last predecessor\'s date to its own date. '
+                    'A gold row is critical: zero or negative float. A diamond is a need date, a dot is a promise.</p>'
+                    '<div class="legend"><span><i class="sw-bar"></i>milestone</span><span><i class="sw-crit"></i>critical</span>'
+                    '<span><i class="sw-done"></i>done</span><span><i class="sw-soon"></i>starts after today</span>'
+                    '<span><i class="sw-slip"></i>forecast past its date</span></div>'
+                    + gantt_svg(plan, res, today))
 
     # Changes and sources
     if changes is None:
-        ch_html = f'<p class="muted">First build: no previous snapshot to compare with.</p>'
+        ch_sub = 'No earlier snapshot to compare with.'
+        ch_html = '<p class="muted">First build: no previous snapshot to compare with.</p>'
     else:
-        ch_html = ol([E(c) for c in changes], 'C', f'Nothing changed since the build of {prev.get("built")}.', cap=24, cls='n tight')
-        ch_html = f'<p class="muted">Compared with the snapshot built {E(str(prev.get("built")))} (plan {E(str(prev.get("plan_sha1")))}).</p>' + ch_html
+        ch_sub = f'Compared with the snapshot built {E(str(prev.get("built")))} (plan <code>{E(str(prev.get("plan_sha1")))}</code>).'
+        ch_html = ol([E(c) for c in changes], 'C', f'Nothing changed since the build of {prev.get("built")}.', cap=24)
     fnd = [f'<span class="chip {"c-overdue" if f["grade"] == "Fix" else "c-nopromise" if f["grade"] == "Check" else ""}">{f["grade"]} {f["rule"]}</span> '
            f'<b>{E(f["where"])}</b> {E(f["message"])}' for f in check_f.items]
-    src_html = f'''<div class="grid3"><div><h2>What changed since the last build</h2>{ch_html}</div>
-<div><h2>Read</h2>{ol([E(r) for r in read_log], "S", "Nothing read.")}<h2 style="margin-top:12px">NOT read</h2>{ol([E(r) for r in not_read], "X", "—", cap=14)}</div>
-<div><h2>Plan check (PR rules)</h2>{ol(fnd, "P", "No findings.")}</div></div>'''
+    src_html = ('<div class="grid3">'
+                + panel('What changed since the last build', ch_sub, ch_html)
+                + '<div class="stack">'
+                + panel('Read', 'What this build opened.', ol([E(r) for r in read_log], 'S', 'Nothing read.'))
+                + panel('NOT read', 'What this page does not know, and why.', ol([E(r) for r in not_read], 'X', '—', cap=14))
+                + '</div>'
+                + panel('Plan check', 'PR rules, run by <code>check_plan.py</code>. Any Fix fails the check.', ol(fnd, 'P', 'No findings.'))
+                + '</div>')
 
-    tabs = [('Exec', exec_html), ('Eng lead', eng_html), ('Owner', owner_html), ('Timeline', tl_html), ('Changes and sources', src_html)]
-    radios = ''.join(f'<input type="radio" name="tab" id="t{i}"{" checked" if i == 1 else ""}>' for i in range(1, 6))
-    labels = ''.join(f'<label for="t{i}">{i} · {E(n)}</label>' for i, (n, _) in enumerate(tabs, 1))
-    views = ''.join(f'<section class="view" id="v{i}" aria-label="{E(n)}">{h}</section>' for i, (n, h) in enumerate(tabs, 1))
+    # The page: band (with the KPI strip) → the site's pages → this board's five views → footer
+    hot_att = any(a['category'] == 'overdue' for a in att)
+    hot_conf = any(c[0] < today for c in conf_all)
+    views = [('Exec', 'Status, decisions', exec_html, len(decisions), 'decisions needed', False),
+             ('Eng lead', 'Attention, dependencies', eng_html, len(att), 'items need attention', hot_att),
+             ('Owner', 'Gates, confirms, changes', owner_html, len(conf_items), 'open confirms', hot_conf),
+             ('Timeline', 'Gantt, critical path', tl_html, None, '', False),
+             ('Changes and sources', 'Diff, read, not read', src_html, len(changes) if changes is not None else None,
+              'changes since the last build', False)]
+    tab_html = sect_html = ''
+    for i, (vid, (name, desc, body, n, n_what, hot)) in enumerate(zip(VIEW_IDS, views), 1):
+        badge = f'<span class="n{" hot" if hot else ""}" aria-label="{n} {n_what}">{n}</span>' if n is not None else ''
+        tab_html += (f'<a role="tab" id="tab-{vid}" href="#{vid}" data-tab="{vid}" aria-controls="v-{vid}" '
+                     f'aria-selected="{"true" if i == 1 else "false"}"><b>{i} · {E(name)}</b><small>{E(desc)}</small>{badge}</a>')
+        sect_html += f'<section class="view{" on" if i == 1 else ""}" id="v-{vid}" role="tabpanel" aria-label="{E(name)}">{body}</section>'
+    site_html = ''.join(f'<a href="{SITE}/{href}">{E(name)}</a>' if href else f'<a href="index.html" aria-current="page">{E(name)}</a>'
+                        for href, name in SITE_PAGES)
+    asof = f'As of {today.day} {today:%b} {today.year}'
+    lede = (f'{plan.get("product")}. Status, critical path and slip are computed from the plan and the lifecycle\'s own records.'
+            if records_read else
+            f'{plan.get("product")}. Status, critical path and slip are computed from the plan alone: lifecycle records were not read.')
     title = f'{plan.get("program") or "Program"} dashboard'
-    page = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="light dark"><title>{E(title)}</title><style>{CSS}</style></head><body>
-<header><h1>{E(str(plan.get("program")))}</h1><span class="sub">{E(str(plan.get("product")))} · as of {today}</span>
-{f'<span class="label">{E(str(label))}</span>' if label else ''}<span class="pill {status_class(status)}">{E(status)}</span>
-<span class="sub">keys 1–5 switch views · no animation</span></header>
-{radios}<nav class="tabs">{labels}</nav><main>{views}</main>
-<footer><span>Independent work, not affiliated with Walmart.</span><span>Every number on this page is computed by run-program/tools/build_dashboard.py from {E(plan_rel)} and the records under tab 5. It reads no tickets and sends nothing.</span></footer>
+    page = f'''<!doctype html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark"><title>{E(title)} · AI-SDLC</title><style>{CSS}</style><script>{HEAD_JS}</script></head><body>
+<header class="band"><div class="in">
+<div class="bar"><a class="logo" href="{SITE}/index.html"><i></i>AI-SDLC</a><span class="rule"></span><span class="kick">AI-SDLC · Program</span>
+{f'<span class="label">{E(str(label))}</span>' if label else ''}<span class="asof">{asof}</span><span class="by">{BYLINE}</span>
+<div class="theme" role="group" aria-label="Theme"><button type="button" data-t="auto" aria-pressed="false">Auto</button><button type="button" data-t="light" aria-pressed="true">Day</button><button type="button" data-t="dark" aria-pressed="false">Night</button></div></div>
+<h1>{E(str(plan.get("program")))}</h1><p class="lede">{E(lede)}</p>
+<div class="kpis">{kpi_html}</div>
+</div></header>
+<nav class="site" aria-label="Site pages"><div class="in"><span class="navk">Site</span>{site_html}<span class="hint">Keys 1 to 5 switch views</span></div></nav>
+<nav class="tabs" aria-label="Dashboard views"><div class="in" role="tablist">{tab_html}</div></nav>
+<main>{sect_html}
+<div class="key"><span class="navk">Chips</span><span class="chip ok">on track · done</span><span class="chip warn">at risk · due soon</span><span class="chip gap">overdue · gap</span><span class="chip proposed">proposed</span><span class="chip soon">not started</span></div>
+</main>
+<footer><span><b>{asof}</b></span><span>Source of truth: {plan_code}</span><span>Every number is computed by <code>run-program/tools/build_dashboard.py</code> from the plan and the records on tab 5. It reads no tickets and sends nothing.</span><span>{BYLINE}</span><span class="sp">Independent work, not affiliated with Walmart.</span></footer>
 <script>{JS}</script></body></html>'''
     return page, snap
 

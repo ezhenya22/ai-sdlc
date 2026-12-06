@@ -381,7 +381,7 @@ def page(plan_path, *extra, repo=RECORDS):
 
 def kpi(h, label):
     """The big value of one KPI tile on the Exec tab, tags removed."""
-    m = re.search(r'<div class="kpi"><span>' + re.escape(label) + r'</span><b>(.*?)</b><span>(.*?)</span></div>', h)
+    m = re.search(r'<div class="kpi[^"]*"><span>' + re.escape(label) + r'</span><b>(.*?)</b><i>(.*?)</i></div>', h)
     assert m, f'no KPI {label!r}'
     return re.sub(r'<[^>]+>', '', m.group(1)), re.sub(r'<[^>]+>', '', m.group(2))
 
