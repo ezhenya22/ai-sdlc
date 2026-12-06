@@ -1,0 +1,1729 @@
+{
+ "schema": "release-gate/1",
+ "app": "travel",
+ "checked_on": "2026-12-05",
+ "status": "Evidence incomplete: 123 gaps",
+ "counts": {
+  "met": 2,
+  "met (checked parts)": 2,
+  "gap": 2,
+  "waived": 0,
+  "gap_findings": 123,
+  "check_findings": 0,
+  "criteria": 7
+ },
+ "slice": {
+  "path": "docs/travel/03-mvp-slice.md",
+  "version": "2",
+  "status": "approved"
+ },
+ "prd": {
+  "path": "docs/travel/01-prd.md",
+  "version": 7,
+  "sha256": "29f8b68c5d09b557b5cd764e9ae64b43904f9f1b57cf2421c27578c6b6f459f0"
+ },
+ "stories": {
+  "listed_in": [
+   "ST-11",
+   "ST-10",
+   "ST-18",
+   "ST-01",
+   "ST-04",
+   "ST-02",
+   "ST-03",
+   "ST-06",
+   "ST-07",
+   "ST-20",
+   "ST-05",
+   "ST-09"
+  ],
+  "dropped": [],
+  "added": [],
+  "counted": [
+   "ST-11",
+   "ST-10",
+   "ST-18",
+   "ST-01",
+   "ST-04",
+   "ST-02",
+   "ST-03",
+   "ST-06",
+   "ST-07",
+   "ST-20",
+   "ST-05",
+   "ST-09"
+  ]
+ },
+ "builders": {
+  "people": [
+   "Eugene Tarasov"
+  ],
+  "agents": [
+   "2819c9b5-5806-45c9-8e45-1a78a5f6680b",
+   "8050cb81-9dab-45da-a7df-c69ceaaa98af",
+   "build-story",
+   "d7b85ece-db78-468f-89c2-7b5e0171528b"
+  ],
+  "roles": [
+   "Build lead"
+  ],
+  "role_holders": {
+   "product owner": "Eugene Tarasov",
+   "build lead": "Eugene Tarasov",
+   "platform operations lead": "Eugene Tarasov"
+  },
+  "owner": "Eugene Tarasov"
+ },
+ "waiver": {
+  "criterion": "RC-6",
+  "people": [
+   "Eugene Tarasov"
+  ],
+  "recorded": false,
+  "detail": "there is no G5 record yet",
+  "steps": []
+ },
+ "evidence": {
+  "folder": "docs/travel/release/evidence",
+  "reports": [
+   "docs/travel/release/evidence/playwright.json",
+   "docs/travel/release/evidence/vitest.json"
+  ],
+  "results": 438,
+  "readiness": {
+   "lines": 13,
+   "done": 12,
+   "planned": 0,
+   "n/a": 1,
+   "overdue": 0,
+   "gate_ok": true,
+   "missing": []
+  },
+  "axe": {
+   "pages": 118,
+   "violations": 0
+  },
+  "npm_audit": {
+   "high": 0,
+   "critical": 0,
+   "high_or_critical_entries": 0
+  },
+  "playwright": {
+   "projects": {
+    "phone-360": 360,
+    "laptop-1280": 1280
+   },
+   "no_width": []
+  },
+  "measure_tests": {
+   "M-01": [
+    "ST-02 Know whether I wait or can book (server) > AC-02.4 a seeded trip's submission time is its own seeded submit time, not the moment the room opened (the M-01 clock)",
+    "ST-09 See my org's numbers (server) > AC-09.2 NL-01 after a manager decides a live request, the open report is told within 2 seconds and counts one decision more, M-01 over seeded plus live",
+    "ST-09 See my org's numbers (server) > AC-09.3 WE-01 M-01 submitted Friday 15:00 and decided Monday 15:00 is 1.0 business day",
+    "ST-09 See my org's numbers (server) > AC-09.3 WE-02 M-01 submitted Monday 09:00 and decided the same Monday 17:00 is 8 of 24 hours, shown as 0.3 business days",
+    "ST-09 See my org's numbers (server) > AC-09.3 WE-03 M-01 submitted Saturday 10:00 and decided Monday 12:00 is 0.5 business days",
+    "ST-09 See my org's numbers (server) > AC-09.3 WE-04 M-01 two decisions with waits of 8 and 14 weekday hours is the mean, 11 of 24 hours, shown as 0.5",
+    "ST-09 See my org's numbers (server) > AC-09.3 WE-05 M-01 with no decided submission shows \"No wait to measure\" and no number",
+    "ST-09 See my org's numbers (server) > ST-09 measures: M-01 starts a new clock at a change to a cleared trip, and keeps running through a change while waiting"
+   ]
+  },
+  "trace": {
+   "criteria": {
+    "covered": 61,
+    "total": 61,
+    "missing": []
+   },
+   "rows": {
+    "covered": 114,
+    "total": 114,
+    "missing": []
+   }
+  }
+ },
+ "criteria": [
+  {
+   "id": "RC-1",
+   "text": "UAT passes: one step per acceptance criterion of every in-story, run by a non-builder, plus one end-to-end pass.",
+   "kinds": [
+    "uat"
+   ],
+   "unchecked": [
+    "that the end-to-end pass ran on one phone and one laptop (the record's note is not verified)"
+   ],
+   "verdict": "gap",
+   "gaps": 123
+  },
+  {
+   "id": "RC-2",
+   "text": "The trace reads 12 of 12 stories (fewer only after a change request drops one), and every acceptance criterion of each in-story has a passing test.",
+   "kinds": [
+    "trace"
+   ],
+   "unchecked": [],
+   "verdict": "met",
+   "gaps": 0
+  },
+  {
+   "id": "RC-3",
+   "text": "The M-01 unit test computes M-01 from the seeded history and equals its known value (G1 condition C1).",
+   "kinds": [
+    "measure"
+   ],
+   "unchecked": [
+    "that the M-01 test asserts the known value from the seed: only that a test naming M-01 passed",
+    "\"G1 condition C1\""
+   ],
+   "verdict": "met (checked parts)",
+   "gaps": 0
+  },
+  {
+   "id": "RC-4",
+   "text": "Every infra-readiness line in ADR-009 except preview-deploys (n/a) reads done with its evidence file: hosting, region, cost-caps, keep-alive, ci, tests, release-freeze, row-level-security, secrets, abuse-caps, threat-model, dependency-scan (12 of 12); `npm audit` reports 0 high findings.",
+   "kinds": [
+    "readiness",
+    "audit"
+   ],
+   "unchecked": [],
+   "verdict": "met",
+   "gaps": 0
+  },
+  {
+   "id": "RC-5",
+   "text": "Playwright passes at 360 CSS pixels and at laptop size, and the automated accessibility scan (axe) reports 0 violations on every screen (PRD, non-functional requirements).",
+   "kinds": [
+    "ui"
+   ],
+   "unchecked": [
+    "that every screen was scanned: only the pages in the reports are read"
+   ],
+   "verdict": "met (checked parts)",
+   "gaps": 0
+  },
+  {
+   "id": "RC-6",
+   "text": "If no UAT helper is named by 2026-12-01, the product owner runs every UAT step and the end-to-end pass, and hand-checks the seed values (DEP-12). Because he also holds the Build lead role (WS-02), the waiver of the non-builder rule is recorded in the G5 record with this reason and shown on the program board, and the fresh-context review-code records stand as the independent check (owner's decision at G4, 2026-11-29).",
+   "kinds": [
+    "uat",
+    "waiver"
+   ],
+   "unchecked": [
+    "that the seed values were hand-checked",
+    "that it is shown on the program board",
+    "whether no UAT helper was named by 2026-12-01 (the owner states it in the G5 record)",
+    "that the end-to-end pass ran on one phone and one laptop (the record's note is not verified)",
+    "\"Because he also holds the Build lead role\"",
+    "\"the fresh-context review-code records stand as the independent check\""
+   ],
+   "verdict": "gap",
+   "gaps": 123
+  },
+  {
+   "id": "RC-7",
+   "text": "Go / no-go at G5: Eugene Tarasov (product owner).",
+   "kinds": [
+    "decider"
+   ],
+   "unchecked": [],
+   "verdict": "owner decides",
+   "gaps": 0
+  }
+ ],
+ "extra": [
+  {
+   "id": "X1",
+   "text": "Not in the slice, checked for G5: the rollout document exists and its review-doc record of that document and version reads Ready.",
+   "kinds": [
+    "rollout"
+   ],
+   "unchecked": [],
+   "verdict": "met",
+   "gaps": 0
+  }
+ ],
+ "findings": [
+  {
+   "rule": "G05",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "UAT step 1 (AC-11.1)",
+   "message": "Run by \"Eugene Tarasov (product owner, under the G4 waiver)\", who built the app; the waiver is not in force: there is no G5 record yet.",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G05",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "UAT step 2 (AC-11.2)",
+   "message": "Run by \"Eugene Tarasov (product owner, under the G4 waiver)\", who built the app; the waiver is not in force: there is no G5 record yet.",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G05",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "UAT step 3 (AC-11.3)",
+   "message": "Run by \"Eugene Tarasov (product owner, under the G4 waiver)\", who built the app; the waiver is not in force: there is no G5 record yet.",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G05",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "UAT step 4 (AC-11.4)",
+   "message": "Run by \"Eugene Tarasov (product owner, under the G4 waiver)\", who built the app; the waiver is not in force: there is no G5 record yet.",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G05",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "UAT step 5 (AC-11.5)",
+   "message": "Run by \"Eugene Tarasov (product owner, under the G4 waiver)\", who built the app; the waiver is not in force: there is no G5 record yet.",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G05",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "UAT step 6 (AC-11.6)",
+   "message": "Run by \"Eugene Tarasov (product owner, under the G4 waiver)\", who built the app; the waiver is not in force: there is no G5 record yet.",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G05",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "UAT step 7 (AC-10.1)",
+   "message": "Run by \"Eugene Tarasov (product owner, under the G4 waiver)\", who built the app; the waiver is not in force: there is no G5 record yet.",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G05",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "UAT step 8 (AC-10.2)",
+   "message": "Run by \"Eugene Tarasov (product owner, under the G4 waiver)\", who built the app; the waiver is not in force: there is no G5 record yet.",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G05",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "UAT step 9 (AC-10.3)",
+   "message": "Run by \"Eugene Tarasov (product owner, under the G4 waiver)\", who built the app; the waiver is not in force: there is no G5 record yet.",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G05",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "UAT step 10 (AC-10.4)",
+   "message": "Run by \"Eugene Tarasov (product owner, under the G4 waiver)\", who built the app; the waiver is not in force: there is no G5 record yet.",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G05",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "UAT step 11 (AC-10.5)",
+   "message": "Run by \"Eugene Tarasov (product owner, under the G4 waiver)\", who built the app; the waiver is not in force: there is no G5 record yet.",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G05",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "UAT step 12 (AC-10.6)",
+   "message": "Run by \"Eugene Tarasov (product owner, under the G4 waiver)\", who built the app; the waiver is not in force: there is no G5 record yet.",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G05",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "UAT step 13 (AC-10.7)",
+   "message": "Run by \"Eugene Tarasov (product owner, under the G4 waiver)\", who built the app; the waiver is not in force: there is no G5 record yet.",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G03",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "UAT step 14 (AC-01.1)",
+   "message": "The result is \"blank\", not \"pass\".",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G05",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "UAT step 15 (AC-01.2)",
+   "message": "Run by \"Eugene Tarasov (product owner, under the G4 waiver)\", who built the app; the waiver is not in force: there is no G5 record yet.",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G05",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "UAT step 16 (AC-01.3)",
+   "message": "Run by \"Eugene Tarasov (product owner, under the G4 waiver)\", who built the app; the waiver is not in force: there is no G5 record yet.",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G05",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "UAT step 17 (AC-04.1)",
+   "message": "Run by \"Eugene Tarasov (product owner, under the G4 waiver)\", who built the app; the waiver is not in force: there is no G5 record yet.",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G05",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "UAT step 18 (AC-04.2)",
+   "message": "Run by \"Eugene Tarasov (product owner, under the G4 waiver)\", who built the app; the waiver is not in force: there is no G5 record yet.",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G05",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "UAT step 19 (AC-04.3)",
+   "message": "Run by \"Eugene Tarasov (product owner, under the G4 waiver)\", who built the app; the waiver is not in force: there is no G5 record yet.",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G05",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "UAT step 20 (AC-04.4)",
+   "message": "Run by \"Eugene Tarasov (product owner, under the G4 waiver)\", who built the app; the waiver is not in force: there is no G5 record yet.",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G05",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "UAT step 21 (AC-02.1)",
+   "message": "Run by \"Eugene Tarasov (product owner, under the G4 waiver)\", who built the app; the waiver is not in force: there is no G5 record yet.",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G05",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "UAT step 22 (AC-02.2)",
+   "message": "Run by \"Eugene Tarasov (product owner, under the G4 waiver)\", who built the app; the waiver is not in force: there is no G5 record yet.",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G03",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "UAT step 23 (AC-02.3)",
+   "message": "The result is \"blank\", not \"pass\".",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G03",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "UAT step 24 (AC-02.4)",
+   "message": "The result is \"blank\", not \"pass\".",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G03",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "UAT step 25 (AC-02.5)",
+   "message": "The result is \"blank\", not \"pass\".",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G03",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "UAT step 26 (AC-03.1)",
+   "message": "The result is \"blank\", not \"pass\".",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G03",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "UAT step 27 (AC-03.2)",
+   "message": "The result is \"blank\", not \"pass\".",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G03",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "UAT step 28 (AC-03.3)",
+   "message": "The result is \"blank\", not \"pass\".",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G03",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "UAT step 29 (AC-03.4)",
+   "message": "The result is \"blank\", not \"pass\".",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G03",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "UAT step 30 (AC-03.5)",
+   "message": "The result is \"blank\", not \"pass\".",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G05",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "UAT step 31 (AC-03.6)",
+   "message": "Run by \"Eugene Tarasov (product owner, under the G4 waiver)\", who built the app; the waiver is not in force: there is no G5 record yet.",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G05",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "UAT step 32 (AC-03.7)",
+   "message": "Run by \"Eugene Tarasov (product owner, under the G4 waiver)\", who built the app; the waiver is not in force: there is no G5 record yet.",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G03",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "UAT step 33 (AC-09.1)",
+   "message": "The result is \"blank\", not \"pass\".",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G03",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "UAT step 34 (AC-09.2)",
+   "message": "The result is \"blank\", not \"pass\".",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G05",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "UAT step 35 (AC-09.3)",
+   "message": "Run by \"Eugene Tarasov (product owner, under the G4 waiver)\", who built the app; the waiver is not in force: there is no G5 record yet.",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G03",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "UAT step 36 (AC-09.4)",
+   "message": "The result is \"blank\", not \"pass\".",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G03",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "UAT step 37 (AC-09.5)",
+   "message": "The result is \"blank\", not \"pass\".",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G05",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "UAT step 38 (AC-09.6)",
+   "message": "Run by \"Eugene Tarasov (product owner, under the G4 waiver)\", who built the app; the waiver is not in force: there is no G5 record yet.",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G03",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "UAT step 39 (AC-06.1)",
+   "message": "The result is \"blank\", not \"pass\".",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G03",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "UAT step 40 (AC-06.2)",
+   "message": "The result is \"blank\", not \"pass\".",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G03",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "UAT step 41 (AC-06.3)",
+   "message": "The result is \"blank\", not \"pass\".",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G05",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "UAT step 42 (AC-06.4)",
+   "message": "Run by \"Eugene Tarasov (product owner, under the G4 waiver)\", who built the app; the waiver is not in force: there is no G5 record yet.",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G03",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "UAT step 43 (AC-06.5)",
+   "message": "The result is \"blank\", not \"pass\".",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G03",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "UAT step 44 (AC-07.1)",
+   "message": "The result is \"blank\", not \"pass\".",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G03",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "UAT step 45 (AC-07.2)",
+   "message": "The result is \"blank\", not \"pass\".",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G03",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "UAT step 46 (AC-07.3)",
+   "message": "The result is \"blank\", not \"pass\".",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G03",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "UAT step 47 (AC-07.4)",
+   "message": "The result is \"blank\", not \"pass\".",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G03",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "UAT step 48 (AC-07.5)",
+   "message": "The result is \"blank\", not \"pass\".",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G03",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "UAT step 49 (AC-20.1)",
+   "message": "The result is \"blank\", not \"pass\".",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G03",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "UAT step 50 (AC-20.2)",
+   "message": "The result is \"blank\", not \"pass\".",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G03",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "UAT step 51 (AC-20.3)",
+   "message": "The result is \"blank\", not \"pass\".",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G05",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "UAT step 52 (AC-20.4)",
+   "message": "Run by \"Eugene Tarasov (product owner, under the G4 waiver)\", who built the app; the waiver is not in force: there is no G5 record yet.",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G03",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "UAT step 53 (AC-05.1)",
+   "message": "The result is \"blank\", not \"pass\".",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G03",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "UAT step 54 (AC-05.2)",
+   "message": "The result is \"blank\", not \"pass\".",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G03",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "UAT step 55 (AC-18.1)",
+   "message": "The result is \"blank\", not \"pass\".",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G03",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "UAT step 56 (AC-18.2)",
+   "message": "The result is \"blank\", not \"pass\".",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G03",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "UAT step 57 (AC-18.3)",
+   "message": "The result is \"blank\", not \"pass\".",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G03",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "UAT step 58 (AC-18.4)",
+   "message": "The result is \"blank\", not \"pass\".",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G03",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "UAT step 59 (AC-18.5)",
+   "message": "The result is \"blank\", not \"pass\".",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G03",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "UAT step 60 (AC-18.6)",
+   "message": "The result is \"blank\", not \"pass\".",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G03",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "UAT step 61 (AC-18.7)",
+   "message": "The result is \"blank\", not \"pass\".",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G04",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "AC-11.1",
+   "message": "No passing UAT step for AC-11.1 (ST-11).",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G04",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "AC-11.2",
+   "message": "No passing UAT step for AC-11.2 (ST-11).",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G04",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "AC-11.3",
+   "message": "No passing UAT step for AC-11.3 (ST-11).",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G04",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "AC-11.4",
+   "message": "No passing UAT step for AC-11.4 (ST-11).",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G04",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "AC-11.5",
+   "message": "No passing UAT step for AC-11.5 (ST-11).",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G04",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "AC-11.6",
+   "message": "No passing UAT step for AC-11.6 (ST-11).",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G04",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "AC-10.1",
+   "message": "No passing UAT step for AC-10.1 (ST-10).",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G04",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "AC-10.2",
+   "message": "No passing UAT step for AC-10.2 (ST-10).",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G04",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "AC-10.3",
+   "message": "No passing UAT step for AC-10.3 (ST-10).",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G04",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "AC-10.4",
+   "message": "No passing UAT step for AC-10.4 (ST-10).",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G04",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "AC-10.5",
+   "message": "No passing UAT step for AC-10.5 (ST-10).",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G04",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "AC-10.6",
+   "message": "No passing UAT step for AC-10.6 (ST-10).",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G04",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "AC-10.7",
+   "message": "No passing UAT step for AC-10.7 (ST-10).",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G04",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "AC-18.1",
+   "message": "No passing UAT step for AC-18.1 (ST-18).",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G04",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "AC-18.2",
+   "message": "No passing UAT step for AC-18.2 (ST-18).",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G04",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "AC-18.3",
+   "message": "No passing UAT step for AC-18.3 (ST-18).",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G04",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "AC-18.4",
+   "message": "No passing UAT step for AC-18.4 (ST-18).",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G04",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "AC-18.5",
+   "message": "No passing UAT step for AC-18.5 (ST-18).",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G04",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "AC-18.6",
+   "message": "No passing UAT step for AC-18.6 (ST-18).",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G04",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "AC-18.7",
+   "message": "No passing UAT step for AC-18.7 (ST-18).",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G04",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "AC-01.1",
+   "message": "No passing UAT step for AC-01.1 (ST-01).",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G04",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "AC-01.2",
+   "message": "No passing UAT step for AC-01.2 (ST-01).",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G04",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "AC-01.3",
+   "message": "No passing UAT step for AC-01.3 (ST-01).",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G04",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "AC-04.1",
+   "message": "No passing UAT step for AC-04.1 (ST-04).",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G04",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "AC-04.2",
+   "message": "No passing UAT step for AC-04.2 (ST-04).",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G04",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "AC-04.3",
+   "message": "No passing UAT step for AC-04.3 (ST-04).",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G04",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "AC-04.4",
+   "message": "No passing UAT step for AC-04.4 (ST-04).",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G04",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "AC-02.1",
+   "message": "No passing UAT step for AC-02.1 (ST-02).",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G04",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "AC-02.2",
+   "message": "No passing UAT step for AC-02.2 (ST-02).",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G04",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "AC-02.3",
+   "message": "No passing UAT step for AC-02.3 (ST-02).",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G04",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "AC-02.4",
+   "message": "No passing UAT step for AC-02.4 (ST-02).",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G04",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "AC-02.5",
+   "message": "No passing UAT step for AC-02.5 (ST-02).",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G04",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "AC-03.1",
+   "message": "No passing UAT step for AC-03.1 (ST-03).",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G04",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "AC-03.2",
+   "message": "No passing UAT step for AC-03.2 (ST-03).",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G04",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "AC-03.3",
+   "message": "No passing UAT step for AC-03.3 (ST-03).",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G04",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "AC-03.4",
+   "message": "No passing UAT step for AC-03.4 (ST-03).",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G04",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "AC-03.5",
+   "message": "No passing UAT step for AC-03.5 (ST-03).",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G04",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "AC-03.6",
+   "message": "No passing UAT step for AC-03.6 (ST-03).",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G04",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "AC-03.7",
+   "message": "No passing UAT step for AC-03.7 (ST-03).",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G04",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "AC-06.1",
+   "message": "No passing UAT step for AC-06.1 (ST-06).",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G04",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "AC-06.2",
+   "message": "No passing UAT step for AC-06.2 (ST-06).",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G04",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "AC-06.3",
+   "message": "No passing UAT step for AC-06.3 (ST-06).",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G04",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "AC-06.4",
+   "message": "No passing UAT step for AC-06.4 (ST-06).",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G04",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "AC-06.5",
+   "message": "No passing UAT step for AC-06.5 (ST-06).",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G04",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "AC-07.1",
+   "message": "No passing UAT step for AC-07.1 (ST-07).",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G04",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "AC-07.2",
+   "message": "No passing UAT step for AC-07.2 (ST-07).",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G04",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "AC-07.3",
+   "message": "No passing UAT step for AC-07.3 (ST-07).",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G04",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "AC-07.4",
+   "message": "No passing UAT step for AC-07.4 (ST-07).",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G04",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "AC-07.5",
+   "message": "No passing UAT step for AC-07.5 (ST-07).",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G04",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "AC-20.1",
+   "message": "No passing UAT step for AC-20.1 (ST-20).",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G04",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "AC-20.2",
+   "message": "No passing UAT step for AC-20.2 (ST-20).",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G04",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "AC-20.3",
+   "message": "No passing UAT step for AC-20.3 (ST-20).",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G04",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "AC-20.4",
+   "message": "No passing UAT step for AC-20.4 (ST-20).",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G04",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "AC-05.1",
+   "message": "No passing UAT step for AC-05.1 (ST-05).",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G04",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "AC-05.2",
+   "message": "No passing UAT step for AC-05.2 (ST-05).",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G04",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "AC-09.1",
+   "message": "No passing UAT step for AC-09.1 (ST-09).",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G04",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "AC-09.2",
+   "message": "No passing UAT step for AC-09.2 (ST-09).",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G04",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "AC-09.3",
+   "message": "No passing UAT step for AC-09.3 (ST-09).",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G04",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "AC-09.4",
+   "message": "No passing UAT step for AC-09.4 (ST-09).",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G04",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "AC-09.5",
+   "message": "No passing UAT step for AC-09.5 (ST-09).",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G04",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "AC-09.6",
+   "message": "No passing UAT step for AC-09.6 (ST-09).",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  },
+  {
+   "rule": "G06",
+   "grade": "gap",
+   "criterion": "RC-1",
+   "kind": "uat",
+   "where": "end-to-end pass, row 1",
+   "message": "The date \"blank\" is not a past calendar date, so the run can't be placed in order. Fix the date; the run is never treated as an earlier one.",
+   "criteria": [
+    "RC-1",
+    "RC-6"
+   ]
+  }
+ ],
+ "not_checked": [
+  "Whether a UAT step was really walked as written: the record says so; a person at the gate reads it.",
+  "Whether the runner named in \"Run by\" is who they say: names are matched, not verified.",
+  "Whether each review-code record still matches the code being released: its head is not compared with the release head.",
+  "Whether UAT ran on the code being released: UAT dates are compared only with review-code dates (reviewed_on), not with commits.",
+  "Whether the test reports come from the commit being released: their dates and commit are not read."
+ ],
+ "owner_line": "The owner decides go or no-go at G5."
+}
