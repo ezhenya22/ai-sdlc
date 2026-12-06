@@ -271,13 +271,19 @@ def dashboard_seed_content():
               'Independent work, not affiliated with Walmart.', 'DEMO DATA — roles, not people', 'NOT read',
               'Path to green', 'Decisions needed', 'Needs attention', 'Open confirms', 'Change requests',
               'prefers-color-scheme:dark', '"DM Sans",system-ui', '#0053e2', '#001e60', '#ffc220',
-              'DEP-05 → MS-05 → MS-06 → MS-07 → MS-09 → MS-10', 'no committed date · confirm — Product owner, by 2027-03-15',
-              'owed to Integrations team, needed 2027-02-24', 'Go-live forecast 2027-04-12 → 2027-04-14 (+2 d).',
               'stories accepted + plan gates passed'):
         assert s in h, f'missing: {s}'
+    # 2026-12-05: the critical path is a row of short-name chips (ids in data-pin); dates read "15 Mar"; a dependency
+    # row reads "what · from → to · needed · status"
+    assert re.findall(r'data-pin="([^"]+)"', h) == ['DEP-05', 'MS-05', 'MS-06', 'MS-07', 'MS-09', 'MS-10']
+    t = seen(h)
+    for s in ('no committed date · Product owner', 'confirm — Product owner, by 15 Mar',
+              'CloudOps → Integrations team 24 Feb', 'Go-live forecast 12 Apr → 14 Apr (+2 d)'):
+        assert s in t, f'missing: {s}'
+    assert not re.search(r'\d{4}-\d{2}-\d{2}', t), 'an ISO date is left in visible text'
     assert 'Everyday Sans' not in h and not re.search(r'(src|href)="https?:', h), 'page must be self-contained'
-    deps_table = h[h.index('Dependencies (each once)'):h.index('Next 14 days')]
-    assert deps_table.count('<b>DEP-05</b>') == 1                   # each dependency once
+    deps_table = h[h.index('Dependencies (each once)'):h.index('</section>', h.index('Dependencies (each once)'))]
+    assert deps_table.count('<span class="chip id">DEP-05</span>') == 1    # each dependency once
     assert re.search(r'<b>1 of 8</b>', h) and re.search(r'<b>4 of 5</b>', h)
 
 
@@ -289,9 +295,9 @@ def dashboard_snapshot_diff_and_determinism():
     assert 'First build' in open(a).read() and os.path.exists(snap)
     assert build(PERFECT, b, '--previous', snap) == 0
     hb = open(b).read()
-    assert 'Nothing changed since the build of 2026-06-01' in hb
+    assert 'Nothing changed since the build of 1 Jun' in hb
     assert build(PERFECT, a, '--previous', snap) == 0 and open(a).read() == hb   # same inputs, same page
-    assert 'G4' in hb and 'passed 2026-05-29' in hb and 'Whether recurring bookings are in MVP 1' in hb
+    assert 'G4' in hb and 'passed 29 May' in seen(hb) and 'Whether recurring bookings are in MVP 1' in hb
 
 
 @test
@@ -379,6 +385,14 @@ def page(plan_path, *extra, repo=RECORDS):
     return open(out, encoding='utf-8').read()
 
 
+def seen(h):
+    """The page as a reader sees it: tags removed, entities decoded, white space collapsed. Dates read "3 Dec"
+    (the ISO date lives in <time datetime>), and a row is an id chip followed by a few words (2026-12-05)."""
+    import html as _html
+    h = re.sub(r'</?time[^>]*>', '', re.sub(r'<(style|script)[^>]*>.*?</\1>', ' ', h, flags=re.S))
+    return re.sub(r'\s+', ' ', _html.unescape(re.sub(r'<[^>]+>', ' ', h)))
+
+
 def kpi(h, label):
     """The big value of one KPI tile on the Exec tab, tags removed."""
     m = re.search(r'<div class="kpi[^"]*"><span>' + re.escape(label) + r'</span><b>(.*?)</b><i>(.*?)</i></div>', h)
@@ -405,8 +419,8 @@ def review_c1_previous_snapshot_is_honest_and_reproducible():
     assert all(d is None or D(d) <= built for d in dates), f'the snapshot holds an event after its build date: {dates}'
     assert committed['milestones']['MS-01']['done'] is None and not committed['gates'].get('G4')
     h = page(SEED, '--previous', PREV_SNAPSHOT)
-    for line in ('MS-01 done on 2027-02-12.', 'G4 passed on 2027-02-12.', 'DEP-01 promised → resolved.', 'CR-01 raised (proposed).'):
-        assert line in h, f'the change list omits: {line}'
+    for line in ('MS-01 done 12 Feb', 'G4 passed 12 Feb', 'DEP-01 promised → resolved', 'CR-01 raised, proposed'):
+        assert line in seen(h), f'the change list omits: {line}'
 
 
 @test
@@ -594,7 +608,7 @@ def review_c4_an_uncommitted_go_live_is_a_question_not_a_date():
     assert code == 1 and 'no committed date' in head and 'owner: Product owner' in head, head
     assert not re.search(r'forecast \d{4}-\d{2}-\d{2}', head), head
     h = page(path, '--today', '2027-03-09', '--no-records')
-    assert kpi(h, 'Go-live') == ('no committed date', 'Product owner owes the date by 2027-02-10 (overdue)'), kpi(h, 'Go-live')
+    assert kpi(h, 'Go-live') == ('no committed date', 'Product owner owes it by 10 Feb (overdue)'), kpi(h, 'Go-live')
     assert 'Go-live forecast' not in h
     # the plan template's first state: every milestone open, nothing dated
     first = mini("""
@@ -651,8 +665,8 @@ def review_c5_a_gate_is_passed_only_by_a_dated_approval():
     write(repo, 'docs/travel-wave2/gates/G5.md', '| Decided by | Product owner |\n| Decision | Pending: to be approved after UAT |\n')
     h = page(SEED, repo=repo)
     assert kpi(h, 'Gates passed')[0] == '2 of 5', kpi(h, 'Gates passed')
-    assert 'passed None' not in h and 'not passed (decision is not an approval)' in h
-    assert 'MS-01 is marked done in the plan (2027-02-12), but docs/travel-wave2/gates/G4.md records no dated approval' in h
+    assert 'passed None' not in h and '>not passed</span>' in h and 'Why decision is not an approval' in seen(h)   # the chip; the reason in the row's fold
+    assert 'MS-01 is marked done in the plan (12 Feb), but docs/travel-wave2/gates/G4.md records no dated approval' in seen(h)
     assert kpi(h, 'Outcomes done')[0] == '0 of 8'                     # G4 is not an outcome until its record says so
     # the real records, when this folder sits in the repo (read-only)
     real = os.path.join(P.find_repo(HERE), 'docs', 'travel', 'gates')
@@ -710,8 +724,8 @@ def review_c7_critical_means_zero_or_negative_float_and_ties_are_shown():
     assert res['critical_path'] == ['MS-01', 'MS-02']
     path = write(tempfile.mkdtemp(), 'p.yaml', P.yaml.safe_dump(plan, allow_unicode=True))
     h = page(path, '--today', '2027-02-01', '--no-records')
-    row = h[h.index('<b>DEP-01</b>'):]
-    assert 'critical' not in row[:row.index('</tr>')]
+    row = h[h.index('>DEP-01<', h.index('id="deps"')):]
+    assert 'critical' not in row[:row.index('</details>')]
     # two chains tied at zero float: both are critical, the second is shown as a tied chain
     tie = mini("""
         go_live: MS-03
@@ -897,7 +911,7 @@ def review_c10_trace_is_optional_and_never_silently_missing():
     tmp = tempfile.mkdtemp()
     t = write(tmp, 'trace.json', json.dumps({'covered': 12, 'total': 14, 'unit': 'acceptance criteria', 'built': '2027-02-14'}))
     h = page(SEED, '--trace', t)
-    assert 'Trace: 12 of 14 acceptance criteria (built 2027-02-14).' in h and 'not built yet' not in h
+    assert 'Trace: 12 of 14 acceptance criteria (built 14 Feb).' in seen(h) and 'not built yet' not in h
     h = page(SEED, '--trace', write(tmp, 'bad.json', '{"rows": []}'))
     assert 'it is not a JSON object with whole numbers' in h
     assert 'Trace: not built yet' in page(SEED, '--trace', os.path.join(tmp, 'missing.json'))
@@ -941,17 +955,21 @@ def review_minor_nudge_after_the_morning_goes_to_the_next_working_morning():
 @test
 def review_minor_owner_confirms_are_sorted_by_date():
     h = page(SEED)
-    block = h[h.index('Open confirms ('):h.index('</section>', h.index('Open confirms ('))]
-    dates = re.findall(r'<span class="chip c-(?:due|overdue)">(\d{4}-\d{2}-\d{2})</span>', block)
-    assert len(dates) == 5 and dates == sorted(dates) and dates[0] == '2027-02-19', dates
+    # 2026-12-05: the confirms are grouped by who owes the answer; inside each group the oldest date comes first
+    block = h[h.index('<h2>Open confirms</h2>'):h.index('</section>', h.index('<h2>Open confirms</h2>'))]
+    groups = [re.findall(r'<span class="chip (?:gap|warn)"><time datetime="(\d{4}-\d{2}-\d{2})">', g)
+              for g in block.split('<details class="grp"')[1:]]
+    dates = [d for g in groups for d in g]
+    assert len(groups) >= 2 and all(g and g == sorted(g) for g in groups), groups
+    assert len(dates) == 5 and min(dates) == groups[0][0] == '2027-02-19', groups
 
 
 @test
 def review_minor_no_records_shows_gates_and_outcomes_from_one_source():
     h = page(SEED, '--no-records')
     assert kpi(h, 'Outcomes done')[0] == '1 of 8'
-    assert kpi(h, 'Gates passed') == ('1 of 5', "from the plan's done dates; gate records not read"), kpi(h, 'Gates passed')
-    assert 'done 2027-02-12 in the plan; record not read' in h
+    assert kpi(h, 'Gates passed') == ('1 of 5', 'from plan dates; gate records not read'), kpi(h, 'Gates passed')
+    assert 'G4 Plan MVP 1 done 12 Feb' in seen(h) and 'Record gate records not read' in seen(h)
     h = page(SEED)                                                   # with records: both come from the gate records
     assert kpi(h, 'Outcomes done')[0] == '1 of 8' and kpi(h, 'Gates passed') == ('4 of 5', 'read from gate records')
 
@@ -980,7 +998,7 @@ def review_minor_burndown_labels_do_not_overlap():
     names = [t.split()[0] for _, _, t in labels]
     assert sorted(names) == ['actual', 'forecast', 'planned'], labels
     actual = [l for l in labels if l[2].startswith('actual')][0]
-    assert actual[2] == 'actual 7 left · today 2027-02-15' and float(actual[1]) < 22       # above the plot, on the today line
+    assert actual[2] == 'actual 7 left · today 15 Feb' and float(actual[1]) < 22       # above the plot, on the today line
     ys = sorted(float(y) for _, y, t in labels if not t.startswith('actual'))
     assert ys[1] - ys[0] >= 12, ys                                                          # one text line apart
 

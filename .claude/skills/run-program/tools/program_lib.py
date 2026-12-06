@@ -298,6 +298,55 @@ def ws_label(ws, wid):
     return w.get('name') or wid or '?'
 
 
+# ── short labels for one-line rows (the full text always stays in the plan and in the row's fold) ──
+SHORT_LIMIT = 56
+_CUTS = (' (', ': ', ' so ', ' at ', ', ')
+_ID_TOKEN = re.compile(r'^[A-Z]{1,4}-?\d+(\.\d+)?$')
+_TAIL_WORDS = {'a', 'an', 'the', 'and', 'or', 'of', 'to', 'in', 'on', 'for', 'by', 'with', 'from', 'at', 'as', 'that',
+               'each', 'its', 'is', 'are', 'be', 'so', 'than', 'then', 'when', 'while', 'after', 'before', 'one'}
+_ABBREVIATIONS = {'operations': 'ops', 'engineering': 'eng'}
+
+
+def _phrase(head):
+    """A cut must leave a phrase a reader can use: two words or more besides ids, eight characters or more."""
+    words = [w for w in head.split() if not _ID_TOKEN.match(w.strip('.,;:'))]
+    return len(words) >= 2 and len(head) >= 8
+
+
+def short(title, limit=SHORT_LIMIT):
+    """A long plan title as a short label. Cut at the first " (", ": ", " so ", " at " or ", " that leaves a phrase
+    (a comma inside a list "a, b and c" is not a cut); then cut at a word to `limit` characters. A label cut at a
+    word ends with "…"; a word is never cut in half."""
+    t = ' '.join(str(title or '').split())
+    spots = sorted((m.start(), sep) for sep in _CUTS for m in re.finditer(re.escape(sep), t))
+    for pos, sep in spots:
+        head = t[:pos]
+        if not _phrase(head):
+            continue
+        if sep == ', ':                              # "a, b and c": the comma belongs to a list, look further
+            nxt = t[pos + 2:].split(', ')[0].split(' (')[0]
+            if ' and ' in ' ' + ' '.join(nxt.split()[:3]) + ' ' or ' or ' in ' ' + ' '.join(nxt.split()[:3]) + ' ':
+                continue
+        t = head
+        break
+    if len(t) <= limit:
+        return t
+    words = t[:limit + 1].rsplit(' ', 1)[0].split()
+    while len(words) > 2 and words[-1].lower().strip('.,;:') in _TAIL_WORDS:
+        words.pop()
+    return ' '.join(words).rstrip('.,;:') + '…'
+
+
+def short_name(name):
+    """A workstream or owner name for a table cell: the text before " (", with the long words people shorten."""
+    t = str(name or '').split(' (')[0].strip()
+    return ' '.join(_ABBREVIATIONS.get(w.lower(), w) for w in t.split()) or '?'
+
+
+def ws_short(ws, wid):
+    return short_name(ws_label(ws, wid))
+
+
 def owner_count(owner):
     """How many roles an owner text names: parts split on and, &, /, +, ; that each carry a role noun."""
     parts = [x for x in MULTI_OWNER_RX.split(str(owner)) if x.strip()]
@@ -1050,7 +1099,8 @@ def overdue_of(n, today):
 
 
 def program_status(res):
-    """The ONE status function. Returns {'status', 'why', 'reasons'}; every tool and every view calls this.
+    """The ONE status function. Returns {'status', 'why', 'reasons', 'short'}; every tool and every view calls this.
+    `why` is the full reason with ids and dates; `short` is the same reason in a few words, for a tile.
 
     Unknown    the plan names no go-live milestone, or go-live has no committed date (it is an open question).
     Off track  go-live is forecast after its committed date (or was done after it).
@@ -1063,42 +1113,50 @@ def program_status(res):
     today = as_date(res['today'])
     gid = gl['id']
     if gid not in nodes:
-        return {'status': 'Unknown', 'why': 'the plan names no go-live milestone', 'reasons': []}
+        return {'status': 'Unknown', 'why': 'the plan names no go-live milestone', 'reasons': [],
+                'short': 'no go-live milestone'}
     g = nodes[gid]
     if g['done']:
         if g['pd'] and g['done'] > g['pd']:
             why = f'go-live was done on {g["done"]}, {days((g["done"] - g["pd"]).days)} after its date {g["pd"]}'
-            return {'status': 'Off track', 'why': why, 'reasons': [why]}
+            return {'status': 'Off track', 'why': why, 'reasons': [why],
+                    'short': f'done {days((g["done"] - g["pd"]).days)} after target'}
         why = f'go-live was done on {g["done"]}'
-        return {'status': 'On track', 'why': why, 'reasons': []}
+        return {'status': 'On track', 'why': why, 'reasons': [], 'short': 'go-live is done'}
     if not g['pd']:
         why = f'go-live {gid} has no committed date: {g["open"]}'
-        return {'status': 'Unknown', 'why': why, 'reasons': [why]}
+        return {'status': 'Unknown', 'why': why, 'reasons': [why], 'short': 'go-live has no committed date'}
     if gl['shift_days'] > 0:
         if gl['uncertain']:
             why = (f'go-live is forecast no earlier than {gl["forecast"]}, at least {days(gl["shift_days"])} after the '
                    f'target {gl["target"]}')
         else:
             why = f'go-live forecast {gl["forecast"]} is {gl["shift_days"]} days after the target {gl["target"]}'
-        return {'status': 'Off track', 'why': why, 'reasons': [why]}
+        return {'status': 'Off track', 'why': why, 'reasons': [why],
+                'short': ('at least ' if gl['uncertain'] else '') + f'{days(gl["shift_days"])} after target'}
     anc = ancestors({k: v['preds'] for k, v in nodes.items()}, gid) | {gid}
-    reasons = []
+    reasons, brief = [], []
     word = {'date': 'due', 'need': 'needed', 'promise': 'promised', 'answer': 'answer due'}
     late = [f'{k} ({word[od[0]]} {od[1]})' for k, od in sorted((k, overdue_of(n, today)) for k, n in nodes.items()) if od]
     if late:
         reasons.append(f'overdue and not finished: {", ".join(late)}')
+        brief.append(f'{len(late)} overdue, not finished')
     blk = sorted(k for k in anc if nodes[k]['kind'] == 'DEP' and nodes[k]['status'] == 'blocked')
     if blk:
         reasons.append(f'dependencies on the way to go-live are marked blocked ({", ".join(blk)})')
+        brief.append(f'{len(blk)} blocked on the way')
     nop = sorted(k for k in anc if nodes[k]['kind'] == 'DEP' and nodes[k].get('no_promise') and nodes[k]['status'] != 'resolved')
     if nop:
         reasons.append(f'dependencies on the way to go-live have no delivery promise ({", ".join(nop)})')
+        brief.append(f'{len(nop)} with no promise date')
     opens = sorted(k for k in anc if nodes[k]['kind'] == 'MS' and nodes[k].get('open') and not nodes[k]['done'])
     if opens:
         reasons.append(f'the path to go-live includes milestones with no committed date ({", ".join(opens)})')
+        brief.append(f'{len(opens)} with no committed date')
     if reasons:
-        return {'status': 'At risk', 'why': reasons[0], 'reasons': reasons}
-    return {'status': 'On track', 'why': f'go-live forecast {gl["forecast"]} meets the target {gl["target"]}', 'reasons': []}
+        return {'status': 'At risk', 'why': reasons[0], 'reasons': reasons, 'short': brief[0]}
+    return {'status': 'On track', 'why': f'go-live forecast {gl["forecast"]} meets the target {gl["target"]}', 'reasons': [],
+            'short': 'forecast meets the target'}
 
 
 def go_live_status(res, today=None):
@@ -1116,9 +1174,11 @@ def path_to_green(res, plan):
 
     Days lost at an item that is already done or delivered are spent: the entry says so (0 days to win) and the days
     move to the next unfinished item on the path. Nothing is asked to finish before today.
+    Each entry: `id` (shown as a chip, never inside the sentence), `kind` (spent, late, win, lost, open), `text` (one
+    short plain line, 90 characters or fewer), `by` (the date to finish by, for `win`), `days`, `movable`.
     """
+    name = lambda n: short(n['title'], 38)  # noqa: E731
     plan, _ = sanitize(plan)
-    ws = index(plan)[0]
     nodes, path, today = res['nodes'], res['critical_path'], as_date(res['today'])
     out, level, carry = [], 0, 0
     gid = res['go_live']['id']
@@ -1132,9 +1192,8 @@ def path_to_green(res, plan):
             if finished(n):
                 if lost:
                     when = n.get('done') or n.get('resolved') or n.get('fd')
-                    out.append({'id': nid, 'days': 0, 'movable': False, 'text':
-                                f'{nid} {n["title"]}: finished {when}, {days(lost)} later than the go-live date allows. '
-                                'Those days are spent; they can only be won back after it.'})
+                    out.append({'id': nid, 'days': 0, 'movable': False, 'kind': 'spent', 'text':
+                                f'{name(n)} finished {when}, {days(lost)} late. Those days are spent.'})
                     carry += lost
                 continue
             want = lost + carry
@@ -1144,21 +1203,15 @@ def path_to_green(res, plan):
             win = min(want, max(0, (ref - today).days))
             carry = want - win
             if lost and win < lost and n['kind'] == 'MS' and n['pd'] and n['pd'] < today:
-                out.append({'id': nid, 'days': 0, 'movable': True, 'text':
-                            f'{nid} {n["title"]}: due {n["pd"]}, {days((today - n["pd"]).days)} late and not finished. '
-                            'Every further day adds a day to go-live.'})
+                out.append({'id': nid, 'days': 0, 'movable': True, 'kind': 'late', 'text':
+                            f'{name(n)} is {days((today - n["pd"]).days)} late. Each extra day moves go-live a day.'})
             if win:
                 by = ref - dt.timedelta(days=win)
-                if n['kind'] == 'DEP':
-                    text = (f'{nid} {n["title"]}: owed by {ws_label(ws, n["from"])} to {ws_label(ws, n["owed_to"])}. '
-                            f'Forecast {ref}; it must finish by {by} to win back {days(win)}.')
-                else:
-                    text = f'{nid} {n["title"]}: forecast {ref}; it must finish by {by} to win back {days(win)}.'
-                out.append({'id': nid, 'days': win, 'movable': True, 'text': text})
+                out.append({'id': nid, 'days': win, 'movable': True, 'kind': 'win', 'by': iso(by), 'text':
+                            f'{name(n)} must finish by {by} to win back {days(win)}.'})
         if carry:
-            out.append({'id': gid, 'days': 0, 'movable': False, 'text':
-                        f'{days(carry).capitalize()} cannot be won back by finishing the remaining items earlier: they '
-                        'would have to finish before today. Cut scope through a change request, or move the date.'})
+            out.append({'id': gid, 'days': 0, 'movable': False, 'kind': 'lost', 'text':
+                        f'{days(carry).capitalize()} cannot be won back. Cut scope or move the date.'})
     if gid in nodes:
         anc = ancestors({k: v['preds'] for k, v in nodes.items()}, gid) | {gid}
         opens = [nodes[k] for k in anc if nodes[k]['kind'] == 'MS' and nodes[k].get('open') and not nodes[k]['done']]
@@ -1167,22 +1220,28 @@ def path_to_green(res, plan):
             cp = confirm_parts(n['open'])
             return (cp[1] if cp and cp[1] else dt.date.max, n['id'])
         for n in sorted(opens, key=by_date):
-            out.append({'id': n['id'], 'days': 0, 'movable': True,
-                        'text': f'{n["id"]} {n["title"]} has no committed date: {n["open"]}.'})
+            cp = confirm_parts(n['open'])
+            text = f'{name(n)} has no committed date.'
+            if cp and cp[1] and len(text) + len(cp[0]) + 26 <= 94:      # 94 with an ISO date = 90 as "15 Mar"
+                text += f' {short_name(cp[0])} owes it by {cp[1]}.'
+            out.append({'id': n['id'], 'days': 0, 'movable': True, 'kind': 'open', 'text': text})
     return out
 
 
 def attention(plan, res, today):
-    """Needs-attention list, each item once: overdue > no delivery promise > due in 14 days."""
+    """Needs-attention list, each item once: overdue > no delivery promise > due in 14 days.
+
+    Each row: `category`, `id`, `date`, `kind` (date, answer, need, promise, no promise, due, answer due, needed),
+    `late_days` (overdue rows) and `text`, the full sentence."""
     plan, _ = sanitize(plan)
     ws = index(plan)[0]
     horizon = today + dt.timedelta(days=ATTENTION_DAYS)
     rows, seen = [], set()
 
-    def add(cat, nid, text, date):
+    def add(cat, nid, text, date, kind, late=None):
         if nid not in seen:
             seen.add(nid)
-            rows.append({'category': cat, 'id': nid, 'text': text, 'date': iso(date)})
+            rows.append({'category': cat, 'id': nid, 'text': text, 'date': iso(date), 'kind': kind, 'late_days': late})
     nodes = res['nodes']
 
     def key_date(n):
@@ -1196,30 +1255,33 @@ def attention(plan, res, today):
         if not od:
             continue
         kind, d = od
-        late = days((today - d).days)
+        k = (today - d).days
+        late = days(k)
         if kind == 'date':
-            add('overdue', n['id'], f'{n["title"]}: due {d}, {late} late. Owner: {n["owner"]}.', d)
+            add('overdue', n['id'], f'{n["title"]}: due {d}, {late} late. Owner: {n["owner"]}.', d, kind, k)
         elif kind == 'answer':
             cp = confirm_parts(n['open'])
-            add('overdue', n['id'], f'{n["title"]}: no committed date; {cp[0]} owed the answer by {d}, {late} ago.', d)
+            add('overdue', n['id'], f'{n["title"]}: no committed date; {cp[0]} owed the answer by {d}, {late} ago.', d, kind, k)
         elif kind == 'need':
-            add('overdue', n['id'], f'{n["title"]}: owed to {ws_label(ws, n["owed_to"])}, needed {d}, {late} late.', d)
+            add('overdue', n['id'], f'{n["title"]}: owed to {ws_label(ws, n["owed_to"])}, needed {d}, {late} late.', d, kind, k)
         else:
-            add('overdue', n['id'], f'{n["title"]}: promised {d} by {ws_label(ws, n["from"])}, not resolved.', d)
+            add('overdue', n['id'], f'{n["title"]}: promised {d} by {ws_label(ws, n["from"])}, not resolved.', d, kind, k)
     for n in items:
         if n['kind'] == 'DEP' and n['status'] != 'resolved' and not n['promise']:
             extra = f' Open: {n["promise_raw"]}.' if n.get('promise_raw') else ''
             add('no promise', n['id'], f'{n["title"]}: owed to {ws_label(ws, n["owed_to"])}, needed {n["pd"] or "no date"}; '
-                f'{ws_label(ws, n["from"])} has given no date.{extra}', n['pd'])
+                f'{ws_label(ws, n["from"])} has given no date.{extra}', n['pd'], 'no promise')
     for n in items:
         if n['kind'] == 'MS' and not n['done'] and n['pd'] and today <= n['pd'] <= horizon:
-            add('due in 14 days', n['id'], f'{n["title"]}: due {n["pd"]}. Owner: {n["owner"]}.', n['pd'])
+            add('due in 14 days', n['id'], f'{n["title"]}: due {n["pd"]}. Owner: {n["owner"]}.', n['pd'], 'due')
         if n['kind'] == 'MS' and not n['done'] and not n['pd']:
             cp = confirm_parts(n.get('open')) if n.get('open') else None
             if cp and cp[1] and today <= cp[1] <= horizon:
-                add('due in 14 days', n['id'], f'{n["title"]}: no committed date; {cp[0]} owes the answer by {cp[1]}.', cp[1])
+                add('due in 14 days', n['id'], f'{n["title"]}: no committed date; {cp[0]} owes the answer by {cp[1]}.', cp[1],
+                    'answer due')
         if n['kind'] == 'DEP' and n['status'] != 'resolved' and n['pd'] and today <= n['pd'] <= horizon:
-            add('due in 14 days', n['id'], f'{n["title"]}: owed to {ws_label(ws, n["owed_to"])}, needed {n["pd"]}.', n['pd'])
+            add('due in 14 days', n['id'], f'{n["title"]}: owed to {ws_label(ws, n["owed_to"])}, needed {n["pd"]}.', n['pd'],
+                'needed')
     return rows
 
 
@@ -1235,18 +1297,19 @@ def blocked(plan, res, today):
             d = nodes[p]
             if d['kind'] != 'DEP' or d['status'] == 'resolved':
                 continue
-            why = None
+            why = brief = None
             od = overdue_of(d, today)
             if d['status'] == 'blocked':
-                why = 'marked blocked'
+                why = brief = 'marked blocked'
             elif od and od[0] == 'need':
-                why = f'overdue since {d["pd"]}'
+                why, brief = f'overdue since {d["pd"]}', f'{days((today - d["pd"]).days)} late'
             elif od:
-                why = f'promised {d["promise"]}, not delivered'
+                why, brief = f'promised {d["promise"]}, not delivered', 'promise not kept'
             elif d['promise'] and d['pd'] and d['promise'] > d['pd']:
                 why = f'promised {d["promise"]}, {(d["promise"] - d["pd"]).days} days after its need {d["pd"]}'
+                brief = f'slips {days((d["promise"] - d["pd"]).days)}'
             if why:
-                out.append({'id': n['id'], 'by': p, 'text': f'{n["id"]} {n["title"]} waits on {p} '
+                out.append({'id': n['id'], 'by': p, 'why': brief, 'text': f'{n["id"]} {n["title"]} waits on {p} '
                             f'({d["title"]}, owed by {ws_label(ws, d["from"])}): {why}.'})
     return out
 

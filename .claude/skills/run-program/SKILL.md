@@ -31,7 +31,7 @@ cd .claude/skills/run-program && uv run --with pyyaml python3 -I tools/test_run_
 
 | File | Contents |
 |---|---|
-| `program/dashboard/index.html` | One self-contained page, five tabs: 1 Exec (status, path to green, decisions needed, lifecycle progress, outcome burndown) · 2 Eng lead (needs attention, every dependency once as "owed to <team>, needed <date>", next 14 days, blocked) · 3 Owner (gates, open confirms, change requests with computed impact) · 4 Timeline (derived Gantt, critical path highlighted) · 5 Changes and sources (diff against the last build, what was read and NOT read, plan findings) |
+| `program/dashboard/index.html` | One self-contained page, five tabs: 1 Exec (status, path to green, decisions needed, lifecycle progress, outcome burndown) · 2 Eng lead (needs attention, every dependency once as "what · from → to · needed · status", next 14 days, blocked) · 3 Owner (gates, open confirms grouped by who owes the answer, change requests with computed impact) · 4 Timeline (derived Gantt in its own scroll box with three zoom levels, a link from each predecessor to its successor, critical path in gold; hover a row to light its links, click to pin) · 5 Changes and sources (diff against the last build, what was read and NOT read, plan findings). A row is one short line (id chip, short name cut from the plan's title in code, status chips) and opens in place to the full record; dates read "3 Dec" |
 | `program/dashboard/snapshot.json` | What this build saw; the next build diffs against it ("what changed since the last build") |
 
 No workflow rebuilds the page yet: run `build_dashboard.py` by hand. The page shows the date it was built and the
@@ -65,7 +65,7 @@ command, so a stale board never looks current. A trace input (`--trace`) is opti
 | Rule | How |
 |---|---|
 | Owners are roles; one owner per milestone | PR03, PR04, PR13 |
-| An uncommitted date is never drawn as a date | PR06; open milestones show as "no committed date · confirm — who, by when" |
+| An uncommitted date is never drawn as a date | PR06; an open milestone shows "no committed date" and no bar, with its `confirm — who, by when` in the row's fold |
 | Slip is computed | PR09: promise minus need, in days; the forecast carries it down the critical path |
 | Each item once | Needs-attention picks one category per item: overdue > no promise > due in 14 days |
 | Progress counts outcomes, not activity | Burndown = stories on accepted milestones + gates passed; tickets are never read |

@@ -24,8 +24,11 @@ Needs-attention horizon 14 days (`ATTENTION_DAYS`, `program_lib.py`) · status r
 after its date, At risk when an item on the way to go-live is overdue, unpromised or uncommitted · durations in
 calendar days, not working days · five gates G1–G5 · nudges: window = next 2 working days (`WINDOW_WORKING_DAYS`),
 max 8 items (`MAX_ITEMS`), 1 digest per owner per local day (`MAX_DIGESTS_PER_DAY`), resolved-dependency notes for 7
-days (`RESOLVED_LOOKBACK_DAYS`), working days Mon–Fri unless the workstream says otherwise · max 10 rows per list on
-the page (`MAX_ROWS`) · the look: the site's design tokens for both themes, copied into `LIGHT` and `DARK` (palette
+days (`RESOLVED_LOOKBACK_DAYS`), working days Mon–Fri unless the workstream says otherwise · a list on the page shows 6
+rows before its "show all N" control (`MAX_ROWS`) · a short label is 56 characters or fewer (`SHORT_LIMIT`, `program_lib.py`;
+the words it shortens are in `_ABBREVIATIONS`) and an open question 70 (`QUESTION_LIMIT`) · dates on the page read "3 Dec",
+with the year only when it is not the year the page is as of · Gantt zoom: 28 and 56 pixels a day for Weeks and Days
+(`ZOOM`), Fit is measured in the browser · the look: the site's design tokens for both themes, copied into `LIGHT` and `DARK` (palette
 `#0053e2`, `#001e60`, `#ffc220` plus status colors that are not brand colors), font stack `"DM Sans", system-ui` with the
 two font files loaded from `../../site/assets/` (none embedded; system fonts stand in), links back to the site under
 `../..` (`SITE`, `SITE_PAGES`), the byline (`BYLINE`) · role words for PR13 (`ROLE_WORDS`).
@@ -53,4 +56,6 @@ Nothing here is specific to travel. To reuse: copy the folder plus `plan-program
 point `--repo` at the folder that holds `docs/<app>/` and `metrics/`. To add a rule: add it to `check()` in
 `program_lib.py`, add a row to `reference/review_rules.md`, break it once in `examples/broken/plan.yaml`, and rerun
 the self-test (it requires every PR rule to fire exactly once on the broken fixture). To change the look, edit `LIGHT`, `DARK`
-and `BASE_CSS` in `build_dashboard.py` and re-render the seed.
+and `BASE_CSS` in `build_dashboard.py` and re-render the seed. To change the wording of a row, edit the sentence in
+`program_lib.py` (`path_to_green`, `attention`, `blocked`, `program_status`): the page shows the short line and keeps the
+full sentence in the row's fold.
