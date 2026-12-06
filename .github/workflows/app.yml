@@ -27,7 +27,7 @@ jobs:
       VITE_SUPABASE_URL: ${{ secrets.SUPABASE_TEST_URL }}
       VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_TEST_PUBLISHABLE_KEY }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0          # the trace reads every commit that cites a story
 
