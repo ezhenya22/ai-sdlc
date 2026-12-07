@@ -159,6 +159,7 @@ article p, article li { font-size: 16.5px; line-height: 1.6; } article > p, arti
 article { overflow-wrap: break-word; } article code { overflow-wrap: anywhere; }
 article pre { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--panel2); border: 1px solid var(--line); border-left: 4px solid var(--c1); border-radius: 10px; padding: 14px 16px; font: 14px/1.6 var(--f-mono); margin: 12px 0 18px; }
 article pre code { background: none; padding: 0; font: inherit; }
+table code, .chips code { white-space: nowrap; } article table code { white-space: normal; }
 .meta .chip { white-space: normal; overflow-wrap: anywhere; }
 article li.def { scroll-margin-top: 90px; } article li:target, article h3:target { background: var(--amber-bg); border-radius: 6px; }
 .anchor { float: left; margin-left: -22px; width: 20px; color: var(--faint); text-decoration: none; opacity: 0; } h2:hover .anchor, h3:hover .anchor, h4:hover .anchor, .anchor:focus { opacity: 1; }

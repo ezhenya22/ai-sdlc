@@ -18,11 +18,11 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #000B2B; fon
 h1 { font-size: 52px; font-weight: 500; line-height: 1.1; letter-spacing: -.015em; margin: 0 0 24px; color: var(--ink); text-wrap: balance; }
 .title h1 { font-size: 84px; margin-top: 30px; max-width: 900px; } .title .lead { max-width: 820px; }
 p, li, td, th { font-size: 25px; line-height: 1.35; } .lead { font-size: 30px; line-height: 1.35; color: var(--ink2); margin: 0 0 26px; }
-code { font: .86em var(--f-mono); background: var(--chip-bg); padding: 1px 8px; border-radius: 6px; }
+code { font: .86em var(--f-mono); background: var(--chip-bg); padding: 1px 8px; border-radius: 6px; white-space: nowrap; }
 .num { display: inline-flex; width: 44px; height: 44px; border-radius: 50%; background: var(--spark); color: var(--band-on); font: 700 25px var(--f-num); align-items: center; justify-content: center; margin-right: 16px; flex: none; }
 .num.sm { width: 34px; height: 34px; font-size: 19px; margin-right: 10px; vertical-align: 2px; }
 .row { display: flex; align-items: flex-start; margin: 0 0 20px; font-size: 27px; line-height: 1.35; } .row > div { flex: 1; } .row b { color: var(--ink); }
-.gap { margin-top: 26px; }
+.gap { margin-top: 26px; } .chip.gap { margin-top: 0; }
 .cols { display: grid; gap: 20px; } .c2 { grid-template-columns: 1fr 1fr; } .c3 { grid-template-columns: repeat(3, 1fr); } .c4 { grid-template-columns: repeat(4, 1fr); }
 .split { display: grid; grid-template-columns: 1.25fr .75fr; gap: 30px; align-items: center; } .split.w { grid-template-columns: 1.45fr .55fr; }
 .box { border: 2px solid var(--line2); border-radius: 16px; padding: 16px 20px; background: var(--panel); } .box h3 { margin: 0 0 8px; font-size: 26px; line-height: 1.2; color: var(--ink); }

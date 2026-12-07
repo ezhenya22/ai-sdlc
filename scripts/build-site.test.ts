@@ -99,7 +99,9 @@ describe('charts and helpers', () => {
     expect(svg).toContain('G1'); expect(svg).toContain('Frame');
   });
   it('cut ends on a word; dmy writes day-month-year', () => {
-    expect(cut('one two three four', 9)).toBe('one two …');
+    expect(cut('one two three four', 9)).toBe('one two…');
+    expect(cut('First sentence here. Then a much longer second sentence follows.', 40)).toBe('First sentence here.');
+    expect(cut('A rule that holds everywhere: hosting, region, cost caps and the rest', 50)).toBe('A rule that holds everywhere.');
     expect(dmy('2026-12-05')).toBe('5 Dec 2026');
   });
 });

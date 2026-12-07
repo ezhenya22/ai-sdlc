@@ -24,8 +24,10 @@ export function hbars(title: string, bars: Bar[], opts: { unit?: string; width?:
 export type Stack = { label: string; parts: { value: number; color: string }[]; note?: string };
 /** Horizontal stacked bars (for example build time and review time per story), total at the end. */
 export function stacked(title: string, rows: Stack[], opts: { unit?: string; width?: number; rowH?: number; left?: number; fs?: number } = {}): string {
-  const W = opts.width ?? 640, rowH = opts.rowH ?? 30, left = opts.left ?? 70, fs = opts.fs ?? 14, right = 150;
+  const W = opts.width ?? 640, rowH = opts.rowH ?? 30, left = opts.left ?? 70, fs = opts.fs ?? 14;
   const tot = (r: Stack) => r.parts.reduce((a, p) => a + p.value, 0);
+  // Room on the right for the longest end label, so no label runs past the chart's edge.
+  const right = Math.max(150, ...rows.map((r) => Math.ceil((`${fmt(tot(r))} ${opts.unit ?? ''}`.length + (r.note ? r.note.length + 3 : 0)) * fs * 0.56) + 12));
   const max = Math.max(...rows.map(tot), 1), H = rows.length * rowH + 8, plot = W - left - right;
   const body = rows.map((r, i) => {
     const y = i * rowH + 6; let x = left;

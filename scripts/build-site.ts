@@ -26,7 +26,17 @@ export const esc = (s: unknown) => String(s ?? '').replace(/&/g, '&amp;').replac
 /** Inline `code` and **bold** from the repo's Markdown cells, after escaping. */
 export const md = (s: unknown) => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
 /** Cut at a word. */
-export const cut = (s: unknown, n: number) => { const x = String(s ?? ''); return x.length <= n ? x : x.slice(0, x.lastIndexOf(' ', n - 1)).replace(/[,;:(]$/, '') + ' …'; };
+// Shorten to n characters at a natural end: the first sentence if it fits, else the last clause break (: ; or a
+// closing parenthesis) past half the limit, ended with a period; only failing both, the last word and an ellipsis.
+export const cut = (s: unknown, n: number) => {
+  const x = String(s ?? '').trim(); if (x.length <= n) return x;
+  const sent = x.match(/^.+?[.?!](?=\s|$)/)?.[0]?.replace(/\s*\([^()]*\)(?=[.?!]$)/, '');
+  if (sent && sent.length <= n && sent.length >= n * 0.4) return sent;
+  const head = x.slice(0, n); let at = -1;
+  for (const m of head.matchAll(/(?:[:;]\s|\)\s|\s\()/g)) at = m.index! + (m[0].startsWith(')') ? 1 : 0);
+  if (at >= n * 0.5) return x.slice(0, at).replace(/[,\s]+$/, '') + '.';
+  return x.slice(0, x.lastIndexOf(' ', n - 1)).replace(/[,;:(\s]+$/, '') + '…';
+};
 /** 2026-12-05 → 5 Dec 2026 */
 export const dmy = (d: string) => (d ? new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }) : '');
 export const dm = (d: string) => dmy(d).replace(/ \d{4}$/, '');
@@ -105,6 +115,7 @@ export function load() {
     byStage, stories, metrics,
     numbers: {
       runs: metrics.length,
+      timedRuns: metrics.filter((r) => num(r.minutes) > 0).length,
       minutes: metrics.reduce((a, r) => a + num(r.minutes), 0),
       defects: metrics.reduce((a, r) => a + caught(r), 0),
       checkerRuns: metrics.filter((r) => CHECKERS.has(r.skill)).length,
@@ -115,6 +126,9 @@ export function load() {
       unit: { passed: vit.numPassedTests ?? 0, total: vit.numTotalTests ?? 0 },
       browser: { passed: pw.stats?.expected ?? 0, failed: pw.stats?.unexpected ?? 0, on: String(pw.stats?.startTime ?? '').slice(0, 10) },
       axe: g5.evidence?.axe ?? { pages: 0, violations: 0 },
+      axeUrls: new Set((js('docs/travel/release/evidence/axe.json', [] as any[]) as any[]).map((x) => x.url)).size,
+      // skills that carry their own perfect and broken example (the rest reuse another skill's)
+      examples: readdirSync(join(ROOT, '.claude/skills')).filter((k) => existsSync(join(ROOT, '.claude/skills', k, 'examples/perfect')) && existsSync(join(ROOT, '.claude/skills', k, 'examples/broken'))).length,
       readiness: g5.evidence?.readiness ?? {},
       uat: { pass: uatRows.filter((l) => /\| pass \|/.test(l)).length, total: uatRows.length },
     },
@@ -214,7 +228,7 @@ function landing(d: Data): string {
       { hero: true, label: 'Stories traced', value: `${d.trace.covered} of ${d.trace.total}`, line: 'every criterion has a passing test' },
       { label: 'Tests passing', value: n.unit.total + n.browser.passed, line: `${n.unit.total} unit · ${n.browser.passed} browser, ${dm(n.browser.on)}` },
       { label: 'Defects caught', value: n.defects, line: `by checkers, in ${n.checkerRuns} review runs` },
-      { label: 'Agent time', value: `${hours(n.minutes)} h`, line: `measured over ${n.runs} runs, to ${dm(n.metricsTo)}` },
+      { label: 'Agent time', value: `${hours(n.minutes)} h`, line: `logged in ${n.timedRuns} of ${n.runs} runs, to ${dm(n.metricsTo)}` },
       { label: 'Gates decided', value: `${Object.keys(d.snapshot.gates ?? {}).length} of 5`, line: 'by a person. Go / no-go is open' },
     ],
     acts: `<a class="btn sun" href="{{rel:app/}}">Open the live app</a><a class="btn alt" href="{{rel:site/present/index.html}}">Start the deck</a><a class="btn alt" href="${REPO}">Source on GitHub</a>`,
@@ -246,10 +260,10 @@ function appPage(d: Data): string {
     kicker: 'AI-SDLC · The product', title: 'A travel request: ask, decide, book.',
     lede: 'Built on Walmart\'s public travel guidelines, on demo data. Guests join from their own devices. The app never books a trip itself.',
     kpis: [
-      { hero: true, label: 'A request reaches the manager', value: 'in under 2 sec', line: d.live ? `with no reload. That is the limit in the requirements. Measured on the live app, ${dm(d.live.on)}: ${(d.live.slowestMs / 1000).toFixed(1)} sec at the slowest` : 'with no reload. That is the limit in the requirements' },
+      { hero: true, label: 'Every open screen updates', value: 'in under 2 sec', line: d.live ? `a request or a decision reaches the other seats with no reload. Measured on the live app, ${dm(d.live.on)}: ${(d.live.slowestMs / 1000).toFixed(1)} sec at the slowest` : 'a request or a decision reaches the other seats with no reload' },
       { label: 'Stories live', value: d.scope.stories_in.length, line: `of 21 in the PRD. ${d.scope.stories_out.length} wait, each with a reason` },
       { label: 'Sign-ups', value: 0, line: 'join by QR code or link, with an invented name' },
-      { label: 'Accessibility', value: n.axe.violations, line: `violations on ${n.axe.pages} scanned pages` },
+      { label: 'Accessibility', value: n.axe.violations, line: `violations in ${n.axe.pages} scans of ${n.axeUrls} pages` },
       { label: 'Browser tests', value: n.browser.passed, line: `passing at phone and laptop size, ${dm(n.browser.on)}` },
     ],
     acts: `<a class="btn sun" href="{{rel:app/}}">Open the live app</a><a class="btn alt" href="{{rel:docs/travel/prototype/index.html}}">The prototype it was built from</a>`,
@@ -272,7 +286,7 @@ function lifecyclePage(d: Data): string {
     kicker: 'AI-SDLC · Framework and methodology', title: 'Six stages, five gates, one rule per row.',
     lede: 'A maker never grades its own work. The model writes, code counts. Nothing is done until it is read back.',
     kpis: [
-      { hero: true, label: 'Agent time', value: `${hours(n.minutes)} h`, line: `${n.minutes.toLocaleString('en-US')} minutes over ${n.runs} runs, measured` },
+      { hero: true, label: 'Agent time', value: `${hours(n.minutes)} h`, line: `${n.minutes.toLocaleString('en-US')} minutes, logged in ${n.timedRuns} of ${n.runs} runs` },
       { label: 'Defects caught', value: n.defects, line: `by checkers, in ${n.checkerRuns} review runs` },
       { label: 'Corrections', value: n.corrections, line: 'logged. Repeats become rules' },
       { label: 'Build', value: `${hours(build?.minutes ?? 0)} h`, line: `${d.stories.size} stories, tests first, each reviewed` },
@@ -299,7 +313,7 @@ function skillsPage(d: Data): string {
       { hero: true, label: 'Skills', value: sk.length, line: 'one folder each, in the repository' },
       { label: 'Makers', value: sk.filter((s) => s.kind === 'maker').length, line: 'draft documents, plans and code' },
       { label: 'Checkers', value: sk.filter((s) => s.kind === 'checker').length, line: 'never the session that made the work' },
-      { label: 'Test cases', value: sk.length * 2, line: 'a perfect and a broken example per skill' },
+      { label: 'Test cases', value: d.numbers.examples * 2, line: `a perfect and a broken example, in ${d.numbers.examples} of ${sk.length} skills` },
       { label: 'Corrections', value: d.numbers.corrections, line: 'logged. Repeats become skill rules' },
     ],
   }, `
@@ -311,7 +325,7 @@ ${sec('Inside a skill', 'A folder, not a prompt', '', `<ol class="flow"><li><b>S
 
 function decidePage(d: Data): string {
   const li = (o: any) => `<li>${md(o.what)}${o.reason ? ` <span class="muted">${md(cut(o.reason, 150))}</span>` : ''}</li>`;
-  const gates = (d.gates.gates as any[]).map((g) => { const od = (g.owner_decided ?? []) as any[]; return `<div class="panel" id="${esc(g.id)}"><div class="ph"><h3><span class="chip gate">${esc(g.id)}</span> ${md(g.name)}</h3><span class="sub">Decided ${esc(dm(g.final_date))} · <a href="{{rel:site/docs/gate-${String(g.id).toLowerCase()}.html}}">the record</a></span></div>
+  const gates = (d.gates.gates as any[]).map((g) => { const od = (g.owner_decided ?? []) as any[]; return `<div class="panel" id="${esc(g.id)}"><div class="ph"><h3><span class="chip gate">${esc(g.id)}</span> ${md(g.name)}</h3><span class="sub">Decided ${esc(dm(g.decisions?.[0]?.date ?? g.final_date))} · <a href="{{rel:site/docs/gate-${String(g.id).toLowerCase()}.html}}">the record</a></span></div>
 ${g.review ? `<p class="small muted">The checker, before the gate: ${md(cut(g.review, 190))}</p>` : ''}<ul>${od.slice(0, 3).map(li).join('')}</ul>${od.length > 3 ? `<details><summary>${od.length - 3} more</summary><ul>${od.slice(3).map(li).join('')}</ul></details>` : ''}</div>`; }).join('');
   const adrs = (d.adrs.adrs as any[]).map((a) => { const one = /one/i.test(a.door); return `<tr data-seg="${one ? 'one' : 'two'}"><td class="idc"><a href="{{rel:site/docs/${String(a.id).toLowerCase()}.html}}">${esc(a.id)}</a></td><td><b>${md(cut(a.title, 110))}</b></td><td>${(a.options ?? []).map((o: string, i: number) => (i === 0 ? `<b>${md(cut(o, 70))}</b>` : `<span class="muted">${md(cut(o, 70))}</span>`)).join('<br>')}</td><td>${md(cut(a.tradeoff, 160))}</td><td><span class="chip ${one ? 'checker' : ''}">${one ? 'one-way' : 'two-way'}</span><br><span class="small muted">${md(cut(a.cost_to_reverse, 60))}</span></td></tr>`; }).join('');
   const outs = (d.scope.stories_out as any[]).map((s) => `<tr><td class="idc"><a class="idl" href="{{rel:site/docs/prd.html}}#${esc(s.id)}">${esc(s.id)}</a></td><td><b>${md(s.title)}</b></td><td>${md(s.reason)}</td></tr>`).join('');
@@ -353,7 +367,7 @@ function archPage(d: Data): string {
     ],
   }, `
 ${sec('The system', 'What runs where', '', `<div class="pair"><div><p class="kicker">In the browser and around it</p><div class="bento">${(ab.browser as any[]).map((c) => box(c, 's12')).join('')}</div></div><div><p class="kicker">Supabase: one database, every rule</p><div class="bento">${(ab.backend as any[]).map((c) => box(c, 's6')).join('')}</div></div></div>`)}
-${sec('The rules that matter', 'Four things the design will not bend on', '', `<ol class="flow">${rules.slice(0, 4).map((x) => `<li>${md(x)}</li>`).join('')}</ol>${rules.length > 4 ? `<details style="margin-top:12px"><summary>${rules.length - 4} more</summary><ul>${rules.slice(4).map((x) => `<li>${md(x)}</li>`).join('')}</ul></details>` : ''}`)}
+${sec('The rules that matter', `${rules.length} rules the design will not bend on`, '', `<ol class="flow">${rules.slice(0, 4).map((x) => `<li>${md(x)}</li>`).join('')}</ol>${rules.length > 4 ? `<details style="margin-top:12px"><summary>${rules.length - 4} more</summary><ul>${rules.slice(4).map((x) => `<li>${md(x)}</li>`).join('')}</ul></details>` : ''}`)}
 ${sec('Test and live', 'Two projects, one direction', '', `<div class="callout">${md(a.environments ?? '')}</div>`)}
 ${sec('Infra readiness', 'CloudOps, DevOps and SecOps, checked before release', 'The release check reads each line and its evidence file.', `<div class="tw"><table><thead><tr><th>Area</th><th>Item</th><th>Status</th></tr></thead><tbody>${lines}</tbody></table></div><p class="src">From <a href="{{rel:site/docs/adr-009.html}}">ADR-009</a>, as it read on ${dm(d.adrs._meta?.extracted_on ?? d.asof)}.</p>`)}`);
 }
@@ -387,7 +401,7 @@ export function docs(d: Data, workflowsSource: string): { pages: Record<string, 
       { label: 'Gate records', value: rendered.filter((x) => /^gate-g/.test(name(x))).length, line: 'with the owner\'s words' },
       { label: 'Kickoff prompts', value: rendered.filter((x) => name(x).startsWith('prompt-')).length, line: 'saved word for word' },
     ],
-  }, [...groups.entries()].map(([k, ds]) => sec(k, `${ds.length} ${ds.length === 1 ? 'document' : 'documents'}`, '', `<div class="doclist">${ds.map((doc) => `<a class="tile s12" href="${name(doc)}.html"><h3>${esc(cut(doc.title, 70))}</h3><p>${esc(DOC_BLURB[name(doc)] ?? doc.meta.map(([a, b]) => `${a} ${b}`).slice(0, 2).join(' · '))}</p></a>`).join('')}</div>`)).join(''));
+  }, [...groups.entries()].map(([k, ds]) => sec(k, `${ds.length} ${ds.length === 1 ? 'document' : 'documents'}`, '', `<div class="doclist">${ds.map((doc) => `<a class="tile s12" href="${name(doc)}.html"><h3>${doc.title}</h3><p>${esc(DOC_BLURB[name(doc)] ?? doc.meta.map(([a, b]) => `${a} ${b}`).slice(0, 2).join(' · '))}</p></a>`).join('')}</div>`)).join(''));
   return { pages, rendered };
 }
 

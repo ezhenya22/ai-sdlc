@@ -249,6 +249,7 @@ dependencies:
     need: 2026-12-03
     promise: 2026-12-03
     status: resolved
+    resolved: 2026-12-03
     note: "Deployed 2026-12-03 on the owner's word and read back: docs/travel/infra/deploy-2026-12-03.md. The generated site pages joined the deploy on 2026-12-05."
     blocks: [MS-16]
   - id: DEP-07
@@ -258,6 +259,7 @@ dependencies:
     need: 2026-12-03
     promise: 2026-12-03
     status: resolved
+    resolved: 2026-12-03
     note: "Read back by the owner 2026-12-03: organization spend limit $20 a month; docs/travel/infra/cost-caps.md."
     blocks: [MS-16]
   - id: DEP-08
@@ -267,6 +269,7 @@ dependencies:
     need: 2026-12-03
     promise: 2026-12-05
     status: resolved
+    resolved: 2026-12-05
     note: "freeze_from set 2026-12-05 to 2026-12-10 2:00 PM Central, 24 hours before the walkthrough; docs/travel/infra/release-freeze.md."
     blocks: [MS-16, MS-20]
   - id: DEP-09
@@ -276,6 +279,7 @@ dependencies:
     need: 2026-12-01
     promise: 2026-12-01
     status: resolved
+    resolved: 2026-12-02
     note: "Eugene Tarasov, the product owner, named 2026-12-02. He also holds the Build lead role (WS-02), so he counts as a builder: the waiver the slice set at G4 applies and is recorded in docs/travel/gates/G5.md with its reason."
     blocks: [MS-15]
   - id: DEP-10
@@ -285,6 +289,7 @@ dependencies:
     need: 2026-12-04
     promise: 2026-12-05
     status: resolved
+    resolved: 2026-12-05
     note: "Calendar invite read by the owner 2026-12-05: 6 invited guests besides the owner. At two devices each that is 12 seats, within one room's 24. Devices per guest are not confirmed."
     blocks: [MS-20]
   - id: DEP-11
@@ -310,6 +315,7 @@ dependencies:
     need: 2026-12-04
     promise: 2026-12-05
     status: resolved
+    resolved: 2026-12-05
     note: "Confirmed 2026-12-05 by calendar invite, read by the owner: Friday 2026-12-11, 2:00 to 4:00 PM Central."
     blocks: [MS-20]
 
@@ -320,6 +326,7 @@ dependencies:
     need: 2026-12-03
     promise: 2026-12-03
     status: resolved
+    resolved: 2026-12-02
     note: "Checked 2026-12-02: the PDF is public (HTTP 200, 207,970 bytes) and its SHA-256 equals the 2026-11-23 reading in policy/guidelines.sha256."
     blocks: [MS-16]
 

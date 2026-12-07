@@ -1,15 +1,14 @@
 {
  "schema": "run-program/snapshot/1",
  "built": "2026-12-05",
- "plan_sha1": "0461749a1a34",
+ "plan_sha1": "a7c7602908a9",
  "status": "Off track",
  "go_live": {
   "target": "2026-12-03",
   "forecast": "2026-12-05"
  },
  "critical_path": [
-  "DEP-05",
-  "MS-15",
+  "DEP-08",
   "MS-16",
   "MS-17"
  ],
