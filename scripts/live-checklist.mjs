@@ -233,7 +233,8 @@ await step(34, 'AC-09.2', 'The org report updates live', async () => {
 report(35, 'AC-09.3', 'The measures are computed correctly (WE-01 to WE-11)');
 await step(36, 'AC-09.4', 'The org report shows totals only', async () => { const text = await org.locator('main, body').first().innerText(); for (const leak of ['Toronto', 'Supplier review', '$', 'London']) expect(text, leak).not.toContain(leak); });
 await step(37, 'AC-09.5', 'Seeded trips are labeled "Demo data"', async () => {
-  await go(pMgr, ''); const seeded = pMgr.getByTestId('team-row').filter({ hasText: 'Ellis (demo) · London' }); await expect(seeded).toContainText('Demo data'); await expect(pMgr.getByTestId('team-row').filter({ hasText: 'Report 34' })).not.toContainText('Demo data');
+  await go(pMgr, ''); await pMgr.getByRole('button', { name: /^Show the demo history/ }).click();   // CR-03: the seeded trips start folded
+  const seeded = pMgr.getByTestId('team-row').filter({ hasText: 'Ellis (demo) · London' }); await expect(seeded).toContainText('Demo data'); await expect(pMgr.getByTestId('team-row').filter({ hasText: 'Report 34' })).not.toContainText('Demo data');
   ids.seeded = await (async () => { await seeded.first().click(); await expect(pMgr.getByTestId('history')).toBeVisible(); return pMgr.url().split('#trip/')[1]; })(); await expect(pMgr.getByText('Demo data', { exact: true })).toBeVisible();
 });
 report(38, 'AC-09.6', 'A wrong measure fails the release check');

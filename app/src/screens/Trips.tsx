@@ -374,7 +374,8 @@ const teamText = (t: TeamTrip) => {
   return `${t.traveler_persona} · ${t.destination}`;
 };
 
-/** A Manager seat's first screen (prototype #m-home): waiting trips on top, then notices, then decided trips, live. */
+/** A Manager seat's first screen (prototype #m-home): waiting trips on top, then notices, then decided trips, live;
+ *  the seeded demo trips sit under them, folded until asked for (CR-03). */
 export function TeamTrips({ seat, justSeated, onOpen }: { seat: Seat; justSeated: boolean; onOpen: (id: string) => void }) {
   const [trips, setTrips] = useState<TeamTrip[] | null>(null);
   const [failed, setFailed] = useState(false);
@@ -382,7 +383,10 @@ export function TeamTrips({ seat, justSeated, onOpen }: { seat: Seat; justSeated
   useEffect(() => { teamTrips(seat.seat_id).then((x) => { setTrips(x); setFailed(false); }, () => setFailed(true)); }, [seat.seat_id, tick]);
   const waiting = (trips ?? []).filter((t) => t.status === 'waiting');
   const notices = (trips ?? []).filter((t) => t.status !== 'waiting' && t.notice_at);
-  const decided = (trips ?? []).filter((t) => t.status !== 'waiting' && !t.notice_at);
+  const decided = (trips ?? []).filter((t) => t.status !== 'waiting' && !t.notice_at && !t.seeded);
+  // CR-03 (owner, 2026-12-09): the seeded demo trips start folded, so a manager's own requests are not lost under them.
+  const seeded = (trips ?? []).filter((t) => t.status !== 'waiting' && !t.notice_at && t.seeded);
+  const [showSeeded, setShowSeeded] = useState(false);
   const list = (items: TeamTrip[], testid: string) => (
     <ul className="list" data-testid={testid}>
       {items.map((t) => (
@@ -404,8 +408,15 @@ export function TeamTrips({ seat, justSeated, onOpen }: { seat: Seat; justSeated
       {failed && <p className="msg bad" role="alert">The team's trips couldn't be loaded. Check your connection and try again.</p>}
       {trips && <>
         <p className="sec">Waiting for manager ({waiting.length})</p>{list(waiting, 'waiting')}
+        {waiting.length === 0 && <p className="hint" data-testid="none-waiting">No requests waiting. New requests appear here by themselves.</p>}
         {notices.length > 0 && <><p className="sec">Notices ({notices.length})</p>{list(notices, 'notices')}</>}
-        <p className="sec">Decided</p>{list(decided, 'decided')}
+        {decided.length > 0 && <><p className="sec">Decided</p>{list(decided, 'decided')}</>}
+        {seeded.length > 0 && <>
+          {showSeeded && <><p className="sec">Demo history ({seeded.length})</p>{list(seeded, 'seeded')}</>}
+          <button type="button" className="btn secondary" aria-expanded={showSeeded} onClick={() => setShowSeeded((v) => !v)}>
+            {showSeeded ? 'Hide the demo history' : `Show the demo history (${seeded.length} trips)`}
+          </button>
+        </>}
       </>}
     </section>
   );

@@ -76,7 +76,12 @@ test('AC-09.4 the report shows totals only: no trip, destination, business reaso
 
 test('AC-09.5 a seeded trip carries "Demo data" in the manager\'s list and when opened', async ({}, info) => {
   await mgr.getByRole('link', { name: '‹ Team trips' }).click();
+  // CR-03: the seeded demo trips start folded under one button, and the live trip stays in view above them.
   const seeded = mgr.getByTestId('team-row').filter({ hasText: 'Ellis (demo) · London' });
+  await expect(seeded).toHaveCount(0);
+  await expect(mgr.getByTestId('team-row').filter({ hasText: 'Report live A' })).toBeVisible();
+  await mgr.getByRole('button', { name: /^Show the demo history \(\d+ trips\)$/ }).click();
+  await expect(mgr.getByRole('button', { name: 'Hide the demo history' })).toHaveAttribute('aria-expanded', 'true');
   await expect(seeded).toContainText('Demo data');
   await expect(mgr.getByTestId('team-row').filter({ hasText: 'Report live A' })).not.toContainText('Demo data');
   await shot(mgr, info, 'st09-seeded');
