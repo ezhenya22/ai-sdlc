@@ -1,0 +1,442 @@
+{
+ "ran_on": "2026-12-09",
+ "base": "https://eugenetarasov.com/ai-sdlc/app/",
+ "room": "J0J50APGVBENJQ71",
+ "by": "scripts/live-checklist.mjs (a script, not a person)",
+ "steps": [
+  {
+   "n": 1,
+   "ac": "AC-11.1",
+   "title": "A new visitor gets a new demo room",
+   "result": "pass",
+   "note": "room J0J5…, Sage (demo)"
+  },
+  {
+   "n": 2,
+   "ac": "AC-11.2",
+   "title": "Invite others into the same room",
+   "result": "pass",
+   "note": "phone = Manager Cameron (demo), laptop window 2 = Traveler Emery (demo)"
+  },
+  {
+   "n": 3,
+   "ac": "AC-11.3",
+   "title": "A guest who joins by link can never get the Org leader seat",
+   "result": "pass",
+   "note": "screen: only Traveler and Manager offered; server half in the report: 3 passed"
+  },
+  {
+   "n": 4,
+   "ac": "AC-11.4",
+   "title": "A room closes 30 days after it opens",
+   "result": "report",
+   "note": "release test report of 2 Dec: 4 passed, 0 not passed"
+  },
+  {
+   "n": 5,
+   "ac": "AC-11.5",
+   "title": "\"Copy link\" copies the short link",
+   "result": "pass",
+   "note": ""
+  },
+  {
+   "n": 6,
+   "ac": "AC-11.6",
+   "title": "If the browser refuses to copy, the app says so",
+   "result": "report",
+   "note": "release test report of 2 Dec: 2 passed, 0 not passed"
+  },
+  {
+   "n": 7,
+   "ac": "AC-10.1",
+   "title": "The QR code works (decoded from the screen; not through a video call)",
+   "result": "pass",
+   "note": "the code on the Invite screen decodes to the room link. The video-call part needs a person"
+  },
+  {
+   "n": 8,
+   "ac": "AC-10.2",
+   "title": "The short link opens the same room in another browser",
+   "result": "pass",
+   "note": ""
+  },
+  {
+   "n": 9,
+   "ac": "AC-10.3",
+   "title": "Each guest gets an invented name and lands on the right screen",
+   "result": "pass",
+   "note": "Sage (demo), Emery (demo), Cameron (demo), Jordan (demo), Dakota (demo)"
+  },
+  {
+   "n": 10,
+   "ac": "AC-10.4",
+   "title": "A second window of the same browser gets its own seat",
+   "result": "pass",
+   "note": ""
+  },
+  {
+   "n": 11,
+   "ac": "AC-10.5",
+   "title": "A wrong room code shows a closed room",
+   "result": "pass",
+   "note": ""
+  },
+  {
+   "n": 12,
+   "ac": "AC-10.6",
+   "title": "The 31st new guest in an hour is refused politely",
+   "result": "report",
+   "note": "release test report of 2 Dec: 3 passed, 0 not passed"
+  },
+  {
+   "n": 13,
+   "ac": "AC-10.7",
+   "title": "A full room (24 seats) refuses a new seat",
+   "result": "report",
+   "note": "release test report of 2 Dec: 8 passed, 0 not passed"
+  },
+  {
+   "n": 14,
+   "ac": "AC-01.1",
+   "title": "Submit a valid trip (two trips cover RF-01 to RF-12)",
+   "result": "pass",
+   "note": "list row: \"Toronto 14A · 2027-01-11 to 2027-01-13Waiting for manager\""
+  },
+  {
+   "n": 15,
+   "ac": "AC-01.2",
+   "title": "Each broken field shows its own message (12 cases)",
+   "result": "pass",
+   "note": "12 of 12 messages, no trip created"
+  },
+  {
+   "n": 16,
+   "ac": "AC-01.3",
+   "title": "Text fields stop at 500 characters",
+   "result": "pass",
+   "note": "4 of 4 screen cases here (the booking reference is checked in step 45); server half in the report: 5 passed"
+  },
+  {
+   "n": 17,
+   "ac": "AC-04.1",
+   "title": "Each policy flag shows its exact words, for the traveler and the manager (4 trips)",
+   "result": "pass",
+   "note": "4 flags x 2 seats, word for word"
+  },
+  {
+   "n": 18,
+   "ac": "AC-04.2",
+   "title": "A long Business flight raises no flag (PF-03)",
+   "result": "pass",
+   "note": ""
+  },
+  {
+   "n": 19,
+   "ac": "AC-04.3",
+   "title": "An approval records the flags shown at the time",
+   "result": "pass",
+   "note": ""
+  },
+  {
+   "n": 20,
+   "ac": "AC-04.4",
+   "title": "A rule without a source or a SAMPLE label fails the build",
+   "result": "report",
+   "note": "release test report of 2 Dec: 1 passed, 0 not passed"
+  },
+  {
+   "n": 21,
+   "ac": "AC-02.1",
+   "title": "A new trip reaches the manager within 2 seconds",
+   "result": "pass",
+   "note": "on the manager's phone 2 ms after the traveler saw it, no reload"
+  },
+  {
+   "n": 22,
+   "ac": "AC-02.2",
+   "title": "\"Notice only\" rule: cleared at once, notice sent",
+   "result": "report",
+   "note": "release test report of 2 Dec: 3 passed, 0 not passed"
+  },
+  {
+   "n": 23,
+   "ac": "AC-02.3",
+   "title": "A waiting trip has no hand-off summary",
+   "result": "pass",
+   "note": ""
+  },
+  {
+   "n": 24,
+   "ac": "AC-02.4",
+   "title": "Revise a declined trip and submit it again",
+   "result": "pass",
+   "note": "history: Submitted, Declined, Resubmitted; timing half in the report: 8 passed"
+  },
+  {
+   "n": 25,
+   "ac": "AC-02.5",
+   "title": "Revising checks the same fields (12 cases)",
+   "result": "pass",
+   "note": "11 of 11 messages, trip still Declined. RF-12 can't be left blank on this screen (the saved answer is kept, checked); its server half is in the report: 3 passed"
+  },
+  {
+   "n": 26,
+   "ac": "AC-03.1",
+   "title": "Approve with a reason",
+   "result": "pass",
+   "note": ""
+  },
+  {
+   "n": 27,
+   "ac": "AC-03.2",
+   "title": "Decline with a reason: a first submission and a resubmitted one",
+   "result": "pass",
+   "note": ""
+  },
+  {
+   "n": 28,
+   "ac": "AC-03.3",
+   "title": "Declining needs a reason",
+   "result": "pass",
+   "note": ""
+  },
+  {
+   "n": 29,
+   "ac": "AC-03.4",
+   "title": "Two managers, one decision",
+   "result": "pass",
+   "note": "second manager saw \"Already decided\" with the first manager's name and time"
+  },
+  {
+   "n": 30,
+   "ac": "AC-03.5",
+   "title": "A decided trip can't be decided again",
+   "result": "pass",
+   "note": "Cleared and Declined checked here, Booked in step 47; server half in the report: 4 passed"
+  },
+  {
+   "n": 31,
+   "ac": "AC-03.6",
+   "title": "A trip whose start date passed can only be declined",
+   "result": "report",
+   "note": "release test report of 2 Dec: 3 passed, 0 not passed"
+  },
+  {
+   "n": 32,
+   "ac": "AC-03.7",
+   "title": "A decision on outdated values is refused",
+   "result": "report",
+   "note": "release test report of 2 Dec: 3 passed, 0 not passed"
+  },
+  {
+   "n": 33,
+   "ac": "AC-09.1",
+   "title": "The org report matches the hand-checked demo numbers (a new room)",
+   "result": "pass",
+   "note": "M-01 1.0 business days from 10 decisions, M-02 86%, M-03 89%, statuses 0 / 1 / 1 / 7 / 1"
+  },
+  {
+   "n": 34,
+   "ac": "AC-09.2",
+   "title": "The org report updates live",
+   "result": "pass",
+   "note": "decisions 17 → 18 on the org leader's screen 799 ms after the click, no reload; exact median in the report: 3 passed"
+  },
+  {
+   "n": 35,
+   "ac": "AC-09.3",
+   "title": "The measures are computed correctly (WE-01 to WE-11)",
+   "result": "report",
+   "note": "release test report of 2 Dec: 11 passed, 0 not passed"
+  },
+  {
+   "n": 36,
+   "ac": "AC-09.4",
+   "title": "The org report shows totals only",
+   "result": "pass",
+   "note": ""
+  },
+  {
+   "n": 37,
+   "ac": "AC-09.5",
+   "title": "Seeded trips are labeled \"Demo data\"",
+   "result": "pass",
+   "note": ""
+  },
+  {
+   "n": 38,
+   "ac": "AC-09.6",
+   "title": "A wrong measure fails the release check",
+   "result": "report",
+   "note": "release test report of 2 Dec: 1 passed, 0 not passed"
+  },
+  {
+   "n": 39,
+   "ac": "AC-06.1",
+   "title": "The hand-off summary is complete (cleared trip)",
+   "result": "pass",
+   "note": "the Booked half is checked in step 44"
+  },
+  {
+   "n": 40,
+   "ac": "AC-06.2",
+   "title": "Government-official trips carry the extra-approvals line",
+   "result": "pass",
+   "note": ""
+  },
+  {
+   "n": 41,
+   "ac": "AC-06.3",
+   "title": "\"Copy summary\" copies the whole summary (cleared trip)",
+   "result": "pass",
+   "note": "30 lines copied and matched; the Booked half is checked in step 44"
+  },
+  {
+   "n": 42,
+   "ac": "AC-06.4",
+   "title": "If the browser refuses to copy the summary, the app says so",
+   "result": "report",
+   "note": "release test report of 2 Dec: 2 passed, 0 not passed"
+  },
+  {
+   "n": 43,
+   "ac": "AC-06.5",
+   "title": "No hand-off summary before a trip is cleared",
+   "result": "pass",
+   "note": "Waiting and Declined checked; Cancelled in the report: 3 passed"
+  },
+  {
+   "n": 44,
+   "ac": "AC-07.1",
+   "title": "Record the agency's confirmation; then the summary and the copy on the Booked trip",
+   "result": "pass",
+   "note": "history: \"Booked · Emery (demo) · 2026-12-09 02:10 CT · Reference ABC123 · booked date 2026-12-09 · total $1,180\"; summary and copy also pass on the Booked trip (steps 39 and 41)"
+  },
+  {
+   "n": 45,
+   "ac": "AC-07.2",
+   "title": "Each broken confirmation field shows its message (4 cases + the 501-character reference)",
+   "result": "pass",
+   "note": "5 of 5 messages, trip still Cleared to book"
+  },
+  {
+   "n": 46,
+   "ac": "AC-07.3",
+   "title": "Booking before clearance is labeled and counted",
+   "result": "pass",
+   "note": "M-02 88% → 78%, below the seeded 86%"
+  },
+  {
+   "n": 47,
+   "ac": "AC-07.4",
+   "title": "Only a cleared trip can be booked",
+   "result": "pass",
+   "note": "Waiting, Declined and Booked checked; server half in the report: 3 passed"
+  },
+  {
+   "n": 48,
+   "ac": "AC-07.5",
+   "title": "The demo agency reply fills the form",
+   "result": "pass",
+   "note": ""
+  },
+  {
+   "n": 49,
+   "ac": "AC-20.1",
+   "title": "Each seat is refused what it may not do",
+   "result": "pass",
+   "note": "all six screen checks pass; the 9 rows with no screen in MVP 1 pass in the report"
+  },
+  {
+   "n": 50,
+   "ac": "AC-20.2",
+   "title": "A traveler can't open another traveler's trip",
+   "result": "pass",
+   "note": "server half in the report: 3 passed"
+  },
+  {
+   "n": 51,
+   "ac": "AC-20.3",
+   "title": "Allowed actions go through",
+   "result": "pass",
+   "note": "manager approval (26), traveler confirmation (44) and the org report (34) all went through with no refusal"
+  },
+  {
+   "n": 52,
+   "ac": "AC-20.4",
+   "title": "The server refuses every forbidden request (PM-01 to PM-20)",
+   "result": "report",
+   "note": "release test report of 2 Dec: 20 passed, 0 not passed"
+  },
+  {
+   "n": 53,
+   "ac": "AC-05.1",
+   "title": "A decline reaches the traveler within 2 seconds",
+   "result": "pass",
+   "note": "the traveler's open trip read Declined 829 ms after the manager's click (the click-to-screen time includes the server round trip), no reload"
+  },
+  {
+   "n": 54,
+   "ac": "AC-05.2",
+   "title": "History keeps every step in order",
+   "result": "pass",
+   "note": "Submitted, Declined, Resubmitted, Approved, Booked for both seats; other event kinds in the report: 6 passed"
+  },
+  {
+   "n": 55,
+   "ac": "AC-18.1",
+   "title": "A reload keeps your seat",
+   "result": "pass",
+   "note": "16 trips before and after"
+  },
+  {
+   "n": 56,
+   "ac": "AC-18.2",
+   "title": "Close the window and come back",
+   "result": "pass",
+   "note": ""
+  },
+  {
+   "n": 57,
+   "ac": "AC-18.3",
+   "title": "The opener gets the same room back",
+   "result": "pass",
+   "note": ""
+  },
+  {
+   "n": 58,
+   "ac": "AC-18.4",
+   "title": "\"Add to Home Screen\" offer (iPhone and Android)",
+   "result": "not run",
+   "note": "needs real phones: the install prompt belongs to the phone's browser"
+  },
+  {
+   "n": 59,
+   "ac": "AC-18.5",
+   "title": "The home-screen icon opens the same room",
+   "result": "not run",
+   "note": "needs real phones"
+  },
+  {
+   "n": 60,
+   "ac": "AC-18.6",
+   "title": "A fresh device starts as a new person",
+   "result": "pass",
+   "note": "new name Reese (demo)"
+  },
+  {
+   "n": 61,
+   "ac": "AC-18.7",
+   "title": "One browser holds at most 3 seats in a room",
+   "result": "pass",
+   "note": "newest first, then the fourth window is refused with the exact words"
+  },
+  {
+   "n": "E2E",
+   "ac": "End-to-end",
+   "title": "The whole flow, one phone and one laptop",
+   "result": "pass",
+   "note": "phone (390 px) as Traveler, laptop as Manager and Org leader: request, flag, approve, hand-off, booked; decisions 21 → 22"
+  }
+ ]
+}

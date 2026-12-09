@@ -7,6 +7,7 @@ go in `docs/travel/uat/uat-record.md`. This run answers one question: do the che
 | Run | Steps | Passed on the live app | Passed in the release test report | Failed | Not run |
 |---|---|---|---|---|---|
 | `live-checklist-2026-12-05.json` | 62 | 48 | 12 | 0 | 2 |
+| `live-checklist-2026-12-09.json` (after CR-03: the folded demo history, the shorter trip screen, the Travel class hint) | 62 | 48 | 12 | 0 | 2 |
 
 - "Passed in the release test report" are the steps the UAT plan itself reads from the test report (a room that is 30
   days old, a full room, a refused copy, requests sent straight to the server).

@@ -37,6 +37,7 @@ await shot(trav, '05-trip-flag');
 const mgr = await mk(); await mgr.goto(url);
 await mgr.getByRole('button', { name: 'Manager' }).click();
 await mgr.getByTestId('team-row').filter({ hasText: '2027-01-11' }).first().waitFor({ timeout: 20000 });
+await mgr.getByRole('button', { name: 'Not now' }).click({ timeout: 3000 }).catch(() => {});   // the install offer is its own story (ST-18), not this screen
 await shot(mgr, '06-team-trips');
 await mgr.getByTestId('team-row').filter({ hasText: '2027-01-11' }).first().click();
 await mgr.getByRole('button', { name: 'Approve' }).waitFor();

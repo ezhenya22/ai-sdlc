@@ -134,7 +134,7 @@
   ]
  },
  "live_on": "2026-12-03",
- "walkthrough_on": "2026-12-11",
+ "walkthrough_on": "2026-12-14",
  "cut_short": {
   "ST-08": "A new room starts as \"approval required\", the path the panel watches. \"Notice only\" is a second path.",
   "ST-12": "MVP 1 makes no model calls, so the spend cap comes back with the first story that calls the model.",

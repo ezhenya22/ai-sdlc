@@ -23,23 +23,23 @@ program would scale. It is not a commitment, a real team or a real person.
 | Pilot org(s) | One room on eugenetarasov.com/ai-sdlc/app/, opened by the product owner for the walkthrough; seeded demo org, rule "approval required" (SAMPLE: configurable, not Walmart policy) |
 | Why them | The panel are the first people who did not build the app, they use their own phones and laptops (the PRD's install and join path), and the session has a fixed start and end |
 | People in the pilot | The panel plus the product owner; a room holds 24 seats (NL-17), so the panel's size must fit: confirm — Panel lead, by 2026-12-04 (DEP-10, PRD Q-20) |
-| Start | The walkthrough timeslot: confirm — Panel lead, by 2026-12-04 (DEP-13) |
+| Start | The walkthrough timeslot: Monday 2026-12-14, 1:00 to 3:00 PM Central, on Zoom (DEP-13; confirmed 2026-12-07) |
 | End | The end of the 90-minute session for active use; the room closes by itself 30 days after it opened (NL-09) |
 | Pilot owner (role) | Product owner |
 
 ## Comms
 | When | Audience | Message | Channel | Owner |
 |---|---|---|---|---|
-| Walkthrough start, minute 0 (walkthrough date: confirm — Panel lead, by 2026-12-04) | Panel | The room's QR code on the shared screen and its short link in the meeting chat; "open it on your phone, no sign-up, no app store" | Video-call screen share and chat | Product owner |
-| Walkthrough, act 1, minutes 0 to 5 (walkthrough date: confirm — Panel lead, by 2026-12-04) | Panel | Pick Traveler or Manager; every name is invented and every record is demo data | Spoken, on the shared screen | Product owner |
-| Within 1 day after the walkthrough (walkthrough date: confirm — Panel lead, by 2026-12-04) | Panel | Thank-you note with the site link and how to give feedback after the session | Email through the recruiter | Product owner |
+| Walkthrough start, minute 0 (walkthrough date: 2026-12-14, confirmed 2026-12-07) | Panel | The room's QR code on the shared screen and its short link in the meeting chat; "open it on your phone, no sign-up, no app store" | Video-call screen share and chat | Product owner |
+| Walkthrough, act 1, minutes 0 to 5 (walkthrough date: 2026-12-14, confirmed 2026-12-07) | Panel | Pick Traveler or Manager; every name is invented and every record is demo data | Spoken, on the shared screen | Product owner |
+| Within 1 day after the walkthrough (walkthrough date: 2026-12-14, confirmed 2026-12-07) | Panel | Thank-you note with the site link and how to give feedback after the session | Email through the recruiter | Product owner |
 | Before wave 2 go-live, with training and comms ready by 2027-03-31 (seed MS-08) | Travelers and managers in each of the three wave 2 orgs (seed) | What changes: requests, decisions and hand-offs move into the app; booking stays with the approved agency | Each org's own team channel, from the comms copy the product owner approves (seed DEP-07) | Enablement lead (WS-09, seed) |
 
 ## Training
 | When | Who | What | Format | Owner |
 |---|---|---|---|---|
-| Walkthrough, act 1, minutes 0 to 5 (walkthrough date: confirm — Panel lead, by 2026-12-04) | Panel as travelers | Submit a trip and read its policy flags with their source | Live, guided on the shared screen (panel's time zone, inferred as America/Chicago: confirm — Panel lead, by 2026-12-04) | Product owner |
-| Walkthrough, act 1, minutes 0 to 5 (walkthrough date: confirm — Panel lead, by 2026-12-04) | Panel as managers | Approve or decline with a reason; see the traveler's screen update within 2 seconds | Live, guided on the shared screen (panel's time zone, inferred as America/Chicago: confirm — Panel lead, by 2026-12-04) | Product owner |
+| Walkthrough, act 1, minutes 0 to 5 (walkthrough date: 2026-12-14, confirmed 2026-12-07) | Panel as travelers | Submit a trip and read its policy flags with their source | Live, guided on the shared screen (panel's time zone, inferred as America/Chicago: confirm — Panel lead, by 2026-12-04) | Product owner |
+| Walkthrough, act 1, minutes 0 to 5 (walkthrough date: 2026-12-14, confirmed 2026-12-07) | Panel as managers | Approve or decline with a reason; see the traveler's screen update within 2 seconds | Live, guided on the shared screen (panel's time zone, inferred as America/Chicago: confirm — Panel lead, by 2026-12-04) | Product owner |
 | Before wave 2 go-live, ready by 2027-03-31 (seed MS-08) | Travelers and managers in each of the three wave 2 orgs, by each org's time zone: confirm — Enablement lead, by 2027-03-15 (seed) | The same two paths, plus the hand-off summary and recording the agency's confirmation | One recorded 10-minute walkthrough plus one live session per org time zone, in that zone's working hours | Enablement lead (WS-09, seed) |
 
 ## Metric baseline and target
@@ -73,5 +73,5 @@ made by the app, so nothing outside it needs undoing.
 
 ## Open questions
 - The panel's size, people and devices, so the room's 24 seats hold everyone: confirm — Panel lead, by 2026-12-04.
-- The walkthrough timeslot, which also sets the release freeze: confirm — Panel lead, by 2026-12-04.
+- The walkthrough timeslot, which also sets the release freeze: answered. Monday 2026-12-14, 1:00 to 3:00 PM Central, on Zoom (confirmed 2026-12-07); the release freeze starts Sunday 2026-12-13, 1:00 PM Central.
 - M-01's baseline at Walmart today: confirm — the panel (asked by the product owner in the walkthrough), by 2026-12-04.
