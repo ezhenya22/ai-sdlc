@@ -34,7 +34,7 @@ main h2 { font-size: 20px; margin: 4px 0 12px; }
 .ruleline { font-size: 13px; color: var(--muted); border: 1px dashed var(--line); border-radius: 10px; padding: 6px 10px; margin: 0 0 12px; }
 .status { display: inline-block; font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 99px; border: 2px solid var(--navy); color: var(--navy); white-space: nowrap; vertical-align: middle; }
 .kv { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; border-bottom: 1px solid var(--bg); font-size: 14px; }
-.kv span:first-child { color: var(--muted); }
+.kv span:first-child { color: var(--muted); white-space: nowrap; flex-shrink: 0; }
 .kv span:last-child { text-align: right; overflow-wrap: anywhere; min-width: 0; }
 .list { list-style: none; margin: 0; padding: 0; }
 .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: var(--tap);
@@ -57,7 +57,8 @@ main p > a:not(.btn) { display: inline-block; min-height: var(--tap); line-heigh
 .flag { border: 2px solid var(--navy); border-left: 8px solid var(--yellow); border-radius: 10px; padding: 8px 12px; margin: 0 0 8px; font-size: 14px; }
 .flag b { display: block; }
 .flag q { display: block; font-style: italic; margin: 4px 0; }
-.flag .src, .flag .ln { display: block; font-size: 13px; }
+.flag .src, .flag .ln { display: block; font-size: 12.5px; line-height: 1.35; }
+.flag .ln { color: var(--muted); }
 .flag .src { color: var(--muted); }
 .noflags { border: 2px dashed var(--line); border-radius: 10px; padding: 10px; font-weight: 600; }
 

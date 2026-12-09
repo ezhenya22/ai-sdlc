@@ -144,6 +144,7 @@ export function NewTrip({ seat, onBack, onDone, revise }: { seat: Seat; onBack: 
             <option value="">Choose a class</option>
             {CLASSES.map((c) => <option key={c} value={c}>{c}</option>)}
           </select>
+          {!business && <div className="help" data-testid="class-help">Business class adds two questions: the longest flight segment and whether there is a cost saving.</div>}
           <Err field="travel_class" errors={errors} />
         </Field>
         {business && <>
@@ -212,15 +213,15 @@ export function TripView({ seat, id, onBack, onRevise }: { seat: Seat; id: strin
         return d ? <p className="msg">Declined by {d.persona} · {orgTime(d.at)}{d.reason && <><br />Reason: {d.reason}</>}</p> : null;
       })()}
       {booking?.before_cleared && <p className="msg" data-testid="booked-early">Booked before it was cleared</p>}
+      {/* CR-03: five short rows. The destination is the heading, the cost-saving answer rides on the class row, and the
+          government-official row shows only when the answer is Yes (its flag, PF-04, shows then too). */}
       {h ? <HandOff h={h} /> : <><div className="card">
         {seat.role === 'manager' && <div className="kv"><span>Traveler</span><span>{trip.traveler_persona}</span></div>}
-        <div className="kv"><span>Destination</span><span>{trip.destination}</span></div>
         <div className="kv"><span>Dates</span><span>{trip.start_date} to {trip.end_date}</span></div>
         <div className="kv"><span>Business reason</span><span>{trip.business_reason}</span></div>
-        <div className="kv"><span>Travel class</span><span>{trip.travel_class}{trip.travel_class === 'Business' && trip.longest_segment_hours != null ? ` · longest segment ${trip.longest_segment_hours} h` : ''}</span></div>
-        {trip.travel_class === 'Business' && <div className="kv"><span>Cost saving stated</span><span>{trip.cost_saving ? 'Yes' : 'No'}</span></div>}
-        <div className="kv"><span>Non-US government official</span><span>{trip.gov_official ? 'Yes' : 'No'}</span></div>
-        <div className="kv"><span>Estimated cost, in US dollars</span><span>{money(trip.estimated_cost)}</span></div>
+        <div className="kv"><span>Travel class</span><span>{trip.travel_class}{trip.travel_class === 'Business' && trip.longest_segment_hours != null ? ` · longest segment ${trip.longest_segment_hours} h` : ''}{trip.travel_class === 'Business' ? (trip.cost_saving ? ' · cost saving stated' : ' · no cost saving') : ''}</span></div>
+        <div className="kv"><span>Estimated cost</span><span>{money(trip.estimated_cost)}</span></div>
+        {trip.gov_official && <div className="kv"><span>Non-US government official</span><span>Yes</span></div>}
       </div>
       <Flags flags={trip.flags ?? []} /></>}
       {seat.role === 'manager' && <Decide seat={seat} trip={trip} onDecided={() => setReread((n) => n + 1)} />}
@@ -412,10 +413,12 @@ export function TeamTrips({ seat, justSeated, onOpen }: { seat: Seat; justSeated
         {notices.length > 0 && <><p className="sec">Notices ({notices.length})</p>{list(notices, 'notices')}</>}
         {decided.length > 0 && <><p className="sec">Decided</p>{list(decided, 'decided')}</>}
         {seeded.length > 0 && <>
-          {showSeeded && <><p className="sec">Demo history ({seeded.length})</p>{list(seeded, 'seeded')}</>}
-          <button type="button" className="btn secondary" aria-expanded={showSeeded} onClick={() => setShowSeeded((v) => !v)}>
+          <button type="button" className="btn secondary" aria-expanded={showSeeded} aria-controls="demo-history" onClick={() => setShowSeeded((v) => !v)}>
             {showSeeded ? 'Hide the demo history' : `Show the demo history (${seeded.length} trips)`}
           </button>
+          <div id="demo-history">
+            {showSeeded && <><p className="sec">Demo history ({seeded.length})</p>{list(seeded, 'seeded')}</>}
+          </div>
         </>}
       </>}
     </section>
@@ -463,7 +466,7 @@ function Decide({ seat, trip, onDecided }: { seat: Seat; trip: Trip; onDecided: 
         {passed && !alert && <p className="msg bad" role="alert">Start date has passed</p>}
         <div className="field">
           <label htmlFor="d-reason">Reason (needed to decline, optional to approve)</label>
-          <textarea id="d-reason" rows={3} value={reason} onChange={(e) => setReason(e.target.value)} />
+          <textarea id="d-reason" rows={2} value={reason} onChange={(e) => setReason(e.target.value)} />
           <div className="help">Demo: don't enter real personal data</div>
           {err && <div className="err" role="alert" data-testid="err-reason">{err}</div>}
         </div>

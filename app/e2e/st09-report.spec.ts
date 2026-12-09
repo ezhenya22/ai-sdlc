@@ -78,10 +78,14 @@ test('AC-09.5 a seeded trip carries "Demo data" in the manager\'s list and when 
   await mgr.getByRole('link', { name: '‹ Team trips' }).click();
   // CR-03: the seeded demo trips start folded under one button, and the live trip stays in view above them.
   const seeded = mgr.getByTestId('team-row').filter({ hasText: 'Ellis (demo) · London' });
-  await expect(seeded).toHaveCount(0);
-  await expect(mgr.getByTestId('team-row').filter({ hasText: 'Report live A' })).toBeVisible();
+  await expect(mgr.getByTestId('decided').getByTestId('team-row').filter({ hasText: 'Report live A' })).toBeVisible();
+  await expect(seeded).toHaveCount(0);                                              // folded: read after the list is drawn
+  await expect(mgr.getByTestId('decided').getByText('Demo data')).toHaveCount(0);   // "Decided" holds the room's own trips only
+  await expect(mgr.getByTestId('none-waiting')).toHaveText('No requests waiting. New requests appear here by themselves.');
   await mgr.getByRole('button', { name: /^Show the demo history \(\d+ trips\)$/ }).click();
   await expect(mgr.getByRole('button', { name: 'Hide the demo history' })).toHaveAttribute('aria-expanded', 'true');
+  await expect(mgr.getByTestId('seeded').getByTestId('team-row')).toHaveCount(10);
+  await checkA11y(mgr);                                                             // the opened list, scanned
   await expect(seeded).toContainText('Demo data');
   await expect(mgr.getByTestId('team-row').filter({ hasText: 'Report live A' })).not.toContainText('Demo data');
   await shot(mgr, info, 'st09-seeded');
