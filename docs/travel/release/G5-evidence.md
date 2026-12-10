@@ -1,4 +1,4 @@
-# G5 evidence · travel · 2026-12-05
+# G5 evidence · travel · 2026-12-10
 
 **Evidence incomplete: 123 gaps** · release criteria met 4 of 7 · gap 2 · waived 0 · gap findings 123
 
@@ -30,28 +30,28 @@ script checks: a person reads those at the gate. X1 is not a release criterion o
 ## Findings
 Gaps first, then what the waiver covers, then checks (worth a look; they do not count as gaps).
 
-- **gap** · G05 · RC-1, RC-6 · UAT step 1 (AC-11.1): Run by "Eugene Tarasov (product owner, under the G4 waiver)", who built the app; the waiver is not in force: there is no G5 record yet.
-- **gap** · G05 · RC-1, RC-6 · UAT step 2 (AC-11.2): Run by "Eugene Tarasov (product owner, under the G4 waiver)", who built the app; the waiver is not in force: there is no G5 record yet.
-- **gap** · G05 · RC-1, RC-6 · UAT step 3 (AC-11.3): Run by "Eugene Tarasov (product owner, under the G4 waiver)", who built the app; the waiver is not in force: there is no G5 record yet.
-- **gap** · G05 · RC-1, RC-6 · UAT step 4 (AC-11.4): Run by "Eugene Tarasov (product owner, under the G4 waiver)", who built the app; the waiver is not in force: there is no G5 record yet.
-- **gap** · G05 · RC-1, RC-6 · UAT step 5 (AC-11.5): Run by "Eugene Tarasov (product owner, under the G4 waiver)", who built the app; the waiver is not in force: there is no G5 record yet.
-- **gap** · G05 · RC-1, RC-6 · UAT step 6 (AC-11.6): Run by "Eugene Tarasov (product owner, under the G4 waiver)", who built the app; the waiver is not in force: there is no G5 record yet.
-- **gap** · G05 · RC-1, RC-6 · UAT step 7 (AC-10.1): Run by "Eugene Tarasov (product owner, under the G4 waiver)", who built the app; the waiver is not in force: there is no G5 record yet.
-- **gap** · G05 · RC-1, RC-6 · UAT step 8 (AC-10.2): Run by "Eugene Tarasov (product owner, under the G4 waiver)", who built the app; the waiver is not in force: there is no G5 record yet.
-- **gap** · G05 · RC-1, RC-6 · UAT step 9 (AC-10.3): Run by "Eugene Tarasov (product owner, under the G4 waiver)", who built the app; the waiver is not in force: there is no G5 record yet.
-- **gap** · G05 · RC-1, RC-6 · UAT step 10 (AC-10.4): Run by "Eugene Tarasov (product owner, under the G4 waiver)", who built the app; the waiver is not in force: there is no G5 record yet.
-- **gap** · G05 · RC-1, RC-6 · UAT step 11 (AC-10.5): Run by "Eugene Tarasov (product owner, under the G4 waiver)", who built the app; the waiver is not in force: there is no G5 record yet.
-- **gap** · G05 · RC-1, RC-6 · UAT step 12 (AC-10.6): Run by "Eugene Tarasov (product owner, under the G4 waiver)", who built the app; the waiver is not in force: there is no G5 record yet.
-- **gap** · G05 · RC-1, RC-6 · UAT step 13 (AC-10.7): Run by "Eugene Tarasov (product owner, under the G4 waiver)", who built the app; the waiver is not in force: there is no G5 record yet.
+- **gap** · G05 · RC-1, RC-6 · UAT step 1 (AC-11.1): Run by "Eugene Tarasov (product owner, under the G4 waiver)", who built the app; the waiver is not in force: the G5 record has no "Waiver of the non-builder rule" section.
+- **gap** · G05 · RC-1, RC-6 · UAT step 2 (AC-11.2): Run by "Eugene Tarasov (product owner, under the G4 waiver)", who built the app; the waiver is not in force: the G5 record has no "Waiver of the non-builder rule" section.
+- **gap** · G05 · RC-1, RC-6 · UAT step 3 (AC-11.3): Run by "Eugene Tarasov (product owner, under the G4 waiver)", who built the app; the waiver is not in force: the G5 record has no "Waiver of the non-builder rule" section.
+- **gap** · G05 · RC-1, RC-6 · UAT step 4 (AC-11.4): Run by "Eugene Tarasov (product owner, under the G4 waiver)", who built the app; the waiver is not in force: the G5 record has no "Waiver of the non-builder rule" section.
+- **gap** · G05 · RC-1, RC-6 · UAT step 5 (AC-11.5): Run by "Eugene Tarasov (product owner, under the G4 waiver)", who built the app; the waiver is not in force: the G5 record has no "Waiver of the non-builder rule" section.
+- **gap** · G05 · RC-1, RC-6 · UAT step 6 (AC-11.6): Run by "Eugene Tarasov (product owner, under the G4 waiver)", who built the app; the waiver is not in force: the G5 record has no "Waiver of the non-builder rule" section.
+- **gap** · G05 · RC-1, RC-6 · UAT step 7 (AC-10.1): Run by "Eugene Tarasov (product owner, under the G4 waiver)", who built the app; the waiver is not in force: the G5 record has no "Waiver of the non-builder rule" section.
+- **gap** · G05 · RC-1, RC-6 · UAT step 8 (AC-10.2): Run by "Eugene Tarasov (product owner, under the G4 waiver)", who built the app; the waiver is not in force: the G5 record has no "Waiver of the non-builder rule" section.
+- **gap** · G05 · RC-1, RC-6 · UAT step 9 (AC-10.3): Run by "Eugene Tarasov (product owner, under the G4 waiver)", who built the app; the waiver is not in force: the G5 record has no "Waiver of the non-builder rule" section.
+- **gap** · G05 · RC-1, RC-6 · UAT step 10 (AC-10.4): Run by "Eugene Tarasov (product owner, under the G4 waiver)", who built the app; the waiver is not in force: the G5 record has no "Waiver of the non-builder rule" section.
+- **gap** · G05 · RC-1, RC-6 · UAT step 11 (AC-10.5): Run by "Eugene Tarasov (product owner, under the G4 waiver)", who built the app; the waiver is not in force: the G5 record has no "Waiver of the non-builder rule" section.
+- **gap** · G05 · RC-1, RC-6 · UAT step 12 (AC-10.6): Run by "Eugene Tarasov (product owner, under the G4 waiver)", who built the app; the waiver is not in force: the G5 record has no "Waiver of the non-builder rule" section.
+- **gap** · G05 · RC-1, RC-6 · UAT step 13 (AC-10.7): Run by "Eugene Tarasov (product owner, under the G4 waiver)", who built the app; the waiver is not in force: the G5 record has no "Waiver of the non-builder rule" section.
 - **gap** · G03 · RC-1, RC-6 · UAT step 14 (AC-01.1): The result is "blank", not "pass".
-- **gap** · G05 · RC-1, RC-6 · UAT step 15 (AC-01.2): Run by "Eugene Tarasov (product owner, under the G4 waiver)", who built the app; the waiver is not in force: there is no G5 record yet.
-- **gap** · G05 · RC-1, RC-6 · UAT step 16 (AC-01.3): Run by "Eugene Tarasov (product owner, under the G4 waiver)", who built the app; the waiver is not in force: there is no G5 record yet.
-- **gap** · G05 · RC-1, RC-6 · UAT step 17 (AC-04.1): Run by "Eugene Tarasov (product owner, under the G4 waiver)", who built the app; the waiver is not in force: there is no G5 record yet.
-- **gap** · G05 · RC-1, RC-6 · UAT step 18 (AC-04.2): Run by "Eugene Tarasov (product owner, under the G4 waiver)", who built the app; the waiver is not in force: there is no G5 record yet.
-- **gap** · G05 · RC-1, RC-6 · UAT step 19 (AC-04.3): Run by "Eugene Tarasov (product owner, under the G4 waiver)", who built the app; the waiver is not in force: there is no G5 record yet.
-- **gap** · G05 · RC-1, RC-6 · UAT step 20 (AC-04.4): Run by "Eugene Tarasov (product owner, under the G4 waiver)", who built the app; the waiver is not in force: there is no G5 record yet.
-- **gap** · G05 · RC-1, RC-6 · UAT step 21 (AC-02.1): Run by "Eugene Tarasov (product owner, under the G4 waiver)", who built the app; the waiver is not in force: there is no G5 record yet.
-- **gap** · G05 · RC-1, RC-6 · UAT step 22 (AC-02.2): Run by "Eugene Tarasov (product owner, under the G4 waiver)", who built the app; the waiver is not in force: there is no G5 record yet.
+- **gap** · G05 · RC-1, RC-6 · UAT step 15 (AC-01.2): Run by "Eugene Tarasov (product owner, under the G4 waiver)", who built the app; the waiver is not in force: the G5 record has no "Waiver of the non-builder rule" section.
+- **gap** · G05 · RC-1, RC-6 · UAT step 16 (AC-01.3): Run by "Eugene Tarasov (product owner, under the G4 waiver)", who built the app; the waiver is not in force: the G5 record has no "Waiver of the non-builder rule" section.
+- **gap** · G05 · RC-1, RC-6 · UAT step 17 (AC-04.1): Run by "Eugene Tarasov (product owner, under the G4 waiver)", who built the app; the waiver is not in force: the G5 record has no "Waiver of the non-builder rule" section.
+- **gap** · G05 · RC-1, RC-6 · UAT step 18 (AC-04.2): Run by "Eugene Tarasov (product owner, under the G4 waiver)", who built the app; the waiver is not in force: the G5 record has no "Waiver of the non-builder rule" section.
+- **gap** · G05 · RC-1, RC-6 · UAT step 19 (AC-04.3): Run by "Eugene Tarasov (product owner, under the G4 waiver)", who built the app; the waiver is not in force: the G5 record has no "Waiver of the non-builder rule" section.
+- **gap** · G05 · RC-1, RC-6 · UAT step 20 (AC-04.4): Run by "Eugene Tarasov (product owner, under the G4 waiver)", who built the app; the waiver is not in force: the G5 record has no "Waiver of the non-builder rule" section.
+- **gap** · G05 · RC-1, RC-6 · UAT step 21 (AC-02.1): Run by "Eugene Tarasov (product owner, under the G4 waiver)", who built the app; the waiver is not in force: the G5 record has no "Waiver of the non-builder rule" section.
+- **gap** · G05 · RC-1, RC-6 · UAT step 22 (AC-02.2): Run by "Eugene Tarasov (product owner, under the G4 waiver)", who built the app; the waiver is not in force: the G5 record has no "Waiver of the non-builder rule" section.
 - **gap** · G03 · RC-1, RC-6 · UAT step 23 (AC-02.3): The result is "blank", not "pass".
 - **gap** · G03 · RC-1, RC-6 · UAT step 24 (AC-02.4): The result is "blank", not "pass".
 - **gap** · G03 · RC-1, RC-6 · UAT step 25 (AC-02.5): The result is "blank", not "pass".
@@ -60,18 +60,18 @@ Gaps first, then what the waiver covers, then checks (worth a look; they do not 
 - **gap** · G03 · RC-1, RC-6 · UAT step 28 (AC-03.3): The result is "blank", not "pass".
 - **gap** · G03 · RC-1, RC-6 · UAT step 29 (AC-03.4): The result is "blank", not "pass".
 - **gap** · G03 · RC-1, RC-6 · UAT step 30 (AC-03.5): The result is "blank", not "pass".
-- **gap** · G05 · RC-1, RC-6 · UAT step 31 (AC-03.6): Run by "Eugene Tarasov (product owner, under the G4 waiver)", who built the app; the waiver is not in force: there is no G5 record yet.
-- **gap** · G05 · RC-1, RC-6 · UAT step 32 (AC-03.7): Run by "Eugene Tarasov (product owner, under the G4 waiver)", who built the app; the waiver is not in force: there is no G5 record yet.
+- **gap** · G05 · RC-1, RC-6 · UAT step 31 (AC-03.6): Run by "Eugene Tarasov (product owner, under the G4 waiver)", who built the app; the waiver is not in force: the G5 record has no "Waiver of the non-builder rule" section.
+- **gap** · G05 · RC-1, RC-6 · UAT step 32 (AC-03.7): Run by "Eugene Tarasov (product owner, under the G4 waiver)", who built the app; the waiver is not in force: the G5 record has no "Waiver of the non-builder rule" section.
 - **gap** · G03 · RC-1, RC-6 · UAT step 33 (AC-09.1): The result is "blank", not "pass".
 - **gap** · G03 · RC-1, RC-6 · UAT step 34 (AC-09.2): The result is "blank", not "pass".
-- **gap** · G05 · RC-1, RC-6 · UAT step 35 (AC-09.3): Run by "Eugene Tarasov (product owner, under the G4 waiver)", who built the app; the waiver is not in force: there is no G5 record yet.
+- **gap** · G05 · RC-1, RC-6 · UAT step 35 (AC-09.3): Run by "Eugene Tarasov (product owner, under the G4 waiver)", who built the app; the waiver is not in force: the G5 record has no "Waiver of the non-builder rule" section.
 - **gap** · G03 · RC-1, RC-6 · UAT step 36 (AC-09.4): The result is "blank", not "pass".
 - **gap** · G03 · RC-1, RC-6 · UAT step 37 (AC-09.5): The result is "blank", not "pass".
-- **gap** · G05 · RC-1, RC-6 · UAT step 38 (AC-09.6): Run by "Eugene Tarasov (product owner, under the G4 waiver)", who built the app; the waiver is not in force: there is no G5 record yet.
+- **gap** · G05 · RC-1, RC-6 · UAT step 38 (AC-09.6): Run by "Eugene Tarasov (product owner, under the G4 waiver)", who built the app; the waiver is not in force: the G5 record has no "Waiver of the non-builder rule" section.
 - **gap** · G03 · RC-1, RC-6 · UAT step 39 (AC-06.1): The result is "blank", not "pass".
 - **gap** · G03 · RC-1, RC-6 · UAT step 40 (AC-06.2): The result is "blank", not "pass".
 - **gap** · G03 · RC-1, RC-6 · UAT step 41 (AC-06.3): The result is "blank", not "pass".
-- **gap** · G05 · RC-1, RC-6 · UAT step 42 (AC-06.4): Run by "Eugene Tarasov (product owner, under the G4 waiver)", who built the app; the waiver is not in force: there is no G5 record yet.
+- **gap** · G05 · RC-1, RC-6 · UAT step 42 (AC-06.4): Run by "Eugene Tarasov (product owner, under the G4 waiver)", who built the app; the waiver is not in force: the G5 record has no "Waiver of the non-builder rule" section.
 - **gap** · G03 · RC-1, RC-6 · UAT step 43 (AC-06.5): The result is "blank", not "pass".
 - **gap** · G03 · RC-1, RC-6 · UAT step 44 (AC-07.1): The result is "blank", not "pass".
 - **gap** · G03 · RC-1, RC-6 · UAT step 45 (AC-07.2): The result is "blank", not "pass".
@@ -81,7 +81,7 @@ Gaps first, then what the waiver covers, then checks (worth a look; they do not 
 - **gap** · G03 · RC-1, RC-6 · UAT step 49 (AC-20.1): The result is "blank", not "pass".
 - **gap** · G03 · RC-1, RC-6 · UAT step 50 (AC-20.2): The result is "blank", not "pass".
 - **gap** · G03 · RC-1, RC-6 · UAT step 51 (AC-20.3): The result is "blank", not "pass".
-- **gap** · G05 · RC-1, RC-6 · UAT step 52 (AC-20.4): Run by "Eugene Tarasov (product owner, under the G4 waiver)", who built the app; the waiver is not in force: there is no G5 record yet.
+- **gap** · G05 · RC-1, RC-6 · UAT step 52 (AC-20.4): Run by "Eugene Tarasov (product owner, under the G4 waiver)", who built the app; the waiver is not in force: the G5 record has no "Waiver of the non-builder rule" section.
 - **gap** · G03 · RC-1, RC-6 · UAT step 53 (AC-05.1): The result is "blank", not "pass".
 - **gap** · G03 · RC-1, RC-6 · UAT step 54 (AC-05.2): The result is "blank", not "pass".
 - **gap** · G03 · RC-1, RC-6 · UAT step 55 (AC-18.1): The result is "blank", not "pass".

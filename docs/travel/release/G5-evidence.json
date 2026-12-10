@@ -1,7 +1,7 @@
 {
  "schema": "release-gate/1",
  "app": "travel",
- "checked_on": "2026-12-05",
+ "checked_on": "2026-12-10",
  "status": "Evidence incomplete: 123 gaps",
  "counts": {
   "met": 2,
@@ -80,7 +80,7 @@
    "Eugene Tarasov"
   ],
   "recorded": false,
-  "detail": "there is no G5 record yet",
+  "detail": "the G5 record has no \"Waiver of the non-builder rule\" section",
   "steps": []
  },
  "evidence": {
@@ -247,7 +247,7 @@
    "criterion": "RC-1",
    "kind": "uat",
    "where": "UAT step 1 (AC-11.1)",
-   "message": "Run by \"Eugene Tarasov (product owner, under the G4 waiver)\", who built the app; the waiver is not in force: there is no G5 record yet.",
+   "message": "Run by \"Eugene Tarasov (product owner, under the G4 waiver)\", who built the app; the waiver is not in force: the G5 record has no \"Waiver of the non-builder rule\" section.",
    "criteria": [
     "RC-1",
     "RC-6"
@@ -259,7 +259,7 @@
    "criterion": "RC-1",
    "kind": "uat",
    "where": "UAT step 2 (AC-11.2)",
-   "message": "Run by \"Eugene Tarasov (product owner, under the G4 waiver)\", who built the app; the waiver is not in force: there is no G5 record yet.",
+   "message": "Run by \"Eugene Tarasov (product owner, under the G4 waiver)\", who built the app; the waiver is not in force: the G5 record has no \"Waiver of the non-builder rule\" section.",
    "criteria": [
     "RC-1",
     "RC-6"
@@ -271,7 +271,7 @@
    "criterion": "RC-1",
    "kind": "uat",
    "where": "UAT step 3 (AC-11.3)",
-   "message": "Run by \"Eugene Tarasov (product owner, under the G4 waiver)\", who built the app; the waiver is not in force: there is no G5 record yet.",
+   "message": "Run by \"Eugene Tarasov (product owner, under the G4 waiver)\", who built the app; the waiver is not in force: the G5 record has no \"Waiver of the non-builder rule\" section.",
    "criteria": [
     "RC-1",
     "RC-6"
@@ -283,7 +283,7 @@
    "criterion": "RC-1",
    "kind": "uat",
    "where": "UAT step 4 (AC-11.4)",
-   "message": "Run by \"Eugene Tarasov (product owner, under the G4 waiver)\", who built the app; the waiver is not in force: there is no G5 record yet.",
+   "message": "Run by \"Eugene Tarasov (product owner, under the G4 waiver)\", who built the app; the waiver is not in force: the G5 record has no \"Waiver of the non-builder rule\" section.",
    "criteria": [
     "RC-1",
     "RC-6"
@@ -295,7 +295,7 @@
    "criterion": "RC-1",
    "kind": "uat",
    "where": "UAT step 5 (AC-11.5)",
-   "message": "Run by \"Eugene Tarasov (product owner, under the G4 waiver)\", who built the app; the waiver is not in force: there is no G5 record yet.",
+   "message": "Run by \"Eugene Tarasov (product owner, under the G4 waiver)\", who built the app; the waiver is not in force: the G5 record has no \"Waiver of the non-builder rule\" section.",
    "criteria": [
     "RC-1",
     "RC-6"
@@ -307,7 +307,7 @@
    "criterion": "RC-1",
    "kind": "uat",
    "where": "UAT step 6 (AC-11.6)",
-   "message": "Run by \"Eugene Tarasov (product owner, under the G4 waiver)\", who built the app; the waiver is not in force: there is no G5 record yet.",
+   "message": "Run by \"Eugene Tarasov (product owner, under the G4 waiver)\", who built the app; the waiver is not in force: the G5 record has no \"Waiver of the non-builder rule\" section.",
    "criteria": [
     "RC-1",
     "RC-6"
@@ -319,7 +319,7 @@
    "criterion": "RC-1",
    "kind": "uat",
    "where": "UAT step 7 (AC-10.1)",
-   "message": "Run by \"Eugene Tarasov (product owner, under the G4 waiver)\", who built the app; the waiver is not in force: there is no G5 record yet.",
+   "message": "Run by \"Eugene Tarasov (product owner, under the G4 waiver)\", who built the app; the waiver is not in force: the G5 record has no \"Waiver of the non-builder rule\" section.",
    "criteria": [
     "RC-1",
     "RC-6"
@@ -331,7 +331,7 @@
    "criterion": "RC-1",
    "kind": "uat",
    "where": "UAT step 8 (AC-10.2)",
-   "message": "Run by \"Eugene Tarasov (product owner, under the G4 waiver)\", who built the app; the waiver is not in force: there is no G5 record yet.",
+   "message": "Run by \"Eugene Tarasov (product owner, under the G4 waiver)\", who built the app; the waiver is not in force: the G5 record has no \"Waiver of the non-builder rule\" section.",
    "criteria": [
     "RC-1",
     "RC-6"
@@ -343,7 +343,7 @@
    "criterion": "RC-1",
    "kind": "uat",
    "where": "UAT step 9 (AC-10.3)",
-   "message": "Run by \"Eugene Tarasov (product owner, under the G4 waiver)\", who built the app; the waiver is not in force: there is no G5 record yet.",
+   "message": "Run by \"Eugene Tarasov (product owner, under the G4 waiver)\", who built the app; the waiver is not in force: the G5 record has no \"Waiver of the non-builder rule\" section.",
    "criteria": [
     "RC-1",
     "RC-6"
@@ -355,7 +355,7 @@
    "criterion": "RC-1",
    "kind": "uat",
    "where": "UAT step 10 (AC-10.4)",
-   "message": "Run by \"Eugene Tarasov (product owner, under the G4 waiver)\", who built the app; the waiver is not in force: there is no G5 record yet.",
+   "message": "Run by \"Eugene Tarasov (product owner, under the G4 waiver)\", who built the app; the waiver is not in force: the G5 record has no \"Waiver of the non-builder rule\" section.",
    "criteria": [
     "RC-1",
     "RC-6"
@@ -367,7 +367,7 @@
    "criterion": "RC-1",
    "kind": "uat",
    "where": "UAT step 11 (AC-10.5)",
-   "message": "Run by \"Eugene Tarasov (product owner, under the G4 waiver)\", who built the app; the waiver is not in force: there is no G5 record yet.",
+   "message": "Run by \"Eugene Tarasov (product owner, under the G4 waiver)\", who built the app; the waiver is not in force: the G5 record has no \"Waiver of the non-builder rule\" section.",
    "criteria": [
     "RC-1",
     "RC-6"
@@ -379,7 +379,7 @@
    "criterion": "RC-1",
    "kind": "uat",
    "where": "UAT step 12 (AC-10.6)",
-   "message": "Run by \"Eugene Tarasov (product owner, under the G4 waiver)\", who built the app; the waiver is not in force: there is no G5 record yet.",
+   "message": "Run by \"Eugene Tarasov (product owner, under the G4 waiver)\", who built the app; the waiver is not in force: the G5 record has no \"Waiver of the non-builder rule\" section.",
    "criteria": [
     "RC-1",
     "RC-6"
@@ -391,7 +391,7 @@
    "criterion": "RC-1",
    "kind": "uat",
    "where": "UAT step 13 (AC-10.7)",
-   "message": "Run by \"Eugene Tarasov (product owner, under the G4 waiver)\", who built the app; the waiver is not in force: there is no G5 record yet.",
+   "message": "Run by \"Eugene Tarasov (product owner, under the G4 waiver)\", who built the app; the waiver is not in force: the G5 record has no \"Waiver of the non-builder rule\" section.",
    "criteria": [
     "RC-1",
     "RC-6"
@@ -415,7 +415,7 @@
    "criterion": "RC-1",
    "kind": "uat",
    "where": "UAT step 15 (AC-01.2)",
-   "message": "Run by \"Eugene Tarasov (product owner, under the G4 waiver)\", who built the app; the waiver is not in force: there is no G5 record yet.",
+   "message": "Run by \"Eugene Tarasov (product owner, under the G4 waiver)\", who built the app; the waiver is not in force: the G5 record has no \"Waiver of the non-builder rule\" section.",
    "criteria": [
     "RC-1",
     "RC-6"
@@ -427,7 +427,7 @@
    "criterion": "RC-1",
    "kind": "uat",
    "where": "UAT step 16 (AC-01.3)",
-   "message": "Run by \"Eugene Tarasov (product owner, under the G4 waiver)\", who built the app; the waiver is not in force: there is no G5 record yet.",
+   "message": "Run by \"Eugene Tarasov (product owner, under the G4 waiver)\", who built the app; the waiver is not in force: the G5 record has no \"Waiver of the non-builder rule\" section.",
    "criteria": [
     "RC-1",
     "RC-6"
@@ -439,7 +439,7 @@
    "criterion": "RC-1",
    "kind": "uat",
    "where": "UAT step 17 (AC-04.1)",
-   "message": "Run by \"Eugene Tarasov (product owner, under the G4 waiver)\", who built the app; the waiver is not in force: there is no G5 record yet.",
+   "message": "Run by \"Eugene Tarasov (product owner, under the G4 waiver)\", who built the app; the waiver is not in force: the G5 record has no \"Waiver of the non-builder rule\" section.",
    "criteria": [
     "RC-1",
     "RC-6"
@@ -451,7 +451,7 @@
    "criterion": "RC-1",
    "kind": "uat",
    "where": "UAT step 18 (AC-04.2)",
-   "message": "Run by \"Eugene Tarasov (product owner, under the G4 waiver)\", who built the app; the waiver is not in force: there is no G5 record yet.",
+   "message": "Run by \"Eugene Tarasov (product owner, under the G4 waiver)\", who built the app; the waiver is not in force: the G5 record has no \"Waiver of the non-builder rule\" section.",
    "criteria": [
     "RC-1",
     "RC-6"
@@ -463,7 +463,7 @@
    "criterion": "RC-1",
    "kind": "uat",
    "where": "UAT step 19 (AC-04.3)",
-   "message": "Run by \"Eugene Tarasov (product owner, under the G4 waiver)\", who built the app; the waiver is not in force: there is no G5 record yet.",
+   "message": "Run by \"Eugene Tarasov (product owner, under the G4 waiver)\", who built the app; the waiver is not in force: the G5 record has no \"Waiver of the non-builder rule\" section.",
    "criteria": [
     "RC-1",
     "RC-6"
@@ -475,7 +475,7 @@
    "criterion": "RC-1",
    "kind": "uat",
    "where": "UAT step 20 (AC-04.4)",
-   "message": "Run by \"Eugene Tarasov (product owner, under the G4 waiver)\", who built the app; the waiver is not in force: there is no G5 record yet.",
+   "message": "Run by \"Eugene Tarasov (product owner, under the G4 waiver)\", who built the app; the waiver is not in force: the G5 record has no \"Waiver of the non-builder rule\" section.",
    "criteria": [
     "RC-1",
     "RC-6"
@@ -487,7 +487,7 @@
    "criterion": "RC-1",
    "kind": "uat",
    "where": "UAT step 21 (AC-02.1)",
-   "message": "Run by \"Eugene Tarasov (product owner, under the G4 waiver)\", who built the app; the waiver is not in force: there is no G5 record yet.",
+   "message": "Run by \"Eugene Tarasov (product owner, under the G4 waiver)\", who built the app; the waiver is not in force: the G5 record has no \"Waiver of the non-builder rule\" section.",
    "criteria": [
     "RC-1",
     "RC-6"
@@ -499,7 +499,7 @@
    "criterion": "RC-1",
    "kind": "uat",
    "where": "UAT step 22 (AC-02.2)",
-   "message": "Run by \"Eugene Tarasov (product owner, under the G4 waiver)\", who built the app; the waiver is not in force: there is no G5 record yet.",
+   "message": "Run by \"Eugene Tarasov (product owner, under the G4 waiver)\", who built the app; the waiver is not in force: the G5 record has no \"Waiver of the non-builder rule\" section.",
    "criteria": [
     "RC-1",
     "RC-6"
@@ -607,7 +607,7 @@
    "criterion": "RC-1",
    "kind": "uat",
    "where": "UAT step 31 (AC-03.6)",
-   "message": "Run by \"Eugene Tarasov (product owner, under the G4 waiver)\", who built the app; the waiver is not in force: there is no G5 record yet.",
+   "message": "Run by \"Eugene Tarasov (product owner, under the G4 waiver)\", who built the app; the waiver is not in force: the G5 record has no \"Waiver of the non-builder rule\" section.",
    "criteria": [
     "RC-1",
     "RC-6"
@@ -619,7 +619,7 @@
    "criterion": "RC-1",
    "kind": "uat",
    "where": "UAT step 32 (AC-03.7)",
-   "message": "Run by \"Eugene Tarasov (product owner, under the G4 waiver)\", who built the app; the waiver is not in force: there is no G5 record yet.",
+   "message": "Run by \"Eugene Tarasov (product owner, under the G4 waiver)\", who built the app; the waiver is not in force: the G5 record has no \"Waiver of the non-builder rule\" section.",
    "criteria": [
     "RC-1",
     "RC-6"
@@ -655,7 +655,7 @@
    "criterion": "RC-1",
    "kind": "uat",
    "where": "UAT step 35 (AC-09.3)",
-   "message": "Run by \"Eugene Tarasov (product owner, under the G4 waiver)\", who built the app; the waiver is not in force: there is no G5 record yet.",
+   "message": "Run by \"Eugene Tarasov (product owner, under the G4 waiver)\", who built the app; the waiver is not in force: the G5 record has no \"Waiver of the non-builder rule\" section.",
    "criteria": [
     "RC-1",
     "RC-6"
@@ -691,7 +691,7 @@
    "criterion": "RC-1",
    "kind": "uat",
    "where": "UAT step 38 (AC-09.6)",
-   "message": "Run by \"Eugene Tarasov (product owner, under the G4 waiver)\", who built the app; the waiver is not in force: there is no G5 record yet.",
+   "message": "Run by \"Eugene Tarasov (product owner, under the G4 waiver)\", who built the app; the waiver is not in force: the G5 record has no \"Waiver of the non-builder rule\" section.",
    "criteria": [
     "RC-1",
     "RC-6"
@@ -739,7 +739,7 @@
    "criterion": "RC-1",
    "kind": "uat",
    "where": "UAT step 42 (AC-06.4)",
-   "message": "Run by \"Eugene Tarasov (product owner, under the G4 waiver)\", who built the app; the waiver is not in force: there is no G5 record yet.",
+   "message": "Run by \"Eugene Tarasov (product owner, under the G4 waiver)\", who built the app; the waiver is not in force: the G5 record has no \"Waiver of the non-builder rule\" section.",
    "criteria": [
     "RC-1",
     "RC-6"
@@ -859,7 +859,7 @@
    "criterion": "RC-1",
    "kind": "uat",
    "where": "UAT step 52 (AC-20.4)",
-   "message": "Run by \"Eugene Tarasov (product owner, under the G4 waiver)\", who built the app; the waiver is not in force: there is no G5 record yet.",
+   "message": "Run by \"Eugene Tarasov (product owner, under the G4 waiver)\", who built the app; the waiver is not in force: the G5 record has no \"Waiver of the non-builder rule\" section.",
    "criteria": [
     "RC-1",
     "RC-6"
