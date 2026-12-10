@@ -11,7 +11,7 @@
       "note": "Lines that read \"confirm — the panel …, by 2026-12-04\" show the original due date, set before the walkthrough had a date. The questions still open are asked in the walkthrough on 14 Dec."
     },
     "prd": {
-      "what": "The product requirements document (PRD). It defines 17 requirements and 21 stories. MVP 1, the first release, shipped 12. M-01 is the decision-time target. M-02 and M-03 are booking and reporting guardrails. A business day counts Monday to Friday hours in the organization's time zone, with weekends skipped.",
+      "what": "The full product requirements document (PRD), written for the builders and the tests: every requirement, story and criterion has an ID that a test points back to. Reading as a person? Open the [PRD in plain English](prd-plain.html) instead. It defines 17 requirements and 21 stories. MVP 1, the first release, shipped 12. M-01 is the decision-time target. M-02 and M-03 are booking and reporting guardrails. A business day counts Monday to Friday hours in the organization's time zone, with weekends skipped.",
       "first": "\"Summary\", then \"Goals and measures\". The stories below them are reference material.",
       "note": "This file is frozen on purpose: every story's build record holds its fingerprint, so one changed character would block the review. That is why three open questions still show their original due date, 2026-12-04."
     },
@@ -42,6 +42,10 @@
       "what": "The draft rollout plan for the first release. The 14 Dec walkthrough is the planned demo pilot: participants use demo data on their own devices. The four-team second wave is an example of how the program would scale.",
       "first": "\"Pilot org\". Who, where and when.",
       "note": "Lines that read \"confirm — Panel lead, by 2026-12-04\" show their original due date. They are still open and are asked in the walkthrough."
+    },
+    "prd-plain": {
+      "what": "The short version of the PRD, written for people: the problem, who it is for, the seven steps, the three numbers, what shipped and what waits. About a five-minute read. The [full PRD](prd.html) is written for the builders and the tests, and it is the one that counts if the two ever disagree.",
+      "first": "\"What it does, step by step\"."
     }
   }
 }

@@ -1,0 +1,95 @@
+<!doctype html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The PRD in plain English: business travel requests · AI-SDLC</title><meta name="description" content="An AI-assisted software development lifecycle, the skills that power it, and one app built with it.">
+<link rel="stylesheet" href="../../site/site.css"><link rel="stylesheet" href="../../site/phone.css"></head><body>
+<div id="prog"></div>
+<header class="band slim"><div class="in">
+<div class="bar"><a class="logo" href="../../index.html"><i></i>AI-SDLC</a><span class="rule"></span><span class="kick">AI-SDLC · Definition and requirements</span><span class="asof">As of 10 Dec 2026</span><span class="by">Eugene Tarasov</span>
+<div class="theme" role="group" aria-label="Theme"><button type="button" data-t="auto">Auto</button><button type="button" data-t="light">Day</button><button type="button" data-t="dark">Night</button></div></div>
+<h1>The PRD in plain English: business travel requests</h1>
+</div></header>
+<nav class="tabs" aria-label="Pages"><div class="in"><a href="../../index.html"><b>Overview</b><small>One page</small></a><a href="../../site/app.html"><b>Product</b><small>Demo screens</small></a><a href="../../site/lifecycle.html"><b>Lifecycle</b><small>Timeline, charts</small></a><a href="../../site/skills.html"><b>Skills</b><small>AI skills and reviews</small></a><a href="../../site/docs/index.html" aria-current="page"><b>Documents</b><small>PRD, records</small></a><a href="../../site/how-i-decide.html"><b>Decisions</b><small>Approvals and tradeoffs</small></a><a href="../../site/architecture.html"><b>Architecture</b><small>System design</small></a><a href="../../program/dashboard/index.html"><b>Program</b><small>Critical path</small></a><a href="../../site/present/index.html"><b>Deck</b><small>Walkthrough</small></a></div></nav>
+<main><div class="doc"><aside class="toc" aria-label="Contents"><details open><summary>Contents · 10 sections</summary><div class="tochead"><input type="search" placeholder="Filter sections" aria-label="Filter sections"></div><a class="l2" href="#the-problem" title="The problem">The problem</a><a class="l2" href="#who-it-is-for" title="Who it is for">Who it is for</a><a class="l2" href="#what-it-does-step-by-step" title="What it does, step by step">What it does, step by step</a><a class="l2" href="#the-three-numbers" title="The three numbers">The three numbers</a><a class="l2" href="#the-policy-flags" title="The policy flags">The policy flags</a><a class="l2" href="#who-can-see-and-do-what" title="Who can see and do what">Who can see and do what</a><a class="l2" href="#what-shipped-in-the-first-release-and-what-waits" title="What shipped in the first release, and what waits">What shipped in the first release, and what waits</a><a class="l2" href="#what-it-never-does" title="What it never does">What it never does</a><a class="l2" href="#how-the-quality-is-checked" title="How the quality is checked">How the quality is checked</a><a class="l2" href="#how-to-read-the-full-prd" title="How to read the full PRD">How to read the full PRD</a></details></aside>
+<article><div class="meta"><span class="chip">Owner: Eugene Tarasov (product owner)</span><span class="chip">5 min read</span><a class="chip" href="https://github.com/ezhenya22/ai-sdlc/blob/main/docs/travel/01-prd-plain.md">Source: docs/travel/01-prd-plain.md</a></div>
+<div class="inshort"><p class="kicker">PRD in plain English · for people</p><p class="doch">The PRD in plain English: business travel requests</p><p><b>What this is.</b> The short version of the PRD, written for people: the problem, who it is for, the seven steps, the three numbers, what shipped and what waits. About a five-minute read. The <a href="prd.html">full PRD</a> is written for the builders and the tests, and it is the one that counts if the two ever disagree.</p><p><b>Read first:</b> &quot;What it does, step by step&quot;.</p></div><p>This is the short version of the product requirements document (PRD), written for people. The
+<a href="../../site/docs/prd.html">full PRD</a> is written for the builders and the tests: every line has an ID, so a test can point at it.
+If this page and the full PRD ever disagree, the full PRD is the one that counts. This page was written on
+10 Dec 2026, after the first release, and changes nothing in it.</p>
+<h2 id="the-problem"><a class="anchor" href="#the-problem" aria-label="Link to this section">#</a>The problem</h2>
+<p>A business trip that needs approval often waits in someone&#39;s inbox while fares rise. Nobody has one trusted record
+of the trip from request to booking. In this demo scenario, requests start in email and spreadsheets.</p>
+<h2 id="who-it-is-for"><a class="anchor" href="#who-it-is-for" aria-label="Link to this section">#</a>Who it is for</h2>
+<div class="tw"><table><tr><th>Who</th><th>What they need</th></tr>
+<tr><td>Traveler</td><td>Ask for a trip, give the business reason, and always see where it stands</td></tr>
+<tr><td>Manager</td><td>Approve or decline, with the travel policy in view</td></tr>
+<tr><td>Org leader</td><td>See how long requests wait for a decision, for the whole organization</td></tr></table></div>
+<p>The approved travel agency is not a user. It gets a summary from the traveler through its own channel.</p>
+<h2 id="what-it-does-step-by-step"><a class="anchor" href="#what-it-does-step-by-step" aria-label="Link to this section">#</a>What it does, step by step</h2>
+<ol>
+<li><strong>Join.</strong> A guest opens the room link (or scans the QR code) and picks a seat: Traveler or Manager. There is no
+sign-up. Everyone gets an invented name.</li>
+<li><strong>Request.</strong> The traveler fills in one form: destination, dates, business reason, estimated cost, travel class,
+and one question about government officials.</li>
+<li><strong>Check policy.</strong> The app shows policy flags. Each flag quotes the travel guidelines word for word, with the
+section it comes from. A flag informs; it never decides.</li>
+<li><strong>Decide.</strong> The manager approves, or declines with a reason. The traveler sees the answer without reloading the
+page.</li>
+<li><strong>Hand off.</strong> The traveler copies a summary of the approved trip and sends it to the agency. The app never books
+or pays for anything.</li>
+<li><strong>Record the booking.</strong> The agency books the trip and sends back a booking reference, a date and a total. The
+traveler records them, and the trip is Booked.</li>
+<li><strong>Measure.</strong> The org leader&#39;s report shows the numbers below.</li>
+</ol>
+<h2 id="the-three-numbers"><a class="anchor" href="#the-three-numbers" aria-label="Link to this section">#</a>The three numbers</h2>
+<div class="tw"><table><tr><th>Number</th><th>What it measures</th><th>Target</th></tr>
+<tr><td>Time to a decision (M-01)</td><td>The median wait from request to the manager&#39;s decision, in business days</td><td>1 business day or less</td></tr>
+<tr><td>Cleared before booking (M-02)</td><td>The share of booked trips that were cleared (approved) on or before the booking date</td><td>100%</td></tr>
+<tr><td>Finished trips with an outcome (M-03)</td><td>Of the cleared trips whose start date has passed, the share recorded as Booked or Cancelled in the app</td><td>90%</td></tr></table></div>
+<p>The first number is the one the product is judged on. The other two are guardrails: they show that people did not
+book before approval, and that the app keeps a complete record.</p>
+<p>A <strong>business day</strong> is 24 hours of Monday-to-Friday time in the organization&#39;s time zone. A request sent on Friday at
+3 PM and decided on Monday at 3 PM waited 1.0 business day. The report uses the <strong>median</strong>, the middle wait, so one
+very slow or very fast decision does not swing the number. The demo room starts with a short made-up history, so the
+report has numbers from the first minute.</p>
+<h2 id="the-policy-flags"><a class="anchor" href="#the-policy-flags" aria-label="Link to this section">#</a>The policy flags</h2>
+<p>The flags come from the public Walmart travel guidelines. The main example:</p>
+<blockquote>
+<p>&quot;Business Class travel may only be booked if the flight time on the longest segment is greater than 9 hours or if
+there is a cost saving.&quot;</p>
+</blockquote>
+<p>So a Business-class request with a flight of 9 hours or less, and no cost saving, shows a flag with that sentence.
+A rule the guidelines do not give a number for, like &quot;short notice&quot; at 14 days, is labeled SAMPLE, so nobody mistakes
+it for company policy. If a quoted sentence is not found word for word in the guidelines, the build fails.</p>
+<h2 id="who-can-see-and-do-what"><a class="anchor" href="#who-can-see-and-do-what" aria-label="Link to this section">#</a>Who can see and do what</h2>
+<ul>
+<li>A traveler sees and changes only their own trips.</li>
+<li>A manager sees the trips of every traveler in the room and decides them. Nobody decides their own request.</li>
+<li>The org leader sees the report and the invite screen, not individual trips.</li>
+<li>Nobody can edit or delete a decision or a history entry. The server checks every read and every write, so the
+screen can never allow what the rules do not.</li>
+</ul>
+<h2 id="what-shipped-in-the-first-release-and-what-waits"><a class="anchor" href="#what-shipped-in-the-first-release-and-what-waits" aria-label="Link to this section">#</a>What shipped in the first release, and what waits</h2>
+<p>The full PRD has 21 stories. The first release (MVP 1) shipped 12 of them: open a room and invite others, join from
+your own device, request a trip, see policy flags with their source, know whether you wait or can book, decide a
+request, follow your trip, hand the trip to the agency, record the confirmation, see the org&#39;s numbers, be refused
+what your seat may not do, and come back to your seat.</p>
+<p>Nine wait, each with a written reason: setting the org&#39;s rule, changing or cancelling a trip, the AI assistant that
+fills the form from a sentence or reads the agency&#39;s reply, the cap on AI spend, a notice when a booking cost more,
+comments on a notice, and a warning when the screen is not live. The first release makes no AI calls at all.</p>
+<h2 id="what-it-never-does"><a class="anchor" href="#what-it-never-does" aria-label="Link to this section">#</a>What it never does</h2>
+<ul>
+<li>Book or pay for travel. Booking stays with the approved agency.</li>
+<li>Use real people&#39;s data. Everything is demo data, and a room is deleted 30 days after it opens.</li>
+<li>Send email or chat messages. Everything happens inside the app.</li>
+<li>Replace company sign-in. The demo uses rooms and seats instead.</li>
+</ul>
+<h2 id="how-the-quality-is-checked"><a class="anchor" href="#how-the-quality-is-checked" aria-label="Link to this section">#</a>How the quality is checked</h2>
+<p>The app has to work by keyboard and with a screen reader, on a phone 360 pixels wide and on a laptop, and an
+automated accessibility scan has to find nothing. A change on one screen has to show on the other person&#39;s screen
+within 2 seconds, without reloading.</p>
+<h2 id="how-to-read-the-full-prd"><a class="anchor" href="#how-to-read-the-full-prd" aria-label="Link to this section">#</a>How to read the full PRD</h2>
+<p>Start with its &quot;Summary&quot;, &quot;Goals and measures&quot; and &quot;How it works&quot; sections. Then pick one story. ST-04, the policy
+flags, is the best example: it has four acceptance criteria, and each one has a test with the same ID.</p>
+</article></div></main>
+<footer><span><b>As of 10 Dec 2026</b></span><span>Source of truth: <a href="https://github.com/ezhenya22/ai-sdlc">the repository</a>. Pages are generated from its files by <code>scripts/build-site.ts</code>.</span><span>Eugene Tarasov</span><span class="sp">Independent work, not affiliated with Walmart.</span></footer>
+<script src="../../site/site.js"></script><script src="../../site/phone.js"></script>
+</body></html>

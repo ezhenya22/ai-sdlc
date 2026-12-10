@@ -66,6 +66,7 @@ export function docList(): [string, string, string][] {
     ['sdlc/workflows.md', 'workflows', 'Prompts, workflows, session logs'],
     ['docs/travel/00-brief.md', 'brief', 'Definition and requirements'],
     ['docs/travel/01-prd.md', 'prd', 'Definition and requirements'],
+    ['docs/travel/01-prd-plain.md', 'prd-plain', 'Definition and requirements'],
     ['docs/travel/02-wireframes.md', 'wireframes', 'Prototype materials'],
     ['docs/travel/03-mvp-slice.md', 'mvp-slice', 'MVP 1 deliverables'],
     ['docs/travel/uat/uat-record.md', 'uat-record', 'MVP 1 deliverables'],
@@ -250,7 +251,7 @@ ${sec('Framework and methodology', 'Three weeks on one calendar', 'Each bar is l
     `<p style="margin-top:14px"><a class="btn alt" href="{{rel:site/lifecycle.html}}">The lifecycle in detail</a></p>`)}
 ${sec('Materials', 'Project materials', '', `<div class="bento">
 <a class="tile s5 r2" href="{{rel:site/skills.html}}"><p class="kicker">Skills that power each stage</p><h3>12 skills: 8 makers, 4 checkers</h3><p>A maker drafts. A checker grades it in a fresh context, with rules written as code.</p><p class="chips">${(d.scope.skills as any[]).map((x) => `<span class="chip ${esc(x.kind)}">${esc(x.name)}</span>`).join('')}</p><p class="legend"><span><i style="background:var(--chip-bg);border:1px solid var(--line2)"></i>maker</span><span><i style="background:var(--spark)"></i>checker</span></p></a>
-${tile('s4', 'Definition and requirements', 'Product requirements', 'Requirements, stories and acceptance criteria, each with an ID you can follow.', '{{rel:site/docs/prd.html}}')}
+${tile('s4', 'Definition and requirements', 'Product requirements', 'The PRD in plain English, a five-minute read. The full PRD for builders and tests is linked from it.', '{{rel:site/docs/prd-plain.html}}')}
 ${tile('s3', 'Prototype materials', 'Wireframes and prototype', 'One frame per story, then a clickable prototype.', '{{rel:site/docs/wireframes.html}}')}
 ${tile('s4', 'MVP 1 deliverables', 'Release evidence', 'What the checks support and what is still open, in one record.', '{{rel:site/docs/g5-evidence.html}}')}
 ${tile('s3', 'Prompts, workflows, logs', 'How each stage ran', 'Read the original prompts that started the work.', '{{rel:site/lifecycle.html}}#loops')}
@@ -381,7 +382,7 @@ ${sec('Infra readiness', 'CloudOps, DevOps and SecOps, checked before release', 
 
 /* ---------- documents ---------- */
 
-const DOC_BLURB: Record<string, string> = { prd: 'Requirements, stories and acceptance criteria', brief: 'The problem and its one measure', lifecycle: 'The lifecycle itself', workflows: 'The four workflows', wireframes: 'One frame per story', 'mvp-slice': 'What is in MVP 1 and what waits', 'uat-record': 'Hands-on results, as reported', 'g5-evidence': 'Release criteria and every gap', rollout: 'Pilot, training, go / no-go' };
+const DOC_BLURB: Record<string, string> = { prd: 'The full version, for builders and tests: every line has an ID', 'prd-plain': 'The short version, for people: start here', brief: 'The problem and its one measure', lifecycle: 'The lifecycle itself', workflows: 'The four workflows', wireframes: 'One frame per story', 'mvp-slice': 'What is in MVP 1 and what waits', 'uat-record': 'Hands-on results, as reported', 'g5-evidence': 'Release criteria and every gap', rollout: 'Pilot, training, go / no-go' };
 /** The release decision in one plain sentence, counted from the release evidence (G5-evidence.json). */
 export function releaseLine(d: Data): string {
   const c = d.g5.counts ?? {}, on = g5Done(d);
@@ -432,7 +433,7 @@ const g5Done = (d: Data): string => ((d.gates.gates as any[]).find((g) => g.id =
 const GROUP_ORDER = ['Framework and methodology', 'Definition and requirements', 'Prototype materials', 'MVP 1 deliverables', 'Decisions', 'Prompts, workflows, session logs'];
 /** What kind of document a page is, in the words a visitor uses ("PRD", "Gate record"). Shown on the page and in the list. */
 function docLabel(n: string): string {
-  const fixed: Record<string, string> = { prd: 'PRD', brief: 'Problem brief', lifecycle: 'The lifecycle', workflows: 'Workflows', wireframes: 'Wireframes', 'mvp-slice': 'MVP 1 scope', 'uat-record': 'UAT record (user acceptance testing)', 'g5-evidence': 'Release check (gate G5)', rollout: 'Rollout plan' };
+  const fixed: Record<string, string> = { prd: 'Full PRD · for builders and tests', 'prd-plain': 'PRD in plain English · for people', brief: 'Problem brief', lifecycle: 'The lifecycle', workflows: 'Workflows', wireframes: 'Wireframes', 'mvp-slice': 'MVP 1 scope', 'uat-record': 'UAT record (user acceptance testing)', 'g5-evidence': 'Release check (gate G5)', rollout: 'Rollout plan' };
   if (fixed[n]) return fixed[n];
   if (/^gate-g\d/.test(n)) return `Gate record · ${n.slice(5).toUpperCase()}`;
   if (n.startsWith('gate-ms')) return 'Milestone decision · MS-14';

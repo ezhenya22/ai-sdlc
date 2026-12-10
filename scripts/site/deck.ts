@@ -103,7 +103,7 @@ ${row(1, '<b>Every rule carries its source:</b> address, section and exact quote
     4: [['The lifecycle document', '../docs/lifecycle.html'], ['Lifecycle: timeline and charts', '../lifecycle.html']],
     5: [['The 12 skills', '../skills.html']],
     6: [['The gates and what I decided', '../how-i-decide.html']],
-    7: [['ST-04 in the PRD', '../docs/prd.html#ST-04'], ['The one-page brief', '../docs/brief.html']],
+    7: [['The PRD in plain English', '../docs/prd-plain.html'], ['ST-04 in the full PRD', '../docs/prd.html#ST-04'], ['The one-page brief', '../docs/brief.html']],
     8: [['rules.yaml, rule PF-01', `${REPO}/blob/main/policy/rules.yaml#L14-L23`], ['The check script', `${REPO}/blob/main/scripts/check-sources.ts`]],
     9: [['Gate G2 record', '../docs/gate-g2.html'], ['The withdrawn diagnosis', `${REPO}/blob/main/sdlc/corrections.jsonl#L101`], ['The fix: 137, not 301', `${REPO}/commit/0b59cd4`]],
     10: [['Architecture', '../architecture.html']],
