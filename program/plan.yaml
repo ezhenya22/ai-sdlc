@@ -309,6 +309,7 @@ dependencies:
     need: 2026-12-01
     promise: 2026-12-01
     status: resolved
+    note: "Checked by Eugene Tarasov, the product owner, who is also the Build lead (WS-02); date not recorded. Owner's words, 2026-12-10: \"i did it\". So no one other than the builder checked them: the check falls under the G4 fallback and the G5 waiver of the non-builder rule (RC-6)."
     blocks: [MS-13]
   - id: DEP-13
     from: WS-05
