@@ -7,8 +7,8 @@
   {
    "file": "site/assets/shots/01-org-home.png",
    "who": "Org leader",
-   "title": "Open a room",
-   "caption": "The first visitor gets a demo room with seeded history. No sign-up."
+   "title": "Open a demo room",
+   "caption": "The first visitor opens a demo room, a shared workspace with seeded history. No sign-up."
   },
   {
    "file": "site/assets/shots/02-invite.png",
@@ -19,13 +19,13 @@
   {
    "file": "site/assets/shots/03-pick-seat.png",
    "who": "Guest",
-   "title": "Pick a seat",
-   "caption": "Traveler or Manager. An invented name, nothing to install."
+   "title": "Choose a role",
+   "caption": "Pick a seat: Traveler or Manager. An invented name, nothing to install."
   },
   {
    "file": "site/assets/shots/04-new-trip.png",
    "who": "Traveler",
-   "title": "Ask for a trip",
+   "title": "Request a trip",
    "caption": "One form. Every field is checked before it is sent."
   },
   {
@@ -38,19 +38,19 @@
    "file": "site/assets/shots/05-trip-flag.png",
    "who": "Traveler",
    "title": "Read the policy flag",
-   "caption": "The flag quotes the guideline word for word, with its section."
+   "caption": "The flag shows the guideline and its section."
   },
   {
    "file": "site/assets/shots/06-team-trips.png",
    "who": "Manager",
    "title": "The request arrives",
-   "caption": "Within 2 seconds, with no reload."
+   "caption": "It appears on the manager's screen without reloading."
   },
   {
    "file": "site/assets/shots/07-decide.png",
    "who": "Manager",
-   "title": "Decide, with a reason",
-   "caption": "Approve or decline. The flags shown stay with the decision."
+   "title": "Approve or decline",
+   "caption": "Declining requires a reason. The flags shown stay with the decision."
   },
   {
    "file": "site/assets/shots/08-cleared.png",
@@ -68,13 +68,13 @@
    "file": "site/assets/shots/10-booked.png",
    "who": "Traveler",
    "title": "Booked",
-   "caption": "The trip closes with its full history."
+   "caption": "The trip closes with the agency's confirmation and its full history."
   },
   {
    "file": "site/assets/shots/11-org-report.png",
    "who": "Org leader",
-   "title": "One number for the org",
-   "caption": "Business days from request to decision, updated live."
+   "title": "See the organization's median time to decision",
+   "caption": "Business days from request to decision. The report also shows two guardrails: cleared before booking, and finished trips with an outcome."
   }
  ]
 }

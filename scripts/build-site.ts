@@ -24,7 +24,7 @@ const rd = (p: string) => readFileSync(join(ROOT, p), 'utf8');
 const js = <T = any>(p: string, fallback?: T): T => (existsSync(join(ROOT, p)) ? JSON.parse(rd(p)) : (fallback as T));
 export const esc = (s: unknown) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 /** Inline `code` and **bold** from the repo's Markdown cells, after escaping. */
-export const md = (s: unknown) => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
+export const md = (s: unknown) => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/\[([^\]]+)\]\(([\w#./-]+\.html(?:#[\w.-]+)?)\)/g, '<a href="$2">$1</a>');
 /** Cut at a word. */
 // Shorten to n characters at a natural end: the first sentence if it fits, else the last clause break (: ; or a
 // closing parenthesis) past half the limit, ended with a period; only failing both, the last word and an ellipsis.
@@ -130,7 +130,14 @@ export function load() {
       // skills that carry their own perfect and broken example (the rest reuse another skill's)
       examples: readdirSync(join(ROOT, '.claude/skills')).filter((k) => existsSync(join(ROOT, '.claude/skills', k, 'examples/perfect')) && existsSync(join(ROOT, '.claude/skills', k, 'examples/broken'))).length,
       readiness: g5.evidence?.readiness ?? {},
-      uat: { pass: uatRows.filter((l) => /\| pass \|/.test(l)).length, total: uatRows.length },
+      uat: {
+        pass: uatRows.filter((l) => /\| pass \|/.test(l)).length, total: uatRows.length,
+        // the checklist steps (numbered rows) apart from the separate end-to-end row, and the passes read from the test report
+        steps: uatRows.filter((l) => /^\| \d+ /.test(l)).length,
+        stepPass: uatRows.filter((l) => /^\| \d+ /.test(l) && /\| pass \|/.test(l)).length,
+        fromReport: uatRows.filter((l) => /\| pass \|/.test(l) && /Report-only step/.test(l)).length,
+        e2ePass: uatRows.some((l) => /^\| ST-/.test(l) && /\| pass \|/.test(l)),
+      },
     },
     trace: js('program/dashboard/trace.json', { covered: 0, total: 0 } as any),
     snapshot, g5,
@@ -159,12 +166,12 @@ export const hours = (min: number) => Math.round(min / 60);
 
 const TABS: [string, string, string][] = [
   ['index.html', 'Overview', 'One page'],
-  ['site/app.html', 'Product', 'Turn it by hand'],
+  ['site/app.html', 'Product', 'Demo screens'],
   ['site/lifecycle.html', 'Lifecycle', 'Timeline, charts'],
-  ['site/skills.html', 'Skills', 'Make and check'],
+  ['site/skills.html', 'Skills', 'AI skills and reviews'],
   ['site/docs/index.html', 'Documents', 'PRD, records'],
-  ['site/how-i-decide.html', 'Decisions', 'Gates, doors'],
-  ['site/architecture.html', 'Architecture', 'One board'],
+  ['site/how-i-decide.html', 'Decisions', 'Approvals and tradeoffs'],
+  ['site/architecture.html', 'Architecture', 'System design'],
   ['program/dashboard/index.html', 'Program', 'Critical path'],
   ['site/present/index.html', 'Deck', 'Walkthrough'],
 ];
@@ -208,12 +215,12 @@ export function runTimeline(d: Data, o: Size = {}): string {
   const g = d.snapshot.gates ?? {};
   const marks: Mark[] = Object.keys(g).sort().map((k) => ({ date: g[k], label: k, kind: 'gate' as const }));
   const live = d.thread.live_on, next = d.thread.walkthrough_on;
-  if (live) marks.push({ date: live, label: 'Live', kind: 'live' });
+  if (live) marks.push({ date: live, label: 'Demo deployed', kind: 'live' });
   if (next) marks.push({ date: next, label: 'Walkthrough', kind: 'next' });
-  return timeline('The run on a calendar: stages as bars, gates as marks', lanes, marks, { width: 1100, ...o });
+  return timeline('Logged work on a calendar: work categories as bars, gates as marks', lanes, marks, { width: 1100, ...o });
 }
 export const stageMinutes = (d: Data, o: Size = {}) => hbars('Agent minutes by stage', [...d.byStage.entries()].filter(([, s]) => s.minutes > 0).map(([k, s]) => ({ label: STAGE_NAME[k] ?? k.replace(/ \(.*/, ''), value: s.minutes, color: k === '5 Build' ? 'var(--c2)' : 'var(--c1)' })), { unit: 'min', ...o });
-export const stageDefects = (d: Data, o: Size = {}) => hbars('Defects caught by checkers, by stage', [...d.byStage.entries()].filter(([, s]) => s.defects > 0).map(([k, s]) => ({ label: STAGE_NAME[k] ?? k, value: s.defects, color: 'var(--c4)' })), o);
+export const stageDefects = (d: Data, o: Size = {}) => hbars('Review findings in checker runs, by stage', [...d.byStage.entries()].filter(([, s]) => s.defects > 0).map(([k, s]) => ({ label: STAGE_NAME[k] ?? k, value: s.defects, color: 'var(--c4)' })), o);
 export const storyBars = (d: Data, o: Size = {}) => stacked('Agent minutes per story: build, then review', (d.scope.stories_in as any[]).filter((s) => d.stories.has(s.id)).map((s) => { const v = d.stories.get(s.id)!; return { label: s.id, parts: [{ value: v.build, color: 'var(--c1)' }, { value: v.review, color: 'var(--c4)' }], note: v.fixes ? `${v.fixes} Fix at first review` : '' }; }), { unit: 'min', ...o });
 
 /* ---------- pages ---------- */
@@ -223,33 +230,33 @@ function landing(d: Data): string {
   const tile = (cls: string, kick: string, title: string, text: string, href: string) => `<a class="tile ${cls}" href="${href}"><p class="kicker">${esc(kick)}</p><h3>${esc(title)}</h3><p>${text}</p></a>`;
   return shell(d, 'index.html', {
     kicker: 'AI-SDLC · Overview', title: 'AI drafts, code checks, people decide.',
-    lede: 'A lifecycle with six stages, five human gates and twelve skills. It took one small app from a policy sentence to a live release.',
+    lede: 'I used six stages, five human decisions, and twelve reusable AI skills to take a business travel demo from requirements to release.',
     kpis: [
-      { hero: true, label: 'Stories traced', value: `${d.trace.covered} of ${d.trace.total}`, line: 'every criterion has a passing test' },
-      { label: 'Tests passing', value: n.unit.total + n.browser.passed, line: `${n.unit.total} unit · ${n.browser.passed} browser, ${dm(n.browser.on)}` },
-      { label: 'Defects caught', value: n.defects, line: `by checkers, in ${n.checkerRuns} review runs` },
-      { label: 'Agent time', value: `${hours(n.minutes)} h`, line: `logged in ${n.timedRuns} of ${n.runs} runs, to ${dm(n.metricsTo)}` },
-      { label: 'Gates decided', value: `${Object.keys(d.snapshot.gates ?? {}).length} of 5`, line: g5Done(d) ? `by a person. The go was given ${dm(g5Done(d))}` : 'by a person. Go / no-go is open' },
+      { hero: true, label: 'Stories traced', value: `${d.trace.covered} of ${d.trace.total}`, line: 'every acceptance criterion links to a passing automated test' },
+      { label: 'Automated tests passing', value: n.unit.total + n.browser.passed, line: `${n.unit.total} unit · ${n.browser.passed} browser, ${dm(n.browser.on)}. Separate from UAT` },
+      { label: 'Review findings', value: n.defects, line: `in ${n.checkerRuns} checker runs` },
+      { label: 'Agent time', value: `${hours(n.minutes)} h`, line: `timing available for ${n.timedRuns} of ${n.runs} runs, to ${dm(n.metricsTo)}` },
+      { label: 'Gates decided', value: `${Object.keys(d.snapshot.gates ?? {}).length} of 5`, line: g5Done(d) ? `by a person. Release approved ${dm(g5Done(d))}, evidence incomplete` : 'by a person. Go / no-go is open' },
     ],
     acts: `<a class="btn sun" href="{{rel:app/}}">Open the live app</a><a class="btn alt" href="{{rel:site/present/index.html}}">Start the deck</a><a class="btn alt" href="${REPO}">Source on GitHub</a>`,
   }, `
-${sec('The product', 'A travel request: ask, decide, book', 'A traveler asks, a manager decides, the traveler hands the approved trip to the agency. Each policy flag quotes the guideline word for word.',
-    `<div class="pair w c"><div class="panel"><div class="ph"><h3>The path in four moves</h3><span class="sub">Captured on the live app, ${dm(d.showcase._meta?.captured_on ?? d.asof)}. Demo data.</span></div>
-<ol class="flow two"><li><b>Ask</b>One form, every field checked.</li><li><b>Flag</b>The guideline's own words.</li><li><b>Decide</b>On the manager's screen within 2 seconds.</li><li><b>Book</b>Hand-off, then the confirmation.</li></ol>
+${sec('The product', 'How a travel request gets approved', 'This independent demo follows a hypothetical travel request. A traveler submits it, a manager reviews policy flags and decides, and the traveler books through the approved agency and records the confirmation.',
+    `<div class="pair w c"><div class="panel"><div class="ph"><h3>From request to confirmation</h3><span class="sub">Captured on the live app, ${dm(d.showcase._meta?.captured_on ?? d.asof)}. Demo data.</span></div>
+<ol class="flow two"><li><b>Request</b>One form. Every field is checked before it is sent.</li><li><b>Check policy</b>Each flag shows the guideline and its section.</li><li><b>Decide</b>The request appears on the manager's screen without reloading.</li><li><b>Record booking</b>Book through the agency, then record the confirmation.</li></ol>
 <p style="margin-top:16px"><a class="btn" href="{{rel:site/app.html}}">See every screen</a></p></div>
 <div><div class="trio">${phone(`{{rel:${s[3]?.file ?? ''}}}`, 'The request form', { w: 190, ry: 26, rx: 4 })}${phone(`{{rel:${s[5]?.file ?? ''}}}`, 'A trip with its policy flag', { w: 230, ry: -18, rx: 5 })}${phone(`{{rel:${s[11]?.file ?? ''}}}`, 'The org report', { w: 190, ry: -34, rx: 4 })}</div><p class="hint">Drag a phone to turn it. Double-click puts it back.</p></div></div>`)}
-${sec('Framework and methodology', 'Three weeks on one calendar', 'Each bar is a stage. Each mark is a gate where a person decided.',
-    panel('The run', `From <code>metrics/run_metrics.json</code> and the gate records. ${n.runs} runs, to ${dm(n.metricsTo)}.`, `<figure class="viz">${runTimeline(d)}</figure><p class="legend"><span><i style="background:var(--c1)"></i>Documents and design</span><span><i style="background:var(--c2)"></i>Build</span><span><i style="background:var(--c4)"></i>Gate, decided by a person</span><span><i style="background:var(--green)"></i>Live</span></p>`) +
+${sec('Framework and methodology', 'Three weeks on one calendar', 'Each bar is logged work in one category. Each yellow mark is a gate where a person decided.',
+    panel('The run', `From <code>metrics/run_metrics.json</code> and the gate records. ${n.runs} runs, to ${dm(n.metricsTo)}.`, `<figure class="viz">${runTimeline(d)}</figure><p class="legend"><span><i style="background:var(--c1)"></i>Documents and design</span><span><i style="background:var(--c2)"></i>Build</span><span><i style="background:var(--c4)"></i>Gate, decided by a person</span><span><i style="background:var(--green)"></i>Demo deployed</span></p>`) +
     `<p style="margin-top:14px"><a class="btn alt" href="{{rel:site/lifecycle.html}}">The lifecycle in detail</a></p>`)}
-${sec('What you asked to see', 'Every artifact, one click away', '', `<div class="bento">
+${sec('Materials', 'Project materials', '', `<div class="bento">
 <a class="tile s5 r2" href="{{rel:site/skills.html}}"><p class="kicker">Skills that power each stage</p><h3>12 skills: 8 makers, 4 checkers</h3><p>A maker drafts. A checker grades it in a fresh context, with rules written as code.</p><p class="chips">${(d.scope.skills as any[]).map((x) => `<span class="chip ${esc(x.kind)}">${esc(x.name)}</span>`).join('')}</p><p class="legend"><span><i style="background:var(--chip-bg);border:1px solid var(--line2)"></i>maker</span><span><i style="background:var(--spark)"></i>checker</span></p></a>
-${tile('s4', 'Definition and requirements', 'Brief and PRD', 'Requirements, stories and criteria, each with an id you can follow.', '{{rel:site/docs/prd.html}}')}
+${tile('s4', 'Definition and requirements', 'Product requirements', 'Requirements, stories and acceptance criteria, each with an ID you can follow.', '{{rel:site/docs/prd.html}}')}
 ${tile('s3', 'Prototype materials', 'Wireframes and prototype', 'One frame per story, then a clickable prototype.', '{{rel:site/docs/wireframes.html}}')}
-${tile('s4', 'MVP 1 deliverables', 'The live app and its evidence', 'What is proven and what is not, in one record.', '{{rel:site/docs/g5-evidence.html}}')}
-${tile('s3', 'Prompts, workflows, logs', 'How each stage ran', 'Every kickoff prompt, word for word.', '{{rel:site/lifecycle.html}}#loops')}
-${tile('s4', 'Decisions and tradeoffs', 'Gates, doors, cuts', 'What I decided, what I overturned, what I left out.', '{{rel:site/how-i-decide.html}}')}
-${tile('s4', 'Design and architecture', 'One board', 'The database enforces every rule.', '{{rel:site/architecture.html}}')}
-${tile('s4', 'Run as a program', 'Plan and critical path', 'A status nobody types.', '{{rel:program/dashboard/index.html}}')}
+${tile('s4', 'MVP 1 deliverables', 'Release evidence', 'What the checks support and what is still open, in one record.', '{{rel:site/docs/g5-evidence.html}}')}
+${tile('s3', 'Prompts, workflows, logs', 'How each stage ran', 'Read the original prompts that started the work.', '{{rel:site/lifecycle.html}}#loops')}
+${tile('s4', 'Decisions and tradeoffs', 'Approvals and tradeoffs', 'What I decided, what I overturned, what I deferred.', '{{rel:site/how-i-decide.html}}')}
+${tile('s4', 'Design and architecture', 'System design', 'The database enforces access and trip rules.', '{{rel:site/architecture.html}}')}
+${tile('s4', 'Run as a program', 'Plan and critical path', 'Status calculated from the records.', '{{rel:program/dashboard/index.html}}')}
 </div>`)}`);
 }
 
@@ -257,20 +264,20 @@ function appPage(d: Data): string {
   const n = d.numbers, s = d.showcase.steps as any[];
   const film = s.map((x, i) => `<button type="button" aria-current="${i === 5}" data-src="{{rel:${x.file}}}" data-alt="${esc(x.title)}" data-cap="${esc(x.caption)}"><span class="i">${i + 1}</span><span><b>${esc(x.title)}</b><span>${esc(x.caption)}</span> <span class="who">${esc(x.who)}</span></span></button>`).join('');
   return shell(d, 'site/app.html', {
-    kicker: 'AI-SDLC · The product', title: 'A travel request: ask, decide, book.',
-    lede: 'Built on Walmart\'s public travel guidelines, on demo data. Guests join from their own devices. The app never books a trip itself.',
+    kicker: 'AI-SDLC · The product', title: 'How a travel request gets approved.',
+    lede: 'An independent demo on demo data, built on Walmart\'s public travel guidelines. Guests join from their own devices. The app never books a trip: the traveler books through the agency and records the confirmation.',
     kpis: [
-      { hero: true, label: 'Every open screen updates', value: 'in under 2 sec', line: d.live ? `a request or a decision reaches the other seats with no reload. Measured on the live app, ${dm(d.live.on)}: ${(d.live.slowestMs / 1000).toFixed(1)} sec at the slowest` : 'a request or a decision reaches the other seats with no reload' },
-      { label: 'Stories live', value: d.scope.stories_in.length, line: `of 21 in the PRD. ${d.scope.stories_out.length} wait, each with a reason` },
+      { hero: true, label: 'Live update target', value: 'within 2 sec', line: d.live ? `In the ${dm(d.live.on)} live check, the slowest measured update took ${(d.live.slowestMs / 1000).toFixed(1)} seconds` : 'a request or a decision reaches the other screens without reloading' },
+      { label: 'Stories shipped', value: d.scope.stories_in.length, line: `of 21 in the PRD. ${d.scope.stories_out.length} deferred, each with a reason` },
       { label: 'Sign-ups', value: 0, line: 'join by QR code or link, with an invented name' },
-      { label: 'Accessibility', value: n.axe.violations, line: `violations in ${n.axe.pages} scans of ${n.axeUrls} pages` },
+      { label: 'Accessibility', value: n.axe.violations, line: `violations in ${n.axe.pages} automated scans covering ${n.axeUrls} pages` },
       { label: 'Browser tests', value: n.browser.passed, line: `passing at phone and laptop size, ${dm(n.browser.on)}` },
     ],
     acts: `<a class="btn sun" href="{{rel:app/}}">Open the live app</a><a class="btn alt" href="{{rel:docs/travel/prototype/index.html}}">The prototype it was built from</a>`,
   }, `
-${sec('Every screen', 'Follow one trip from request to booked', 'Pick a step. The phone shows that screen. Drag the phone to turn it.',
+${sec('Every screen', 'Follow a trip from request to confirmation', 'Choose a step to see its screen. Drag the phone to turn it.',
     `<div class="stagebox"><div>${phone(`{{rel:${s[5]?.file ?? ''}}}`, s[5]?.title ?? '', { w: 320, ry: -22, rx: 6 })}<p class="hint cap">${esc(s[5]?.caption ?? '')}</p></div><div class="film">${film}</div></div>`)}
-${sec('The golden thread', 'A flag is the guideline\'s own words', 'The manager decides on the policy, not on the app\'s opinion.',
+${sec('The policy example', 'Where each policy flag comes from', 'Flags show the guideline and section when sourced. Demo rules carry a SAMPLE label. The manager decides on the policy, not on the app\'s opinion.',
     `<div class="pair"><div class="panel"><div class="ph"><h3>The sentence</h3><span class="sub">${esc(d.thread.quote_source ?? '')}</span></div><blockquote>“${esc(d.thread.quote ?? '')}”</blockquote><p class="muted">Every rule carries its source, section and exact quote, or the label <code>SAMPLE</code>. The build fails when a quote is not found word for word.</p></div>
 <div class="panel"><div class="ph"><h3>From sentence to screen</h3><span class="sub">Story <a class="idl" href="{{rel:site/docs/prd.html}}#ST-04">ST-04</a> in the PRD</span></div><ol class="flow">${(d.thread.stops as any[]).slice(0, 8).map((x) => `<li><b>${esc(x.name)}</b></li>`).join('')}</ol><p style="margin-top:14px"><a class="btn alt" href="{{rel:site/present/index.html}}#b8">See it in the deck</a></p></div></div>`)}`);
 }
@@ -278,34 +285,34 @@ ${sec('The golden thread', 'A flag is the guideline\'s own words', 'The manager 
 function lifecyclePage(d: Data): string {
   const n = d.numbers, w = d.scope.workflows ?? {};
   const stages = d.lifecycle.map((r) => `<tr><td class="n">${md(r['#'])}</td><td><b>${md(r['Stage'])}</b></td><td>${md(r['Maker skill'])}</td><td>${md(r['Checker'])}</td><td>${md(r['Gate (a person decides)'])}</td><td>${md(r['Output'])}</td></tr>`).join('');
-  const WF: [string, string, string][] = [['maker_checker_gate', 'Maker, checker, gate', 'The loop every stage runs.'], ['review_loop', 'A review round', 'Rules first, then a fresh reader.'], ['change_control', 'Change control', 'A new requirement after the scope gate.'], ['learn_loop', 'The learn loop', 'A correction becomes a rule.']];
+  const WF: [string, string, string][] = [['maker_checker_gate', 'Draft, review, decide', 'How the drafting stages run.'], ['review_loop', 'Review a draft', 'Rules first, then a fresh reader.'], ['change_control', 'Review changes after scope approval', 'A new requirement after the scope gate.'], ['learn_loop', 'Turn repeated findings into rules', 'A correction becomes a rule.']];
   const loops = WF.map(([k, t, l]) => { const steps = (w[k] ?? []) as string[]; return `<div class="panel"><div class="ph"><h3>${esc(t)}</h3><span class="sub">${esc(l)}</span></div><ol>${steps.slice(0, 4).map((x) => `<li>${md(x)}</li>`).join('')}</ol>${steps.length > 4 ? `<details><summary>${steps.length - 4} more steps</summary><ol start="5">${steps.slice(4).map((x) => `<li>${md(x)}</li>`).join('')}</ol></details>` : ''}</div>`; }).join('');
   const prompts = (d.scope.prompts ?? []).map((p: any) => `<tr><td class="idc"><a href="{{rel:site/docs/prompt-${p.file.split('/').pop().replace(/\.md$/, '')}.html}}"><code>${esc(p.file.split('/').pop())}</code></a></td><td>${md(p.title)}</td></tr>`).join('');
   const build = d.byStage.get('5 Build');
   return shell(d, 'site/lifecycle.html', {
-    kicker: 'AI-SDLC · Framework and methodology', title: 'Six stages, five gates, one rule per row.',
-    lede: 'A maker never grades its own work. The model writes, code counts. Nothing is done until it is read back.',
+    kicker: 'AI-SDLC · Framework and methodology', title: 'Six stages, five human decisions.',
+    lede: 'One skill drafts the work. A separate reviewer checks it. The owner makes the decision at each gate.',
     kpis: [
-      { hero: true, label: 'Agent time', value: `${hours(n.minutes)} h`, line: `${n.minutes.toLocaleString('en-US')} minutes, logged in ${n.timedRuns} of ${n.runs} runs` },
-      { label: 'Defects caught', value: n.defects, line: `by checkers, in ${n.checkerRuns} review runs` },
+      { hero: true, label: 'Agent time', value: `${hours(n.minutes)} h`, line: `${n.minutes.toLocaleString('en-US')} minutes. Timing available for ${n.timedRuns} of ${n.runs} runs` },
+      { label: 'Review findings', value: n.defects, line: `in ${n.checkerRuns} checker runs` },
       { label: 'Corrections', value: n.corrections, line: 'logged. Repeats become rules' },
       { label: 'Build', value: `${hours(build?.minutes ?? 0)} h`, line: `${d.stories.size} stories, tests first, each reviewed` },
       { label: 'Gates', value: 5, line: `${Object.keys(d.snapshot.gates ?? {}).length} decided. A person at each one` },
     ],
   }, `
-${sec('The run', 'Three weeks on one calendar', '', panel('Stages and gates', `From <code>metrics/run_metrics.json</code> and the gate records, to ${dm(n.metricsTo)}.`, `<div class="read"><b>How to read it.</b> A bar runs from a stage's first day of work to its last. A yellow mark is a gate: a person decided there.</div><figure class="viz">${runTimeline(d)}</figure>`))}
+${sec('The run', 'Three weeks on one calendar', '', panel('Logged work and gates', `From <code>metrics/run_metrics.json</code> and the gate records, to ${dm(n.metricsTo)}.`, `<div class="read"><b>How to read it.</b> A bar runs from the first to the last day of logged work in one category. A yellow mark is a gate: a person decided there. The green mark is the demo deployment.</div><figure class="viz">${runTimeline(d)}</figure>`))}
 ${sec('The lifecycle', 'Stage, maker, checker, gate', 'Every stage has one skill that makes and a different one that checks. A person decides at the gate.',
     `<div class="tw"><table><thead><tr><th>#</th><th>Stage</th><th>Maker skill</th><th>Checker</th><th>Gate (a person decides)</th><th>Output</th></tr></thead><tbody>${stages}</tbody></table></div><p class="src">Parsed from <a href="{{rel:site/docs/lifecycle.html}}"><code>sdlc/LIFECYCLE.md</code></a>.</p>`)}
-${sec('What it cost and what it caught', 'Measured, not estimated', 'Every run logs its minutes and what its checker found.',
-    `<div class="pair">${panel('Where the agent time went', 'Minutes per stage. Navy is the build.', `<figure class="viz">${stageMinutes(d)}</figure>`)}${panel('Where the checkers earned their keep', 'Defects caught in checker runs, per stage, before a gate or a merge.', `<figure class="viz">${stageDefects(d)}</figure>${n.uncounted ? `<p class="src">Counted by the lifecycle's own rule: runs whose skill is a checker. ${n.uncounted} more findings sit in review runs logged under a stage-specific name (design and plan reviews) and are not counted.</p>` : ''}`)}</div>
+${sec('What it cost and what it caught', 'Time and review findings', `${n.runs} recorded runs through ${dm(n.metricsTo)}. Timing was available for ${n.timedRuns} runs, totaling ${hours(n.minutes)} hours.`,
+    `<div class="pair">${panel('Where the agent time went', 'Minutes per stage. Navy is the build.', `<figure class="viz">${stageMinutes(d)}</figure>`)}${panel('Where the reviews found problems', 'Findings in checker runs, per stage, before a gate or a merge.', `<figure class="viz">${stageDefects(d)}</figure>${n.uncounted ? `<p class="src">Counted by the lifecycle's own rule: runs whose skill is a checker. ${n.uncounted} more findings sit in review runs logged under a stage-specific name (design and plan reviews) and are not counted.</p>` : ''}`)}</div>
 <div style="margin-top:16px">${panel('Twelve stories, one at a time', 'Blue is build time, yellow is the fresh-context review. In build order.', `<figure class="viz">${storyBars(d, { width: 1100 })}</figure>`)}</div><p class="src">All three charts: <code>metrics/run_metrics.json</code>, ${n.runs} runs, to ${dm(n.metricsTo)}.</p>`)}
-${sec('Workflows', 'Four loops run the lifecycle', '', `<div class="pair">${loops}</div>`, 'loops')}
-${sec('Prompts', 'Each stage started from a saved prompt', 'Word for word, so a run can be repeated.', `<div class="tw"><table><thead><tr><th>File</th><th>What it starts</th></tr></thead><tbody>${prompts}</tbody></table></div><p class="src">Session logs stay out of the repository. An excerpt is published only after the owner has read it. None is published yet.</p>`)}`);
+${sec('Workflows', 'Four workflows', '', `<div class="pair">${loops}</div>`, 'loops')}
+${sec('Prompts', 'Read the original prompts that started the work', 'Each one is saved word for word. It documents what the agent was asked, not a promise of identical output on a rerun.', `<div class="tw"><table><thead><tr><th>File</th><th>What it starts</th></tr></thead><tbody>${prompts}</tbody></table></div><p class="src">Session logs stay out of the repository. An excerpt is published only after the owner has read it. None is published yet.</p>`)}`);
 }
 
 function skillsPage(d: Data): string {
   const sk = d.scope.skills as any[];
-  const rows = sk.map((s) => `<tr data-seg="${esc(s.kind)}"><td class="idc"><a href="${tree('.claude/skills/' + s.name)}"><code>${esc(s.name)}</code></a></td><td data-v="${esc(String(s.stage).slice(0, 1))}">${esc(String(s.stage).split(/,| \(/)[0])}</td><td><span class="chip ${esc(s.kind)}">${esc(s.kind)}</span></td><td>${md(cut(s.one_line, 150))}</td><td>${s.checked_by ? `<code>${esc(s.checked_by)}</code>` : '<span class="muted">is a checker</span>'}</td></tr>`).join('');
+  const rows = sk.map((s) => `<tr data-seg="${esc(s.kind)}"><td class="idc"><a href="${tree('.claude/skills/' + s.name)}"><code>${esc(s.name)}</code></a></td><td data-v="${esc(String(s.stage).slice(0, 1))}">${esc(String(s.stage).split(/,| \(/)[0])}</td><td><span class="chip ${esc(s.kind)}">${esc(s.kind)}</span></td><td>${md(SKILL_LINE[s.name] ?? cut(s.one_line, 150))}</td><td>${s.checked_by ? `<code>${esc(s.checked_by)}</code>` : '<span class="muted">—</span>'}</td></tr>`).join('');
   return shell(d, 'site/skills.html', {
     kicker: 'AI-SDLC · Skills that power each stage', title: 'Twelve skills. Eight make, four check.',
     lede: 'A maker drafts. A checker grades it in a fresh context, with rules written as code. A person decides at the gate.',
@@ -313,14 +320,14 @@ function skillsPage(d: Data): string {
       { hero: true, label: 'Skills', value: sk.length, line: 'one folder each, in the repository' },
       { label: 'Makers', value: sk.filter((s) => s.kind === 'maker').length, line: 'draft documents, plans and code' },
       { label: 'Checkers', value: sk.filter((s) => s.kind === 'checker').length, line: 'never the session that made the work' },
-      { label: 'Test cases', value: d.numbers.examples * 2, line: `a perfect and a broken example, in ${d.numbers.examples} of ${sk.length} skills` },
+      { label: 'Test cases', value: d.numbers.examples * 2, line: `one passing and one failing example, in ${d.numbers.examples} of ${sk.length} skills` },
       { label: 'Corrections', value: d.numbers.corrections, line: 'logged. Repeats become skill rules' },
     ],
   }, `
-${sec('The skills', 'What each one does', '', `<div class="read"><b>How to read it.</b> Yellow chips are checkers. Click a column head to sort. A skill's name opens its folder.</div>
+${sec('The skills', 'The twelve skills', '', `<div class="read"><b>How to read it.</b> Yellow chips are checkers. "Checked by" applies to makers. Click a column heading to sort. A skill's name opens its folder.</div>
 <div class="fbar" data-for="skills"><input type="search" placeholder="Filter skills" aria-label="Filter skills"><span class="seg"><button type="button" aria-pressed="true" data-seg="">All</button><button type="button" aria-pressed="false" data-seg="maker">Makers</button><button type="button" aria-pressed="false" data-seg="checker">Checkers</button></span><span class="count"></span></div>
 <div class="tw"><table id="skills" data-sort><thead><tr><th data-k="s">Skill</th><th data-k="n">Stage</th><th data-k="s">Kind</th><th>What it does</th><th data-k="s">Checked by</th></tr></thead><tbody>${rows}</tbody></table></div>`)}
-${sec('Inside a skill', 'A folder, not a prompt', '', `<ol class="flow"><li><b>SKILL.md</b>The recipe: steps, rules, anti-patterns.</li><li><b>tools/</b>Scripts for what must be exactly right.</li><li><b>examples/</b>A perfect and a broken case: its own test.</li><li><b>HOWTO.md</b>How to point it at a new app.</li></ol><p class="src">From <a href="{{rel:site/docs/lifecycle.html}}"><code>sdlc/LIFECYCLE.md</code></a>, "How a skill is built".</p>`)}`);
+${sec('Inside a skill', 'What each skill contains', '', `<ol class="flow"><li><b>SKILL.md</b>The recipe: steps, rules, anti-patterns.</li><li><b>tools/</b>Scripts for what must be exactly right.</li><li><b>examples/</b>One passing example and one failing example: its own test.</li><li><b>HOWTO.md</b>How to point it at a new app.</li></ol><p class="src">From <a href="{{rel:site/docs/lifecycle.html}}"><code>sdlc/LIFECYCLE.md</code></a>, "How a skill is built".</p>`)}`);
 }
 
 function decidePage(d: Data): string {
@@ -329,25 +336,25 @@ function decidePage(d: Data): string {
 ${g.review ? `<p class="small muted">The checker, before the gate: ${md(cut(g.review, 190))}</p>` : ''}<ul>${od.slice(0, 3).map(li).join('')}</ul>${od.length > 3 ? `<details><summary>${od.length - 3} more</summary><ul>${od.slice(3).map(li).join('')}</ul></details>` : ''}</div>`; }).join('');
   const adrs = (d.adrs.adrs as any[]).map((a) => { const one = /one/i.test(a.door); return `<tr data-seg="${one ? 'one' : 'two'}"><td class="idc"><a href="{{rel:site/docs/${String(a.id).toLowerCase()}.html}}">${esc(a.id)}</a></td><td><b>${md(cut(a.title, 110))}</b></td><td>${(a.options ?? []).map((o: string, i: number) => (i === 0 ? `<b>${md(cut(o, 70))}</b>` : `<span class="muted">${md(cut(o, 70))}</span>`)).join('<br>')}</td><td>${md(cut(a.tradeoff, 160))}</td><td><span class="chip ${one ? 'checker' : ''}">${one ? 'one-way' : 'two-way'}</span><br><span class="small muted">${md(cut(a.cost_to_reverse, 60))}</span></td></tr>`; }).join('');
   const outs = (d.scope.stories_out as any[]).map((s) => `<tr><td class="idc"><a class="idl" href="{{rel:site/docs/prd.html}}#${esc(s.id)}">${esc(s.id)}</a></td><td><b>${md(s.title)}</b></td><td>${md(s.reason)}</td></tr>`).join('');
-  const doors = (d.adrs.adrs as any[]).filter((a) => /one/i.test(a.door)).length, met = (d.g5.counts?.met ?? 0) + (d.g5.counts?.['met (checked parts)'] ?? 0);
+  const doors = (d.adrs.adrs as any[]).filter((a) => /one/i.test(a.door)).length;
   return shell(d, 'site/how-i-decide.html', {
     kicker: 'AI-SDLC · Decision-making and tradeoffs', title: 'A person decides at every gate.',
-    lede: 'On evidence a checker computed. Each record says what I decided, what I overturned, and why.',
+    lede: 'I used the review evidence to decide what could move forward. Each record says what I decided, what I overturned, and why.',
     kpis: [
-      { hero: true, label: 'Gates decided', value: `${(d.gates.gates as any[]).length} of 5`, line: g5Done(d) ? `G5, the go, was given ${dm(g5Done(d))}` : 'G5, go / no-go, is open' },
+      { hero: true, label: 'Gates decided', value: `${(d.gates.gates as any[]).length} of 5`, line: g5Done(d) ? `G5: go approved ${dm(g5Done(d))}; evidence incomplete` : 'G5, go / no-go, is open' },
       { label: 'Design decisions', value: (d.adrs.adrs as any[]).length, line: 'each with options and a tradeoff' },
       { label: 'One-way doors', value: doors, line: 'costly to reverse: decided slowly' },
-      { label: 'Stories cut', value: d.scope.stories_out.length, line: `of 21. ${d.scope.stories_in.length} are in MVP 1` },
-      { label: 'Release criteria', value: `${met} of ${d.g5.counts?.criteria ?? 7}`, line: `met as of ${dm(d.g5.checked_on ?? d.asof)}. Gaps are listed` },
+      { label: 'Stories deferred', value: d.scope.stories_out.length, line: `of 21. ${d.scope.stories_in.length} shipped in the first release` },
+      { label: 'Release criteria fully met', value: `${d.g5.counts?.met ?? 0} of ${d.g5.counts?.criteria ?? 7}`, line: `${d.g5.counts?.['met (checked parts)'] ?? 0} more with automated checks complete, ${d.g5.counts?.gap ?? 0} with open gaps, ${dm(d.g5.checked_on ?? d.asof)}` },
     ],
   }, `
 ${sec('The gates', 'What I decided, and what I overturned', '', `<div class="pair">${gates}</div>
-<div class="callout" style="margin-top:16px"><b>${g5Done(d) ? `G5: the go was given on ${dmy(g5Done(d))}, with the evidence incomplete.` : 'G5, go / no-go, is open.'}</b> ${md(d.g5.status ?? '')}. Hands-on rows recorded as passed: ${d.numbers.uat.pass} of ${d.numbers.uat.total}. <a href="{{rel:site/docs/g5-evidence.html}}">The evidence</a> lists every gap as it is.</div><p class="src">Extracted from the gate records on ${dm(d.gates._meta?.extracted_on ?? d.asof)}. Each line is in the record it links to.</p>`)}
-${sec('Design decisions', 'Options, tradeoff, door', 'A two-way door is cheap to reverse, so it is decided fast. A one-way door is not.',
+<div class="callout" style="margin-top:16px"><b>${g5Done(d) ? `G5: go approved on ${dmy(g5Done(d))}; evidence incomplete.` : 'G5, go / no-go, is open.'}</b> ${g5Done(d) ? releaseLine(d) + ' ' : ''}${uatLine(d)} <a href="{{rel:site/docs/g5-evidence.html}}">The evidence</a> lists every gap as it is.</div><p class="src">Extracted from the gate records on ${dm(d.gates._meta?.extracted_on ?? d.asof)}. Each line is in the record it links to.</p>`)}
+${sec('Design decisions', 'Design tradeoffs', 'A one-way door is costly to reverse, so I decided it slowly, on evidence. A two-way door is easy to reverse, so I decided it fast.',
     `<div class="fbar" data-for="adrs"><input type="search" placeholder="Filter decisions" aria-label="Filter decisions"><span class="seg"><button type="button" aria-pressed="true" data-seg="">All</button><button type="button" aria-pressed="false" data-seg="one">One-way</button><button type="button" aria-pressed="false" data-seg="two">Two-way</button></span><span class="count"></span></div>
-<div class="tw"><table id="adrs" data-sort><thead><tr><th data-k="s">ADR</th><th data-k="s">Decision</th><th>Options, chosen first</th><th>Tradeoff</th><th data-k="s">Door, cost to reverse</th></tr></thead><tbody>${adrs}</tbody></table></div>`, 'doors')}
-${sec('The cut list', `${d.scope.stories_in.length} stories in, ${d.scope.stories_out.length} left out`, md(cut(d.scope.cut_line ?? '', 230)),
-    `<div class="tw"><table><thead><tr><th>Story</th><th>Left out</th><th>Why</th></tr></thead><tbody>${outs}</tbody></table></div><p class="src">From <a href="{{rel:site/docs/mvp-slice.html}}">the MVP slice</a>, approved at gate G4.</p>`, 'cuts')}`);
+<div class="tw"><table id="adrs" data-sort><thead><tr><th data-k="s">ADR</th><th data-k="s">Decision</th><th>Options, chosen first</th><th>Tradeoff</th><th data-k="s">Cost to reverse</th></tr></thead><tbody>${adrs}</tbody></table></div>`, 'doors')}
+${sec('The cut list', `${d.scope.stories_in.length} stories shipped. ${d.scope.stories_out.length} deferred.`, md(cut(d.scope.cut_line ?? '', 230)),
+    `<div class="tw"><table><thead><tr><th>Story</th><th>Deferred</th><th>Why</th></tr></thead><tbody>${outs}</tbody></table></div><p class="src">From <a href="{{rel:site/docs/mvp-slice.html}}">the MVP slice</a>, approved at gate G4.</p>`, 'cuts')}`);
 }
 
 function archPage(d: Data): string {
@@ -356,32 +363,76 @@ function archPage(d: Data): string {
   const lines = (r.lines ?? []).map((l: any) => `<tr><td>${esc(l.area)}</td><td><b>${esc(l.item)}</b></td><td><span class="chip ${l.status === 'done' ? 'ok' : l.status === 'n/a' ? 'proposed' : 'warn'}">${esc(l.status)}</span></td></tr>`).join('');
   const rules = (a.rules ?? []) as string[];
   return shell(d, 'site/architecture.html', {
-    kicker: 'AI-SDLC · Design and architecture', title: 'The database enforces every rule.',
-    lede: 'A static web app, a database that checks every read and every write, and nothing secret in the browser.',
+    kicker: 'AI-SDLC · Design and architecture', title: 'The database enforces access and trip rules.',
+    lede: 'A static web app. Supabase checks room and role on reads. Each write goes through a database function that checks permissions, trip status, and version. Nothing secret ships in the browser.',
     kpis: [
-      { hero: true, label: 'Per write', value: '1', line: 'database function. No direct table writes' },
-      { label: 'Secrets in the app', value: 0, line: 'only the publishable key ships' },
-      { label: 'Readiness', value: `${d.numbers.readiness.done ?? 0} of ${(d.numbers.readiness.lines ?? 0) - (d.numbers.readiness['n/a'] ?? 0)}`, line: 'infra lines done, each with evidence' },
+      { hero: true, label: 'One database function per write', value: '1', line: 'no direct table writes' },
+      { label: 'Secrets in the app', value: 0, line: 'the browser ships with a public key. Service credentials stay on the server' },
+      { label: 'Readiness', value: `${d.numbers.readiness.done ?? 0} of ${(d.numbers.readiness.lines ?? 0) - (d.numbers.readiness['n/a'] ?? 0)}`, line: 'readiness checks with evidence' },
       { label: 'Environments', value: 2, line: 'tests never touch the live project' },
       { label: 'Model calls', value: 0, line: 'in MVP 1. Extraction only, later' },
     ],
   }, `
-${sec('The system', 'What runs where', '', `<div class="pair"><div><p class="kicker">In the browser and around it</p><div class="bento">${(ab.browser as any[]).map((c) => box(c, 's12')).join('')}</div></div><div><p class="kicker">Supabase: one database, every rule</p><div class="bento">${(ab.backend as any[]).map((c) => box(c, 's6')).join('')}</div></div></div>`)}
+${sec('The system', 'What runs where', '', `<div class="pair"><div><p class="kicker">In the browser and around it</p><div class="bento">${(ab.browser as any[]).map((c) => box(c, 's12')).join('')}</div></div><div><p class="kicker">Supabase: access and trip rules</p><div class="bento">${(ab.backend as any[]).map((c) => box(c, 's6')).join('')}</div></div></div>`)}
 ${sec('The rules that matter', `${rules.length} rules the design will not bend on`, '', `<ol class="flow">${rules.slice(0, 4).map((x) => `<li>${md(x)}</li>`).join('')}</ol>${rules.length > 4 ? `<details style="margin-top:12px"><summary>${rules.length - 4} more</summary><ul>${rules.slice(4).map((x) => `<li>${md(x)}</li>`).join('')}</ul></details>` : ''}`)}
-${sec('Test and live', 'Two projects, one direction', '', `<div class="callout">${md(a.environments ?? '')}</div>`)}
+${sec('Test and live', 'Separate test and live projects', '', `<div class="callout">${md(a.environments ?? '')}</div>`)}
 ${sec('Infra readiness', 'CloudOps, DevOps and SecOps, checked before release', 'The release check reads each line and its evidence file.', `<div class="tw"><table><thead><tr><th>Area</th><th>Item</th><th>Status</th></tr></thead><tbody>${lines}</tbody></table></div><p class="src">From <a href="{{rel:site/docs/adr-009.html}}">ADR-009</a>, as it read on ${dm(d.adrs._meta?.extracted_on ?? d.asof)}.</p>`)}`);
 }
 
 /* ---------- documents ---------- */
 
-const DOC_BLURB: Record<string, string> = { prd: 'Requirements, stories and criteria', brief: 'The problem and its one measure', lifecycle: 'The lifecycle itself', workflows: 'The four loops', wireframes: 'One frame per story', 'mvp-slice': 'What is in MVP 1 and what waits', 'uat-record': 'Hands-on results, as reported', 'g5-evidence': 'Release criteria and every gap', rollout: 'Pilot, training, go / no-go' };
+const DOC_BLURB: Record<string, string> = { prd: 'Requirements, stories and acceptance criteria', brief: 'The problem and its one measure', lifecycle: 'The lifecycle itself', workflows: 'The four workflows', wireframes: 'One frame per story', 'mvp-slice': 'What is in MVP 1 and what waits', 'uat-record': 'Hands-on results, as reported', 'g5-evidence': 'Release criteria and every gap', rollout: 'Pilot, training, go / no-go' };
+/** The release decision in one plain sentence, counted from the release evidence (G5-evidence.json). */
+export function releaseLine(d: Data): string {
+  const c = d.g5.counts ?? {}, on = g5Done(d);
+  return `The owner approved the release${on ? ` on ${dm(on)}` : ''} with ${c.met ?? 0} criteria fully met, ${c['met (checked parts)'] ?? 0} with automated checks complete, and ${c.gap ?? 0} with open gaps. The last of the ${c.criteria ?? 7} items was the owner's decision.`;
+}
+/** What the UAT record supports, counted from docs/travel/uat/uat-record.md. */
+export function uatLine(d: Data): string {
+  const u = d.numbers.uat;
+  return `The UAT (user acceptance testing) record shows ${u.stepPass} passes across ${u.steps} checklist steps. ${u.fromReport} of those passes came from the automated test report. Another ${u.steps - u.stepPass} steps have no passing result, and the separate end-to-end run is ${u.e2ePass ? 'recorded as passed' : 'still pending'}.`;
+}
+/** The two evidence runs around the G5 decision (docs/travel/release/G5-evidence.md before and after commit 8fc513a). */
+const G5_RUNS = 'The checker found 123 gap findings before the G5 decision. After the owner recorded the tester waiver, the check reported 69 findings across the same two criteria. G4 established the fallback; the owner recorded the waiver after approving the release.';
+/** Short display labels for the Documents list and the "In short" box. The formal titles stay on the pages. */
+const DISPLAY: Record<string, string> = {
+  'gate-g1': 'Problem and success metric approved. One target, with a baseline still to confirm.',
+  'gate-g2': 'Requirements approved with follow-up checks.',
+  'gate-g3': 'Prototype and wireframes approved, with four conditions.',
+  'gate-g4': 'Scope and program plan approved. 12 stories in scope; changes after approval need an impact review.',
+  'gate-g5': 'Release approved with evidence gaps.',
+  'gate-ms-14-drop-decision': 'First three builds accepted; no scope cut.',
+  'adr-000': 'Test the live flow before defining the product (a risk spike: a short feasibility test).',
+  'adr-001': 'Run reusable skills in Claude Code.',
+  'adr-002': 'Store trips and enforce access in Supabase, with row-level security.',
+  'adr-003': 'Limit future AI use to extracting trip details. MVP 1 makes no model calls.',
+  'adr-004': 'Host the site and demo on GitHub Pages.',
+  'adr-005': 'Test rules, browser flows and accessibility separately.',
+  'adr-006': 'Store policy rules with their sources.',
+  'adr-007': 'Give each guest a role in a shared room.',
+  'adr-008': 'Join from a link or QR code. Installing the app is optional.',
+  'adr-009': 'Check access and trip state in the database.',
+  'adr-010': 'Run tests against a separate Supabase project.',
+  'adr-011': 'Signal changes, then fetch the latest data for each role without reloading the page.',
+  'prompt-01-frame': 'Frame the problem', 'prompt-02-define': 'Draft the PRD', 'prompt-03a-decide': 'Record design decisions',
+  'prompt-03b-prototype': 'Propose and review the prototype', 'prompt-04-plan': 'Plan the first release', 'prompt-05-build': 'Build the first three stories',
+  'prompt-05a-build-skills': 'Create the build and release skills', 'prompt-05f-fable-audit': 'Audit the build skills',
+  'prompt-06-release': 'Prepare release evidence', 'prompt-07-cr-02': 'Assess help text for the request form',
+};
+/** One public sentence per skill, from the skill's own description. The skill folders keep the full instructions. */
+const SKILL_LINE: Record<string, string> = {
+  'frame-problem': 'Writes the problem brief.', 'write-prd': 'Defines requirements and acceptance criteria.', 'log-decision': 'Records the options and the decision.',
+  'draw-wireframes': 'Maps stories to screens.', 'build-prototype': 'Makes the screens clickable.', 'slice-mvp': 'Defines the first-release scope.',
+  'plan-program': 'Maps work, dates and dependencies.', 'run-program': 'Checks the plan and calculates status.', 'build-story': 'Writes the tests, then implements a story.',
+  'review-code': 'Checks the story before merge.', 'review-doc': 'Checks a document before approval.', 'release-gate': 'Compiles the release evidence.',
+};
 /** The day gate G5 was decided, read from the extracted gate data; '' while it is open. */
 const g5Done = (d: Data): string => ((d.gates.gates as any[]).find((g) => g.id === 'G5')?.decisions?.[0]?.date ?? '') as string;
 /** The Documents list in reading order: what was defined and decided first, the saved prompts last. */
 const GROUP_ORDER = ['Framework and methodology', 'Definition and requirements', 'Prototype materials', 'MVP 1 deliverables', 'Decisions', 'Prompts, workflows, session logs'];
 /** What kind of document a page is, in the words a visitor uses ("PRD", "Gate record"). Shown on the page and in the list. */
 function docLabel(n: string): string {
-  const fixed: Record<string, string> = { prd: 'PRD', brief: 'Problem brief', lifecycle: 'The lifecycle', workflows: 'Workflows', wireframes: 'Wireframes', 'mvp-slice': 'MVP 1 scope', 'uat-record': 'Hands-on test record (UAT)', 'g5-evidence': 'Release check (gate G5)', rollout: 'Rollout plan' };
+  const fixed: Record<string, string> = { prd: 'PRD', brief: 'Problem brief', lifecycle: 'The lifecycle', workflows: 'Workflows', wireframes: 'Wireframes', 'mvp-slice': 'MVP 1 scope', 'uat-record': 'UAT record (user acceptance testing)', 'g5-evidence': 'Release check (gate G5)', rollout: 'Rollout plan' };
   if (fixed[n]) return fixed[n];
   if (/^gate-g\d/.test(n)) return `Gate record · ${n.slice(5).toUpperCase()}`;
   if (n.startsWith('gate-ms')) return 'Milestone decision · MS-14';
@@ -402,21 +453,23 @@ const GATE_PLAIN: Record<string, string> = {
 const IN_SHORT: Record<string, { what: string; first?: string; note?: string }> = JSON.parse(readFileSync(join(ROOT, 'site/data/in-short.json'), 'utf8')).docs;
 /** "In short": what a document is and what it settled, for a reader who opens it cold. Gates and design decisions are
  *  laid out from the same extracted data as the Decisions page; prompts get one fixed line. */
-function inShort(d: Data, n: string): string {
+function inShort(d: Data, n: string, title = ''): string {
   const line = (k: string, v: string) => `<p><b>${esc(k)}</b> ${md(v)}</p>`;
   const g = (d.gates.gates as any[]).find((x) => `gate-${String(x.id).toLowerCase()}` === n);
   if (g) return line('What this is.', `The record of gate ${g.id}: ${GATE_PLAIN[g.id] ?? g.name}.`) +
+    (DISPLAY[n] ? line('In one line.', DISPLAY[n]) : '') +
     line('Decided.', `${dmy(g.decisions?.[0]?.date ?? g.final_date)}, by Eugene Tarasov, the product owner. ${g.decisions?.[0]?.decision ?? ''}`) +
+    (g.id === 'G5' ? line('The evidence.', `${releaseLine(d)} ${uatLine(d)} ${G5_RUNS}`) : '') +
     (d.thread.gate_lines?.[g.id] ? line('One call I made here.', d.thread.gate_lines[g.id]) : '') +
     line('Where it stands.', String(g.final_status ?? '').replace(/^./, (c: string) => c.toUpperCase()) + '.') +
-    line('How to read it.', 'In the review lines, a Fix means the gate should send the work back, and a Check is worth a second look before the gate.' + (g.id === 'G3' ? ' In this record, G1 to G9 number the nine questions the owner answered. They are not gates.' : ''));
+    line('How to read it.', 'In the review lines, a Fix means the gate should send the work back, and a Check is worth a second look before the gate.' + (g.id === 'G3' ? ' In this record, G1 to G9 number the nine questions the owner answered. They are not gates.' : g.id === 'G4' ? ' Question IDs inside this record are local to it. They are not gate numbers.' : ''));
   if (n.startsWith('gate-ms')) { const m = d.gates.ms14 ?? {}; return line('What this is.', 'A milestone decision, not a gate: after the first three stories merged, their measured time forecast the other nine, and the owner decided whether any story had to drop from the first release.') + line('Decided.', `${dmy(m.date)}. ${m.decision ?? ''}.`); }
   const a = (d.adrs.adrs as any[]).find((x) => String(x.id).toLowerCase() === n);
-  if (a) return line('What this is.', `Design decision ${a.id}, one of ${(d.adrs.adrs as any[]).length}. ${(a.options ?? []).length} options were compared.`) +
+  if (a) return (DISPLAY[n] ? line('In one line.', DISPLAY[n]) : '') + line('What this is.', `Design decision ${a.id}, one of ${(d.adrs.adrs as any[]).length}. ${(a.options ?? []).length} options were compared.`) +
     line('Decided.', `${a.decision}`) +
     line('The tradeoff.', `${a.tradeoff}`) +
     line(/one/i.test(a.door) ? 'A one-way door:' : 'A two-way door:', `${/one/i.test(a.door) ? 'costly to reverse, so it was decided slowly, on evidence.' : 'cheap to reverse, so it was decided fast.'} To reverse it: ${a.cost_to_reverse}.`);
-  if (n.startsWith('prompt-')) return line('What this is.', 'The prompt that started this piece of work, saved word for word. It is evidence of how the work was asked for. It was written for an AI agent, so it does not read like a report.');
+  if (n.startsWith('prompt-')) { const on = title.match(/\((?:verbatim, |drafted )?(\d{1,2} \w{3} \d{4})\)/); const drafted = /\(drafted /.test(title); return line('What this is.', `Original instructions ${drafted ? 'drafted for' : 'sent to'} the AI agent${on ? ` on ${on[1]}` : ''}. The prompt below is kept word for word. It was written for an agent, so it does not read like a report.`); }
   const s = IN_SHORT[n];
   // the counts of the hands-on record are computed, so the sentence can't go stale when more steps are run
   const fillIn = (t: string) => t.replace('{uat_pass}', String(d.numbers.uat.pass)).replace('{uat_total}', String(d.numbers.uat.total));
@@ -434,29 +487,29 @@ export function docs(d: Data, workflowsSource: string): { pages: Record<string, 
     const minutes = Math.max(1, Math.round(doc.words / 220));
     pages[doc.out] = shell(d, doc.out, { kicker: `AI-SDLC · ${doc.kicker}`, title: esc(doc.title), tab: 'site/docs/index.html' },
       `<div class="doc${doc.toc.length ? '' : ' solo'}">${doc.toc.length ? `<aside class="toc" aria-label="Contents"><details open><summary>Contents · ${doc.toc.length} sections</summary><div class="tochead"><input type="search" placeholder="Filter sections" aria-label="Filter sections"></div>${toc}</details></aside>` : ''}
-<article><div class="meta">${doc.meta.map(([k, v]) => `<span class="chip${k === 'Status' && /approved/.test(v) ? ' ok' : ''}">${esc(k)}: ${esc(v)}</span>`).join('')}<span class="chip">${minutes} min read</span>${doc.ids.length ? `<span class="chip">${doc.ids.length} linked ids</span>` : ''}<a class="chip" href="${gh(doc.path)}">Source: ${esc(doc.path)}</a></div>
-<div class="inshort"><p class="kicker">${esc(docLabel(name(doc)))}</p><p class="doch">${doc.title}</p>${inShort(d, name(doc))}</div>${doc.html}</article></div>`);
+<article><div class="meta">${doc.meta.map(([k, v]) => `<span class="chip${k === 'Status' && /approved/.test(v) ? ' ok' : ''}">${esc(k)}: ${esc(v)}</span>`).join('')}<span class="chip">${minutes} min read</span>${doc.ids.length ? `<span class="chip">${doc.ids.length} linked IDs</span>` : ''}<a class="chip" href="${gh(doc.path)}">Source: ${esc(doc.path)}</a></div>
+<div class="inshort"><p class="kicker">${esc(docLabel(name(doc)))}</p><p class="doch">${doc.title}</p>${inShort(d, name(doc), doc.title)}</div>${doc.html}</article></div>`);
   }
   const groups = new Map<string, Doc[]>();
   for (const doc of rendered) groups.set(doc.kicker, [...(groups.get(doc.kicker) ?? []), doc]);
   const prd = rendered.find((x) => name(x) === 'prd');
   pages['site/docs/index.html'] = shell(d, 'site/docs/index.html', {
-    kicker: 'AI-SDLC · Documents', title: 'Every document, rendered from its file.',
-    lede: 'Each page has a contents list, a link on every heading, and a link from every id to where it is defined.',
+    kicker: 'AI-SDLC · Documents', title: 'Project documents.',
+    lede: 'Browse the requirements, design, release evidence, decisions, and original prompts. Each page has a contents list, and every ID links to where it is defined.',
     kpis: [
       { hero: true, label: 'Documents', value: rendered.length, line: 'rendered from Markdown in the repository' },
-      { label: 'Linked ids in the PRD', value: prd?.ids.length ?? 0, line: 'requirements, stories, criteria, table rows' },
+      { label: 'Linked IDs in the PRD', value: prd?.ids.length ?? 0, line: 'requirements, stories, criteria, table rows' },
       { label: 'Design decisions', value: rendered.filter((x) => name(x).startsWith('adr-')).length, line: 'one page each' },
       { label: 'Gate records', value: rendered.filter((x) => /^gate-g/.test(name(x))).length, line: 'with the owner\'s words' },
       { label: 'Kickoff prompts', value: rendered.filter((x) => name(x).startsWith('prompt-')).length, line: 'saved word for word' },
     ],
-  }, [...groups.entries()].sort(([a], [b]) => GROUP_ORDER.indexOf(a) - GROUP_ORDER.indexOf(b)).map(([k, ds]) => sec(k, `${ds.length} ${ds.length === 1 ? 'document' : 'documents'}`, '', `<div class="doclist">${ds.map((doc) => `<a class="tile s12" href="${name(doc)}.html"><h3><span class="lbl">${esc(docLabel(name(doc)).replace(/, saved word for word$/, ''))}</span>${doc.title}</h3><p>${esc(DOC_BLURB[name(doc)] ?? doc.meta.map(([a, b]) => `${a} ${b}`).slice(0, 2).join(' · '))}</p></a>`).join('')}</div>`)).join(''));
+  }, [...groups.entries()].sort(([a], [b]) => GROUP_ORDER.indexOf(a) - GROUP_ORDER.indexOf(b)).map(([k, ds]) => sec('Documents', esc(k), `${ds.length} ${ds.length === 1 ? 'document' : 'documents'}`, `<div class="doclist">${ds.map((doc) => `<a class="tile s12" href="${name(doc)}.html"><h3><span class="lbl">${esc(docLabel(name(doc)).replace(/, saved word for word$/, ''))}</span>${DISPLAY[name(doc)] ? esc(DISPLAY[name(doc)].replace(/\.$/, '')) : doc.title}</h3><p>${esc(DOC_BLURB[name(doc)] ?? doc.meta.map(([a, b]) => `${a} ${b}`).slice(0, 2).join(' · '))}</p></a>`).join('')}</div>`)).join(''));
   return { pages, rendered };
 }
 
 export function workflowsMd(d: Data): string {
   const w = d.scope.workflows ?? {};
-  const WF: [string, string][] = [['maker_checker_gate', 'The loop every stage runs: maker, checker, gate'], ['review_loop', 'A review round'], ['change_control', 'Change control after the scope gate'], ['learn_loop', 'The learn loop']];
+  const WF: [string, string][] = [['maker_checker_gate', 'Draft, review, decide'], ['review_loop', 'Review a draft'], ['change_control', 'Review changes after scope approval'], ['learn_loop', 'Turn repeated findings into rules']];
   return `# Workflows\n\nGenerated by \`scripts/build-site.ts\` from \`site/data/scope.json\` (extracted from \`sdlc/LIFECYCLE.md\`, the MVP slice and the skills on 2026-12-05). Do not edit by hand.\n\n` +
     WF.map(([k, t]) => `## ${t}\n\n${(w[k] ?? []).map((s: string, i: number) => `${i + 1}. ${s}`).join('\n')}\n`).join('\n') +
     `\n## Kickoff prompts\n\n${(d.scope.prompts ?? []).map((p: any) => `- \`${p.file}\`: ${p.title}`).join('\n')}\n`;

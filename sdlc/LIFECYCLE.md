@@ -10,8 +10,9 @@ person decides at every gate.
 
 1. **A generator never grades its own work.** Each maker skill has a separate checker skill. The writer of a PRD is
    not the one who says it's ready; the writer of code is not the one who reviews it.
-2. **The model extracts, code decides.** Wherever a verdict can be computed — coverage, traceability, policy, a score —
-   a script computes it. The model's job is to read, draft and judge what a script can't, and even then it must
+2. **Scripts measure and verify. People approve.** (Earlier records call this "the model extracts, code decides".) The
+   model drafts and judges; scripts produce the evidence; the owner decides. Wherever a verdict can be computed — coverage,
+   traceability, policy, a score — a script computes it. The model's job is to read, draft and judge what a script can't, and even then it must
    quote the evidence, which a script checks.
 3. **Nothing is done on a "success" message.** Every output is read back and traced from requirement to code. Every run
    ends with a report that says what it did **not** do, so nobody assumes coverage that isn't there.
@@ -45,7 +46,7 @@ stage. It has to work for both.
 **Fix and Check.** A checker grades every finding. A **Fix** means the gate should send the work back. A **Check** is
 worth a second look before the gate. "G2 PRD has no Fix findings" means the review found nothing that sends the PRD back.
 
-**The last row is not a stage.** The program rail runs beside all six stages: `plan-program` writes the program plan
+**The last row is not a stage.** The program rail is the planning and tracking that runs alongside all six stages: `plan-program` writes the program plan
 and `run-program` checks it. See "The program rail" below.
 
 **What a gate records.** The decider's own words, the review at the gate, the conditions carried forward, and **what the

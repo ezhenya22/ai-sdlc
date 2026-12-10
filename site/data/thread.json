@@ -18,7 +18,7 @@
     },
     {
       "name": "Wireframe",
-      "what": "One low-fidelity frame for the story, accepted at gate G3 before the other 20 frames were drawn."
+      "what": "One low-fidelity frame for the story. The owner accepted it before the other 20 frames were drawn, and accepted the full set at gate G3."
     },
     {
       "name": "Decision",
@@ -38,7 +38,7 @@
     },
     {
       "name": "Trace and UAT",
-      "what": "The trace reads 12 of 12 stories. Then the owner tests it by hand on the live app (UAT steps 17 to 20)."
+      "what": "All 12 shipped stories link their acceptance criteria to passing automated tests. UAT steps 17–19 record live checks. Step 20 uses the automated test report."
     }
   ],
   "drafted": [
@@ -57,16 +57,16 @@
     "Hands-on on the live app: the flags passed, and a request for help text on the form became change request CR-02"
   ],
   "wrong": "On 2026-12-01 the agent diagnosed a sign-in throttle on the test database. The owner read the setting and a probe of 120 direct sign-ups all succeeded. The diagnosis was withdrawn and logged. New rule: a cause is stated only after a probe that could disprove it.",
-  "change_request": "CR-02, help lines on the request form, raised at hands-on testing. Computed cost: 1 day on the critical path, 6 milestones move. Accepted, then deferred the same day when the walkthrough date arrived.",
+  "change_request": "CR-02, help lines on the request form, raised at hands-on testing. Computed cost: 1 day on the critical path, 6 milestones move. Accepted, then deferred the same day when the walkthrough was scheduled.",
   "gate_lines": {
     "G1": "Kept one success metric in the brief and turned down a second.",
     "G2": "Sent PRD v2 back although it had passed its review with 0 Fix: too wordy to read.",
     "G3": "Accepted the ST-04 frame before the other 20 were drawn. Nothing overturned here: the checkers had overturned the maker first.",
     "G4": "12 stories in, 9 out. The checker overturned a drop order I had already approved.",
-    "G5": "Gave the go with the evidence incomplete and every gap listed. I ran 27 test steps myself, under a waiver set in advance at G4."
+    "G5": "Approved the release with the evidence incomplete and every gap listed. G4 set the fallback for testing; I recorded the waiver of the non-builder rule after the go."
   },
   "rollout_short": {
-    "pilot": "One room, demo data only. The first people who did not build it join from their own phones and laptops.",
+    "pilot": "The 14 Dec walkthrough is the planned demo pilot: one room, demo data only. Participants join from their own devices.",
     "comms": "A QR code on the shared screen and a short link in the chat. No sign-up, no app store.",
     "training": "Live and guided in the first five minutes.",
     "go_no_go": [
@@ -76,13 +76,13 @@
       "no seat sees what it may not"
     ],
     "rollback": "The owner decides. Turning the pilot off takes minutes: one repository switch and a redeploy of the previous version.",
-    "wave2": "The same plan format as a labeled sample: four engineering teams in three time zones, roles instead of names."
+    "wave2": "The four-team second wave is an example, in the same plan format: four engineering teams in three time zones, roles instead of names."
   },
   "arch_board": {
     "browser": [
       {
         "name": "Browser app (PWA)",
-        "what": "React + TypeScript, installable. Holds only the publishable key, never a secret.",
+        "what": "React + TypeScript, installable. The browser ships with a public key. Service credentials stay on the server.",
         "adr": "ADR-009"
       },
       {
@@ -104,12 +104,12 @@
       },
       {
         "name": "Tables with row-level security",
-        "what": "Every read is filtered by room and seat.",
+        "what": "Supabase checks room and role on every read.",
         "adr": "ADR-002"
       },
       {
         "name": "Action functions",
-        "what": "Every write is one database function: seat, status and version checked in one transaction.",
+        "what": "Each write goes through one database function that checks permissions, trip status and version in one transaction.",
         "adr": "ADR-009"
       },
       {

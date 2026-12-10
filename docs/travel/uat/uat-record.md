@@ -10,10 +10,11 @@ slice_version: 2
 One row per step of the slice's "UAT plan", same step number, same AC. Filled while testing, not afterwards, on the
 LIVE app at eugenetarasov.com/ai-sdlc/app/ after the deploy (MS-17).
 
-- **Result** is `pass` or `fail`. A step that could not be run is `fail`, with the reason in the note. Blank = not run yet.
+- **Result** is `pass` or `fail`. A step that could not be run is `fail`, with the reason in the note. A blank result means no current pass is
+  recorded: the step has not been run yet, or it waits for a rerun (step 14).
 - **Run by**: Eugene Tarasov, the product owner, under the waiver in the slice's release criteria (he also holds the
   Build lead role, WS-02); the waiver and its reason go in `docs/travel/gates/G5.md`,
-  which is written when the owner decides gate G5 (not written yet).
+  written on 2026-12-10, when the owner decided gate G5.
 - **Date** is the day the step was run (YYYY-MM-DD).
 - **Evidence or note**: what he saw, or the test name read in the CI report when the step says so. The agent records
   only what he reports. "Report-only step" in a note means the step is not run by hand: its result is read in the
