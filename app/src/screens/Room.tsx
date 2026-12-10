@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import QRCode from 'qrcode';
 import { groupCode, shortLink, type Seat } from '../lib/session';
 import { dismissInstall, installDismissed, onInstallPrompt, openInstallPrompt, standalone } from '../lib/install';
@@ -38,6 +38,8 @@ export function Invite({ seat, onBack }: { seat: Seat; onBack: () => void }) {
   const [svg, setSvg] = useState('');
   const [qrFailed, setQrFailed] = useState(false);
   const [copy, setCopy] = useState<'idle' | 'copied' | 'failed'>('idle');
+  const [flash, setFlash] = useState(false);
+  const timer = useRef<number | undefined>(undefined);
   useEffect(() => {
     QRCode.toString(link, { type: 'svg', margin: 2, errorCorrectionLevel: 'M' }).then(setSvg, () => setQrFailed(true));
   }, [link]);
@@ -46,6 +48,7 @@ export function Invite({ seat, onBack }: { seat: Seat; onBack: () => void }) {
       if (!navigator.clipboard?.writeText) throw new Error('no clipboard');
       await navigator.clipboard.writeText(link);
       setCopy('copied');
+      setFlash(true); window.clearTimeout(timer.current); timer.current = window.setTimeout(() => setFlash(false), 2000);   // CR-04: the button itself confirms, for 2 seconds
     } catch {
       setCopy('failed');
     }
@@ -61,9 +64,9 @@ export function Invite({ seat, onBack }: { seat: Seat; onBack: () => void }) {
             dangerouslySetInnerHTML={{ __html: svg.replace(/<svg /, '<svg aria-hidden="true" focusable="false" ') }} />}
       <p className="sec">Short link</p>
       <p className="card"><span className="code link" data-testid="short-link">{link}</span></p>
-      {copy === 'copied' && <p className="msg" role="status">Copied</p>}
+      <button className="btn" onClick={doCopy}>{flash ? 'Copied ✓' : 'Copy link'}</button>
+      {copy === 'copied' && <p className="hint" role="status">Copied</p>}
       {copy === 'failed' && <p className="msg bad" role="alert">Couldn't copy. Select the text and copy it by hand.</p>}
-      <button className="btn" onClick={doCopy}>Copy link</button>
       <p className="hint">Phones scan the QR code; laptops click the link pasted in the chat. Both open this same room.</p>
       <button className="btn secondary" onClick={onBack}>Back to Org</button>
     </section>

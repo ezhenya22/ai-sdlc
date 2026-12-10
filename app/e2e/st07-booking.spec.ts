@@ -101,9 +101,17 @@ test('AC-07.2 a broken field shows its rule\'s message on screen and the status 
 test('AC-07.3 a booked date before the cleared date books the trip with the label "Booked before it was cleared"', async ({}, info) => {
   await approved('Book C', info);
   await form({ ref: 'AG-EARLY1', date: orgDay(-2), total: '700' });
+  await expect(trav.getByTestId('agency-note')).toHaveText("The agency sends these three after it books your trip. This app doesn't book.");
+  // CR-04: the form says it before the save, with the day the trip was cleared, and still lets the traveler record it.
+  await expect(trav.getByTestId('early-warning')).toContainText(`before the day the trip was cleared (${orgDay(0)})`);
   await trav.getByRole('button', { name: 'Record the confirmation' }).click();
   await expect(trav.getByRole('heading', { name: /^Book C/ })).toContainText('Booked', { timeout: 15000 });
   await expect(trav.getByTestId('booked-early')).toHaveText('Booked before it was cleared');
+  // CR-04: the label gives both dates and what it affects, and the booked trip opens with its booking.
+  await expect(trav.getByTestId('booked-early-why')).toHaveText(`Booked date ${orgDay(-2)}, cleared ${orgDay(0)}. This trip counts against "Cleared before booking" in the org report.`);
+  await expect(trav.getByTestId('booking')).toContainText('AG-EARLY1');
+  await expect(trav.getByTestId('booking')).toContainText(orgDay(-2));
+  await expect(trav.getByTestId('booking')).toContainText('$700');
   await shot(trav, info, 'st07-early'); await checkA11y(trav);
 });
 

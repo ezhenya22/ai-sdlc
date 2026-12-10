@@ -143,7 +143,10 @@ test('AC-06.2 PF-04 a trip with the government-official flag carries "Additional
 test('AC-06.3 Copy summary puts the same text as the summary on the screen on the clipboard and shows "Copied"', async ({}, info) => {
   await approved('Handoff C', info, { gov_official: true });
   await trav.getByRole('button', { name: 'Copy summary' }).click();
+  await expect(trav.getByRole('button', { name: 'Copied ✓' })).toBeVisible();   // CR-04: the button itself confirms
   await expect(trav.getByRole('status').filter({ hasText: 'Copied' })).toHaveText('Copied');
+  // CR-04: the confirmation sits right under the button that was pressed.
+  expect(await trav.getByTestId('copy-status').evaluate((el) => el.previousElementSibling?.tagName)).toBe('BUTTON');
   const onScreen = await summary().evaluate((el) => (el as HTMLElement).innerText);
   const clip = await trav.evaluate(() => navigator.clipboard.readText());
   expect(clip).toBe(onScreen);

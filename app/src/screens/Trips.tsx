@@ -4,7 +4,7 @@ import { CLASSES, decideTrip, fieldErrors, money, myTrips, orgTime, resubmitTrip
   type FieldErrors, type Flag, type TeamTrip, type Trip, type TripEvent, type TripInput } from '../lib/trips';
 import { useRoomSignal } from '../lib/live';
 import { handoff, type Handoff } from '../lib/handoff';
-import { bookingErrors, demoAgencyReply, lastBooking, recordBooking, type BookingErrors, type DemoReply } from '../lib/booking';
+import { bookingErrors, clearedDay, demoAgencyReply, lastBooking, recordBooking, type BookingErrors, type DemoReply } from '../lib/booking';
 import { InstallOffer, SeatLine } from './Room';
 import { historyLine } from '../lib/history';
 
@@ -198,8 +198,12 @@ export function TripView({ seat, id, onBack, onRevise }: { seat: Seat; id: strin
   const { trip, events } = data;
   const h = seat.role === 'traveler' ? handoff(trip, events) : null;   // PM-17: the traveler's own trip only (AC-06.5: null unless cleared or booked)
   if (recording && seat.role === 'traveler' && trip.status === 'cleared')
-    return <RecordBooking seat={seat} trip={trip} h={h} onBack={() => setRecording(false)} onDone={() => { setRecording(false); setReread((n) => n + 1); }} />;
+    return <RecordBooking seat={seat} trip={trip} h={h} clearedOn={clearedDay(events)} onBack={() => setRecording(false)} onDone={() => { setRecording(false); setReread((n) => n + 1); }} />;
   const booking = trip.status === 'booked' ? lastBooking(events) : null;   // AC-07.3: the latest booking, for its label
+  const clearedOn = clearedDay(events);
+  // The server writes before_cleared with every recorded booking; a seeded demo booking has none, so the same rule is
+  // applied to its two dates (the org report counts it the same way).
+  const bookedEarly = !!booking && (booking.before_cleared ?? (!!clearedOn && !!booking.booked_date && booking.booked_date < clearedOn));
   return (
     <section aria-labelledby="h-trip">
       {back}
@@ -212,7 +216,19 @@ export function TripView({ seat, id, onBack, onRevise }: { seat: Seat; id: strin
         const d = [...events].reverse().find((e) => e.kind === 'declined');
         return d ? <p className="msg">Declined by {d.persona} · {orgTime(d.at)}{d.reason && <><br />Reason: {d.reason}</>}</p> : null;
       })()}
-      {booking?.before_cleared && <p className="msg" data-testid="booked-early">Booked before it was cleared</p>}
+      {/* CR-04: a booked trip opens with its booking, and the early label gives its two dates and what it affects. */}
+      {booking && <>
+        <p className="sec">Booking</p>
+        <div className="card" data-testid="booking">
+          {booking.reference && <div className="kv"><span>Booking reference</span><span>{booking.reference}</span></div>}
+          {booking.booked_date && <div className="kv"><span>Booked date</span><span>{booking.booked_date}</span></div>}
+          {booking.total != null && <div className="kv"><span>Total</span><span>{money(Number(booking.total))}</span></div>}
+        </div>
+      </>}
+      {bookedEarly && <div className="msg">
+        <span data-testid="booked-early">Booked before it was cleared</span>
+        <span className="ln" data-testid="booked-early-why">Booked date {booking!.booked_date}{clearedOn ? `, cleared ${clearedOn}` : ''}. This trip counts against "Cleared before booking" in the org report.</span>
+      </div>}
       {/* CR-03: five short rows. The destination is the heading, the cost-saving answer rides on the class row, and the
           government-official row shows only when the answer is Yes (its flag, PF-04, shows then too). */}
       {h ? <HandOff h={h} /> : <><div className="card">
@@ -245,18 +261,19 @@ export function TripView({ seat, id, onBack, onRevise }: { seat: Seat; id: strin
 function HandOff({ h }: { h: Handoff }) {
   const box = useRef<HTMLDivElement>(null);
   const [copy, setCopy] = useState<'idle' | 'ok' | 'failed'>('idle');
+  const [flash, setFlash] = useState(false);
+  const timer = useRef<number | undefined>(undefined);
   const doCopy = async () => {
     try {
       setCopy('idle');                                    // empty the live region first, so every copy is announced again
       if (!navigator.clipboard?.writeText || !box.current) throw new Error('no clipboard');
       await navigator.clipboard.writeText(box.current.innerText);
       setCopy('ok');
+      setFlash(true); window.clearTimeout(timer.current); timer.current = window.setTimeout(() => setFlash(false), 2000);   // CR-04: the button itself confirms, for 2 seconds
     } catch { setCopy('failed'); }
   };
   return (
     <>
-      <p className={copy === 'ok' ? 'msg' : undefined} role="status" data-testid="copy-status">{copy === 'ok' ? 'Copied' : ''}</p>
-      {copy === 'failed' && <p className="msg bad" role="alert">Couldn't copy. Select the text and copy it by hand.</p>}
       <div data-testid="handoff" ref={box}>
         <p className="sec">Hand-off summary</p>
         <div className="card">
@@ -265,13 +282,16 @@ function HandOff({ h }: { h: Handoff }) {
         <Flags flags={h.flags} />
         {h.lines.map((l) => <p className="msg" key={l}>{l}</p>)}
       </div>
-      <button className="btn" onClick={doCopy}>Copy summary</button>
+      <button className="btn" onClick={doCopy}>{flash ? 'Copied ✓' : 'Copy summary'}</button>
+      {/* CR-04: the confirmation sits under the button that was pressed, not above the summary. */}
+      <p className={copy === 'ok' ? 'hint' : undefined} role="status" data-testid="copy-status">{copy === 'ok' ? 'Copied' : ''}</p>
+      {copy === 'failed' && <p className="msg bad" role="alert">Couldn't copy. Select the text and copy it by hand.</p>}
     </>
   );
 }
 
 /** Record the agency's confirmation (prototype #st07-form, #st07-errors, #st07-demo): every save is record_booking. */
-function RecordBooking({ seat, trip, h, onBack, onDone }: { seat: Seat; trip: Trip; h: Handoff | null; onBack: () => void; onDone: () => void }) {
+function RecordBooking({ seat, trip, h, clearedOn, onBack, onDone }: { seat: Seat; trip: Trip; h: Handoff | null; clearedOn: string | null; onBack: () => void; onDone: () => void }) {
   const [reference, setReference] = useState('');
   const [bookedDate, setBookedDate] = useState('');
   const [total, setTotal] = useState('');
@@ -280,6 +300,7 @@ function RecordBooking({ seat, trip, h, onBack, onDone }: { seat: Seat; trip: Tr
   const [alert, setAlert] = useState('');
   const [busy, setBusy] = useState(false);
   const cleared = h?.rows.find(([k]) => k === 'Cleared')?.[1];
+  const early = !!clearedOn && !!bookedDate && bookedDate < clearedOn;   // CR-04: a warning before the save, never a block
   const getDemo = async () => {
     try {
       const d = await demoAgencyReply(seat.seat_id, trip.id);
@@ -315,6 +336,8 @@ function RecordBooking({ seat, trip, h, onBack, onDone }: { seat: Seat; trip: Tr
       </div>
       {h && <button type="button" className="btn secondary" onClick={onBack}>Hand-off summary</button>}
       <p className="sec">Agency confirmation</p>
+      {/* CR-04: say where these three come from. The app records them; it never books (brief, Constraints). */}
+      <p className="hint" data-testid="agency-note">The agency sends these three after it books your trip. This app doesn't book.</p>
       {alert && <p className="msg bad" role="alert">{alert}</p>}
       {demo ? (
         <div className="card" data-testid="demo-reply">
@@ -330,8 +353,11 @@ function RecordBooking({ seat, trip, h, onBack, onDone }: { seat: Seat; trip: Tr
           {errors.reference && <span className="err" id="err-b-ref" data-testid="err-reference">{errors.reference}</span>}
         </Field>
         <Field id="b-date" label="Booked date">
-          <input id="b-date" type="date" value={bookedDate} onChange={(e) => setBookedDate(e.target.value)} aria-invalid={!!errors.booked_date} aria-describedby={errors.booked_date ? 'err-b-date' : undefined} />
+          <input id="b-date" type="date" value={bookedDate} onChange={(e) => setBookedDate(e.target.value)} aria-invalid={!!errors.booked_date} aria-describedby={[errors.booked_date && 'err-b-date', early && 'warn-b-date'].filter(Boolean).join(' ') || undefined} />
           {errors.booked_date && <span className="err" id="err-b-date" data-testid="err-booked_date">{errors.booked_date}</span>}
+          {/* CR-04: say it before the save, not after. A warning, never a block: record_booking decides (AC-07.3). */}
+          <div className={early ? 'help warn' : undefined} role="status" id="warn-b-date" data-testid="early-warning">{early
+            ? `This date is before the day the trip was cleared (${clearedOn}). You can still record it. The trip will then say "Booked before it was cleared".` : ''}</div>
         </Field>
         <Field id="b-total" label="Total, in US dollars">
           <input id="b-total" inputMode="decimal" value={total} onChange={(e) => setTotal(e.target.value)} aria-invalid={!!errors.total} aria-describedby={errors.total ? 'err-b-total' : undefined} />

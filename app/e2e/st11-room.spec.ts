@@ -114,9 +114,17 @@ test.describe('ST-11 Open a room and invite others', () => {
     await openRoom(page);
     await page.getByRole('button', { name: 'Invite' }).click();
     const href = (await page.getByTestId('short-link').textContent())!.trim();
-    await page.getByRole('button', { name: 'Copy link' }).click();
+    // CR-04: a pressed button moves (pressed state), and the button itself confirms the copy for 2 seconds.
+    const copyBtn = page.getByRole('button', { name: 'Copy link' });
+    const box = (await copyBtn.boundingBox())!;
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+    await page.mouse.down();
+    await expect.poll(() => copyBtn.evaluate((el) => getComputedStyle(el).transform)).not.toBe('none');
+    await page.mouse.up();
+    await expect(page.getByRole('button', { name: 'Copied ✓' })).toBeVisible();
     await expect(page.getByRole('status')).toHaveText('Copied');
     expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(href);
+    await expect(page.getByRole('button', { name: 'Copy link' })).toBeVisible({ timeout: 4000 });   // and it comes back
     await shot(page, info, 'st11-copied');
   });
 

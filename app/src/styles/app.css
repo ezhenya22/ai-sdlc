@@ -70,3 +70,35 @@ main p > a:not(.btn) { display: inline-block; min-height: var(--tap); line-heigh
 /* ST-09 org report. */
 .big { font-size: 28px; font-weight: 700; margin: 4px 0; }
 .row-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 0; }
+
+/* CR-04: every button answers the pointer. A hover state only where a pointer can hover (a phone has none), a pressed
+   state everywhere, and no movement when the device asks for less motion. A state is never shown by color alone:
+   the pressed button also moves, and a copy is confirmed in words on the button and under it. A button that only
+   looks disabled (aria-disabled) does not answer. */
+.btn, a.row { position: relative; transition: transform .08s ease, filter .12s ease, background-color .12s ease, border-color .12s ease;
+       touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+@media (hover: hover) {
+  .btn:hover:not([disabled]):not([aria-disabled="true"]) { filter: brightness(1.12); }
+  .btn.secondary:hover:not([disabled]):not([aria-disabled="true"]) { filter: none; background: var(--line); }
+  a.row:hover { border-color: var(--muted); }
+}
+.btn:active:not([disabled]):not([aria-disabled="true"]) { transform: translateY(2px) scale(.98); filter: brightness(.82); }
+.btn.secondary:active:not([disabled]):not([aria-disabled="true"]) { filter: none; background: var(--line); }
+a.row:active { transform: scale(.985); border-color: var(--navy); }
+/* Review (CR-04): a pressed button shrinks and moves, so a press on its very edge would end outside it and the click
+   would be lost. While pressed, the button's own area reaches a little past its edge. */
+.btn:active:not([disabled]):not([aria-disabled="true"])::after, a.row:active::after { content: ""; position: absolute; inset: -8px; }
+.btn[disabled] { opacity: .6; cursor: default; }
+@media (prefers-reduced-motion: reduce) {
+  .btn, a.row { transition: none; }
+  .btn:active:not([disabled]):not([aria-disabled="true"]), a.row:active { transform: none; }
+}
+
+/* CR-04: the booking on a booked trip, the reason under "Booked before it was cleared", the warning on the form. */
+.msg .ln { display: block; font-weight: 400; font-size: 13px; color: var(--muted); margin-top: 4px; }
+.field .help.warn { color: var(--ink); font-size: 13px; font-weight: 600; border-left: 4px solid var(--yellow); padding-left: 8px; margin-top: 6px; }
+
+/* CR-04: the org report says what each number counts and whether it meets its target. */
+.card .what { margin: 0 0 6px; }
+.card .target { margin: 0; }
+.card .target strong { display: block; color: var(--ink); }

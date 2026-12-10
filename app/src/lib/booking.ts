@@ -1,5 +1,5 @@
 import { supabase } from './supabase';
-import { requestKeyFor, today, type TripEvent } from './trips';
+import { orgTime, requestKeyFor, today, type TripEvent } from './trips';
 
 // ST-07: record the agency's confirmation through record_booking (ADR-009); the form shows the same messages the
 // server returns (CF-01 to CF-04), and the server decides.
@@ -38,3 +38,10 @@ export async function demoAgencyReply(seat_id: string, trip_id: string): Promise
 /** The latest "Booked" entry's details, for the label "Booked before it was cleared" (AC-07.3). */
 export const lastBooking = (events: TripEvent[]) =>
   [...events].reverse().find((e) => e.kind === 'booked')?.details ?? null;
+
+/** The day the trip was last cleared (approved, or notice sent), in the org's time zone: the date record_booking
+ *  compares the booked date with (AC-07.3). Null when the trip was never cleared. */
+export const clearedDay = (events: TripEvent[]) => {
+  const c = [...events].reverse().find((e) => e.kind === 'approved' || e.kind === 'notice_sent');
+  return c ? orgTime(c.at).slice(0, 10) : null;
+};

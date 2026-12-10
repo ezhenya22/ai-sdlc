@@ -43,6 +43,17 @@ test('AC-09.1 a new room\'s org report shows M-01, M-02 and M-03 as recorded wit
   await expect(org.getByTestId('m03-value')).toHaveText(expected['M-03'].shown);
   await expect(org.getByTestId('waiting')).toHaveText(`Requests waiting ${expected.waiting} · Demo data`);
   for (const id of ['m01', 'm02', 'm03']) await expect(org.getByTestId(`${id}-label`)).toHaveText('Demo data');
+  // CR-04: each number has a plain name, one line that says what it counts, and says whether it meets its target.
+  await expect(org.getByTestId('m01')).toContainText('Time to a decision');
+  await expect(org.getByTestId('m02')).toContainText('Cleared before booking');
+  await expect(org.getByTestId('m03')).toContainText('Finished trips with an outcome');
+  await expect(org.getByTestId('m01-what')).toContainText('median wait');
+  await expect(org.getByTestId('m01-met')).toHaveText('Meets the target');
+  await expect(org.getByTestId('m02-from')).toHaveText(`Target: 100% · ${expected['M-02'].cleared_first} of ${expected['M-02'].booked} booked trips`);
+  await expect(org.getByTestId('m02-met')).toHaveText('Misses the target');
+  await expect(org.getByTestId('m03-from')).toHaveText(`Target: 90% · ${expected['M-03'].recorded} of ${expected['M-03'].finished} finished trips`);
+  await expect(org.getByTestId('m03-met')).toHaveText('Misses the target');
+  await expect(org.getByTestId('targets-note')).toContainText('M-01, M-02 and M-03');
   for (const [k, label] of [['waiting', 'Waiting for manager'], ['cleared', 'Cleared to book'], ['declined', 'Declined'], ['booked', 'Booked'], ['cancelled', 'Cancelled']]) {
     await expect(org.getByTestId(`status-${k}`)).toHaveText(`${label} ${expected.by_status[k]} · Demo data`);
   }

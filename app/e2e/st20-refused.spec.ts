@@ -175,7 +175,7 @@ test('AC-20.1 PM-12 a Traveler or a Manager is not offered the org report, and i
   for (const [p, back] of [[trav, 'Back to My trips'], [mgr, 'Back to Team trips']] as const) {
     await home(p);
     await expect(p.getByRole('button', { name: 'Org report' })).toHaveCount(0);
-    await refused(p, 'report', 'Org report link', back, ['M-01', 'M-02', 'M-03']);
+    await refused(p, 'report', 'Org report link', back, ['M-01', 'M-02', 'M-03', 'Time to a decision']);
     if (p === trav) { await shot(trav, info, 'st20-trav-report'); await checkA11y(trav); }
   }
 });
