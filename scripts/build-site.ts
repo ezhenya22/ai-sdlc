@@ -229,7 +229,7 @@ function landing(d: Data): string {
       { label: 'Tests passing', value: n.unit.total + n.browser.passed, line: `${n.unit.total} unit · ${n.browser.passed} browser, ${dm(n.browser.on)}` },
       { label: 'Defects caught', value: n.defects, line: `by checkers, in ${n.checkerRuns} review runs` },
       { label: 'Agent time', value: `${hours(n.minutes)} h`, line: `logged in ${n.timedRuns} of ${n.runs} runs, to ${dm(n.metricsTo)}` },
-      { label: 'Gates decided', value: `${Object.keys(d.snapshot.gates ?? {}).length} of 5`, line: 'by a person. Go / no-go is open' },
+      { label: 'Gates decided', value: `${Object.keys(d.snapshot.gates ?? {}).length} of 5`, line: g5Done(d) ? `by a person. The go was given ${dm(g5Done(d))}` : 'by a person. Go / no-go is open' },
     ],
     acts: `<a class="btn sun" href="{{rel:app/}}">Open the live app</a><a class="btn alt" href="{{rel:site/present/index.html}}">Start the deck</a><a class="btn alt" href="${REPO}">Source on GitHub</a>`,
   }, `
@@ -334,7 +334,7 @@ ${g.review ? `<p class="small muted">The checker, before the gate: ${md(cut(g.re
     kicker: 'AI-SDLC · Decision-making and tradeoffs', title: 'A person decides at every gate.',
     lede: 'On evidence a checker computed. Each record says what I decided, what I overturned, and why.',
     kpis: [
-      { hero: true, label: 'Gates decided', value: `${(d.gates.gates as any[]).length} of 5`, line: 'G5, go / no-go, is open' },
+      { hero: true, label: 'Gates decided', value: `${(d.gates.gates as any[]).length} of 5`, line: g5Done(d) ? `G5, the go, was given ${dm(g5Done(d))}` : 'G5, go / no-go, is open' },
       { label: 'Design decisions', value: (d.adrs.adrs as any[]).length, line: 'each with options and a tradeoff' },
       { label: 'One-way doors', value: doors, line: 'costly to reverse: decided slowly' },
       { label: 'Stories cut', value: d.scope.stories_out.length, line: `of 21. ${d.scope.stories_in.length} are in MVP 1` },
@@ -342,7 +342,7 @@ ${g.review ? `<p class="small muted">The checker, before the gate: ${md(cut(g.re
     ],
   }, `
 ${sec('The gates', 'What I decided, and what I overturned', '', `<div class="pair">${gates}</div>
-<div class="callout" style="margin-top:16px"><b>G5, go / no-go, is open.</b> ${md(d.g5.status ?? '')}. Hands-on rows recorded as passed: ${d.numbers.uat.pass} of ${d.numbers.uat.total}. <a href="{{rel:site/docs/g5-evidence.html}}">The evidence</a> lists every gap as it is.</div><p class="src">Extracted from the gate records on ${dm(d.gates._meta?.extracted_on ?? d.asof)}. Each line is in the record it links to.</p>`)}
+<div class="callout" style="margin-top:16px"><b>${g5Done(d) ? `G5: the go was given on ${dmy(g5Done(d))}, with the evidence incomplete.` : 'G5, go / no-go, is open.'}</b> ${md(d.g5.status ?? '')}. Hands-on rows recorded as passed: ${d.numbers.uat.pass} of ${d.numbers.uat.total}. <a href="{{rel:site/docs/g5-evidence.html}}">The evidence</a> lists every gap as it is.</div><p class="src">Extracted from the gate records on ${dm(d.gates._meta?.extracted_on ?? d.asof)}. Each line is in the record it links to.</p>`)}
 ${sec('Design decisions', 'Options, tradeoff, door', 'A two-way door is cheap to reverse, so it is decided fast. A one-way door is not.',
     `<div class="fbar" data-for="adrs"><input type="search" placeholder="Filter decisions" aria-label="Filter decisions"><span class="seg"><button type="button" aria-pressed="true" data-seg="">All</button><button type="button" aria-pressed="false" data-seg="one">One-way</button><button type="button" aria-pressed="false" data-seg="two">Two-way</button></span><span class="count"></span></div>
 <div class="tw"><table id="adrs" data-sort><thead><tr><th data-k="s">ADR</th><th data-k="s">Decision</th><th>Options, chosen first</th><th>Tradeoff</th><th data-k="s">Door, cost to reverse</th></tr></thead><tbody>${adrs}</tbody></table></div>`, 'doors')}
@@ -375,6 +375,8 @@ ${sec('Infra readiness', 'CloudOps, DevOps and SecOps, checked before release', 
 /* ---------- documents ---------- */
 
 const DOC_BLURB: Record<string, string> = { prd: 'Requirements, stories and criteria', brief: 'The problem and its one measure', lifecycle: 'The lifecycle itself', workflows: 'The four loops', wireframes: 'One frame per story', 'mvp-slice': 'What is in MVP 1 and what waits', 'uat-record': 'Hands-on results, as reported', 'g5-evidence': 'Release criteria and every gap', rollout: 'Pilot, training, go / no-go' };
+/** The day gate G5 was decided, read from the extracted gate data; '' while it is open. */
+const g5Done = (d: Data): string => ((d.gates.gates as any[]).find((g) => g.id === 'G5')?.decisions?.[0]?.date ?? '') as string;
 /** The Documents list in reading order: what was defined and decided first, the saved prompts last. */
 const GROUP_ORDER = ['Framework and methodology', 'Definition and requirements', 'Prototype materials', 'MVP 1 deliverables', 'Decisions', 'Prompts, workflows, session logs'];
 /** What kind of document a page is, in the words a visitor uses ("PRD", "Gate record"). Shown on the page and in the list. */
@@ -393,6 +395,7 @@ const GATE_PLAIN: Record<string, string> = {
   G2: 'the point where a person approves the requirements, once their review shows nothing left to fix',
   G3: 'the point where a person walks through the clickable prototype and accepts the design',
   G4: 'the point where a person locks the scope of the first release and the program plan',
+  G5: 'the point where a person decides go or no-go for the release, on the evidence a script lists',
 };
 /** The core documents in two or three plain sentences. Each fact is copied from the document it describes
  *  (checked against the file on 2026-12-09); the page under it is the record and is not rewritten. */

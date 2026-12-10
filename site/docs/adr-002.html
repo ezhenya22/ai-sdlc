@@ -3,7 +3,7 @@
 <link rel="stylesheet" href="../../site/site.css"><link rel="stylesheet" href="../../site/phone.css"></head><body>
 <div id="prog"></div>
 <header class="band slim"><div class="in">
-<div class="bar"><a class="logo" href="../../index.html"><i></i>AI-SDLC</a><span class="rule"></span><span class="kick">AI-SDLC · Decisions</span><span class="asof">As of 5 Dec 2026</span><span class="by">Eugene Tarasov</span>
+<div class="bar"><a class="logo" href="../../index.html"><i></i>AI-SDLC</a><span class="rule"></span><span class="kick">AI-SDLC · Decisions</span><span class="asof">As of 10 Dec 2026</span><span class="by">Eugene Tarasov</span>
 <div class="theme" role="group" aria-label="Theme"><button type="button" data-t="auto">Auto</button><button type="button" data-t="light">Day</button><button type="button" data-t="dark">Night</button></div></div>
 <h1>ADR-002 — Keep trips, seats and their rules in Supabase (Postgres with row-level security, Realtime, anonymous sign-in)</h1>
 </div></header>
@@ -67,6 +67,6 @@ limit), or the data must live in a cloud the company has approved.</li>
 <tr><td>Lock-in and exit</td><td>Locked in: <code>auth.uid()</code> in the policies, the client calls for sign-in and realtime, the Edge Function runtime. Exit: the data is standard Postgres (<code>pg_dump</code>), the policies are SQL; sign-in, realtime and the function are rewritten (about 4 hours, above)</td></tr>
 <tr><td>Cost</td><td>Free plan: 500 MB database, 5 GB egress, 50,000 monthly active users, 2 active projects (supabase.com/pricing); 200 concurrent realtime connections and 100 messages per second (supabase.com/docs/guides/realtime/quotas); paused after 1 week of inactivity (supabase.com/pricing)</td></tr></table></div>
 </article></div></main>
-<footer><span><b>As of 5 Dec 2026</b></span><span>Source of truth: <a href="https://github.com/ezhenya22/ai-sdlc">the repository</a>. Pages are generated from its files by <code>scripts/build-site.ts</code>.</span><span>Eugene Tarasov</span><span class="sp">Independent work, not affiliated with Walmart.</span></footer>
+<footer><span><b>As of 10 Dec 2026</b></span><span>Source of truth: <a href="https://github.com/ezhenya22/ai-sdlc">the repository</a>. Pages are generated from its files by <code>scripts/build-site.ts</code>.</span><span>Eugene Tarasov</span><span class="sp">Independent work, not affiliated with Walmart.</span></footer>
 <script src="../../site/site.js"></script><script src="../../site/phone.js"></script>
 </body></html>

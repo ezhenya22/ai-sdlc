@@ -35,7 +35,7 @@
       "first": "\"Steps\". Every result, with what was seen."
     },
     "g5-evidence": {
-      "what": "A list of the release evidence for gate G5, written by a script on 5 Dec 2026. It decides nothing: the owner decides go or no-go. 4 of the 7 release criteria are met. The 123 gap findings all sit under two criteria, RC-1 and RC-6, and they come from the hands-on test: steps not run yet, and steps the builder ran himself while the waiver for that has no G5 record yet.",
+      "what": "A list of the release evidence for gate G5, written by a script on 10 Dec 2026. It decides nothing: the owner decided go on that day, and his record is the gate G5 page. 4 of the 7 release criteria are met. The 69 gap findings all sit under two criteria, RC-1 and RC-6, and they come from the hands-on test: 34 steps not run yet. The 27 steps the owner ran himself count under his waiver, and the page shows them as waived, never as met.",
       "first": "\"Release criteria, one by one\". Seven rows give the whole picture."
     },
     "rollout": {

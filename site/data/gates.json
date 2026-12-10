@@ -1,339 +1,384 @@
 {
- "_meta": {
-  "extracted_on": "2026-12-05",
-  "extracted_by": "a fresh-context agent, read-only; every value is taken from the sources, none invented",
-  "sources": [
-   "docs/travel/gates/G1.md",
-   "docs/travel/gates/G2.md",
-   "docs/travel/gates/G3.md",
-   "docs/travel/gates/G4.md",
-   "docs/travel/gates/MS-14-drop-decision.md",
-   "sdlc/LIFECYCLE.md"
+  "_meta": {
+    "extracted_on": "2026-12-05",
+    "extracted_by": "a fresh-context agent, read-only; every value is taken from the sources, none invented",
+    "sources": [
+      "docs/travel/gates/G1.md",
+      "docs/travel/gates/G2.md",
+      "docs/travel/gates/G3.md",
+      "docs/travel/gates/G4.md",
+      "docs/travel/gates/MS-14-drop-decision.md",
+      "sdlc/LIFECYCLE.md",
+      "docs/travel/gates/G5.md"
+    ],
+    "laid_out_by": "scripts/build-site.ts",
+    "g5_added_on": "2026-12-10",
+    "g5_added_by": "the session that wrote docs/travel/gates/G5.md from the owner's words; every value is taken from that record and from gate_evidence.py's output of the same day"
+  },
+  "gates": [
+    {
+      "id": "G1",
+      "name": "problem and metric agreed",
+      "stage": "1 Frame",
+      "purpose": "A person decides whether the problem and the metric are agreed, on the brief (00-brief.md) drafted by frame-problem and checked by review-doc.",
+      "decisions": [
+        {
+          "date": "2026-11-23",
+          "document": "docs/travel/00-brief.md v5",
+          "decision": "Approved, with conditions carried into the PRD"
+        },
+        {
+          "date": "2026-11-28",
+          "document": "docs/travel/00-brief.md v6 (addendum: one new constraint line)",
+          "decision": "Approved as it stands; the 4 Checks are carried into the PRD's open questions. No v7."
+        }
+      ],
+      "final_status": "approved (brief v6 as it stands; 4 Checks carried into the PRD's open questions; conditions C1 to C3 from 2026-11-23 carried into the PRD)",
+      "final_date": "2026-11-28",
+      "owner_decided": [
+        {
+          "what": "The product owner set his own terms for approving: keep Supabase from pausing, try to close the metric gap with demo data, and approve if that is not possible.",
+          "reason": "The record: demo data could not close the gap at Stage 1 (no schema to seed until the PRD and Stage 5), so his condition was met and the gap moved into the PRD as condition C1.",
+          "quote": "do what's needed so that supabase does not pause. try fixing the gap with demo data if not possible that i approve for G1",
+          "source": "docs/travel/gates/G1.md:12"
+        },
+        {
+          "what": "After G1 the product owner decided the walkthrough is remote and people try MVP 1 on their own devices; that became a Must (REQ-10) and sent the brief back through its gate as v6.",
+          "reason": "A Must with no trace to the approved brief is a Fix finding, so the brief got the missing line before the PRD was reviewed.",
+          "quote": "",
+          "source": "docs/travel/gates/G1.md:61"
+        },
+        {
+          "what": "The product owner approved brief v6 with 4 open Checks and turned down a v7.",
+          "reason": "Five reviews of this brief each found one more small gap; an open question with an owner and a date is where a gap belongs.",
+          "quote": "approve. i agree with your recommendation",
+          "source": "docs/travel/gates/G1.md:82"
+        },
+        {
+          "what": "The product owner kept one success metric in the brief and turned down a second success metric there.",
+          "reason": "M-01 is the one number the idea is judged on.",
+          "quote": "only one success metric?",
+          "source": "docs/travel/gates/G1.md:83"
+        },
+        {
+          "what": "The trusted-record measure goes to the PRD as a second guardrail, M-03, with a target of 90% (the owner's target).",
+          "reason": "The brief's problem has two halves and M-01 measures only the wait; the brief's own risk line promised this measure.",
+          "quote": "",
+          "source": "docs/travel/gates/G1.md:84"
+        }
+      ],
+      "conditions": [
+        {
+          "id": "C1",
+          "text": "How MVP 1 shows M-01: the org report computes it from a seeded history of labeled demo trips; a unit test must equal a known value and release-gate runs it at G5.",
+          "status": "open (not marked closed in these records): carried in the PRD as REQ-09 and ST-09; on 2026-12-01 the product owner worked out the seed's measures by hand and found no difference (DEP-12)"
+        },
+        {
+          "id": "C2",
+          "text": "A-09: managers record their decision in the app instead of replying by email. Owner: the panel, asked in the walkthrough.",
+          "status": "open: carried as PRD open question Q-05, owner the panel"
+        },
+        {
+          "id": "C3",
+          "text": "Exact quotes: rules in policy/rules.yaml copy their quotes from the PDF text, not from the brief.",
+          "status": "open (not marked closed in these records): carried in REQ-04, ST-04 and the Policy flags table; the v4 PRD reviewer fetched the PDF and matched three quotes and three section names word for word"
+        }
+      ],
+      "review": "Five versions before the gate, each reviewed by a separate fresh-context agent: Fix 0 on every version; Check 3 (v1), 2 (v2), 1 (v3), 1 (v4), 1 (v5). At the gate: Ready, Fix 0, Check 1, 6 of 6 criteria. v6 (addendum): Ready, Fix 0, Check 4, 6 of 6 criteria, 3 new and 0 resolved since v5.",
+      "caveat": "Between the v6 edit and the owner's words the brief was in-review: he had accepted the new line before the review ran, and the record says a selection made before a review is not an approval of its result.",
+      "record": "docs/travel/gates/G1.md"
+    },
+    {
+      "id": "G2",
+      "name": "PRD has no Fix findings",
+      "stage": "2 Define",
+      "purpose": "A person decides on the PRD (01-prd.md: requirements, stories, acceptance criteria), drafted by write-prd and checked by review-doc, once it has no Fix findings.",
+      "decisions": [
+        {
+          "date": "2026-11-28",
+          "document": "docs/travel/01-prd.md v4",
+          "decision": "Approved as written. The 7 Checks are carried as condition C4."
+        },
+        {
+          "date": "2026-11-29",
+          "document": "docs/travel/01-prd.md v5 (addendum)",
+          "decision": "Approved. Condition C4 is closed. The 3 new Checks are carried as condition C5. No v6 before Stage 3."
+        },
+        {
+          "date": "2026-11-29",
+          "document": "docs/travel/01-prd.md v6 (addendum 2)",
+          "decision": "Approved. C5 #2 and #3 are closed. C5 #1 is held on purpose and carried as condition C6."
+        },
+        {
+          "date": "2026-11-29",
+          "document": "docs/travel/01-prd.md v7 (addendum 3)",
+          "decision": "Approved. G3 condition C1 is closed."
+        }
+      ],
+      "final_status": "approved (PRD v7); one condition still carried: C6, a known defect held on purpose for change request CR-01",
+      "final_date": "2026-11-29",
+      "owner_decided": [
+        {
+          "what": "The product owner overturned the draft rule that 'nobody decides their own request' is enforced per browser; the rule is now the reporting line, stated on seats, and a seat belongs to a window.",
+          "reason": "The draft would have forced two browser profiles for his traveler and manager windows.",
+          "quote": "Picture a real world scenario, how can the traveler and the manger be in one window? that should not be a bottleneck. rethink and revise this",
+          "source": "docs/travel/gates/G2.md:46"
+        },
+        {
+          "what": "The product owner sent back PRD v2 even though it had passed its review with 0 Fix; v3 has one-sentence stories, criteria as bullets under each story, rule detail in tables, and sections for goals, scope and how it works.",
+          "reason": "He found it wordy and confusing to read.",
+          "quote": "the prd is wordy and confusing without proper line breaks and sections ... Where's the acceptance criteria, it should be a part of every user story in listed bullet points. where's what's in scope what's out of scope",
+          "source": "docs/travel/gates/G2.md:50"
+        },
+        {
+          "what": "The product owner changed REQ-12 (change or cancel a trip) from Should to Must, after first accepting Should and then asking for the reviewer's finding in plain terms.",
+          "reason": "The Cancelled status and the trip history depend on it, and the brief puts changes in scope.",
+          "quote": "",
+          "source": "docs/travel/gates/G2.md:49"
+        },
+        {
+          "what": "The product owner overturned work sizes written at a person's typing pace (days to weeks); every size is now agent time plus owner time from a measured run, and that is a rule in log-decision.",
+          "reason": "The record gives his two questions as the reason; after the change, ADR-001's cost to reverse is about 2 hours and ADR-000's about 15 minutes.",
+          "quote": "why do some parts day or weeks to do, what is going on? · does it really take you half a day to build? … all my tokens will run out",
+          "source": "docs/travel/gates/G2.md:257"
+        },
+        {
+          "what": "The product owner chose to hold a known rare defect (AC-13.7) instead of fixing it, to be fixed after G4 as change request CR-01.",
+          "reason": "His own idea, with the maker's recommendation: the walkthrough shows a real defect, found by an independent checker, driven to resolution through the change-request path.",
+          "quote": "or we could use them as a bug and showcase how i drive a critical (rare case) bug resolution",
+          "source": "docs/travel/gates/G2.md:269"
+        }
+      ],
+      "conditions": [
+        {
+          "id": "C1-C3 (from G1)",
+          "text": "The three G1 conditions (how MVP 1 shows M-01; A-09; exact quotes from the PDF).",
+          "status": "carried in the PRD: REQ-09 and ST-09; Q-05; REQ-04, ST-04 and the Policy flags table"
+        },
+        {
+          "id": "C4",
+          "text": "The 7 Checks of the v4 review (places where a build agent would stop), plus 5 items outside the rubric.",
+          "status": "closed 2026-11-29 by PRD v5: the v5 reviewer checked each of the 7 findings and the 5 items, all closed"
+        },
+        {
+          "id": "C5",
+          "text": "The 3 Checks of the v5 review: a rare change-declined sequence (AC-13.7), two messages for a seeded trip, the free-text limit NL-16 with no value.",
+          "status": "closed 2026-11-29 by PRD v6, with one item held: #2 and #3 closed, #1 held as C6"
+        },
+        {
+          "id": "C6",
+          "text": "AC-13.7 un-marks the confirmation an approved change had replaced when a later change is declined; needed before ST-13 is built; settled in CR-01, the first change request after G4.",
+          "status": "open: CR-01 raised right after G4 as proposed; on 2026-11-30 the product owner kept CR-01 held for MVP 1 (proposed, not approved)"
+        }
+      ],
+      "review": "PRD reviews, each version by a separate fresh-context agent: v1 Fix 1, Check 20; v2 Fix 0, Check 7; v3 Fix 0, Check 11; v4 Fix 0, Check 7 (at the gate: Ready, 8 of 8 criteria, 17 of 17 requirements have a story); v5 Fix 0, Check 3; v6 Fix 0, Check 4 then 2 then 0 over 3 rounds; v7 Fix 0, Check 2 then 0 over 2 rounds. The first rule run on v1 also returned one Fix outside the table (P08, the brief was not approved yet).",
+      "caveat": "The product owner approved v4 on 2026-11-28 before its review returned; the gate closed on his words when the review came back Ready with 0 Fix. For v5 the order was review first, then approval. Ten product calls in v4, and the decisions in ADR-003 to ADR-009, were accepted as a batch or under delegation, not one by one.",
+      "record": "docs/travel/gates/G2.md"
+    },
+    {
+      "id": "G3",
+      "name": "prototype walkthrough",
+      "stage": "3 Design + prototype",
+      "purpose": "A person decides on the prototype walkthrough: the decision records (ADRs), the wireframes (one per story) and the clickable prototype, checked by review-doc.",
+      "decisions": [
+        {
+          "date": "2026-11-29",
+          "document": "02-wireframes.md v3 + 21 frames; prototype (130 screens, 52 paths); ADR-000 to ADR-009",
+          "decision": "Approved. Wireframes, prototype and ADR-001 to ADR-009 move to `status: approved`. Four conditions carry forward (below)."
+        }
+      ],
+      "final_status": "approved with four conditions (C1 and C2 closed the same day; C3 and C4 open)",
+      "final_date": "2026-11-29",
+      "owner_decided": [
+        {
+          "what": "Nothing was overturned at this gate; the product owner accepted each of the nine proposals as proposed.",
+          "reason": "The record: the checkers overturned the maker several times before the gate, and none of those needed the owner.",
+          "quote": "{\"G1\":\"OK\",\"G2\":\"OK\",\"G3\":\"OK\",\"G4\":\"OK\",\"G5\":\"OK\",\"G6\":\"OK\",\"G7\":\"OK\",\"G8\":\"OK\",\"G9\":\"OK\"}",
+          "source": "docs/travel/gates/G3.md:47"
+        },
+        {
+          "what": "Yes to a 'Copy link' button on the Invite screen, which a decision record (ADR-008) invited and PRD v6 lacked; this changed the PRD (v7).",
+          "reason": "",
+          "quote": "",
+          "source": "docs/travel/gates/G3.md:31"
+        },
+        {
+          "what": "Yes to 'Copy summary' on a Booked trip, the same summary; this changed the PRD (v7: AC-06.3 covers 'Cleared to book' or 'Booked').",
+          "reason": "",
+          "quote": "",
+          "source": "docs/travel/gates/G3.md:35"
+        },
+        {
+          "what": "A confirmation back in force after a declined change gets no label; 'Replaced' simply goes away, and the frames and prototype drop the invented 'in force' label.",
+          "reason": "",
+          "quote": "",
+          "source": "docs/travel/gates/G3.md:33"
+        },
+        {
+          "what": "The product owner accepted the ST-04 frame (each flag with a title, the guideline's words, then its section) and the layout choices before the other 20 frames were drawn.",
+          "reason": "",
+          "quote": "ok",
+          "source": "docs/travel/gates/G3.md:42"
+        }
+      ],
+      "conditions": [
+        {
+          "id": "C1",
+          "text": "PRD v7: AC-11.2 gains 'Copy link' with its two messages; AC-06.3 covers 'Booked'. Re-reviewed, back through G2 as an addendum, before G4.",
+          "status": "closed 2026-11-29: PRD v7 approved by the product owner (G2 addendum 3), fresh review Ready, Fix 0, Check 0 after two rounds; 97 to 99 criteria"
+        },
+        {
+          "id": "C2",
+          "text": "After v7: the frames and the prototype show Copy link, Copy summary on a Booked trip, the traveler's persona on 'Notice sent to manager' and no 'in force' label; coverage and rule checks rerun, before G4.",
+          "status": "closed 2026-11-29: frames and prototype updated (wireframes v4, prototype v2), rule passes and coverage rerun; no judged review was asked for by C2"
+        },
+        {
+          "id": "C3",
+          "text": "CR-01 (G2 condition C6, the held ST-13 defect) stays as planned: raised after G4, ST-13 built after it.",
+          "status": "open: CR-01 raised right after G4 as proposed; on 2026-11-30 kept held for MVP 1 (proposed, not approved)"
+        },
+        {
+          "id": "C4",
+          "text": "Open the prototype link on a phone over cellular and confirm it loads (the build machine could not), by 2026-12-02.",
+          "status": "open: carried unchanged at G4"
+        }
+      ],
+      "review": "Wireframes, 3 rounds: Fix 1, Check 5 (v1); Fix 0, Check 2 (v2); Fix 0, Check 0 (v3). Prototype, 4 rounds: Fix 1, Check 4; Fix 1, Check 3; Fix 0, Check 1; Fix 0, Check 0. ADRs: Ready, Fix 0, Check 0, 90 of 90. At the gate: wireframes Ready, 8 of 8 criteria, 21 of 21 stories with a frame, 86 of 97 criteria drawn; prototype Ready, 8 of 8 criteria, 52 paths (25 failure paths), 92 of 97 criteria walked. One fresh-context reviewer per artifact, never the session that drew or built it.",
+      "caveat": "What the record cannot show: the answer does not say whether he clicked the paths before choosing OK, and the prototype's live address was not loaded from the build machine.",
+      "record": "docs/travel/gates/G3.md"
+    },
+    {
+      "id": "G4",
+      "name": "scope and program plan locked",
+      "stage": "4 Plan MVP 1",
+      "purpose": "A person locks the MVP 1 scope and the program plan (03-mvp-slice.md, program/plan.yaml), checked by review-doc and run-program; after G4 a new requirement is a change request.",
+      "decisions": [
+        {
+          "date": "2026-11-29",
+          "document": "03-mvp-slice.md v2; program/plan.yaml; PRD v7",
+          "decision": "Approved. Scope and plan locked. The slice moves to `status: approved`. After G4 every new requirement is a change request with its impact computed by `change_impact.py`."
+        }
+      ],
+      "final_status": "approved, scope and plan locked; four conditions carried forward",
+      "final_date": "2026-11-29",
+      "owner_decided": [
+        {
+          "what": "The cut: 12 stories in, 9 out, twice the product owner's own 'about 6' guidance of 2026-11-28.",
+          "reason": "The 6 smallest break G1 condition C1 (ST-09) and the live record (ST-05), and nothing measured says 12 won't fit.",
+          "quote": "OK",
+          "source": "docs/travel/gates/G4.md:33"
+        },
+        {
+          "what": "The drop order the product owner accepted in round 1 (ST-09, then ST-05, then ST-18) was replaced after the checker's Fix: ST-18, then ST-05, and ST-09 never drops.",
+          "reason": "The reviewer's Fix: ST-09 can't drop (ST-07 and ST-20 need it, and G1 C1's fallbacks come from ST-09's own screen).",
+          "quote": "OK",
+          "source": "docs/travel/gates/G4.md:36"
+        },
+        {
+          "what": "ST-13 is held for change request CR-01 and joins MVP 1 as a 13th story only if the product owner accepts CR-01's computed impact; CR-01 was undecided at this gate.",
+          "reason": "",
+          "quote": "OK",
+          "source": "docs/travel/gates/G4.md:35"
+        },
+        {
+          "what": "UAT is run by a helper who did not build the app, named by 2026-12-01; if there is none, the product owner runs every step himself and the waiver is recorded at G5 with the reason.",
+          "reason": "He also holds the Build lead role; the fresh-context review-code records are the independent check.",
+          "quote": "OK",
+          "source": "docs/travel/gates/G4.md:40"
+        },
+        {
+          "what": "Nothing was overturned by the product owner; every proposal in the four rounds was accepted as proposed, and the checkers overturned the maker five times this stage.",
+          "reason": "The largest checker overturn is the drop order he had already approved.",
+          "quote": "",
+          "source": "docs/travel/gates/G4.md:57"
+        }
+      ],
+      "conditions": [
+        {
+          "id": "C1",
+          "text": "CR-01: decide it from change_impact.py's output and the measured forecast at MS-14, by 2026-12-01 or live in the walkthrough.",
+          "status": "open (not marked closed): on 2026-11-30 the product owner kept CR-01 held for MVP 1 (proposed, not approved); it is shown in the walkthrough as a change request"
+        },
+        {
+          "id": "C2",
+          "text": "The forecast after 3 merged stories (MS-14): measured agent time and tokens per story; if 12 won't fit, drop ST-18 then ST-05 as change requests.",
+          "status": "forecast done 2026-11-30 (mean 42 agent minutes a story): no story drops; the drop order stands, armed with times on 2026-12-02 (3:00 PM PT and 6:00 PM PT); the MS-14 record gives minutes, not tokens"
+        },
+        {
+          "id": "C3",
+          "text": "An early timeslot (before 2026-12-08) is a change request that moves the dry runs and the freeze.",
+          "status": "open: when the timeslot arrives"
+        },
+        {
+          "id": "C4",
+          "text": "The plan models UAT with 0 days: give UAT its own day, or accept the same-evening UAT knowingly, when CR-01 or the forecast is decided.",
+          "status": "open (no explicit decision in these records): the MS-14 record cites 0 days of float and 0 planned UAT days as the reason CR-01 stays held"
+        }
+      ],
+      "review": "PRD v7, 2 rounds: Fix 0, Check 2 then 0. Slice, 3 rounds: Fix 1, Check 6 (v1); Fix 1, Check 1 (v2); Fix 0, Check 1 (v2). Plan, 2 rounds: Fix 0, Check 4 then 2. At the gate: slice Ready, Fix 0, Check 5, 9 of 9 criteria; plan Ready, Fix 0, 7 of 7 criteria, check_plan Rules pass, judgments 10 of 10 kept. Computed: go-live MS-17 target and forecast 2026-12-03, On track after the owner's answers (At risk before them). The checkers overturned the maker five times.",
+      "caveat": "What the record cannot show: every answer is 'OK' to a proposal; it does not show how long he looked at each item.",
+      "record": "docs/travel/gates/G4.md"
+    },
+    {
+      "id": "G5",
+      "name": "go / no-go",
+      "stage": "6 Release",
+      "purpose": "A person decides go or no-go for the release, on the evidence that release-gate lists. The script decides nothing.",
+      "decisions": [
+        {
+          "date": "2026-12-10",
+          "document": "docs/travel/release/G5-evidence.md (computed 2026-12-10)",
+          "decision": "Go. MVP 1 is released. The owner gave the decision with the evidence incomplete and named no condition. Later the same day he wrote the waiver of the non-builder rule, with its reason."
+        }
+      ],
+      "final_status": "go; the evidence stays incomplete: 69 gap findings, all from UAT steps that have not been run",
+      "final_date": "2026-12-10",
+      "owner_decided": [
+        {
+          "what": "The owner gave the go while the evidence read incomplete (123 gap findings at that moment).",
+          "reason": "None given.",
+          "quote": "G5 go"
+        },
+        {
+          "what": "The owner accepted the waiver of the non-builder rule for the 27 UAT steps he ran himself. The slice had set that waiver in advance at G4.",
+          "reason": "No external testers are present for MVP 1.",
+          "quote": "I accept the waiver of the non-builder rule, because no external testers are present for mvp 1"
+        }
+      ],
+      "conditions": [
+        {
+          "id": "open",
+          "text": "34 UAT steps have no result, and the end-to-end pass has no date.",
+          "status": "open; owner Eugene Tarasov"
+        },
+        {
+          "id": "open",
+          "text": "The installed-app test on an iPhone and one Android phone (DEP-11).",
+          "status": "open; owner Eugene Tarasov"
+        }
+      ],
+      "review": "gate_evidence.py on 2026-12-10: release criteria met 4 of 7, RC-1 and RC-6 read gap. 123 gap findings before the waiver was written, 69 after it; the 27 steps the owner ran are shown as waived, never as met.",
+      "caveat": "The decision is dated seven days after the go-live target of 2026-12-03. The app had been in use on the live address since that day. The owner named no condition; the open items are what the evidence leaves open.",
+      "record": "docs/travel/gates/G5.md"
+    }
   ],
-  "laid_out_by": "scripts/build-site.ts"
- },
- "gates": [
-  {
-   "id": "G1",
-   "name": "problem and metric agreed",
-   "stage": "1 Frame",
-   "purpose": "A person decides whether the problem and the metric are agreed, on the brief (00-brief.md) drafted by frame-problem and checked by review-doc.",
-   "decisions": [
-    {
-     "date": "2026-11-23",
-     "document": "docs/travel/00-brief.md v5",
-     "decision": "Approved, with conditions carried into the PRD"
-    },
-    {
-     "date": "2026-11-28",
-     "document": "docs/travel/00-brief.md v6 (addendum: one new constraint line)",
-     "decision": "Approved as it stands; the 4 Checks are carried into the PRD's open questions. No v7."
-    }
-   ],
-   "final_status": "approved (brief v6 as it stands; 4 Checks carried into the PRD's open questions; conditions C1 to C3 from 2026-11-23 carried into the PRD)",
-   "final_date": "2026-11-28",
-   "owner_decided": [
-    {
-     "what": "The product owner set his own terms for approving: keep Supabase from pausing, try to close the metric gap with demo data, and approve if that is not possible.",
-     "reason": "The record: demo data could not close the gap at Stage 1 (no schema to seed until the PRD and Stage 5), so his condition was met and the gap moved into the PRD as condition C1.",
-     "quote": "do what's needed so that supabase does not pause. try fixing the gap with demo data if not possible that i approve for G1",
-     "source": "docs/travel/gates/G1.md:12"
-    },
-    {
-     "what": "After G1 the product owner decided the walkthrough is remote and people try MVP 1 on their own devices; that became a Must (REQ-10) and sent the brief back through its gate as v6.",
-     "reason": "A Must with no trace to the approved brief is a Fix finding, so the brief got the missing line before the PRD was reviewed.",
-     "quote": "",
-     "source": "docs/travel/gates/G1.md:61"
-    },
-    {
-     "what": "The product owner approved brief v6 with 4 open Checks and turned down a v7.",
-     "reason": "Five reviews of this brief each found one more small gap; an open question with an owner and a date is where a gap belongs.",
-     "quote": "approve. i agree with your recommendation",
-     "source": "docs/travel/gates/G1.md:82"
-    },
-    {
-     "what": "The product owner kept one success metric in the brief and turned down a second success metric there.",
-     "reason": "M-01 is the one number the idea is judged on.",
-     "quote": "only one success metric?",
-     "source": "docs/travel/gates/G1.md:83"
-    },
-    {
-     "what": "The trusted-record measure goes to the PRD as a second guardrail, M-03, with a target of 90% (the owner's target).",
-     "reason": "The brief's problem has two halves and M-01 measures only the wait; the brief's own risk line promised this measure.",
-     "quote": "",
-     "source": "docs/travel/gates/G1.md:84"
-    }
-   ],
-   "conditions": [
-    {
-     "id": "C1",
-     "text": "How MVP 1 shows M-01: the org report computes it from a seeded history of labeled demo trips; a unit test must equal a known value and release-gate runs it at G5.",
-     "status": "open (not marked closed in these records): carried in the PRD as REQ-09 and ST-09; on 2026-12-01 the product owner worked out the seed's measures by hand and found no difference (DEP-12)"
-    },
-    {
-     "id": "C2",
-     "text": "A-09: managers record their decision in the app instead of replying by email. Owner: the panel, asked in the walkthrough.",
-     "status": "open: carried as PRD open question Q-05, owner the panel"
-    },
-    {
-     "id": "C3",
-     "text": "Exact quotes: rules in policy/rules.yaml copy their quotes from the PDF text, not from the brief.",
-     "status": "open (not marked closed in these records): carried in REQ-04, ST-04 and the Policy flags table; the v4 PRD reviewer fetched the PDF and matched three quotes and three section names word for word"
-    }
-   ],
-   "review": "Five versions before the gate, each reviewed by a separate fresh-context agent: Fix 0 on every version; Check 3 (v1), 2 (v2), 1 (v3), 1 (v4), 1 (v5). At the gate: Ready, Fix 0, Check 1, 6 of 6 criteria. v6 (addendum): Ready, Fix 0, Check 4, 6 of 6 criteria, 3 new and 0 resolved since v5.",
-   "caveat": "Between the v6 edit and the owner's words the brief was in-review: he had accepted the new line before the review ran, and the record says a selection made before a review is not an approval of its result.",
-   "record": "docs/travel/gates/G1.md"
-  },
-  {
-   "id": "G2",
-   "name": "PRD has no Fix findings",
-   "stage": "2 Define",
-   "purpose": "A person decides on the PRD (01-prd.md: requirements, stories, acceptance criteria), drafted by write-prd and checked by review-doc, once it has no Fix findings.",
-   "decisions": [
-    {
-     "date": "2026-11-28",
-     "document": "docs/travel/01-prd.md v4",
-     "decision": "Approved as written. The 7 Checks are carried as condition C4."
-    },
-    {
-     "date": "2026-11-29",
-     "document": "docs/travel/01-prd.md v5 (addendum)",
-     "decision": "Approved. Condition C4 is closed. The 3 new Checks are carried as condition C5. No v6 before Stage 3."
-    },
-    {
-     "date": "2026-11-29",
-     "document": "docs/travel/01-prd.md v6 (addendum 2)",
-     "decision": "Approved. C5 #2 and #3 are closed. C5 #1 is held on purpose and carried as condition C6."
-    },
-    {
-     "date": "2026-11-29",
-     "document": "docs/travel/01-prd.md v7 (addendum 3)",
-     "decision": "Approved. G3 condition C1 is closed."
-    }
-   ],
-   "final_status": "approved (PRD v7); one condition still carried: C6, a known defect held on purpose for change request CR-01",
-   "final_date": "2026-11-29",
-   "owner_decided": [
-    {
-     "what": "The product owner overturned the draft rule that 'nobody decides their own request' is enforced per browser; the rule is now the reporting line, stated on seats, and a seat belongs to a window.",
-     "reason": "The draft would have forced two browser profiles for his traveler and manager windows.",
-     "quote": "Picture a real world scenario, how can the traveler and the manger be in one window? that should not be a bottleneck. rethink and revise this",
-     "source": "docs/travel/gates/G2.md:46"
-    },
-    {
-     "what": "The product owner sent back PRD v2 even though it had passed its review with 0 Fix; v3 has one-sentence stories, criteria as bullets under each story, rule detail in tables, and sections for goals, scope and how it works.",
-     "reason": "He found it wordy and confusing to read.",
-     "quote": "the prd is wordy and confusing without proper line breaks and sections ... Where's the acceptance criteria, it should be a part of every user story in listed bullet points. where's what's in scope what's out of scope",
-     "source": "docs/travel/gates/G2.md:50"
-    },
-    {
-     "what": "The product owner changed REQ-12 (change or cancel a trip) from Should to Must, after first accepting Should and then asking for the reviewer's finding in plain terms.",
-     "reason": "The Cancelled status and the trip history depend on it, and the brief puts changes in scope.",
-     "quote": "",
-     "source": "docs/travel/gates/G2.md:49"
-    },
-    {
-     "what": "The product owner overturned work sizes written at a person's typing pace (days to weeks); every size is now agent time plus owner time from a measured run, and that is a rule in log-decision.",
-     "reason": "The record gives his two questions as the reason; after the change, ADR-001's cost to reverse is about 2 hours and ADR-000's about 15 minutes.",
-     "quote": "why do some parts day or weeks to do, what is going on? · does it really take you half a day to build? … all my tokens will run out",
-     "source": "docs/travel/gates/G2.md:257"
-    },
-    {
-     "what": "The product owner chose to hold a known rare defect (AC-13.7) instead of fixing it, to be fixed after G4 as change request CR-01.",
-     "reason": "His own idea, with the maker's recommendation: the walkthrough shows a real defect, found by an independent checker, driven to resolution through the change-request path.",
-     "quote": "or we could use them as a bug and showcase how i drive a critical (rare case) bug resolution",
-     "source": "docs/travel/gates/G2.md:269"
-    }
-   ],
-   "conditions": [
-    {
-     "id": "C1-C3 (from G1)",
-     "text": "The three G1 conditions (how MVP 1 shows M-01; A-09; exact quotes from the PDF).",
-     "status": "carried in the PRD: REQ-09 and ST-09; Q-05; REQ-04, ST-04 and the Policy flags table"
-    },
-    {
-     "id": "C4",
-     "text": "The 7 Checks of the v4 review (places where a build agent would stop), plus 5 items outside the rubric.",
-     "status": "closed 2026-11-29 by PRD v5: the v5 reviewer checked each of the 7 findings and the 5 items, all closed"
-    },
-    {
-     "id": "C5",
-     "text": "The 3 Checks of the v5 review: a rare change-declined sequence (AC-13.7), two messages for a seeded trip, the free-text limit NL-16 with no value.",
-     "status": "closed 2026-11-29 by PRD v6, with one item held: #2 and #3 closed, #1 held as C6"
-    },
-    {
-     "id": "C6",
-     "text": "AC-13.7 un-marks the confirmation an approved change had replaced when a later change is declined; needed before ST-13 is built; settled in CR-01, the first change request after G4.",
-     "status": "open: CR-01 raised right after G4 as proposed; on 2026-11-30 the product owner kept CR-01 held for MVP 1 (proposed, not approved)"
-    }
-   ],
-   "review": "PRD reviews, each version by a separate fresh-context agent: v1 Fix 1, Check 20; v2 Fix 0, Check 7; v3 Fix 0, Check 11; v4 Fix 0, Check 7 (at the gate: Ready, 8 of 8 criteria, 17 of 17 requirements have a story); v5 Fix 0, Check 3; v6 Fix 0, Check 4 then 2 then 0 over 3 rounds; v7 Fix 0, Check 2 then 0 over 2 rounds. The first rule run on v1 also returned one Fix outside the table (P08, the brief was not approved yet).",
-   "caveat": "The product owner approved v4 on 2026-11-28 before its review returned; the gate closed on his words when the review came back Ready with 0 Fix. For v5 the order was review first, then approval. Ten product calls in v4, and the decisions in ADR-003 to ADR-009, were accepted as a batch or under delegation, not one by one.",
-   "record": "docs/travel/gates/G2.md"
-  },
-  {
-   "id": "G3",
-   "name": "prototype walkthrough",
-   "stage": "3 Design + prototype",
-   "purpose": "A person decides on the prototype walkthrough: the decision records (ADRs), the wireframes (one per story) and the clickable prototype, checked by review-doc.",
-   "decisions": [
-    {
-     "date": "2026-11-29",
-     "document": "02-wireframes.md v3 + 21 frames; prototype (130 screens, 52 paths); ADR-000 to ADR-009",
-     "decision": "Approved. Wireframes, prototype and ADR-001 to ADR-009 move to `status: approved`. Four conditions carry forward (below)."
-    }
-   ],
-   "final_status": "approved with four conditions (C1 and C2 closed the same day; C3 and C4 open)",
-   "final_date": "2026-11-29",
-   "owner_decided": [
-    {
-     "what": "Nothing was overturned at this gate; the product owner accepted each of the nine proposals as proposed.",
-     "reason": "The record: the checkers overturned the maker several times before the gate, and none of those needed the owner.",
-     "quote": "{\"G1\":\"OK\",\"G2\":\"OK\",\"G3\":\"OK\",\"G4\":\"OK\",\"G5\":\"OK\",\"G6\":\"OK\",\"G7\":\"OK\",\"G8\":\"OK\",\"G9\":\"OK\"}",
-     "source": "docs/travel/gates/G3.md:47"
-    },
-    {
-     "what": "Yes to a 'Copy link' button on the Invite screen, which a decision record (ADR-008) invited and PRD v6 lacked; this changed the PRD (v7).",
-     "reason": "",
-     "quote": "",
-     "source": "docs/travel/gates/G3.md:31"
-    },
-    {
-     "what": "Yes to 'Copy summary' on a Booked trip, the same summary; this changed the PRD (v7: AC-06.3 covers 'Cleared to book' or 'Booked').",
-     "reason": "",
-     "quote": "",
-     "source": "docs/travel/gates/G3.md:35"
-    },
-    {
-     "what": "A confirmation back in force after a declined change gets no label; 'Replaced' simply goes away, and the frames and prototype drop the invented 'in force' label.",
-     "reason": "",
-     "quote": "",
-     "source": "docs/travel/gates/G3.md:33"
-    },
-    {
-     "what": "The product owner accepted the ST-04 frame (each flag with a title, the guideline's words, then its section) and the layout choices before the other 20 frames were drawn.",
-     "reason": "",
-     "quote": "ok",
-     "source": "docs/travel/gates/G3.md:42"
-    }
-   ],
-   "conditions": [
-    {
-     "id": "C1",
-     "text": "PRD v7: AC-11.2 gains 'Copy link' with its two messages; AC-06.3 covers 'Booked'. Re-reviewed, back through G2 as an addendum, before G4.",
-     "status": "closed 2026-11-29: PRD v7 approved by the product owner (G2 addendum 3), fresh review Ready, Fix 0, Check 0 after two rounds; 97 to 99 criteria"
-    },
-    {
-     "id": "C2",
-     "text": "After v7: the frames and the prototype show Copy link, Copy summary on a Booked trip, the traveler's persona on 'Notice sent to manager' and no 'in force' label; coverage and rule checks rerun, before G4.",
-     "status": "closed 2026-11-29: frames and prototype updated (wireframes v4, prototype v2), rule passes and coverage rerun; no judged review was asked for by C2"
-    },
-    {
-     "id": "C3",
-     "text": "CR-01 (G2 condition C6, the held ST-13 defect) stays as planned: raised after G4, ST-13 built after it.",
-     "status": "open: CR-01 raised right after G4 as proposed; on 2026-11-30 kept held for MVP 1 (proposed, not approved)"
-    },
-    {
-     "id": "C4",
-     "text": "Open the prototype link on a phone over cellular and confirm it loads (the build machine could not), by 2026-12-02.",
-     "status": "open: carried unchanged at G4"
-    }
-   ],
-   "review": "Wireframes, 3 rounds: Fix 1, Check 5 (v1); Fix 0, Check 2 (v2); Fix 0, Check 0 (v3). Prototype, 4 rounds: Fix 1, Check 4; Fix 1, Check 3; Fix 0, Check 1; Fix 0, Check 0. ADRs: Ready, Fix 0, Check 0, 90 of 90. At the gate: wireframes Ready, 8 of 8 criteria, 21 of 21 stories with a frame, 86 of 97 criteria drawn; prototype Ready, 8 of 8 criteria, 52 paths (25 failure paths), 92 of 97 criteria walked. One fresh-context reviewer per artifact, never the session that drew or built it.",
-   "caveat": "What the record cannot show: the answer does not say whether he clicked the paths before choosing OK, and the prototype's live address was not loaded from the build machine.",
-   "record": "docs/travel/gates/G3.md"
-  },
-  {
-   "id": "G4",
-   "name": "scope and program plan locked",
-   "stage": "4 Plan MVP 1",
-   "purpose": "A person locks the MVP 1 scope and the program plan (03-mvp-slice.md, program/plan.yaml), checked by review-doc and run-program; after G4 a new requirement is a change request.",
-   "decisions": [
-    {
-     "date": "2026-11-29",
-     "document": "03-mvp-slice.md v2; program/plan.yaml; PRD v7",
-     "decision": "Approved. Scope and plan locked. The slice moves to `status: approved`. After G4 every new requirement is a change request with its impact computed by `change_impact.py`."
-    }
-   ],
-   "final_status": "approved, scope and plan locked; four conditions carried forward",
-   "final_date": "2026-11-29",
-   "owner_decided": [
-    {
-     "what": "The cut: 12 stories in, 9 out, twice the product owner's own 'about 6' guidance of 2026-11-28.",
-     "reason": "The 6 smallest break G1 condition C1 (ST-09) and the live record (ST-05), and nothing measured says 12 won't fit.",
-     "quote": "OK",
-     "source": "docs/travel/gates/G4.md:33"
-    },
-    {
-     "what": "The drop order the product owner accepted in round 1 (ST-09, then ST-05, then ST-18) was replaced after the checker's Fix: ST-18, then ST-05, and ST-09 never drops.",
-     "reason": "The reviewer's Fix: ST-09 can't drop (ST-07 and ST-20 need it, and G1 C1's fallbacks come from ST-09's own screen).",
-     "quote": "OK",
-     "source": "docs/travel/gates/G4.md:36"
-    },
-    {
-     "what": "ST-13 is held for change request CR-01 and joins MVP 1 as a 13th story only if the product owner accepts CR-01's computed impact; CR-01 was undecided at this gate.",
-     "reason": "",
-     "quote": "OK",
-     "source": "docs/travel/gates/G4.md:35"
-    },
-    {
-     "what": "UAT is run by a helper who did not build the app, named by 2026-12-01; if there is none, the product owner runs every step himself and the waiver is recorded at G5 with the reason.",
-     "reason": "He also holds the Build lead role; the fresh-context review-code records are the independent check.",
-     "quote": "OK",
-     "source": "docs/travel/gates/G4.md:40"
-    },
-    {
-     "what": "Nothing was overturned by the product owner; every proposal in the four rounds was accepted as proposed, and the checkers overturned the maker five times this stage.",
-     "reason": "The largest checker overturn is the drop order he had already approved.",
-     "quote": "",
-     "source": "docs/travel/gates/G4.md:57"
-    }
-   ],
-   "conditions": [
-    {
-     "id": "C1",
-     "text": "CR-01: decide it from change_impact.py's output and the measured forecast at MS-14, by 2026-12-01 or live in the walkthrough.",
-     "status": "open (not marked closed): on 2026-11-30 the product owner kept CR-01 held for MVP 1 (proposed, not approved); it is shown in the walkthrough as a change request"
-    },
-    {
-     "id": "C2",
-     "text": "The forecast after 3 merged stories (MS-14): measured agent time and tokens per story; if 12 won't fit, drop ST-18 then ST-05 as change requests.",
-     "status": "forecast done 2026-11-30 (mean 42 agent minutes a story): no story drops; the drop order stands, armed with times on 2026-12-02 (3:00 PM PT and 6:00 PM PT); the MS-14 record gives minutes, not tokens"
-    },
-    {
-     "id": "C3",
-     "text": "An early timeslot (before 2026-12-08) is a change request that moves the dry runs and the freeze.",
-     "status": "open: when the timeslot arrives"
-    },
-    {
-     "id": "C4",
-     "text": "The plan models UAT with 0 days: give UAT its own day, or accept the same-evening UAT knowingly, when CR-01 or the forecast is decided.",
-     "status": "open (no explicit decision in these records): the MS-14 record cites 0 days of float and 0 planned UAT days as the reason CR-01 stays held"
-    }
-   ],
-   "review": "PRD v7, 2 rounds: Fix 0, Check 2 then 0. Slice, 3 rounds: Fix 1, Check 6 (v1); Fix 1, Check 1 (v2); Fix 0, Check 1 (v2). Plan, 2 rounds: Fix 0, Check 4 then 2. At the gate: slice Ready, Fix 0, Check 5, 9 of 9 criteria; plan Ready, Fix 0, 7 of 7 criteria, check_plan Rules pass, judgments 10 of 10 kept. Computed: go-live MS-17 target and forecast 2026-12-03, On track after the owner's answers (At risk before them). The checkers overturned the maker five times.",
-   "caveat": "What the record cannot show: every answer is 'OK' to a proposal; it does not show how long he looked at each item.",
-   "record": "docs/travel/gates/G4.md"
+  "ms14": {
+    "date": "2026-11-30",
+    "decision": "No story drops today. The drop order of the slice stands, armed with a time: on 2026-12-02 at 3:00 PM PT, if ST-20 is not merged, ST-18 drops by change request",
+    "also_decided": [
+      "If ST-20 is still not merged at 6:00 PM PT on 2026-12-02, ST-05 drops too; each drop is a change request with its computed impact.",
+      "CR-01 stays held for MVP 1 (proposed, not approved): with 0 days of float and 0 planned UAT days, it would add one more hard story to 2026-12-02.",
+      "Four on-screen phrases the PRD does not fix stay as written.",
+      "A story merges as soon as a fresh review-code run reads Ready with 0 Fix; the product owner sees the story pages afterwards in a batch.",
+      "2026-12-01: the product owner worked out the seed's measures by hand and found no difference (M-01 = 1.0 business days; M-02 = 86%; M-03 = 89%).",
+      "2026-12-01: the product owner runs UAT himself; the waiver of the non-builder rule is recorded in the G5 record."
+    ],
+    "quotes": [
+      "Accept all three",
+      "Yes, merge on Ready 0 Fix",
+      "i run uat myself"
+    ],
+    "numbers": "First three merged stories, agent minutes (build + review): ST-11 31 (18 + 13, 3 review rounds), ST-10 33 (26 + 7, 2 rounds), ST-01 62 (44 + 18, 5 rounds). Mean 42 agent minutes a story. The 9 stories left: about 6.3 hours at the mean, 9.3 hours if each is like ST-01. Plan days: 2026-12-01 three stories (2.1 to 3.1 hours), 2026-12-02 six stories (4.2 to 6.2 hours).",
+    "source": "docs/travel/gates/MS-14-drop-decision.md:3-35"
   }
- ],
- "ms14": {
-  "date": "2026-11-30",
-  "decision": "No story drops today. The drop order of the slice stands, armed with a time: on 2026-12-02 at 3:00 PM PT, if ST-20 is not merged, ST-18 drops by change request",
-  "also_decided": [
-   "If ST-20 is still not merged at 6:00 PM PT on 2026-12-02, ST-05 drops too; each drop is a change request with its computed impact.",
-   "CR-01 stays held for MVP 1 (proposed, not approved): with 0 days of float and 0 planned UAT days, it would add one more hard story to 2026-12-02.",
-   "Four on-screen phrases the PRD does not fix stay as written.",
-   "A story merges as soon as a fresh review-code run reads Ready with 0 Fix; the product owner sees the story pages afterwards in a batch.",
-   "2026-12-01: the product owner worked out the seed's measures by hand and found no difference (M-01 = 1.0 business days; M-02 = 86%; M-03 = 89%).",
-   "2026-12-01: the product owner runs UAT himself; the waiver of the non-builder rule is recorded in the G5 record."
-  ],
-  "quotes": [
-   "Accept all three",
-   "Yes, merge on Ready 0 Fix",
-   "i run uat myself"
-  ],
-  "numbers": "First three merged stories, agent minutes (build + review): ST-11 31 (18 + 13, 3 review rounds), ST-10 33 (26 + 7, 2 rounds), ST-01 62 (44 + 18, 5 rounds). Mean 42 agent minutes a story. The 9 stories left: about 6.3 hours at the mean, 9.3 hours if each is like ST-01. Plan days: 2026-12-01 three stories (2.1 to 3.1 hours), 2026-12-02 six stories (4.2 to 6.2 hours).",
-  "source": "docs/travel/gates/MS-14-drop-decision.md:3-35"
- }
 }

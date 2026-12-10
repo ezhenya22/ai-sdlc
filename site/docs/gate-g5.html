@@ -1,0 +1,70 @@
+<!doctype html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gate G5: go / no-go · travel · AI-SDLC</title><meta name="description" content="An AI-assisted software development lifecycle, the skills that power it, and one app built with it.">
+<link rel="stylesheet" href="../../site/site.css"><link rel="stylesheet" href="../../site/phone.css"></head><body>
+<div id="prog"></div>
+<header class="band slim"><div class="in">
+<div class="bar"><a class="logo" href="../../index.html"><i></i>AI-SDLC</a><span class="rule"></span><span class="kick">AI-SDLC · Decisions</span><span class="asof">As of 10 Dec 2026</span><span class="by">Eugene Tarasov</span>
+<div class="theme" role="group" aria-label="Theme"><button type="button" data-t="auto">Auto</button><button type="button" data-t="light">Day</button><button type="button" data-t="dark">Night</button></div></div>
+<h1>Gate G5: go / no-go · travel</h1>
+</div></header>
+<nav class="tabs" aria-label="Pages"><div class="in"><a href="../../index.html"><b>Overview</b><small>One page</small></a><a href="../../site/app.html"><b>Product</b><small>Turn it by hand</small></a><a href="../../site/lifecycle.html"><b>Lifecycle</b><small>Timeline, charts</small></a><a href="../../site/skills.html"><b>Skills</b><small>Make and check</small></a><a href="../../site/docs/index.html" aria-current="page"><b>Documents</b><small>PRD, records</small></a><a href="../../site/how-i-decide.html"><b>Decisions</b><small>Gates, doors</small></a><a href="../../site/architecture.html"><b>Architecture</b><small>One board</small></a><a href="../../program/dashboard/index.html"><b>Program</b><small>Critical path</small></a><a href="../../site/present/index.html"><b>Deck</b><small>Walkthrough</small></a></div></nav>
+<main><div class="doc"><aside class="toc" aria-label="Contents"><details open><summary>Contents · 6 sections</summary><div class="tochead"><input type="search" placeholder="Filter sections" aria-label="Filter sections"></div><a class="l2" href="#the-owner-39-s-words" title="The owner&amp;#39;s words">The owner&#39;s words</a><a class="l2" href="#waiver-of-the-non-builder-rule" title="Waiver of the non-builder rule">Waiver of the non-builder rule</a><a class="l2" href="#the-evidence-as-he-had-it" title="The evidence as he had it">The evidence as he had it</a><a class="l2" href="#what-the-owner-decided-or-overturned" title="What the owner decided or overturned">What the owner decided or overturned</a><a class="l2" href="#conditions-carried-forward" title="Conditions carried forward">Conditions carried forward</a><a class="l2" href="#caveat" title="Caveat">Caveat</a></details></aside>
+<article><div class="meta"><span class="chip">3 min read</span><a class="chip" href="https://github.com/ezhenya22/ai-sdlc/blob/main/docs/travel/gates/G5.md">Source: docs/travel/gates/G5.md</a></div>
+<div class="inshort"><p class="kicker">Gate record · G5</p><p class="doch">Gate G5: go / no-go · travel</p><p><b>What this is.</b> The record of gate G5: the point where a person decides go or no-go for the release, on the evidence a script lists.</p><p><b>Decided.</b> 10 Dec 2026, by Eugene Tarasov, the product owner. Go. MVP 1 is released. The owner gave the decision with the evidence incomplete and named no condition. Later the same day he wrote the waiver of the non-builder rule, with its reason.</p><p><b>One call I made here.</b> Gave the go with the evidence incomplete and every gap listed. I ran 27 test steps myself, under a waiver set in advance at G4.</p><p><b>Where it stands.</b> Go; the evidence stays incomplete: 69 gap findings, all from UAT steps that have not been run.</p><p><b>How to read it.</b> In the review lines, a Fix means the gate should send the work back, and a Check is worth a second look before the gate.</p></div><p>Written in a session from the product owner&#39;s own words. release-gate never writes this file.</p>
+<div class="tw"><table><tr><th></th><th></th></tr>
+<tr><td>Date</td><td>2026-12-10</td></tr>
+<tr><td>Decided by</td><td>Eugene Tarasov (product owner)</td></tr>
+<tr><td>Evidence at the gate</td><td><a class="file" href="../../site/docs/g5-evidence.html"><code>docs/travel/release/G5-evidence.md</code></a>, computed on 2026-12-10 before this record existed: Evidence incomplete: 123 gaps · release criteria met 4 of 7 · gap 2 · waived 0 · rollout (X1) met · stories counted 12</td></tr>
+<tr><td>Decision</td><td><strong>Go.</strong> MVP 1 is released. The owner gave the decision with the evidence incomplete and named no condition. Later the same day he wrote the waiver of the non-builder rule, with its reason (below).</td></tr></table></div>
+<h2 id="the-owner-39-s-words"><a class="anchor" href="#the-owner-39-s-words" aria-label="Link to this section">#</a>The owner&#39;s words</h2>
+<blockquote>
+<p>&quot;G5 go&quot;</p>
+</blockquote>
+<p>Those two words are all he said at the gate. He typed them in the session of 2026-12-10, after being told that the
+decision could be given that day, and after being asked for two or three sentences on three points: go or no-go, that
+he ran the hands-on steps himself, and what he accepts as not done yet. He answered the first point only. Later the
+same day he wrote the waiver, which has its own section below.</p>
+<h2 id="waiver-of-the-non-builder-rule"><a class="anchor" href="#waiver-of-the-non-builder-rule" aria-label="Link to this section">#</a>Waiver of the non-builder rule</h2>
+<blockquote>
+<p>&quot;I accept the waiver of the non-builder rule, because no external testers are present for mvp 1&quot;</p>
+</blockquote>
+<p>Typed by Eugene Tarasov in the session of 2026-12-10, after the go, and kept here letter for letter. He typed it twice
+that day; this is the second wording, which he gave to replace the first. It covers the UAT
+steps he ran himself: he also holds the Build lead role (WS-02), so he counts as a builder. The slice set this waiver
+in advance at G4 (2026-11-29, its sixth release criterion), and the fresh-context review-code records stand as the
+independent check.</p>
+<h2 id="the-evidence-as-he-had-it"><a class="anchor" href="#the-evidence-as-he-had-it" aria-label="Link to this section">#</a>The evidence as he had it</h2>
+<p>From <code>gate_evidence.py --app travel --today 2026-12-10</code>, run before this record was written:</p>
+<div class="tw"><table><tr><th>Release criterion</th><th>Verdict</th><th>Gap findings</th></tr>
+<tr><td>RC-1 UAT passes</td><td>gap</td><td>123 (shared with RC-6)</td></tr>
+<tr><td>RC-2 the trace reads 12 of 12</td><td>met</td><td>0</td></tr>
+<tr><td>RC-3 the M-01 unit test</td><td>met (checked parts)</td><td>0</td></tr>
+<tr><td>RC-4 infra readiness, 12 of 12</td><td>met</td><td>0</td></tr>
+<tr><td>RC-5 Playwright and the accessibility scan</td><td>met (checked parts)</td><td>0</td></tr>
+<tr><td>RC-6 the owner runs UAT when no helper is named</td><td>gap</td><td>123 (the same findings)</td></tr>
+<tr><td>RC-7 go / no-go</td><td>owner decides</td><td>0</td></tr></table></div>
+<p>The 123 findings, by rule:</p>
+<ul>
+<li>61 · no passing UAT step for an acceptance criterion (one per step of the plan).</li>
+<li>34 · the step&#39;s result is blank: it was not run.</li>
+<li>27 · the step was run by Eugene Tarasov, who built the app, and no G5 record gave him leave to.</li>
+<li>1 · the end-to-end pass has no date.</li>
+</ul>
+<h2 id="what-the-owner-decided-or-overturned"><a class="anchor" href="#what-the-owner-decided-or-overturned" aria-label="Link to this section">#</a>What the owner decided or overturned</h2>
+<div class="tw"><table><tr><th>What the evidence said</th><th>What the owner decided</th><th>His words or his reason</th></tr>
+<tr><td>Evidence incomplete: 123 gaps; RC-1 and RC-6 read gap</td><td>Go</td><td>&quot;G5 go&quot;. No reason given</td></tr></table></div>
+<h2 id="conditions-carried-forward"><a class="anchor" href="#conditions-carried-forward" aria-label="Link to this section">#</a>Conditions carried forward</h2>
+<p>None stated by the owner. What the evidence leaves open, so that nobody reads this gate as clean:</p>
+<ul>
+<li>34 UAT steps have no result, and the end-to-end pass has no date. Owner: Eugene Tarasov.</li>
+<li>The 27 steps he ran are counted as waived, never as met: he built the app, and his waiver above is what lets
+them count at all.</li>
+<li>The installed-app test on an iPhone and one Android phone (DEP-11). Owner: Eugene Tarasov.</li>
+</ul>
+<h2 id="caveat"><a class="anchor" href="#caveat" aria-label="Link to this section">#</a>Caveat</h2>
+<p>The app has been in use on the live address since 2026-12-03. This decision is dated seven days after the go-live
+target, and the program plan shows that slip.</p>
+</article></div></main>
+<footer><span><b>As of 10 Dec 2026</b></span><span>Source of truth: <a href="https://github.com/ezhenya22/ai-sdlc">the repository</a>. Pages are generated from its files by <code>scripts/build-site.ts</code>.</span><span>Eugene Tarasov</span><span class="sp">Independent work, not affiliated with Walmart.</span></footer>
+<script src="../../site/site.js"></script><script src="../../site/phone.js"></script>
+</body></html>

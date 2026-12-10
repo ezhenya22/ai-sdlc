@@ -161,6 +161,7 @@ milestones:
     workstream: WS-01
     owner: Product owner
     date: 2026-12-03
+    done: 2026-12-10    # the owner's words: "G5 go" (docs/travel/gates/G5.md)
     after: [MS-15, MS-22]
     gate: G5
   - id: MS-17
@@ -168,6 +169,7 @@ milestones:
     workstream: WS-03
     owner: Platform operations lead
     date: 2026-12-03
+    done: 2026-12-10    # the owner's go at G5 (docs/travel/gates/G5.md, 2026-12-10); the app has been deployed at this address since 2026-12-03
     after: [MS-16]
   - id: MS-18
     title: QR code scanned from a video-call screen share by a second device (dry run 1)
@@ -185,13 +187,13 @@ milestones:
     title: Panel walkthrough held at the confirmed timeslot
     workstream: WS-05
     owner: Panel lead
-    date: 2026-12-11
+    date: 2026-12-14    # was 2026-12-11; moved 2026-12-07 by the panel's recruiter (the panel lead's availability); the owner accepted the new slot 2026-12-07
     after: [MS-19]
   - id: MS-21
     title: M-01 shown to the panel from the live room's org report
     workstream: WS-01
     owner: Product owner
-    date: 2026-12-11
+    date: 2026-12-14    # was 2026-12-11; moves with MS-20 (the walkthrough, moved 2026-12-07 by the panel's recruiter)
     after: [MS-20]
   - id: MS-22
     title: Rollout written (05-rollout.md, pilot and rollback, go / no-go thresholds) with 0 Fix
@@ -270,7 +272,7 @@ dependencies:
     promise: 2026-12-05
     status: resolved
     resolved: 2026-12-05
-    note: "freeze_from set 2026-12-05 to 2026-12-10 2:00 PM Central, 24 hours before the walkthrough; docs/travel/infra/release-freeze.md."
+    note: "freeze_from is 2026-12-13 1:00 PM Central (Sunday), 24 hours before the walkthrough on 2026-12-14; changed 2026-12-09 on the owner's word after the walkthrough moved. It was set 2026-12-05 to 2026-12-10 2:00 PM Central, for the 2026-12-11 slot; docs/travel/infra/release-freeze.md."
     blocks: [MS-16, MS-20]
   - id: DEP-09
     from: WS-01
@@ -316,7 +318,7 @@ dependencies:
     promise: 2026-12-05
     status: resolved
     resolved: 2026-12-05
-    note: "Confirmed 2026-12-05 by calendar invite, read by the owner: Friday 2026-12-11, 2:00 to 4:00 PM Central."
+    note: "Monday 2026-12-14, 1:00 to 3:00 PM Central, on Zoom: the owner accepted this slot 2026-12-07. It was Friday 2026-12-11, 2:00 to 4:00 PM Central (confirmed 2026-12-05 by calendar invite, read by the owner); moved 2026-12-07 by the panel's recruiter because of the panel lead's availability."
     blocks: [MS-20]
 
   - id: DEP-14
@@ -350,7 +352,7 @@ change_requests:
     title: "Show the travel rules while the traveler fills the request, and a line of help under each field that needs explaining (the owner at UAT step 17, 2026-12-03: 'these tips should show for traveler during booking so that the know what is allowed and what is not allowed..basically know the rules. It is also not clear what is cost saving..therefore make sure to add info below fields that require explanation')"
     raised_by: Product owner
     raised: 2026-12-05
-    status: withdrawn    # deferred by the owner until after the walkthrough: accepted 2026-12-05, then deferred the same day once the walkthrough was confirmed for 2026-12-11, to keep the days for rehearsal. Nothing was built; the live app is unchanged. To be raised again after the walkthrough.
+    status: withdrawn    # deferred by the owner until after the walkthrough: accepted 2026-12-05, then deferred the same day once the walkthrough was confirmed for 2026-12-11 (moved 2026-12-07 to 2026-12-14), to keep the days for rehearsal. Nothing was built; the live app is unchanged. To be raised again after the walkthrough.
     decided_by: Product owner
     decided: 2026-12-05
     changes:

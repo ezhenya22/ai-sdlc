@@ -1,14 +1,15 @@
 {
  "schema": "run-program/snapshot/1",
- "built": "2026-12-05",
- "plan_sha1": "a7c7602908a9",
+ "built": "2026-12-10",
+ "plan_sha1": "ebbd2aa4b529",
  "status": "Off track",
  "go_live": {
   "target": "2026-12-03",
-  "forecast": "2026-12-05"
+  "forecast": "2026-12-10"
  },
  "critical_path": [
-  "DEP-08",
+  "DEP-05",
+  "MS-15",
   "MS-16",
   "MS-17"
  ],
@@ -84,37 +85,37 @@
    "open": false
   },
   "MS-15": {
-   "forecast": "2026-12-05",
+   "forecast": "2026-12-10",
    "done": null,
    "open": false
   },
   "MS-16": {
-   "forecast": "2026-12-05",
-   "done": null,
+   "forecast": "2026-12-10",
+   "done": "2026-12-10",
    "open": false
   },
   "MS-17": {
-   "forecast": "2026-12-05",
-   "done": null,
+   "forecast": "2026-12-10",
+   "done": "2026-12-10",
    "open": false
   },
   "MS-18": {
-   "forecast": "2026-12-08",
+   "forecast": "2026-12-13",
    "done": null,
    "open": false
   },
   "MS-19": {
-   "forecast": "2026-12-09",
+   "forecast": "2026-12-14",
    "done": null,
    "open": false
   },
   "MS-20": {
-   "forecast": "2026-12-13",
+   "forecast": "2026-12-21",
    "done": null,
    "open": false
   },
   "MS-21": {
-   "forecast": "2026-12-13",
+   "forecast": "2026-12-21",
    "done": null,
    "open": false
   },
@@ -204,17 +205,16 @@
   "G1": "2026-11-23",
   "G2": "2026-11-28",
   "G3": "2026-11-29",
-  "G4": "2026-11-29"
+  "G4": "2026-11-29",
+  "G5": "2026-12-10"
  },
  "attention": [
   "DEP-11:overdue",
   "MS-15:overdue",
-  "MS-16:overdue",
-  "MS-17:overdue",
-  "MS-18:due in 14 days",
-  "MS-19:due in 14 days",
+  "MS-18:overdue",
+  "MS-19:overdue",
   "MS-20:due in 14 days",
   "MS-21:due in 14 days"
  ],
- "confirms_open": 28
+ "confirms_open": 21
 }
