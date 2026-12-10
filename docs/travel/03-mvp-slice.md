@@ -103,8 +103,8 @@ with AC-04.3 marked "closes with ST-03" until then, and both stories' traces rea
 ## Risks
 | Risk | Owner | Mitigation |
 |---|---|---|
-| No story has been built yet, so nothing measured says 12 stories fit before the MVP 1 date (2026-12-03) | Product owner | The forecast after the first 3 merged stories, and the drop order above, agreed before the build |
-| The Stage 5 skills (`build-story`, `review-code`, `release-gate`) are not built yet (the owner's go came 2026-11-30) | Product owner | DEP-01 in the program plan, needed before story 1; built in a parallel session in a git worktree (`sdlc/prompts/05a-build-skills.md`); if it slips, ST-11 slips with it |
+| When this slice was approved, no story had been built, so nothing measured said 12 stories would fit before the MVP 1 date (2026-12-03) | Product owner | The forecast after the first 3 merged stories, and the drop order above, agreed before the build |
+| When this slice was approved, the Stage 5 skills (`build-story`, `review-code`, `release-gate`) were not built yet (the owner's go came 2026-11-30) | Product owner | DEP-01 in the program plan, needed before story 1; built in a parallel session in a git worktree (`sdlc/prompts/05a-build-skills.md`); if it slips, ST-11 slips with it |
 | On some phones the seat does not survive into the installed app (Q-13) | Product owner | The installed-app test on an iPhone and one Android phone by 2026-12-02; if it fails, AC-18.5 is shown in the browser only and the install card says so |
 | The panel's own connection drops during the walkthrough, and ST-21 waits | Product owner | The second window on the presenter's screen and the recording; a fixed place with solid internet for panel day (confirm — Eugene Tarasov, by 2026-12-04) |
 | More guests join at once than the free hosting plan or the per-network-address guest cap allows (Q-12, Q-20), or the panel needs more than the 24 seats one room holds (NL-17) | Platform operations lead | The caps test (`caps.test.ts`) runs at the room's maximum, 24 seats, before G5 (DEP-05; owner's decision, 2026-11-30); the panel size (Q-20) confirms it fits, and a larger panel shares seats on the presenter's screen instead of opening a second room |
@@ -129,7 +129,17 @@ with AC-04.3 marked "closes with ST-03" until then, and both stories' traces rea
 - Go / no-go at G5: Eugene Tarasov (product owner).
 
 ## UAT plan
-Some criteria cannot be walked in full on a screen in MVP 1, and their steps say so: a precondition needs a story that waits (AC-02.2 needs ST-08; AC-03.7 needs ST-13 or ST-19; the Cancelled and "Notice sent to manager" cases of AC-03.5, AC-05.2, AC-06.1 and AC-06.5), a build or release check with no screen (AC-04.4, AC-09.3, AC-09.6), a condition a tester cannot set up by hand (AC-10.6, AC-10.7, AC-11.4), a browser that will not refuse a copy on demand (AC-06.4, AC-11.6), a request sent straight to the server (AC-20.4), or a permission row whose screen waits (nine rows of AC-20.1, step 49), and AC-03.4 and AC-03.6 rely on CI for the case a tester cannot time by hand. For those, the tester reads the named test in the CI report or runs `npx vitest run app/tests/security`. The criteria stay in the slice: they are built and tested as written, so the stories that wait come back without a rewrite.
+Some criteria cannot be walked in full on a screen in MVP 1, and their steps say so. For those, the tester reads the named test in the CI report or runs `npx vitest run app/tests/security`. The reasons, with the criteria each one covers:
+
+- A precondition needs a story that waits: AC-02.2 needs ST-08; AC-03.7 needs ST-13 or ST-19; the Cancelled and "Notice sent to manager" cases of AC-03.5, AC-05.2, AC-06.1 and AC-06.5.
+- A build or release check has no screen: AC-04.4, AC-09.3, AC-09.6.
+- A tester cannot set the condition up by hand: AC-10.6, AC-10.7, AC-11.4.
+- A browser will not refuse a copy on demand: AC-06.4, AC-11.6.
+- The request is sent straight to the server: AC-20.4.
+- A permission row's screen waits: nine rows of AC-20.1 (step 49).
+- A tester cannot time the case by hand, so it relies on CI: AC-03.4 and AC-03.6.
+
+The criteria stay in the slice: they are built and tested as written, so the stories that wait come back without a rewrite.
 
 | Step | AC | What the tester does and sees | Run by |
 |---|---|---|---|
@@ -204,7 +214,7 @@ same size, or defer it). Engineers are never asked to absorb it silently.
 
 | Id | Change | Critical-path impact | Decision |
 |---|---|---|---|
-| CR-01 | Fix the declined-change defect (G2 condition C6) and build ST-13 in MVP 1 as MS-23, after ST-07 and before UAT | `change_impact.py`, 2026-11-30: go-live 2026-12-03 → 2026-12-03 (no change), 1 milestone moves (MS-23 new); UAT has 0 planned days, so ST-13's criteria join the same evening (G4 record, C4) | Proposed; the owner decides after the forecast at MS-14 (G4 condition C1) |
+| CR-01 | Fix the declined-change defect (G2 condition C6) and build ST-13 in MVP 1 as MS-23, after ST-07 and before UAT | Computed by `change_impact.py` on 2026-11-30: go-live stays 2026-12-03 (no change), and 1 milestone moves (MS-23, new). UAT has 0 planned days, so ST-13's criteria join the same evening (G4 record, C4) | Proposed; the owner decides after the forecast at MS-14 (G4 condition C1) |
 
 ## Open questions
 | Question | Owner | Answer by |

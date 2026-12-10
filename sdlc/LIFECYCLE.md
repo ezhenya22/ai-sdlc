@@ -42,6 +42,12 @@ stage. It has to work for both.
 | 6 | Release | — | `release-gate` | **G5** go / no-go | UAT record, release report, trace matrix, `05-rollout.md` |
 | ⇣ | Program rail (every stage) | `plan-program` | `run-program` | change requests after G4 | dashboard (exec · eng lead · owner), nudge digests |
 
+**Fix and Check.** A checker grades every finding. A **Fix** means the gate should send the work back. A **Check** is
+worth a second look before the gate. "G2 PRD has no Fix findings" means the review found nothing that sends the PRD back.
+
+**The last row is not a stage.** The program rail runs beside all six stages: `plan-program` writes the program plan
+and `run-program` checks it. See "The program rail" below.
+
 **What a gate records.** The decider's own words, the review at the gate, the conditions carried forward, and **what the
 owner decided or overturned** against the draft, each with the reason. If the owner accepted a draft unchanged, the
 record says so in those words. A gate where the person only clicked "approve" is visible as exactly that.

@@ -396,7 +396,7 @@ const GATE_PLAIN: Record<string, string> = {
 };
 /** The core documents in two or three plain sentences. Each fact is copied from the document it describes
  *  (checked against the file on 2026-12-09); the page under it is the record and is not rewritten. */
-const IN_SHORT: Record<string, { what: string; first?: string }> = JSON.parse(readFileSync(join(ROOT, 'site/data/in-short.json'), 'utf8')).docs;
+const IN_SHORT: Record<string, { what: string; first?: string; note?: string }> = JSON.parse(readFileSync(join(ROOT, 'site/data/in-short.json'), 'utf8')).docs;
 /** "In short": what a document is and what it settled, for a reader who opens it cold. Gates and design decisions are
  *  laid out from the same extracted data as the Decisions page; prompts get one fixed line. */
 function inShort(d: Data, n: string): string {
@@ -405,7 +405,8 @@ function inShort(d: Data, n: string): string {
   if (g) return line('What this is.', `The record of gate ${g.id}: ${GATE_PLAIN[g.id] ?? g.name}.`) +
     line('Decided.', `${dmy(g.decisions?.[0]?.date ?? g.final_date)}, by Eugene Tarasov, the product owner. ${g.decisions?.[0]?.decision ?? ''}`) +
     (d.thread.gate_lines?.[g.id] ? line('One call I made here.', d.thread.gate_lines[g.id]) : '') +
-    line('Where it stands.', String(g.final_status ?? '').replace(/^./, (c: string) => c.toUpperCase()) + '.');
+    line('Where it stands.', String(g.final_status ?? '').replace(/^./, (c: string) => c.toUpperCase()) + '.') +
+    line('How to read it.', 'In the review lines, a Fix means the gate should send the work back, and a Check is worth a second look before the gate.' + (g.id === 'G3' ? ' In this record, G1 to G9 number the nine questions the owner answered. They are not gates.' : ''));
   if (n.startsWith('gate-ms')) { const m = d.gates.ms14 ?? {}; return line('What this is.', 'A milestone decision, not a gate: after the first three stories merged, their measured time forecast the other nine, and the owner decided whether any story had to drop from the first release.') + line('Decided.', `${dmy(m.date)}. ${m.decision ?? ''}.`); }
   const a = (d.adrs.adrs as any[]).find((x) => String(x.id).toLowerCase() === n);
   if (a) return line('What this is.', `Design decision ${a.id}, one of ${(d.adrs.adrs as any[]).length}. ${(a.options ?? []).length} options were compared.`) +
@@ -414,7 +415,9 @@ function inShort(d: Data, n: string): string {
     line(/one/i.test(a.door) ? 'A one-way door:' : 'A two-way door:', `${/one/i.test(a.door) ? 'costly to reverse, so it was decided slowly, on evidence.' : 'cheap to reverse, so it was decided fast.'} To reverse it: ${a.cost_to_reverse}.`);
   if (n.startsWith('prompt-')) return line('What this is.', 'The prompt that started this piece of work, saved word for word. It is evidence of how the work was asked for. It was written for an AI agent, so it does not read like a report.');
   const s = IN_SHORT[n];
-  return s ? line('What this is.', s.what) + (s.first ? line('Read first:', s.first) : '') : '';
+  // the counts of the hands-on record are computed, so the sentence can't go stale when more steps are run
+  const fillIn = (t: string) => t.replace('{uat_pass}', String(d.numbers.uat.pass)).replace('{uat_total}', String(d.numbers.uat.total));
+  return s ? line('What this is.', fillIn(s.what)) + (s.first ? line('Read first:', s.first) : '') + (s.note ? line('Good to know.', s.note) : '') : '';
 }
 
 export function docs(d: Data, workflowsSource: string): { pages: Record<string, string>; rendered: Doc[] } {

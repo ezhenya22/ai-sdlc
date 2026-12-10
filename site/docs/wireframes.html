@@ -9,8 +9,8 @@
 </div></header>
 <nav class="tabs" aria-label="Pages"><div class="in"><a href="../../index.html"><b>Overview</b><small>One page</small></a><a href="../../site/app.html"><b>Product</b><small>Turn it by hand</small></a><a href="../../site/lifecycle.html"><b>Lifecycle</b><small>Timeline, charts</small></a><a href="../../site/skills.html"><b>Skills</b><small>Make and check</small></a><a href="../../site/docs/index.html" aria-current="page"><b>Documents</b><small>PRD, records</small></a><a href="../../site/how-i-decide.html"><b>Decisions</b><small>Gates, doors</small></a><a href="../../site/architecture.html"><b>Architecture</b><small>One board</small></a><a href="../../program/dashboard/index.html"><b>Program</b><small>Critical path</small></a><a href="../../site/present/index.html"><b>Deck</b><small>Walkthrough</small></a></div></nav>
 <main><div class="doc"><aside class="toc" aria-label="Contents"><details open><summary>Contents · 26 sections</summary><div class="tochead"><input type="search" placeholder="Filter sections" aria-label="Filter sections"></div><a class="l2" href="#summary" title="Summary">Summary</a><a class="l2" href="#coverage" title="Coverage">Coverage</a><a class="l2" href="#frames" title="Frames">Frames</a><a class="l3" href="#ST-01" title="ST-01 — Request a trip">ST-01 — Request a trip</a><a class="l3" href="#ST-02" title="ST-02 — Know whether I wait or can book">ST-02 — Know whether I wait or can book</a><a class="l3" href="#ST-03" title="ST-03 — Decide a request">ST-03 — Decide a request</a><a class="l3" href="#ST-04" title="ST-04 — See policy flags with their source">ST-04 — See policy flags with their source</a><a class="l3" href="#ST-05" title="ST-05 — Follow my trip without asking">ST-05 — Follow my trip without asking</a><a class="l3" href="#ST-06" title="ST-06 — Hand the cleared trip to the agency">ST-06 — Hand the cleared trip to the agency</a><a class="l3" href="#ST-07" title="ST-07 — Record the agency&amp;#39;s confirmation">ST-07 — Record the agency&#39;s confirmation</a><a class="l3" href="#ST-08" title="ST-08 — Set my org&amp;#39;s rule">ST-08 — Set my org&#39;s rule</a><a class="l3" href="#ST-09" title="ST-09 — See my org&amp;#39;s numbers">ST-09 — See my org&#39;s numbers</a><a class="l3" href="#ST-10" title="ST-10 — Join from my own device">ST-10 — Join from my own device</a><a class="l3" href="#ST-11" title="ST-11 — Open a room and invite others">ST-11 — Open a room and invite others</a><a class="l3" href="#ST-12" title="ST-12 — Keep model spend capped">ST-12 — Keep model spend capped</a><a class="l3" href="#ST-13" title="ST-13 — Change a trip">ST-13 — Change a trip</a><a class="l3" href="#ST-14" title="ST-14 — Describe my trip in a sentence">ST-14 — Describe my trip in a sentence</a><a class="l3" href="#ST-15" title="ST-15 — Paste the agency&amp;#39;s reply">ST-15 — Paste the agency&#39;s reply</a><a class="l3" href="#ST-16" title="ST-16 — Know when a booking cost more">ST-16 — Know when a booking cost more</a><a class="l3" href="#ST-17" title="ST-17 — Comment on a notice">ST-17 — Comment on a notice</a><a class="l3" href="#ST-18" title="ST-18 — Come back to my seat">ST-18 — Come back to my seat</a><a class="l3" href="#ST-19" title="ST-19 — Cancel a trip">ST-19 — Cancel a trip</a><a class="l3" href="#ST-20" title="ST-20 — Be refused what my seat may not do">ST-20 — Be refused what my seat may not do</a><a class="l3" href="#ST-21" title="ST-21 — Know when my screen is not live">ST-21 — Know when my screen is not live</a><a class="l2" href="#design-notes" title="Design notes">Design notes</a><a class="l2" href="#open-questions" title="Open questions">Open questions</a></details></aside>
-<article><div class="meta"><span class="chip">Version: 4</span><span class="chip ok">Status: approved</span><span class="chip">Owner: Eugene Tarasov (product owner)</span><span class="chip">32 min read</span><span class="chip">21 linked ids</span><a class="chip" href="https://github.com/ezhenya22/ai-sdlc/blob/main/docs/travel/02-wireframes.md">Source: docs/travel/02-wireframes.md</a></div>
-<div class="inshort"><p class="kicker">Wireframes</p><p class="doch">Business travel requests: wireframes</p><p><b>What this is.</b> The low-fidelity wireframes: one frame per story, 21 frames for 21 stories, drawn as phone screens. They show 88 of the 99 acceptance criteria, and the other 11 are listed as not shown, each with a reason. The owner answered all six open questions at gate G3 on 29 Nov 2026.</p><p><b>Read first:</b> &quot;Summary&quot;. It gives the counts and says to look at ST-04 first.</p></div><p>2026-11-29: G3 condition C2 (PRD v7: AC-11.2, AC-11.5, AC-11.6, AC-06.3; G3 decisions G4 and G5)</p>
+<article><div class="meta"><span class="chip">Version: 4</span><span class="chip ok">Status: approved</span><span class="chip">Owner: Eugene Tarasov (product owner)</span><span class="chip">33 min read</span><span class="chip">21 linked ids</span><a class="chip" href="https://github.com/ezhenya22/ai-sdlc/blob/main/docs/travel/02-wireframes.md">Source: docs/travel/02-wireframes.md</a></div>
+<div class="inshort"><p class="kicker">Wireframes</p><p class="doch">Business travel requests: wireframes</p><p><b>What this is.</b> The low-fidelity wireframes: one frame per story, 21 frames for 21 stories, drawn as phone screens. They show 88 of the 99 acceptance criteria, and the other 11 are listed as not shown, each with a reason. The owner answered all six open questions at gate G3 on 29 Nov 2026.</p><p><b>Read first:</b> &quot;Summary&quot;. It gives the counts and says to look at ST-04 first.</p></div><p>This version was updated on 2026-11-29, after gate G3, to meet that gate&#39;s condition C2: the frames now match PRD v7, in which the criteria AC-11.2, AC-11.5, AC-11.6 and AC-06.3 changed, and they apply G3 decisions G4 and G5. Here &quot;G4&quot; and &quot;G5&quot; are the numbers of two decisions taken at gate G3, not gates.</p>
 <h2 id="summary"><a class="anchor" href="#summary" aria-label="Link to this section">#</a>Summary</h2>
 <p>21 stories, 21 frames, one per story, each a set of phone states at 390 x 844 in grayscale and the system font. Every
 acceptance criterion of PRD v7 is drawn or listed as not drawn with its reason; the table below is counted by the
@@ -83,7 +83,12 @@ settle content and flow, not visual design.</p>
 <h3 id="ST-04"><a class="anchor" href="#ST-04" aria-label="Link to this section">#</a>ST-04 — See policy flags with their source</h3>
 <ul>
 <li>Frame: <a class="file" href="../../docs/travel/wireframes/ST-04-policy-flags-with-source.html"><code>wireframes/ST-04-policy-flags-with-source.html</code></a> (the walkthrough&#39;s golden thread; drawn first and shown to the owner, who said &quot;ok&quot;)</li>
-<li>State 1 (AC-04.1): the manager opens Avery&#39;s London trip (Business, longest segment 8 h, no cost saving, a non-US government official, start 2026-12-08 submitted 2026-11-29). Three flags, each with the words of its PF row: &quot;Business class&quot; with &quot;Business Class travel may only be booked if the flight time on the longest segment is greater than 9 hours or if there is a cost saving.&quot;; the government-official words with &quot;This app flags it and does not decide it&quot;; and &quot;14 days is a sample threshold. SAMPLE: configurable, not Walmart policy&quot;, &quot;The guidelines give no number here. They say:&quot;, &quot;Generally, airfare increases significantly closer to the travel date.&quot; Each shows its section. Approve and Decline stay open.</li>
+<li>State 1 (AC-04.1): the manager opens Avery&#39;s London trip (Business, longest segment 8 h, no cost saving, a non-US government official, start 2026-12-08 submitted 2026-11-29). Approve and Decline stay open. Three flags, each with the words of its PF row. Each shows its section:<ul>
+<li>&quot;Business class&quot; with &quot;Business Class travel may only be booked if the flight time on the longest segment is greater than 9 hours or if there is a cost saving.&quot;</li>
+<li>the government-official words with &quot;This app flags it and does not decide it&quot;</li>
+<li>&quot;14 days is a sample threshold. SAMPLE: configurable, not Walmart policy&quot;, &quot;The guidelines give no number here. They say:&quot;, &quot;Generally, airfare increases significantly closer to the travel date.&quot;</li>
+</ul>
+</li>
 <li>State 2 (AC-04.1): the traveler opens her own trip with a cost saving stated: &quot;Business class: the traveler states a cost saving&quot; with the same words (PF-02).</li>
 <li>State 3 (AC-04.2): Business class on an 11-hour flight (PF-03): &quot;No policy flags&quot;.</li>
 <li>State 4 (AC-04.3): after the approval: &quot;Cleared to book&quot;; the history line &quot;Flags shown at the decision: Business class · Government official · Short notice&quot;.</li>
@@ -285,93 +290,165 @@ and prove it is refused, nothing changes and no data comes back.</li>
 <li>Not drawn (AC-21.3): a drop shorter than 30 seconds shows nothing on purpose; the screen is the ordinary list of state 3 and the timing is proved by a test.</li>
 </ul>
 <h2 id="design-notes"><a class="anchor" href="#design-notes" aria-label="Link to this section">#</a>Design notes</h2>
+<p>The notes are grouped by theme first, then by story.</p>
+<h4 id="round-1-choices-the-owner-accepted"><a class="anchor" href="#round-1-choices-the-owner-accepted" aria-label="Link to this section">#</a>Round 1 choices the owner accepted</h4>
+<p>The owner accepted these round 1 choices on 2026-11-29 (&quot;ok&quot;).</p>
+<ol>
+<li>A flag has a title from the PF &quot;Flag&quot; column with ⚑, the guideline&#39;s words in italics, then &quot;Source: Guidelines, section …&quot;. Meaning never rests on color.</li>
+<li>After a decision on a flagged trip the history reads &quot;Flags shown at the decision: …&quot;.</li>
+<li>Traveler starts on &quot;My trips&quot; with &quot;New trip&quot;; Manager on &quot;Team trips&quot;, waiting trips on top; Org leader on &quot;Org&quot; (rule, report, Invite).<ul>
+<li>Every screen says the seat and persona under the title bar (&quot;Manager seat · Jordan (demo)&quot;).</li>
+<li>Personas are a first name plus &quot;(demo)&quot; (ADR-007&#39;s example).</li>
+<li>Times read &quot;2026-11-29 10:15 CT&quot; in the org&#39;s time zone.</li>
+</ul>
+</li>
+</ol>
+<h4 id="across-all-frames"><a class="anchor" href="#across-all-frames" aria-label="Link to this section">#</a>Across all frames</h4>
 <ul>
-<li><strong>Round 1 choices, accepted by the owner on 2026-11-29 (&quot;ok&quot;):</strong> (1) a flag has a title from the PF &quot;Flag&quot; column with ⚑, the guideline&#39;s words in italics, then &quot;Source: Guidelines, section …&quot;; meaning never rests on color. (2) After a decision on a flagged trip the history reads &quot;Flags shown at the decision: …&quot;. (3) Traveler starts on &quot;My trips&quot; with &quot;New trip&quot;; Manager on &quot;Team trips&quot;, waiting trips on top; Org leader on &quot;Org&quot; (rule, report, Invite). Every screen says the seat and persona under the title bar (&quot;Manager seat · Jordan (demo)&quot;). Personas are a first name plus &quot;(demo)&quot; (ADR-007&#39;s example); times read &quot;2026-11-29 10:15 CT&quot; in the org&#39;s time zone.</li>
 <li>Guest personas in the frames: Avery (demo) and Riley (demo) travelers, Jordan (demo) and Casey (demo) managers, Morgan (demo) org leader. The room&#39;s pool of 24 names is a Stage 5 seed item.</li>
-<li>Every free-text field carries the hint &quot;Demo: don&#39;t enter real personal data&quot; (Non-functional requirements, Privacy).</li>
-<li>A criterion whose Then is a timing (NL-01, NL-07) is drawn as its after-state with a note that a test proves the time.</li>
-<li>Notes about a frame (not words the app shows) are drawn as dashed &quot;Note:&quot; annotations, so the prototype does not copy them as screen text.</li>
-<li>One London trip runs through every frame: Avery (demo), 2026-12-08 to 2026-12-11, Business, longest segment 8 h, a non-US government official, $4,200, submitted 2026-11-29 10:02 CT, approved by Jordan (demo) 10:15 CT, booked DEMO-7Q4K2 on 2026-11-29 for $4,200. Every booking reference carries the DEMO- prefix.</li>
-<li>The New trip form shows the Business-class questions (longest segment, cost saving) only when the class is Business; the PRD requires them only then (RF-09, RF-11).</li>
+<li>Every free-text field has the hint &quot;Demo: don&#39;t enter real personal data&quot; (Non-functional requirements, Privacy).</li>
 <li>Inputs are at least 44 px tall. Each Yes/No question is two 44 px option rows, so either answer is a full-size tap target.</li>
-<li>Field errors sit under each field, bold, with a left bar, so they don&#39;t depend on color. Field labels are taken from the RF/CF &quot;Field&quot; column. Money is labeled &quot;Estimated cost, in US dollars&quot; and &quot;Total, in US dollars&quot; everywhere: in forms, trip details and the demo reply.</li>
+<li>Field errors sit under each field, bold, with a left bar, so they don&#39;t depend on color. Field labels are taken from the RF/CF &quot;Field&quot; column.</li>
+<li>Money is labeled &quot;Estimated cost, in US dollars&quot; and &quot;Total, in US dollars&quot; everywhere: in every form, in every trip detail and in the demo reply (<a class="idl" href="#ST-12">ST-12</a>, <a class="idl" href="#ST-14">ST-14</a>, <a class="idl" href="#ST-15">ST-15</a>, <a class="idl" href="#ST-17">ST-17</a> and <a class="idl" href="#ST-21">ST-21</a> included).</li>
+<li>Every booking reference has the DEMO- prefix, including those typed by hand, so none can be mistaken for a real record.</li>
+<li>The confirm button reads &quot;Record the confirmation&quot; in every frame.</li>
+<li>A criterion whose Then is a timing (NL-01, NL-07) is drawn as its after-state, with an annotation that a test proves the time. The 2-second live updates (NL-01) are drawn this way.</li>
+<li>Notes about a frame (not words the app shows) are drawn as annotations (class <code>anno</code>, dashed, starting &quot;Note:&quot;) outside the phone, never as app text inside it, so the prototype does not copy them as screen text.</li>
+<li>To save space, the trip screens outside <a class="idl" href="#ST-08">ST-08</a> and <a class="idl" href="#ST-17">ST-17</a> leave out the org-rule line with its SAMPLE label (AC-08.3, drawn in <a class="idl" href="#ST-08">ST-08</a>). Every trip screen in the prototype has it.</li>
+</ul>
+<h4 id="the-london-trip-and-the-other-demo-trips"><a class="anchor" href="#the-london-trip-and-the-other-demo-trips" aria-label="Link to this section">#</a>The London trip and the other demo trips</h4>
+<ul>
+<li>One London trip runs through every frame. It is the canonical trip:<ul>
+<li>Avery (demo), 2026-12-08 to 2026-12-11, Business, longest segment 8 h, a non-US government official, $4,200.</li>
+<li>Submitted 2026-11-29 10:02 CT, approved by Jordan (demo) 10:15 CT, booked DEMO-7Q4K2 on 2026-11-29 at 11:40 CT for a total of $4,200.</li>
+</ul>
+</li>
+<li>The canonical London trip is used wherever London appears (<a class="idl" href="#ST-04">ST-04</a>, <a class="idl" href="#ST-06">ST-06</a>, <a class="idl" href="#ST-07">ST-07</a>, <a class="idl" href="#ST-13">ST-13</a>, <a class="idl" href="#ST-15">ST-15</a>, <a class="idl" href="#ST-18">ST-18</a>, <a class="idl" href="#ST-19">ST-19</a>, <a class="idl" href="#ST-21">ST-21</a>).</li>
+<li>Other cases use other demo trips (Bentonville, Toronto, Montreal, Phoenix, Chicago, Austin, Denver, Seattle, Dallas), each with its own booking reference, so no London state contradicts the canonical one.</li>
+<li>Waiting trips in <a class="idl" href="#ST-08">ST-08</a> and <a class="idl" href="#ST-09">ST-09</a> use Avery&#39;s Toronto trip, so the canonical London trip (approved 10:15 CT, later Booked) is never shown as waiting.</li>
+<li><a class="idl" href="#ST-13">ST-13</a> (change) and <a class="idl" href="#ST-19">ST-19</a> (cancel) are two alternative endings of the London trip after it is Booked; the prototype offers both from the Booked trip.</li>
+<li>Histories in <a class="idl" href="#ST-13">ST-13</a> that start mid-trip on the London trip (states 2, 3, 10, 11) have an annotation &quot;History excerpt: earlier entries above&quot;; other histories start at &quot;Submitted&quot;.</li>
+</ul>
+<h4 id="st-01-new-trip-form"><a class="anchor" href="#st-01-new-trip-form" aria-label="Link to this section">#</a>ST-01 · New trip form</h4>
+<ul>
+<li>The New trip form shows the Business-class questions (longest segment, cost saving) only when the class is Business; the PRD requires them only then (RF-09, RF-11).</li>
+</ul>
+<h4 id="st-02-st-03-team-trips-and-the-manager-39-s-decision"><a class="anchor" href="#st-02-st-03-team-trips-and-the-manager-39-s-decision" aria-label="Link to this section">#</a>ST-02, ST-03 · Team trips and the manager&#39;s decision</h4>
+<ul>
+<li>The manager&#39;s &quot;Team trips&quot; list is grouped &quot;Waiting for manager (n)&quot;, then &quot;Notices&quot;, then &quot;Decided&quot;. The PRD sets no order within a group (proposed: newest first). <a class="idl" href="#ST-21">ST-21</a> shows the two non-empty groups.</li>
 <li>The manager&#39;s decision screen has one reason field labeled &quot;Reason (needed to decline, optional to approve)&quot; for both buttons. The PRD says a decline needs a reason and an approval does not, but not whether it&#39;s one field or two.</li>
-<li>&quot;Team trips&quot; is grouped &quot;Waiting for manager&quot;, then &quot;Notices&quot;, then &quot;Decided&quot;. The PRD sets no order within a group (proposed: newest first).</li>
-<li>A decided trip opened from a Manager seat shows no Approve or Decline, and a trip that isn&#39;t &quot;Cleared to book&quot; has no &quot;Record the confirmation&quot;. The PRD names no message for these refusals, so AC-03.5 and AC-07.4 are not drawn: their screens are drawn untagged, and the server refusal is a test.</li>
 <li>AC-03.6: Approve is shown disabled (dashed) rather than hidden, so the manager can see why only Decline is open.</li>
 <li>Declined trips show a status card &quot;Declined by Jordan (demo) · 2026-11-29 10:15 CT&quot; with &quot;Reason: …&quot;. The words &quot;Declined by&quot; are the frame&#39;s own; the PRD says only that the traveler &quot;sees my reason on the trip&quot;.</li>
-<li>The history runs oldest first, numbered. An accepted change shows old → new values and the reason. A Booked entry shows the reference, booked date, total and persona. &quot;Notice sent to manager&quot; carries the persona of the traveler whose submit or change sent it (owner, G3 decision G4); a list row that already starts with the traveler&#39;s persona does not repeat it.</li>
-<li>&quot;Confirmation replaced&quot; is its own history entry, and the confirmation row carries a &quot;Replaced&quot; label (the PRD names both, AC-05.2 and CC-04/CC-05). When a declined change un-marks it, the label simply goes away and the row shows no label (owner, G3 decision G5).</li>
-<li>Every booking reference carries the DEMO- prefix, including those typed by hand, so none can be mistaken for a real record.</li>
-<li>The hand-off summary is a section of the trip screen. On the canonical London trip it runs past one screen, so it is drawn as two states (top, then scrolled), with &quot;Copy summary&quot; at the bottom. &quot;Copy summary&quot; is drawn on &quot;Cleared to book&quot; and on &quot;Booked&quot; (AC-06.3, PRD v7; G3 decision G7).</li>
+<li>A decided trip opened from a Manager seat shows no Approve or Decline, and a trip that isn&#39;t &quot;Cleared to book&quot; has no &quot;Record the confirmation&quot;.<ul>
+<li>The PRD names no message for these refusals, so AC-03.5 and AC-07.4 are not drawn.</li>
+<li>Their screens are drawn untagged, and the server refusal is a test.</li>
+</ul>
+</li>
+</ul>
+<h4 id="st-05-trip-history"><a class="anchor" href="#st-05-trip-history" aria-label="Link to this section">#</a>ST-05 · Trip history</h4>
+<ul>
+<li>The history runs oldest first, numbered. An accepted change shows old → new values and the reason. A Booked entry shows the reference, booked date, total and persona.</li>
+<li>&quot;Notice sent to manager&quot; has the persona of the traveler whose submit or change sent it (owner, G3 decision G4). A list row that already starts with the traveler&#39;s persona does not repeat it.</li>
+<li>&quot;Confirmation replaced&quot; is its own history entry, and the confirmation row has a &quot;Replaced&quot; label (the PRD names both, AC-05.2 and CC-04/CC-05).<ul>
+<li>When a declined change un-marks it, the label simply goes away and the row shows no label (owner, G3 decision G5).</li>
+</ul>
+</li>
+</ul>
+<h4 id="st-06-st-07-hand-off-summary-and-confirmation"><a class="anchor" href="#st-06-st-07-hand-off-summary-and-confirmation" aria-label="Link to this section">#</a>ST-06, ST-07 · Hand-off summary and confirmation</h4>
+<ul>
+<li>The hand-off summary is a section of the trip screen. On the canonical London trip it runs past one screen, so it is drawn as two states (top, then scrolled), with &quot;Copy summary&quot; at the bottom.</li>
+<li>&quot;Copy summary&quot; is drawn on &quot;Cleared to book&quot; and on &quot;Booked&quot; (AC-06.3, PRD v7; G3 decision G7).</li>
 <li>The demo agency reply button reads &quot;Get the demo agency reply&quot; (PM-19 says &quot;Ask for the demo agency reply&quot;). The reply fills the three fields and the traveler then taps &quot;Record the confirmation&quot;; the PRD says only &quot;which I can record&quot;.</li>
-<li>A change reason field is labeled &quot;Business reason for the change&quot;, because AC-13.3&#39;s message is &quot;Add the business reason&quot;.</li>
-<li>The trip screens in this group leave out the org-rule line with its SAMPLE label (AC-08.3, drawn in <a class="idl" href="#ST-08">ST-08</a>) to save space; every trip screen in the prototype carries it.</li>
-<li>The 2-second live updates (NL-01) appear as the after-state, with an annotation that a test proves the timing.</li>
-<li>The canonical London trip is used wherever London appears (<a class="idl" href="#ST-04">ST-04</a>, <a class="idl" href="#ST-06">ST-06</a>, <a class="idl" href="#ST-07">ST-07</a>, <a class="idl" href="#ST-13">ST-13</a>, <a class="idl" href="#ST-15">ST-15</a>, <a class="idl" href="#ST-18">ST-18</a>, <a class="idl" href="#ST-19">ST-19</a>, <a class="idl" href="#ST-21">ST-21</a>). Other cases use other demo trips (Bentonville, Toronto, Montreal, Phoenix, Chicago, Austin, Denver, Seattle, Dallas), each with its own booking reference, so no London state contradicts the canonical one.</li>
-<li>Histories in <a class="idl" href="#ST-13">ST-13</a> that start mid-trip on the London trip (states 2, 3, 10, 11) carry an annotation &quot;History excerpt: earlier entries above&quot;; other histories start at &quot;Submitted&quot;.</li>
-<li><a class="idl" href="#ST-13">ST-13</a> (change) and <a class="idl" href="#ST-19">ST-19</a> (cancel) are two alternative endings of the London trip after it is Booked; the prototype offers both from the Booked trip.</li>
-<li>The confirm button reads &quot;Record the confirmation&quot; in every frame.</li>
-<li>Notes about a frame are drawn as annotations (class <code>anno</code>, dashed, starting &quot;Note:&quot;) outside the phone, never as
-app text inside it. Waiting trips in <a class="idl" href="#ST-08">ST-08</a> and <a class="idl" href="#ST-09">ST-09</a> use Avery&#39;s Toronto trip, so the canonical London trip (approved
-10:15 CT, later Booked) is never shown as waiting.</li>
-<li>Org leader home &quot;Org&quot; holds the rule (radio Approval required / Notice only + &quot;Save rule&quot;), Org report, Rule log and
-Invite. The rule is saved with a button, not on tap, so a mis-tap does not change the org&#39;s rule. For the owner.</li>
-<li>After saving the rule, a status line reads &quot;Rule saved. The next trip submitted is &quot;Cleared to book&quot; at once.&quot; The
-PRD names no message here.</li>
-<li>The Manager reaches the rule log from a &quot;Rule log&quot; button (44 px) under the rule line on Team trips. Team trips
-groups trips under &quot;Waiting for manager (n)&quot; and &quot;Decided&quot;. The rule log lists
-oldest first, and its first entry is &quot;Room opened with Approval required&quot; (the room&#39;s start is not a change, but
-without it the first change has no &quot;from&quot;). For the owner.</li>
-<li>Traveler and Manager see the current rule on every trip they open (AC-08.3) as &quot;Notice only — a new request or a
-change follows this rule&quot; with the SAMPLE label; the PRD names the label, not the sentence.</li>
-<li>Org report: each measure is a card with its value, its target from &quot;Goals and measures&quot; (1 business day or less,
-100%, 90%) and, for M-01, the number of decisions. Showing the targets is not asked by an AC. Seed values are
-drawn as <code>#.#</code> / <code>##%</code> placeholders until the seed and its recorded expected values exist (Dependencies, needed
-2026-11-30); live additions read &quot;+ 1 live&quot; next to the seeded count.</li>
+</ul>
+<h4 id="st-08-org-rule-and-rule-log"><a class="anchor" href="#st-08-org-rule-and-rule-log" aria-label="Link to this section">#</a>ST-08 · Org rule and rule log</h4>
+<ul>
+<li>Org leader home &quot;Org&quot; holds the rule (radio Approval required / Notice only + &quot;Save rule&quot;), Org report, Rule log and Invite. The rule is saved with a button, not on tap, so a mis-tap does not change the org&#39;s rule. For the owner.</li>
+<li>After saving the rule, a status line reads &quot;Rule saved. The next trip submitted is &quot;Cleared to book&quot; at once.&quot; The PRD names no message here.</li>
+<li>The Manager reaches the rule log from a &quot;Rule log&quot; button (44 px) under the rule line on Team trips. Team trips groups trips under &quot;Waiting for manager (n)&quot; and &quot;Decided&quot;.<ul>
+<li>The rule log lists oldest first, and its first entry is &quot;Room opened with Approval required&quot;. The room&#39;s start is not a change, but without it the first change has no &quot;from&quot;.</li>
+<li>For the owner.</li>
+</ul>
+</li>
+<li>Traveler and Manager see the current rule on every trip they open (AC-08.3) as &quot;Notice only — a new request or a change follows this rule&quot; with the SAMPLE label; the PRD names the label, not the sentence.</li>
+</ul>
+<h4 id="st-09-org-report"><a class="anchor" href="#st-09-org-report" aria-label="Link to this section">#</a>ST-09 · Org report</h4>
+<ul>
+<li>Org report: each measure is a card with its value, its target from &quot;Goals and measures&quot; (1 business day or less, 100%, 90%) and, for M-01, the number of decisions. Showing the targets is not asked by an AC.</li>
+<li>Seed values are drawn as <code>#.#</code> / <code>##%</code> placeholders until the seed and its recorded expected values exist (Dependencies, needed 2026-11-30); live additions read &quot;+ 1 live&quot; next to the seeded count.</li>
 <li>Seeded trips use seeded personas (Sam (demo), Lee (demo), Kai (demo)), distinct from the guests&#39; persona pool.</li>
-<li>Room code shown as four groups of four in a monospace face (ADR-007); the demo code <code>7KQ2 M9XA 4P3D R8TN</code> is
-invented for the frames.</li>
-<li>Seat picker: two buttons, Traveler and Manager, under the room code, with the line &quot;You get an invented demo name.
-No sign-up, no name, email or phone number.&quot; After picking, a status line &quot;You are Avery (demo), Traveler.&quot; The
-empty list reads &quot;No trips yet.&quot; None of these words are in the PRD.</li>
+</ul>
+<h4 id="st-10-st-11-st-18-rooms-seats-and-invites"><a class="anchor" href="#st-10-st-11-st-18-rooms-seats-and-invites" aria-label="Link to this section">#</a>ST-10, ST-11, ST-18 · Rooms, seats and invites</h4>
+<ul>
+<li>Room code shown as four groups of four in a monospace face (ADR-007); the demo code <code>7KQ2 M9XA 4P3D R8TN</code> is invented for the frames.</li>
+<li>Seat picker. None of these words are in the PRD:<ul>
+<li>Two buttons, Traveler and Manager, under the room code, with the line &quot;You get an invented demo name. No sign-up, no name, email or phone number.&quot;</li>
+<li>After picking, a status line &quot;You are Avery (demo), Traveler.&quot;</li>
+<li>The empty list reads &quot;No trips yet.&quot;</li>
+</ul>
+</li>
 <li>On a laptop the app is the same phone-width column, centered (AC-10.2); no separate desktop layout in MVP 1.</li>
-<li>&quot;This room has closed&quot; offers &quot;Open my own room&quot;, which opens the app with no room link (AC-11.1). The PRD gives
-the message but no next step.</li>
-<li>Invite screen (ADR-008 asks this wireframe to propose anything beyond the QR code and the short link): adds the room
-code as a label. The QR code is a placeholder box.</li>
-<li>&quot;Copy link&quot; sits at the bottom of the Invite screen (ADR-008 invited it; G3 decision G3, PRD v7 AC-11.2), with
-&quot;Copied&quot; (AC-11.5) and &quot;Couldn&#39;t copy. Select the text and copy it by hand.&quot; (AC-11.6) above it.</li>
 <li>New room: a status line &quot;Your demo room is ready, with its seeded demo history.&quot; (not in the PRD).</li>
-<li>&quot;Add to Home Screen&quot; is offered on the seat&#39;s first screen as a card &quot;Open this room in one tap next time&quot; with
-&quot;Add to Home Screen&quot; and &quot;Not now&quot;; iPhone steps &quot;Tap Share in Safari. Tap Add to Home Screen.&quot; Where and when the
-card appears (every visit, or until dismissed) is for the owner.</li>
-<li>Refusal screens keep the seat line and offer one way back (&quot;Back to My trips&quot;, &quot;Back to Org&quot;). Direct links are drawn
-as <code>…?r=<code>#report</code> / <code>#trip</code>; the real route format is a build choice.</li>
-<li>The assistant sits above the new-trip form: a &quot;Describe your trip&quot; box and an &quot;Ask the assistant&quot; button. It fills only the five fields AC-14.1 names (destination, start, end, business reason, estimated cost); travel class, longest segment, cost saving and the government-official question are always answered by hand. The PRD does not say which fields the model may fill.</li>
-<li>A field the assistant filled has a dashed border, a &quot;Check this&quot; tag and its own &quot;Confirm&quot; button (44 px); after confirming it shows &quot;✓ Confirmed&quot;. The &quot;highlighted fields&quot; of AC-14.2 and AC-15.4 are the dashed ones. The PRD does not say how a field is confirmed (per field vs. one &quot;confirm all&quot;).</li>
+<li>&quot;This room has closed&quot; offers &quot;Open my own room&quot;, which opens the app with no room link (AC-11.1). The PRD gives the message but no next step.</li>
+<li>Invite screen (ADR-008 asks this wireframe to propose anything beyond the QR code and the short link): adds the room code as a label. The QR code is a placeholder box.</li>
+<li>&quot;Copy link&quot; sits at the bottom of the Invite screen (ADR-008 invited it; G3 decision G3, PRD v7 AC-11.2), with &quot;Copied&quot; (AC-11.5) and &quot;Couldn&#39;t copy. Select the text and copy it by hand.&quot; (AC-11.6) above it.</li>
+<li>&quot;Add to Home Screen&quot; is offered on the seat&#39;s first screen as a card &quot;Open this room in one tap next time&quot; with &quot;Add to Home Screen&quot; and &quot;Not now&quot;.<ul>
+<li>The iPhone steps read &quot;Tap Share in Safari. Tap Add to Home Screen.&quot;</li>
+<li>Where and when the card appears (every visit, or until dismissed) is for the owner.</li>
+</ul>
+</li>
+</ul>
+<h4 id="st-12-st-14-st-15-the-assistant"><a class="anchor" href="#st-12-st-14-st-15-the-assistant" aria-label="Link to this section">#</a>ST-12, ST-14, ST-15 · The assistant</h4>
+<ul>
+<li>The assistant sits above the new-trip form: a &quot;Describe your trip&quot; box and an &quot;Ask the assistant&quot; button.<ul>
+<li>It fills only the five fields AC-14.1 names (destination, start, end, business reason, estimated cost).</li>
+<li>Travel class, longest segment, cost saving and the government-official question are always answered by hand.</li>
+<li>The PRD does not say which fields the model may fill.</li>
+</ul>
+</li>
+<li>A field the assistant filled has a dashed border, a &quot;Check this&quot; tag and its own &quot;Confirm&quot; button (44 px); after confirming it shows &quot;✓ Confirmed&quot;.<ul>
+<li>The &quot;highlighted fields&quot; of AC-14.2 and AC-15.4 are the dashed ones.</li>
+<li>The PRD does not say how a field is confirmed (per field vs. one &quot;confirm all&quot;).</li>
+</ul>
+</li>
+<li>A field the assistant could not fill (AC-14.3, AC-15.2) stays empty with its &quot;Not found …&quot; line and has no &quot;Check this&quot; tag and no Confirm button.<ul>
+<li>The traveler types it by hand, and only assistant-filled fields need confirming.</li>
+<li>&quot;Not found in your sentence&quot; / &quot;Not found in the reply&quot; is shown only on the field an AC names (estimated cost; booking reference).</li>
+<li>Whether other unfound fields say the same is left open.</li>
+</ul>
+</li>
 <li>The model-call counts are never shown to guests (no &quot;3 of 10 left&quot; counter). The PRD neither asks for nor forbids a counter.</li>
-<li>A field the assistant could not fill (AC-14.3, AC-15.2) stays empty with its &quot;Not found …&quot; line and has no &quot;Check this&quot; tag and no Confirm button: the traveler types it by hand, and only assistant-filled fields need confirming. &quot;Not found in your sentence&quot; / &quot;Not found in the reply&quot; is shown only on the field an AC names (estimated cost; booking reference); whether other unfound fields say the same is left open.</li>
 <li>The 4,000-character message (AC-12.6) is drawn on the &quot;Record the agency&#39;s confirmation&quot; section of a &quot;Cleared to book&quot; trip, where the paste box lives (<a class="idl" href="#ST-15">ST-15</a>).</li>
-<li>The booked-total flag (<a class="idl" href="#ST-16">ST-16</a>) sits in the trip&#39;s &quot;Policy flags&quot; list on the manager&#39;s screen, as AC-16.1 says. Whether the traveler also sees it on their own trip is not drawn: the PRD names only the manager.</li>
-<li>In <a class="idl" href="#ST-17">ST-17</a> the notice&#39;s screen shows the org rule line &quot;Org rule: notice only · SAMPLE: configurable, not Walmart policy&quot; (AC-08.3) and no Approve or Decline. The comment appears in the trip&#39;s history as &quot;Commented&quot; (the event name in AC-05.2).</li>
-<li>Cancel is a second step on the trip: &quot;Cancel this trip&quot; with a &quot;Business reason for cancelling&quot; field, then &quot;Cancel the trip&quot; or &quot;Keep the trip&quot;. No separate &quot;are you sure&quot; dialog. The CC message (&quot;Cancel the booking at the agency too&quot;) shows after the cancel is accepted, at the top of the trip.</li>
+</ul>
+<h4 id="st-13-st-19-change-and-cancel"><a class="anchor" href="#st-13-st-19-change-and-cancel" aria-label="Link to this section">#</a>ST-13, ST-19 · Change and cancel</h4>
+<ul>
+<li>A change reason field is labeled &quot;Business reason for the change&quot;, because AC-13.3&#39;s message is &quot;Add the business reason&quot;.</li>
+<li>Cancel is a second step on the trip: &quot;Cancel this trip&quot; with a &quot;Business reason for cancelling&quot; field, then &quot;Cancel the trip&quot; or &quot;Keep the trip&quot;. No separate &quot;are you sure&quot; dialog.<ul>
+<li>The CC message (&quot;Cancel the booking at the agency too&quot;) shows after the cancel is accepted, at the top of the trip.</li>
+</ul>
+</li>
 <li>On a Declined or Cancelled trip &quot;Cancel the trip&quot; is simply not offered (CC-06, CC-07 say &quot;Refused&quot; with no message); the PRD names no refusal message for a cancel sent anyway, so AC-19.2 is marked not drawn.</li>
-<li>&quot;You&#39;re offline …&quot; and &quot;Not live. Reconnecting.&quot; are banners under the seat line; &quot;Couldn&#39;t save. Try again.&quot; is an alert above the form, and the retry is the same action button (no separate &quot;Try again&quot; button).</li>
+</ul>
+<h4 id="st-16-st-17-booked-total-flag-and-comments"><a class="anchor" href="#st-16-st-17-booked-total-flag-and-comments" aria-label="Link to this section">#</a>ST-16, ST-17 · Booked-total flag and comments</h4>
+<ul>
+<li>The booked-total flag (<a class="idl" href="#ST-16">ST-16</a>) sits in the trip&#39;s &quot;Policy flags&quot; list on the manager&#39;s screen, as AC-16.1 says. Whether the traveler also sees it on their own trip is not drawn: the PRD names only the manager.</li>
 <li>Cleared trips are shown with &quot;Estimated cost when cleared&quot; and &quot;Cleared: Approved by … · date&quot; on the manager&#39;s booked-trip screen (<a class="idl" href="#ST-16">ST-16</a>).</li>
-<li>Money labels read &quot;Estimated cost, in US dollars&quot; and &quot;Total, in US dollars&quot; in every form and trip detail (<a class="idl" href="#ST-12">ST-12</a>, <a class="idl" href="#ST-14">ST-14</a>, <a class="idl" href="#ST-15">ST-15</a>, <a class="idl" href="#ST-17">ST-17</a>, <a class="idl" href="#ST-21">ST-21</a>).</li>
-<li>The manager&#39;s &quot;Team trips&quot; list is grouped &quot;Waiting for manager (n)&quot;, &quot;Notices&quot;, &quot;Decided&quot;; <a class="idl" href="#ST-21">ST-21</a> shows the two non-empty groups. The not-live states use Casey (demo) as the viewer so that Jordan&#39;s approval of the London trip arrives while the screen is not live.</li>
-<li>The London trip is the canonical one in <a class="idl" href="#ST-15">ST-15</a>, <a class="idl" href="#ST-19">ST-19</a> and <a class="idl" href="#ST-21">ST-21</a> (submitted 2026-11-29 10:02 CT, approved by Jordan 10:15 CT, booked DEMO-7Q4K2 at 11:40 CT, total $4,200).</li>
+<li>In <a class="idl" href="#ST-17">ST-17</a> the notice&#39;s screen shows the org rule line &quot;Org rule: notice only · SAMPLE: configurable, not Walmart policy&quot; (AC-08.3) and no Approve or Decline. The comment appears in the trip&#39;s history as &quot;Commented&quot; (the event name in AC-05.2).</li>
+</ul>
+<h4 id="st-20-st-21-refusals-and-connection-messages"><a class="anchor" href="#st-20-st-21-refusals-and-connection-messages" aria-label="Link to this section">#</a>ST-20, ST-21 · Refusals and connection messages</h4>
+<ul>
+<li>Refusal screens keep the seat line and offer one way back (&quot;Back to My trips&quot;, &quot;Back to Org&quot;). Direct links are drawn as <code>…?r=<code>#report</code> / <code>#trip</code>; the real route format is a build choice.</li>
+<li>&quot;You&#39;re offline …&quot; and &quot;Not live. Reconnecting.&quot; are banners under the seat line; &quot;Couldn&#39;t save. Try again.&quot; is an alert above the form, and the retry is the same action button (no separate &quot;Try again&quot; button).</li>
+<li>The not-live states use Casey (demo) as the viewer so that Jordan&#39;s approval of the London trip arrives while the screen is not live.</li>
 </ul>
 <h2 id="open-questions"><a class="anchor" href="#open-questions" aria-label="Link to this section">#</a>Open questions</h2>
-<p>All six were answered by the owner at gate G3 on 2026-11-29, each as proposed; the answers and what they change are in <a class="file" href="../../site/docs/gate-g3.html"><code>docs/travel/gates/G3.md</code></a>. Two of them changed the PRD (v7: AC-11.2, AC-11.5, AC-11.6, AC-06.3); the frames draw them (G3 condition C2).</p>
-<div class="tw"><table><tr><th>Question</th><th>Owner</th><th>Answer by</th></tr>
-<tr><td>Should the history&#39;s &quot;Notice sent to manager&quot; entry carry a persona (the app&#39;s own event), or is a time enough for AC-05.2?</td><td>Eugene Tarasov</td><td>2026-12-02</td></tr>
-<tr><td>Does a &quot;Booked&quot; trip still offer &quot;Copy summary&quot; on its hand-off summary?</td><td>Eugene Tarasov</td><td>2026-12-02</td></tr>
-<tr><td>A confirmation no longer marked &quot;Replaced&quot; after a declined change shows &quot;in force&quot;: keep that label or show no label?</td><td>Eugene Tarasov</td><td>2026-12-02</td></tr>
-<tr><td>AC-18.3 offers the opener their room &quot;before any new room is created&quot;, while AC-11.1 creates a new room only when this device has no open room. May the screen in AC-18.3 also offer &quot;Open a new room&quot;, or is the open room the only choice until it closes? The frame shows only &quot;Continue as&quot;.</td><td>Eugene Tarasov</td><td>2026-12-02</td></tr>
-<tr><td>Does the Invite screen get a &quot;Copy link&quot; button (proposed under ADR-008)? If yes, AC-11.2 gains it with its messages before the <a class="idl" href="#ST-11">ST-11</a> frame shows it.</td><td>Eugene Tarasov</td><td>2026-12-02</td></tr>
-<tr><td>Does the traveler also see the &quot;Booked total is above the cleared estimate&quot; flag on their own trip, or only the manager (AC-16.1 names only the manager)?</td><td>Eugene Tarasov</td><td>2026-12-02</td></tr></table></div>
+<p>All six questions were answered by the owner at gate G3 on 2026-11-29, and none is open. Each answer is the one proposed; the answers and what they change are in <a class="file" href="../../site/docs/gate-g3.html"><code>docs/travel/gates/G3.md</code></a>. Two of them changed the PRD (v7: AC-11.2, AC-11.5, AC-11.6, AC-06.3); the frames draw them (G3 condition C2). In the Answer column, &quot;G3 decision G4&quot; means the decision numbered G4 in that gate record, not gate G4.</p>
+<div class="tw"><table><tr><th>Question</th><th>Owner</th><th>Answer by</th><th>Answer</th></tr>
+<tr><td>Should the history&#39;s &quot;Notice sent to manager&quot; entry carry a persona (the app&#39;s own event), or is a time enough for AC-05.2?</td><td>Eugene Tarasov</td><td>2026-12-02</td><td>The traveler&#39;s persona, whose submit sent it (G3 decision G4). No PRD change: AC-05.2 already asks for a persona.</td></tr>
+<tr><td>Does a &quot;Booked&quot; trip still offer &quot;Copy summary&quot; on its hand-off summary?</td><td>Eugene Tarasov</td><td>2026-12-02</td><td>Yes, the same summary (G3 decision G7). In PRD v7, AC-06.3 covers &quot;Cleared to book&quot; or &quot;Booked&quot;.</td></tr>
+<tr><td>A confirmation no longer marked &quot;Replaced&quot; after a declined change shows &quot;in force&quot;: keep that label or show no label?</td><td>Eugene Tarasov</td><td>2026-12-02</td><td>No label; &quot;Replaced&quot; simply goes away (G3 decision G5). The frames and the prototype drop the invented &quot;in force&quot;.</td></tr>
+<tr><td>AC-18.3 offers the opener their room &quot;before any new room is created&quot;, while AC-11.1 creates a new room only when this device has no open room. May the screen in AC-18.3 also offer &quot;Open a new room&quot;, or is the open room the only choice until it closes? The frame shows only &quot;Continue as&quot;.</td><td>Eugene Tarasov</td><td>2026-12-02</td><td>The open room is the only choice until it closes; no &quot;Open a new room&quot; (G3 decision G6). Nothing changes: the <a class="idl" href="#ST-18">ST-18</a> frame already shows only &quot;Continue as&quot;.</td></tr>
+<tr><td>Does the Invite screen get a &quot;Copy link&quot; button (proposed under ADR-008)? If yes, AC-11.2 gains it with its messages before the <a class="idl" href="#ST-11">ST-11</a> frame shows it.</td><td>Eugene Tarasov</td><td>2026-12-02</td><td>Yes (G3 decision G3). In PRD v7, AC-11.2 gains the button with &quot;Copied&quot; and &quot;Couldn&#39;t copy. Select the text and copy it by hand.&quot;</td></tr>
+<tr><td>Does the traveler also see the &quot;Booked total is above the cleared estimate&quot; flag on their own trip, or only the manager (AC-16.1 names only the manager)?</td><td>Eugene Tarasov</td><td>2026-12-02</td><td>No, the manager only, as AC-16.1 says (G3 decision G8). Nothing changes.</td></tr></table></div>
 </article></div></main>
 <footer><span><b>As of 5 Dec 2026</b></span><span>Source of truth: <a href="https://github.com/ezhenya22/ai-sdlc">the repository</a>. Pages are generated from its files by <code>scripts/build-site.ts</code>.</span><span>Eugene Tarasov</span><span class="sp">Independent work, not affiliated with Walmart.</span></footer>
 <script src="../../site/site.js"></script><script src="../../site/phone.js"></script>

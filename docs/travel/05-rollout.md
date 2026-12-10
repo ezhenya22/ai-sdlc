@@ -24,7 +24,7 @@ program would scale. It is not a commitment, a real team or a real person.
 | Why them | The panel are the first people who did not build the app, they use their own phones and laptops (the PRD's install and join path), and the session has a fixed start and end |
 | People in the pilot | The panel plus the product owner; a room holds 24 seats (NL-17), so the panel's size must fit: confirm — Panel lead, by 2026-12-04 (DEP-10, PRD Q-20) |
 | Start | The walkthrough timeslot: Monday 2026-12-14, 1:00 to 3:00 PM Central, on Zoom (DEP-13; confirmed 2026-12-07) |
-| End | The end of the 90-minute session for active use; the room closes by itself 30 days after it opened (NL-09) |
+| End | The end of the walkthrough session for active use; the room closes by itself 30 days after it opened (NL-09) |
 | Pilot owner (role) | Product owner |
 
 ## Comms

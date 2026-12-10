@@ -12,10 +12,12 @@ LIVE app at eugenetarasov.com/ai-sdlc/app/ after the deploy (MS-17).
 
 - **Result** is `pass` or `fail`. A step that could not be run is `fail`, with the reason in the note. Blank = not run yet.
 - **Run by**: Eugene Tarasov, the product owner, under the waiver in the slice's release criteria (he also holds the
-  Build lead role, WS-02); the waiver and its reason go in `docs/travel/gates/G5.md`.
+  Build lead role, WS-02); the waiver and its reason go in `docs/travel/gates/G5.md`,
+  which is written when the owner decides gate G5 (not written yet).
 - **Date** is the day the step was run (YYYY-MM-DD).
 - **Evidence or note**: what he saw, or the test name read in the CI report when the step says so. The agent records
-  only what he reports.
+  only what he reports. "Report-only step" in a note means the step is not run by hand: its result is read in the
+  automated test report.
 
 ## Steps
 | Step | AC | Result | Run by | Date | Evidence or note |

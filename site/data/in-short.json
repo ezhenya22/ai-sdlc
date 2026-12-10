@@ -7,11 +7,13 @@
   "docs": {
     "brief": {
       "what": "The problem brief for the travel request app. It says requests run on email and spreadsheets while fares rise, and it sets one success measure, M-01: a manager's decision in 1 business day or less. It also lists eight assumptions, A-01 to A-08, each with the person who has to confirm it.",
-      "first": "\"Problem\". It states the pain in three sentences."
+      "first": "\"Problem\". It states the pain in three sentences.",
+      "note": "Lines that read \"confirm — the panel …, by 2026-12-04\" are questions the panel still owes an answer to. 4 Dec was the date they were needed by, set before the walkthrough had a date. They are asked in the walkthrough on 14 Dec. The open item on the MVP 1 date was answered in the PRD: 3 Dec 2026."
     },
     "prd": {
       "what": "The product requirements document (PRD) for the travel request app: request, approve and book, with the booking itself left to the approved agency. It holds 17 requirements (REQ-01 to REQ-17) and 21 stories (ST-01 to ST-21), each story with acceptance criteria that a test points back to. The targets are M-01 at 1 business day or less, M-02 at 100% and M-03 at 90%.",
-      "first": "\"Summary\": six rows with the problem, the users, the scope and the success measure. The stories below it are reference material, not reading."
+      "first": "\"Summary\": six rows with the problem, the users, the scope and the success measure. The stories below it are reference material, not reading.",
+      "note": "This file is frozen on purpose. Every story's build record holds its fingerprint, and one changed character would show up as a finding that blocks the review. So three open questions still read \"by 2026-12-04\": that was the date they were needed by, set before the walkthrough moved to 14 Dec."
     },
     "wireframes": {
       "what": "The low-fidelity wireframes: one frame per story, 21 frames for 21 stories, drawn as phone screens. They show 88 of the 99 acceptance criteria, and the other 11 are listed as not shown, each with a reason. The owner answered all six open questions at gate G3 on 29 Nov 2026.",
@@ -29,7 +31,7 @@
       "what": "The four loops the lifecycle runs, written as numbered steps: the maker, checker and gate loop that every stage runs, a review round, change control after the scope gate, and the learn loop. This page is generated from the lifecycle's own files."
     },
     "uat-record": {
-      "what": "The hands-on test record for the first release: one row per step of the checklist, filled in while testing on the live app. The tester so far is Eugene Tarasov, the product owner. He also built the app, so the record says he tests under a waiver. 27 steps are recorded as passed. A blank row means the step has not been run yet.",
+      "what": "The hands-on test record for the first release: one row per step of the checklist, filled in while testing on the live app. The tester so far is Eugene Tarasov, the product owner. He also built the app, so the record says he tests under a waiver. {uat_pass} of {uat_total} steps are recorded as passed. A blank row means the step has not been run yet.",
       "first": "\"Steps\". Every result, with what was seen."
     },
     "g5-evidence": {
@@ -38,7 +40,8 @@
     },
     "rollout": {
       "what": "The draft rollout plan for the first release, which runs on demo data only. The pilot is the interview panel's walkthrough on Monday 14 Dec 2026: the panel are the first users who did not build the app. A second wave of four invented teams in three time zones is a labeled sample that shows how the program would scale.",
-      "first": "\"Pilot org\". Who, where and when."
+      "first": "\"Pilot org\". Who, where and when.",
+      "note": "Lines that read \"confirm — Panel lead, by 2026-12-04\" are still open. 4 Dec was the date they were needed by, set before the walkthrough moved to 14 Dec."
     }
   }
 }

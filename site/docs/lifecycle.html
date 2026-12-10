@@ -46,6 +46,10 @@ from it by a script, never written by hand.</li>
 <tr><td>5</td><td>Build</td><td><code>build-story</code></td><td><code>review-code</code></td><td>each story merged</td><td>code + tests, one story at a time</td></tr>
 <tr><td>6</td><td>Release</td><td>—</td><td><code>release-gate</code></td><td><strong>G5</strong> go / no-go</td><td>UAT record, release report, trace matrix, <code>05-rollout.md</code></td></tr>
 <tr><td>⇣</td><td>Program rail (every stage)</td><td><code>plan-program</code></td><td><code>run-program</code></td><td>change requests after G4</td><td>dashboard (exec · eng lead · owner), nudge digests</td></tr></table></div>
+<p><strong>Fix and Check.</strong> A checker grades every finding. A <strong>Fix</strong> means the gate should send the work back. A <strong>Check</strong> is
+worth a second look before the gate. &quot;G2 PRD has no Fix findings&quot; means the review found nothing that sends the PRD back.</p>
+<p><strong>The last row is not a stage.</strong> The program rail runs beside all six stages: <code>plan-program</code> writes the program plan
+and <code>run-program</code> checks it. See &quot;The program rail&quot; below.</p>
 <p><strong>What a gate records.</strong> The decider&#39;s own words, the review at the gate, the conditions carried forward, and <strong>what the
 owner decided or overturned</strong> against the draft, each with the reason. If the owner accepted a draft unchanged, the
 record says so in those words. A gate where the person only clicked &quot;approve&quot; is visible as exactly that.</p>
