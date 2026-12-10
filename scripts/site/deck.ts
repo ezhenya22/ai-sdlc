@@ -3,6 +3,8 @@
  * One 16:9 screen each on a fixed 1600 x 900 stage that scales to the window and never scrolls. Wide side margins
  * stay empty for the pen on a shared screen. Nothing moves unless the presenter moves it.
  * Keys: → ← space · 1-9 · G overview · T theme · F full screen · H key list. The address keeps the board (#b7).
+ * The logo and the "Site" button go back to the site. A board's "Open" links (bottom left) show the real file or page
+ * behind it in a new tab, so closing that tab returns to the same board.
  */
 import type { Data } from '../build-site';
 
@@ -12,7 +14,8 @@ export type Helpers = {
   runTimeline: (d: Data, o?: any) => string; stageMinutes: (d: Data, o?: any) => string; stageDefects: (d: Data, o?: any) => string; storyBars: (d: Data, o?: any) => string;
   FOOT: string; BY: string;
 };
-export type Board = { act: number; kicker: string; title: string; html: string; src: string; cls?: string };
+export type Board = { act: number; kicker: string; title: string; html: string; src: string; cls?: string; links?: [string, string][] };
+const REPO = 'https://github.com/ezhenya22/ai-sdlc';
 const ACTS = ['Product', 'System', 'One requirement', 'Program', 'Adoption'];
 
 export function boards(d: Data, h: Helpers): Board[] {
@@ -95,6 +98,22 @@ ${row(1, '<b>Every rule carries its source:</b> address, section and exact quote
   B.push({ act: 4, kicker: 'Questions', cls: 'title', title: 'Where would you push on it?', src: 'github.com/ezhenya22/ai-sdlc', html:
     `<p class="lead">Everything shown is in one public repository: the lifecycle, the skills, every gate record, the prompts, the app and its tests.</p>
 <div class="cols c3"><div class="box soft"><h3>The product</h3><p>eugenetarasov.com/ai-sdlc/app/</p></div><div class="box soft"><h3>The lifecycle</h3><p>eugenetarasov.com/ai-sdlc/</p></div><div class="box soft"><h3>The program</h3><p>eugenetarasov.com/ai-sdlc/program/dashboard/</p></div></div>` });
+  // The real thing behind a board, one click away: [label, address]. Addresses are relative to site/present/.
+  const open: Record<number, [string, string][]> = {
+    4: [['The lifecycle document', '../docs/lifecycle.html'], ['Lifecycle: timeline and charts', '../lifecycle.html']],
+    5: [['The 12 skills', '../skills.html']],
+    6: [['The gates and what I decided', '../how-i-decide.html']],
+    7: [['ST-04 in the PRD', '../docs/prd.html#ST-04'], ['The one-page brief', '../docs/brief.html']],
+    8: [['rules.yaml, rule PF-01', `${REPO}/blob/main/policy/rules.yaml#L14-L23`], ['The check script', `${REPO}/blob/main/scripts/check-sources.ts`]],
+    9: [['Gate G2 record', '../docs/gate-g2.html'], ['The withdrawn diagnosis', `${REPO}/blob/main/sdlc/corrections.jsonl#L101`], ['The fix: 137, not 301', `${REPO}/commit/0b59cd4`]],
+    10: [['Architecture', '../architecture.html']],
+    11: [['Gate records and decisions', '../how-i-decide.html']],
+    12: [['The live dashboard', '../../program/dashboard/index.html'], ['plan.yaml', `${REPO}/blob/main/program/plan.yaml`]],
+    13: [['Release evidence (G5)', '../docs/g5-evidence.html'], ['Hands-on test record', '../docs/uat-record.html']],
+    15: [['The rollout plan', '../docs/rollout.html']],
+    16: [['The MVP 1 scope', '../docs/mvp-slice.html']],
+  };
+  B.forEach((b, i) => { b.links = open[i + 1]; });
   return B;
 }
 
@@ -104,12 +123,12 @@ export function deckPage(d: Data, h: Helpers): string {
   return `<!doctype html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The walkthrough · AI-SDLC</title><link rel="stylesheet" href="present.css"><link rel="stylesheet" href="../phone.css"></head><body>
 <div id="stage">${B.map((b, i) => `<section class="board${b.cls ? ' ' + b.cls : ''}${i === 0 ? ' on' : ''}" id="b${i + 1}" data-title="${esc(b.title)}" data-kick="${esc(b.kicker)}" aria-label="Board ${i + 1}: ${esc(b.title)}">
-<header><span class="logo"><i></i>AI-SDLC</span><span class="rule"></span><span class="kick">${esc(b.kicker)}</span>${rail(b.act)}</header>
+<header><a class="logo" href="../../index.html" title="Back to the site"><i></i>AI-SDLC</a><span class="rule"></span><span class="kick">${esc(b.kicker)}</span>${rail(b.act)}</header>
 <div class="body"><h1>${b.title}</h1>${b.html}</div>
-<footer><span>${esc(b.src)} · as of ${esc(h.dm(d.asof))} · ${h.FOOT}</span></footer></section>`).join('\n')}</div>
+<footer>${b.links?.length ? `<span class="open">Open:${b.links.map(([label, href]) => `<a href="${esc(href)}" target="_blank" rel="noopener">${esc(label)} ↗</a>`).join('')}</span>` : ''}<span class="src">${esc(b.src)} · as of ${esc(h.dm(d.asof))} · ${h.FOOT}</span></footer></section>`).join('\n')}</div>
 <div id="ov" hidden><div class="in"></div></div>
-<nav id="nav" aria-label="Boards"><button id="grid" type="button" aria-label="All boards" title="All boards (G)">▦</button><button id="prev" type="button" aria-label="Previous board">←</button><span id="count"></span><button id="next" type="button" aria-label="Next board">→</button></nav>
-<div id="help" hidden>→ ← or space: boards · 1–9: jump · G: all boards · T: day or night · F: full screen · H: this line</div>
+<nav id="nav" aria-label="Boards"><a id="home" href="../../index.html" title="Back to the site">‹ Site</a><button id="grid" type="button" aria-label="All boards" title="All boards (G)">▦</button><button id="prev" type="button" aria-label="Previous board">←</button><span id="count"></span><button id="next" type="button" aria-label="Next board">→</button></nav>
+<div id="help" hidden>→ ← or space: boards · 1–9: jump · G: all boards · T: day or night · F: full screen · H: this line · "‹ Site" goes back to the website · an "Open" link shows the real file in a new tab</div>
 <script src="../phone.js"></script>
 <script>
 const boards=[...document.querySelectorAll('.board')],ov=document.getElementById('ov'),root=document.documentElement;

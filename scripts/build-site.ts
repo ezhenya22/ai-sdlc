@@ -375,6 +375,48 @@ ${sec('Infra readiness', 'CloudOps, DevOps and SecOps, checked before release', 
 /* ---------- documents ---------- */
 
 const DOC_BLURB: Record<string, string> = { prd: 'Requirements, stories and criteria', brief: 'The problem and its one measure', lifecycle: 'The lifecycle itself', workflows: 'The four loops', wireframes: 'One frame per story', 'mvp-slice': 'What is in MVP 1 and what waits', 'uat-record': 'Hands-on results, as reported', 'g5-evidence': 'Release criteria and every gap', rollout: 'Pilot, training, go / no-go' };
+/** The Documents list in reading order: what was defined and decided first, the saved prompts last. */
+const GROUP_ORDER = ['Framework and methodology', 'Definition and requirements', 'Prototype materials', 'MVP 1 deliverables', 'Decisions', 'Prompts, workflows, session logs'];
+/** What kind of document a page is, in the words a visitor uses ("PRD", "Gate record"). Shown on the page and in the list. */
+function docLabel(n: string): string {
+  const fixed: Record<string, string> = { prd: 'PRD', brief: 'Problem brief', lifecycle: 'The lifecycle', workflows: 'Workflows', wireframes: 'Wireframes', 'mvp-slice': 'MVP 1 scope', 'uat-record': 'Hands-on test record (UAT)', 'g5-evidence': 'Release check (gate G5)', rollout: 'Rollout plan' };
+  if (fixed[n]) return fixed[n];
+  if (/^gate-g\d/.test(n)) return `Gate record · ${n.slice(5).toUpperCase()}`;
+  if (n.startsWith('gate-ms')) return 'Milestone decision · MS-14';
+  if (n.startsWith('adr-')) return `Design decision · ${n.toUpperCase()}`;
+  if (n.startsWith('prompt-')) return 'Kickoff prompt, saved word for word';
+  return 'Document';
+}
+/** A gate in one plain sentence (the lifecycle's own table says the same in a few words). */
+const GATE_PLAIN: Record<string, string> = {
+  G1: 'the point where a person agrees on the problem and on the one number that measures success',
+  G2: 'the point where a person approves the requirements, once their review shows nothing left to fix',
+  G3: 'the point where a person walks through the clickable prototype and accepts the design',
+  G4: 'the point where a person locks the scope of the first release and the program plan',
+};
+/** The core documents in two or three plain sentences. Each fact is copied from the document it describes
+ *  (checked against the file on 2026-12-09); the page under it is the record and is not rewritten. */
+const IN_SHORT: Record<string, { what: string; first?: string }> = JSON.parse(readFileSync(join(ROOT, 'site/data/in-short.json'), 'utf8')).docs;
+/** "In short": what a document is and what it settled, for a reader who opens it cold. Gates and design decisions are
+ *  laid out from the same extracted data as the Decisions page; prompts get one fixed line. */
+function inShort(d: Data, n: string): string {
+  const line = (k: string, v: string) => `<p><b>${esc(k)}</b> ${md(v)}</p>`;
+  const g = (d.gates.gates as any[]).find((x) => `gate-${String(x.id).toLowerCase()}` === n);
+  if (g) return line('What this is.', `The record of gate ${g.id}: ${GATE_PLAIN[g.id] ?? g.name}.`) +
+    line('Decided.', `${dmy(g.decisions?.[0]?.date ?? g.final_date)}, by Eugene Tarasov, the product owner. ${g.decisions?.[0]?.decision ?? ''}`) +
+    (d.thread.gate_lines?.[g.id] ? line('One call I made here.', d.thread.gate_lines[g.id]) : '') +
+    line('Where it stands.', String(g.final_status ?? '').replace(/^./, (c: string) => c.toUpperCase()) + '.');
+  if (n.startsWith('gate-ms')) { const m = d.gates.ms14 ?? {}; return line('What this is.', 'A milestone decision, not a gate: after the first three stories merged, their measured time forecast the other nine, and the owner decided whether any story had to drop from the first release.') + line('Decided.', `${dmy(m.date)}. ${m.decision ?? ''}.`); }
+  const a = (d.adrs.adrs as any[]).find((x) => String(x.id).toLowerCase() === n);
+  if (a) return line('What this is.', `Design decision ${a.id}, one of ${(d.adrs.adrs as any[]).length}. ${(a.options ?? []).length} options were compared.`) +
+    line('Decided.', `${a.decision}`) +
+    line('The tradeoff.', `${a.tradeoff}`) +
+    line(/one/i.test(a.door) ? 'A one-way door:' : 'A two-way door:', `${/one/i.test(a.door) ? 'costly to reverse, so it was decided slowly, on evidence.' : 'cheap to reverse, so it was decided fast.'} To reverse it: ${a.cost_to_reverse}.`);
+  if (n.startsWith('prompt-')) return line('What this is.', 'The prompt that started this piece of work, saved word for word. It is evidence of how the work was asked for. It was written for an AI agent, so it does not read like a report.');
+  const s = IN_SHORT[n];
+  return s ? line('What this is.', s.what) + (s.first ? line('Read first:', s.first) : '') : '';
+}
+
 export function docs(d: Data, workflowsSource: string): { pages: Record<string, string>; rendered: Doc[] } {
   const list = docList();
   const map = Object.fromEntries(list.map(([p, name]) => [p, `site/docs/${name}.html`]));
@@ -386,7 +428,8 @@ export function docs(d: Data, workflowsSource: string): { pages: Record<string, 
     const minutes = Math.max(1, Math.round(doc.words / 220));
     pages[doc.out] = shell(d, doc.out, { kicker: `AI-SDLC · ${doc.kicker}`, title: esc(doc.title), tab: 'site/docs/index.html' },
       `<div class="doc${doc.toc.length ? '' : ' solo'}">${doc.toc.length ? `<aside class="toc" aria-label="Contents"><details open><summary>Contents · ${doc.toc.length} sections</summary><div class="tochead"><input type="search" placeholder="Filter sections" aria-label="Filter sections"></div>${toc}</details></aside>` : ''}
-<article><div class="meta">${doc.meta.map(([k, v]) => `<span class="chip${k === 'Status' && /approved/.test(v) ? ' ok' : ''}">${esc(k)}: ${esc(v)}</span>`).join('')}<span class="chip">${minutes} min read</span>${doc.ids.length ? `<span class="chip">${doc.ids.length} linked ids</span>` : ''}<a class="chip" href="${gh(doc.path)}">Source: ${esc(doc.path)}</a></div>${doc.html}</article></div>`);
+<article><div class="meta">${doc.meta.map(([k, v]) => `<span class="chip${k === 'Status' && /approved/.test(v) ? ' ok' : ''}">${esc(k)}: ${esc(v)}</span>`).join('')}<span class="chip">${minutes} min read</span>${doc.ids.length ? `<span class="chip">${doc.ids.length} linked ids</span>` : ''}<a class="chip" href="${gh(doc.path)}">Source: ${esc(doc.path)}</a></div>
+<div class="inshort"><p class="kicker">${esc(docLabel(name(doc)))}</p><p class="doch">${doc.title}</p>${inShort(d, name(doc))}</div>${doc.html}</article></div>`);
   }
   const groups = new Map<string, Doc[]>();
   for (const doc of rendered) groups.set(doc.kicker, [...(groups.get(doc.kicker) ?? []), doc]);
@@ -401,7 +444,7 @@ export function docs(d: Data, workflowsSource: string): { pages: Record<string, 
       { label: 'Gate records', value: rendered.filter((x) => /^gate-g/.test(name(x))).length, line: 'with the owner\'s words' },
       { label: 'Kickoff prompts', value: rendered.filter((x) => name(x).startsWith('prompt-')).length, line: 'saved word for word' },
     ],
-  }, [...groups.entries()].map(([k, ds]) => sec(k, `${ds.length} ${ds.length === 1 ? 'document' : 'documents'}`, '', `<div class="doclist">${ds.map((doc) => `<a class="tile s12" href="${name(doc)}.html"><h3>${doc.title}</h3><p>${esc(DOC_BLURB[name(doc)] ?? doc.meta.map(([a, b]) => `${a} ${b}`).slice(0, 2).join(' · '))}</p></a>`).join('')}</div>`)).join(''));
+  }, [...groups.entries()].sort(([a], [b]) => GROUP_ORDER.indexOf(a) - GROUP_ORDER.indexOf(b)).map(([k, ds]) => sec(k, `${ds.length} ${ds.length === 1 ? 'document' : 'documents'}`, '', `<div class="doclist">${ds.map((doc) => `<a class="tile s12" href="${name(doc)}.html"><h3><span class="lbl">${esc(docLabel(name(doc)).replace(/, saved word for word$/, ''))}</span>${doc.title}</h3><p>${esc(DOC_BLURB[name(doc)] ?? doc.meta.map(([a, b]) => `${a} ${b}`).slice(0, 2).join(' · '))}</p></a>`).join('')}</div>`)).join(''));
   return { pages, rendered };
 }
 

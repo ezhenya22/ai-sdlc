@@ -1,0 +1,44 @@
+{
+  "_meta": {
+    "written_on": "2026-12-09",
+    "written_by": "the session that changed the generator; each fact was copied from the document it describes by a separate read-only agent and checked against the file",
+    "used_by": "scripts/build-site.ts, the \"In short\" box on a document page"
+  },
+  "docs": {
+    "brief": {
+      "what": "The problem brief for the travel request app. It says requests run on email and spreadsheets while fares rise, and it sets one success measure, M-01: a manager's decision in 1 business day or less. It also lists eight assumptions, A-01 to A-08, each with the person who has to confirm it.",
+      "first": "\"Problem\". It states the pain in three sentences."
+    },
+    "prd": {
+      "what": "The product requirements document (PRD) for the travel request app: request, approve and book, with the booking itself left to the approved agency. It holds 17 requirements (REQ-01 to REQ-17) and 21 stories (ST-01 to ST-21), each story with acceptance criteria that a test points back to. The targets are M-01 at 1 business day or less, M-02 at 100% and M-03 at 90%.",
+      "first": "\"Summary\": six rows with the problem, the users, the scope and the success measure. The stories below it are reference material, not reading."
+    },
+    "wireframes": {
+      "what": "The low-fidelity wireframes: one frame per story, 21 frames for 21 stories, drawn as phone screens. They show 88 of the 99 acceptance criteria, and the other 11 are listed as not shown, each with a reason. The owner answered all six open questions at gate G3 on 29 Nov 2026.",
+      "first": "\"Summary\". It gives the counts and says to look at ST-04 first."
+    },
+    "mvp-slice": {
+      "what": "The scope of the first release (MVP 1). 12 stories are in, all of them Must, and nine wait, each with the owner's reason. It also fixes the drop order in advance: if the forecast after the first three merged stories misses the date, ST-18 drops first, then ST-05. The hands-on test checklist, one step per acceptance criterion, is at the end.",
+      "first": "\"Summary\". It names the 12 stories in and the nine that wait."
+    },
+    "lifecycle": {
+      "what": "The framework itself: an AI-assisted software development lifecycle in six stages with five gates. Every document and every line of code is drafted by one skill and checked by a different one, and a person decides at every gate.",
+      "first": "\"Six stages, five gates\". One table shows the whole lifecycle."
+    },
+    "workflows": {
+      "what": "The four loops the lifecycle runs, written as numbered steps: the maker, checker and gate loop that every stage runs, a review round, change control after the scope gate, and the learn loop. This page is generated from the lifecycle's own files."
+    },
+    "uat-record": {
+      "what": "The hands-on test record for the first release: one row per step of the checklist, filled in while testing on the live app. The tester so far is Eugene Tarasov, the product owner. He also built the app, so the record says he tests under a waiver. 27 steps are recorded as passed. A blank row means the step has not been run yet.",
+      "first": "\"Steps\". Every result, with what was seen."
+    },
+    "g5-evidence": {
+      "what": "A list of the release evidence for gate G5, written by a script on 5 Dec 2026. It decides nothing: the owner decides go or no-go. 4 of the 7 release criteria are met. The 123 gap findings all sit under two criteria, RC-1 and RC-6, and they come from the hands-on test: steps not run yet, and steps the builder ran himself while the waiver for that has no G5 record yet.",
+      "first": "\"Release criteria, one by one\". Seven rows give the whole picture."
+    },
+    "rollout": {
+      "what": "The draft rollout plan for the first release, which runs on demo data only. The pilot is the interview panel's walkthrough on Monday 14 Dec 2026: the panel are the first users who did not build the app. A second wave of four invented teams in three time zones is a labeled sample that shows how the program would scale.",
+      "first": "\"Pilot org\". Who, where and when."
+    }
+  }
+}

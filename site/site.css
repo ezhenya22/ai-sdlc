@@ -182,3 +182,11 @@ footer { max-width: var(--page); margin: 0 auto; padding: 16px 24px 44px; color:
   .ph { flex-direction: column; gap: 4px; } .ph .sub { max-width: none; text-align: left; } figure.viz { overflow-x: auto; } figure.viz svg { min-width: 620px; } .stagebox { padding: 16px; } .doclist { grid-template-columns: minmax(0, 1fr); } .bento { grid-template-columns: repeat(12, minmax(0, 1fr)); } ol.flow, ol.flow.two { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 600px) { .tile, .tile.s2, .tile.s4, .tile.s5, .tile.s6, .tile.s7, .tile.s8 { grid-column: span 12; } .tabs .in { grid-template-columns: 1fr 1fr; } }
 @media print { .tabs, .toc, #prog, .theme, .hint, .fbar, [popover] { display: none !important; } .band { background: #fff; color: #000; } .band h1, .kpis .kpi b { color: #000; } body { background: #fff; } main { padding: 0; max-width: none; } .panel, article, .tile { box-shadow: none; break-inside: avoid; } .doc { display: block; } th { position: static; } a { color: inherit; text-decoration: none; } }
+
+/* "In short": what a document is and what it settled, for a reader who opens it cold (scripts/build-site.ts). */
+.inshort { background: var(--panel2); border: 1px solid var(--line); border-left: 6px solid var(--spark); border-radius: 14px; padding: 16px 20px; margin: 14px 0 24px; }
+.inshort .kicker { margin: 0 0 4px; }
+.inshort .doch { font-size: 24px; font-weight: 600; line-height: 1.2; margin: 0 0 10px; color: var(--ink); }
+.inshort p { margin: 0 0 6px; font-size: 16.5px; line-height: 1.45; } .inshort p:last-child { margin: 0; }
+/* The kind of document, said in the list: "PRD", "Gate record · G2". */
+.tile h3 .lbl { display: inline-block; font: 700 12.5px var(--f-num); letter-spacing: .06em; text-transform: uppercase; color: #001E60; background: #FFC220; border-radius: 6px; padding: 2px 8px; margin-right: 10px; vertical-align: 2px; }

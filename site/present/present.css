@@ -14,7 +14,13 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #000B2B; fon
 .rail { margin-left: auto; display: flex; gap: 6px; } .rail span { font: 600 14px var(--f-num); color: var(--band-muted); padding: 4px 12px; border-radius: 999px; border: 1px solid var(--band-line); white-space: nowrap; }
 .rail span.done { color: #fff; } .rail span.on { background: var(--spark); border-color: var(--spark); color: var(--band-on); font-weight: 700; }
 .board .body { position: absolute; left: 140px; right: 140px; top: 96px; bottom: 54px; }
-.board > footer { position: absolute; left: 140px; right: 330px; bottom: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font: 600 14px var(--f-num); color: var(--muted); }
+.board > footer { position: absolute; left: 140px; right: 400px; bottom: 9px; height: 36px; display: flex; align-items: center; gap: 14px; white-space: nowrap; font: 600 14px var(--f-num); color: var(--muted); }
+.board > footer .src { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+/* "Open" links: the real file or page behind a board, in a new tab. Big enough to click while presenting. */
+.board > footer .open { display: inline-flex; align-items: center; gap: 8px; flex: none; font: 700 15px var(--f-num); color: var(--ink2); }
+.board > footer .open a { display: inline-block; padding: 6px 12px; border-radius: 999px; border: 2px solid var(--c1); color: var(--c1); background: var(--panel); text-decoration: none; font: 700 15px var(--f-num); }
+.board > footer .open a:hover, .board > footer .open a:focus-visible { background: var(--c1); color: #fff; outline: none; }
+a.logo { color: #fff; text-decoration: none; } a.logo:hover { text-decoration: underline; }
 h1 { font-size: 52px; font-weight: 500; line-height: 1.1; letter-spacing: -.015em; margin: 0 0 24px; color: var(--ink); text-wrap: balance; }
 .title h1 { font-size: 84px; margin-top: 30px; max-width: 900px; } .title .lead { max-width: 820px; }
 p, li, td, th { font-size: 25px; line-height: 1.35; } .lead { font-size: 30px; line-height: 1.35; color: var(--ink2); margin: 0 0 26px; }
@@ -57,6 +63,7 @@ svg text { font-family: var(--f-num); fill: var(--ink2); } :root[data-theme="dar
 .arch .back { background: var(--panel2); border-radius: 18px; padding: 14px 16px; } .arch .back .cols { gap: 12px; }
 /* controls */
 #nav { position: fixed; right: 16px; bottom: 12px; display: flex; align-items: center; gap: 8px; z-index: 5; }
+#home { height: 42px; display: inline-flex; align-items: center; padding: 0 14px; border-radius: 12px; border: 2px solid #FFC220; background: #001E60; color: #fff; font: 700 16px var(--f-num); text-decoration: none; } #home:hover, #home:focus-visible { background: #FFC220; color: #001E60; outline: none; }
 #nav button { width: 50px; height: 42px; border-radius: 12px; border: 2px solid #FFC220; background: #001E60; color: #fff; font: 700 20px system-ui; cursor: pointer; } #nav button:disabled { opacity: .35; cursor: default; } #nav button:focus-visible { outline: 3px solid #fff; }
 #count { color: #fff; font: 700 15px var(--f-num); min-width: 60px; text-align: center; background: rgba(0,30,96,.9); border-radius: 10px; padding: 6px 8px; }
 #help { position: fixed; left: 14px; bottom: 12px; color: #C9DBF7; font: 600 13px var(--f-num); background: rgba(0,30,96,.9); padding: 6px 10px; border-radius: 8px; }
