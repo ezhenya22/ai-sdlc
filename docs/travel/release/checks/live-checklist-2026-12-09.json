@@ -1,7 +1,7 @@
 {
  "ran_on": "2026-12-09",
  "base": "https://eugenetarasov.com/ai-sdlc/app/",
- "room": "J0J50APGVBENJQ71",
+ "room": "B02TB79VN925HGAZ",
  "by": "scripts/live-checklist.mjs (a script, not a person)",
  "steps": [
   {
@@ -9,14 +9,14 @@
    "ac": "AC-11.1",
    "title": "A new visitor gets a new demo room",
    "result": "pass",
-   "note": "room J0J5…, Sage (demo)"
+   "note": "room B02T…, Reese (demo)"
   },
   {
    "n": 2,
    "ac": "AC-11.2",
    "title": "Invite others into the same room",
    "result": "pass",
-   "note": "phone = Manager Cameron (demo), laptop window 2 = Traveler Emery (demo)"
+   "note": "phone = Manager Cameron (demo), laptop window 2 = Traveler Avery (demo)"
   },
   {
    "n": 3,
@@ -65,7 +65,7 @@
    "ac": "AC-10.3",
    "title": "Each guest gets an invented name and lands on the right screen",
    "result": "pass",
-   "note": "Sage (demo), Emery (demo), Cameron (demo), Jordan (demo), Dakota (demo)"
+   "note": "Reese (demo), Avery (demo), Cameron (demo), Alex (demo), Dakota (demo)"
   },
   {
    "n": 10,
@@ -149,7 +149,7 @@
    "ac": "AC-02.1",
    "title": "A new trip reaches the manager within 2 seconds",
    "result": "pass",
-   "note": "on the manager's phone 2 ms after the traveler saw it, no reload"
+   "note": "on the manager's phone 1 ms after the traveler saw it, no reload"
   },
   {
    "n": 22,
@@ -240,7 +240,7 @@
    "ac": "AC-09.2",
    "title": "The org report updates live",
    "result": "pass",
-   "note": "decisions 17 → 18 on the org leader's screen 799 ms after the click, no reload; exact median in the report: 3 passed"
+   "note": "decisions 17 → 18 on the org leader's screen 847 ms after the click, no reload; exact median in the report: 3 passed"
   },
   {
    "n": 35,
@@ -310,7 +310,7 @@
    "ac": "AC-07.1",
    "title": "Record the agency's confirmation; then the summary and the copy on the Booked trip",
    "result": "pass",
-   "note": "history: \"Booked · Emery (demo) · 2026-12-09 02:10 CT · Reference ABC123 · booked date 2026-12-09 · total $1,180\"; summary and copy also pass on the Booked trip (steps 39 and 41)"
+   "note": "history: \"Booked · Avery (demo) · 2026-12-09 22:34 CT · Reference ABC123 · booked date 2026-12-09 · total $1,180\"; summary and copy also pass on the Booked trip (steps 39 and 41)"
   },
   {
    "n": 45,
@@ -373,7 +373,7 @@
    "ac": "AC-05.1",
    "title": "A decline reaches the traveler within 2 seconds",
    "result": "pass",
-   "note": "the traveler's open trip read Declined 829 ms after the manager's click (the click-to-screen time includes the server round trip), no reload"
+   "note": "the traveler's open trip read Declined 823 ms after the manager's click (the click-to-screen time includes the server round trip), no reload"
   },
   {
    "n": 54,
@@ -422,7 +422,7 @@
    "ac": "AC-18.6",
    "title": "A fresh device starts as a new person",
    "result": "pass",
-   "note": "new name Reese (demo)"
+   "note": "new name Jordan (demo)"
   },
   {
    "n": 61,
