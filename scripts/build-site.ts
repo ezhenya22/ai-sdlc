@@ -12,6 +12,7 @@
  */
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
+import { createHash } from 'node:crypto';
 import { hbars, stacked, timeline, type Lane, type Mark } from './site/charts';
 import { deckPage } from './site/deck';
 import { renderDoc, type Doc } from './site/docs';
@@ -182,13 +183,16 @@ type Head = { kicker: string; title: string; lede?: string; kpis?: Kpi[]; acts?:
 export function shell(d: Data, here: string, h: Head, body: string): string {
   const up = '../'.repeat(here.split('/').length - 1);
   const rel = (p: string) => up + p;
+  // Scripts and styles carry a tag from their content, so a deploy reaches a browser on its next page load instead of
+  // after the host's 10-minute cache (10 Dec: a fixed site.js did not reach the owner's browser).
+  const asset = (p: string) => `${rel(p)}?v=${createHash('sha256').update(readFileSync(join(ROOT, p))).digest('hex').slice(0, 10)}`;
   const fill = (s: string) => s.replace(/\{\{rel:([^}]+)\}\}/g, (_, p) => rel(p));
   const cur = h.tab ?? here;
   const tabs = TABS.map(([p, t, s]) => `<a href="${rel(p)}"${p === cur ? ' aria-current="page"' : ''}><b>${esc(t)}</b><small>${esc(s)}</small></a>`).join('');
   const kpis = h.kpis?.length ? `<div class="kpis">${h.kpis.map((k) => `<div class="kpi${k.hero ? ' hero' : ''}"><span>${esc(k.label)}</span><b>${esc(k.value)}</b><i>${md(k.line)}</i></div>`).join('')}</div>` : '';
   return `<!doctype html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(h.title.replace(/<[^>]+>/g, ''))} · AI-SDLC</title><meta name="description" content="An AI-assisted software development lifecycle, the skills that power it, and one app built with it.">
-<link rel="stylesheet" href="${rel('site/site.css')}"><link rel="stylesheet" href="${rel('site/phone.css')}"></head><body>
+<link rel="stylesheet" href="${asset('site/site.css')}"><link rel="stylesheet" href="${asset('site/phone.css')}"></head><body>
 <div id="prog"></div>
 <header class="band${h.kpis ? '' : ' slim'}"><div class="in">
 <div class="bar"><a class="logo" href="${rel('index.html')}"><i></i>AI-SDLC</a><span class="rule"></span><span class="kick">${esc(h.kicker)}</span><span class="asof">As of ${esc(dmy(d.asof))}</span><span class="by">${BY}</span>
@@ -198,7 +202,7 @@ export function shell(d: Data, here: string, h: Head, body: string): string {
 <nav class="tabs" aria-label="Pages"><div class="in">${tabs}</div></nav>
 <main>${fill(body)}</main>
 <footer><span><b>As of ${esc(dmy(d.asof))}</b></span><span>Source of truth: <a href="${REPO}">the repository</a>. Pages are generated from its files by <code>scripts/build-site.ts</code>.</span><span>${BY}</span><span class="sp">${FOOT}</span></footer>
-<script src="${rel('site/site.js')}"></script><script src="${rel('site/phone.js')}"></script>
+<script src="${asset('site/site.js')}"></script><script src="${asset('site/phone.js')}"></script>
 </body></html>
 `;
 }

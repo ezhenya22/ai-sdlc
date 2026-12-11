@@ -36,7 +36,7 @@ describe('build-site: pages from the repository in place', () => {
     for (const [p, h] of html) {
       const dir = p.includes('/') ? p.slice(0, p.lastIndexOf('/')) : '.';
       for (const m of h.matchAll(/(?:href|src)="([^"#]+)(?:#[^"]*)?"/g)) {
-        const href = m[1];
+        const href = m[1].split('?')[0];                                      // ?v= on scripts and styles
         if (/^(https?:|mailto:|data:)/.test(href)) continue;
         const target = join(dir, href);
         if (target === 'app' || target.startsWith('app/')) continue;          // the built app, added by the deploy workflow
