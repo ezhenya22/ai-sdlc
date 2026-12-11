@@ -60,6 +60,9 @@
   const nameTab = (w, title) => { try { const set = () => { if (w.document.title !== title) w.document.title = title; }; set(); new w.MutationObserver(set).observe(w.document.querySelector('title') || w.document.head, { childList: true, subtree: true, characterData: true }); } catch (_) { /* tab closed */ } };
   const roomCode = () => { try { const r = JSON.parse(localStorage.getItem('travel.openedRoom') || 'null'); return r && r.code; } catch (_) { return null; } };
   const seatTab = (w, who, app) => {   // w: a tab this page opened; it joins the new room and takes the seat
+    // A tab opened by an app tab gets a copy of that tab's session storage, which holds its seat: drop it, or the new
+    // tab would come back as the Org leader instead of taking its own seat.
+    try { w.sessionStorage.clear(); } catch (_) { /* ignore */ }
     try { w.document.write('<title>' + who + '</title><p style="font:16px system-ui;margin:24px">Opening the room as ' + who + '…</p>'); } catch (_) { /* ignore */ }
     until(roomCode, (code) => {
       w.location.href = app + '?r=' + encodeURIComponent(code);
@@ -80,16 +83,28 @@
     const org = window.open(app + '#invite', '_blank');
     if (!org) { location.href = app; return; }
     until(() => roomCode() && org.document.querySelector('[data-testid="short-link"]'), () => nameTab(org, 'APP: Org leader (QR)'));
-    const blocked = ['Manager', 'Traveler'].filter((who) => { const w = window.open('', '_blank'); if (w) seatTab(w, who, app); return !w; });
+    const rest = [['Manager', (w) => seatTab(w, 'Manager', app)], ['Traveler', (w) => seatTab(w, 'Traveler', app)]];
+    const blocked = rest.filter(([, go]) => { const w = window.open('', '_blank'); if (w) go(w); return !w; });
     if (!blocked.length) return;
-    const more = document.createElement('div'); more.className = 'launch-more';
-    more.innerHTML = '<span>The browser opened one tab. Open the others:</span>';
-    blocked.forEach((who) => {
-      const b = document.createElement('button'); b.type = 'button'; b.className = 'btn alt'; b.textContent = 'Open the ' + who + ' tab';
-      b.addEventListener('click', () => { const w = window.open('', '_blank'); if (!w) return; seatTab(w, who, app); b.remove(); if (!more.querySelector('button')) more.remove(); });
-      more.appendChild(b);
-    });
-    acts.appendChild(more);
+    // Chrome lets one click open one tab, and it puts the Org leader tab in front. So the buttons for the blocked tabs
+    // show in two places: under this button, and on a strip at the top of the Org leader tab. Any of them opens its tab.
+    const bars = [];
+    const done = (who) => bars.forEach((bar) => { bar.querySelectorAll('button').forEach((b) => { if (b.dataset.who === who) b.remove(); }); if (!bar.querySelector('button')) bar.remove(); });
+    const bar = (doc, host, css) => {
+      const div = doc.createElement('div'); div.className = 'launch-more'; if (css) div.style.cssText = css;
+      const msg = doc.createElement('span'); msg.textContent = 'Chrome opened one tab. Open the others:'; div.appendChild(msg);
+      blocked.forEach(([who, go]) => {
+        const b = doc.createElement('button'); b.type = 'button'; b.dataset.who = who; b.textContent = 'Open the ' + who + ' tab';
+        b.className = 'btn alt'; if (css) b.style.cssText = 'width:auto;flex:0 0 auto;margin:0;font:600 14px system-ui;padding:6px 12px;border-radius:999px;border:2px solid #fff;background:transparent;color:#fff;cursor:pointer';
+        b.addEventListener('click', () => { const w = doc.defaultView.open('', '_blank'); if (!w) return; go(w); done(who); });
+        div.appendChild(b);
+      });
+      if (css) { const tip = doc.createElement('span'); tip.textContent = 'One click next time: allow pop-ups for eugenetarasov.com on the site tab.'; tip.style.cssText = 'flex-basis:100%;font-size:13px;opacity:.85'; div.appendChild(tip); }
+      host.appendChild(div); bars.push(div);
+    };
+    bar(document, acts);
+    until(() => org.document.querySelector('[data-testid="short-link"]') && org.document.body, (body) => bar(org.document, body,
+      'position:fixed;top:0;left:0;right:0;z-index:9999;display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:8px 14px;background:#001e60;color:#fff;font:15px system-ui;box-shadow:0 2px 8px rgba(0,0,0,.3)'));
   }));
 
   // The app showcase: pick a step, the phone shows that screen.
