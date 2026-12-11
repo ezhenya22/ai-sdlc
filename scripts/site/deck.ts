@@ -7,6 +7,10 @@
  * behind it in a new tab, so closing that tab returns to the same board.
  */
 import { releaseLine, uatLine, type Data } from '../build-site';
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+/** A content tag on the deck's styles, so a deploy reaches a browser on its next load (the host caches files for 10 minutes). */
+const tag = (p: string) => createHash('sha256').update(readFileSync(p)).digest('hex').slice(0, 10);
 
 export type Helpers = {
   esc: (s: unknown) => string; md: (s: unknown) => string; cut: (s: unknown, n: number) => string; dm: (d: string) => string; dmy: (d: string) => string; hours: (m: number) => number;
@@ -121,7 +125,7 @@ export function deckPage(d: Data, h: Helpers): string {
   const B = boards(d, h), { esc } = h;
   const rail = (act: number) => `<div class="rail" aria-hidden="true">${ACTS.map((a, i) => `<span class="${i === act ? 'on' : i < act ? 'done' : ''}">${i + 1} ${esc(a)}</span>`).join('')}</div>`;
   return `<!doctype html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The walkthrough · AI-SDLC</title><link rel="stylesheet" href="present.css"><link rel="stylesheet" href="../phone.css"></head><body>
+<title>The walkthrough · AI-SDLC</title><link rel="stylesheet" href="present.css?v=${tag('site/present/present.css')}"><link rel="stylesheet" href="../phone.css?v=${tag('site/phone.css')}"></head><body>
 <div id="stage">${B.map((b, i) => `<section class="board${b.cls ? ' ' + b.cls : ''}${i === 0 ? ' on' : ''}" id="b${i + 1}" data-title="${esc(b.title)}" data-kick="${esc(b.kicker)}" aria-label="Board ${i + 1}: ${esc(b.title)}">
 <header><a class="logo" href="../../index.html" title="Back to the site"><i></i>AI-SDLC</a><span class="rule"></span><span class="kick">${esc(b.kicker)}</span>${rail(b.act)}</header>
 <div class="body"><h1>${b.title}</h1>${b.html}</div>
