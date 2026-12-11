@@ -965,15 +965,16 @@ g=el('g',{'class':'lk'+(cp[a+'>'+b]?' cp':''),'data-a':a,'data-b':b},svg);
 el('path',{'class':'ln',d:d},g);el('path',{'class':'hit',d:d},g);links.push({a:a,b:b,g:g});});});
 paint();}
 function sched(){if(!raf)raf=requestAnimationFrame(draw);}
-/* What is lit: the row or the curve under the pointer (or the focused row); with nothing under it, the pinned curve,
-   then the pinned row. A click on a curve pins that curve (a second click or Esc releases it); a click on a row's
-   label or bar pins the row and opens its fold. */
-function paint(){var a=hov||pinL||(pinned?{row:pinned}:null),rel={},top=[];
+/* What is lit: a pinned curve first, and it stays lit while the pointer moves and the page scrolls, so its two ends
+   can be followed; else the row or the curve under the pointer (or the focused row); else the pinned row. A click on
+   a curve pins it (a click on it again, on another curve, or Esc changes that); a click on a row's label or bar pins
+   the row and opens its fold. */
+function paint(){var a=pinL||hov||(pinned?{row:pinned}:null),rel={},top=[];
 links.forEach(function(L){var on=!!a&&(a.row?(L.a===a.row||L.b===a.row):(L.a===a.a&&L.b===a.b));
 L.g.classList.toggle('on',on);L.g.classList.toggle('off',!!a&&!on);if(on){rel[L.a]=1;rel[L.b]=1;top.push(L.g);}});
 if(a&&a.row)top.forEach(function(g){svg.appendChild(g);});
 rows.forEach(function(r){var id=r.getAttribute('data-id'),c=!!a&&a.row===id;r.classList.toggle('cur',c);r.classList.toggle('rel',!!rel[id]&&!c);});
-G.classList.toggle('hl',!!a);G.classList.toggle('pin',!!(pinned||pinL)&&!hov);}
+G.classList.toggle('hl',!!a);G.classList.toggle('pin',!!pinL||(!!pinned&&!hov));}
 function setHov(h){if((!h&&!hov)||(h&&hov&&h.row===hov.row&&h.a===hov.a&&h.b===hov.b))return;hov=h;paint();}
 G.addEventListener('mouseover',function(e){var t=e.target,l=t.closest?t.closest('.lk'):null,r=!l&&t.closest?t.closest('.g-row'):null;
 setHov(l?{a:l.getAttribute('data-a'),b:l.getAttribute('data-b')}:r?{row:r.getAttribute('data-id')}:null);});
@@ -1439,7 +1440,7 @@ def render(plan, text, plan_rel, res, today, gates, confirms, metrics, prev, rea
                     f'<span class="count" aria-live="polite">showing {n_items} of {n_items}</span></div>'
                     + gantt_html(plan, res, today, horizon, gate_marks)
                     + '<p class="read"><b>How to read it.</b> A bar runs from its last predecessor\'s date to its own date. '
-                    'Hover a row to light its links; click it to pin them, Esc to release.</p>', 'tl')
+                    'Hover a row to light its links; click it to pin them. Click a line to keep it lit while you scroll to its two ends. Esc releases.</p>', 'tl')
 
     # ── Changes and sources ──
     if changes is None:
