@@ -942,7 +942,7 @@ each(document.querySelectorAll('.list'),function(box){wire(box,Array.prototype.f
 var G=document.getElementById('gantt');
 if(G){(function(){
 var inn=G.querySelector('.g-in'),svg=G.querySelector('.g-links'),NS='http://www.w3.org/2000/svg',
-rows=Array.prototype.slice.call(G.querySelectorAll('.g-row')),byId={},cp={},links=[],pinned=null,hov=null,zoom='fit',raf=0,lastW=0,
+rows=Array.prototype.slice.call(G.querySelectorAll('.g-row')),byId={},cp={},links=[],pinned=null,pinL=null,hov=null,zoom='fit',raf=0,lastW=0,
 days=+G.getAttribute('data-days'),now=+G.getAttribute('data-now'),Z={weeks:+G.getAttribute('data-weeks'),days:+G.getAttribute('data-dd')},
 zb=document.querySelectorAll('[data-zoom]');
 rows.forEach(function(r){byId[r.getAttribute('data-id')]=r;});
@@ -965,26 +965,30 @@ g=el('g',{'class':'lk'+(cp[a+'>'+b]?' cp':''),'data-a':a,'data-b':b},svg);
 el('path',{'class':'ln',d:d},g);el('path',{'class':'hit',d:d},g);links.push({a:a,b:b,g:g});});});
 paint();}
 function sched(){if(!raf)raf=requestAnimationFrame(draw);}
-/* What is lit: the row or the curve under the pointer (or the focused row); with nothing under it, the pinned row. */
-function paint(){var a=hov||(pinned?{row:pinned}:null),rel={},top=[];
+/* What is lit: the row or the curve under the pointer (or the focused row); with nothing under it, the pinned curve,
+   then the pinned row. A click on a curve pins that curve (a second click or Esc releases it); a click on a row's
+   label or bar pins the row and opens its fold. */
+function paint(){var a=hov||pinL||(pinned?{row:pinned}:null),rel={},top=[];
 links.forEach(function(L){var on=!!a&&(a.row?(L.a===a.row||L.b===a.row):(L.a===a.a&&L.b===a.b));
 L.g.classList.toggle('on',on);L.g.classList.toggle('off',!!a&&!on);if(on){rel[L.a]=1;rel[L.b]=1;top.push(L.g);}});
 if(a&&a.row)top.forEach(function(g){svg.appendChild(g);});
 rows.forEach(function(r){var id=r.getAttribute('data-id'),c=!!a&&a.row===id;r.classList.toggle('cur',c);r.classList.toggle('rel',!!rel[id]&&!c);});
-G.classList.toggle('hl',!!a);G.classList.toggle('pin',!!pinned&&!hov);}
+G.classList.toggle('hl',!!a);G.classList.toggle('pin',!!(pinned||pinL)&&!hov);}
 function setHov(h){if((!h&&!hov)||(h&&hov&&h.row===hov.row&&h.a===hov.a&&h.b===hov.b))return;hov=h;paint();}
 G.addEventListener('mouseover',function(e){var t=e.target,l=t.closest?t.closest('.lk'):null,r=!l&&t.closest?t.closest('.g-row'):null;
 setHov(l?{a:l.getAttribute('data-a'),b:l.getAttribute('data-b')}:r?{row:r.getAttribute('data-id')}:null);});
 G.addEventListener('mouseleave',function(){setHov(null);});
 G.addEventListener('focusin',function(e){var r=e.target.closest?e.target.closest('.g-row'):null;if(r)setHov({row:r.getAttribute('data-id')});});
 G.addEventListener('focusout',function(){setHov(null);});
-svg.addEventListener('click',function(e){var s=document.elementsFromPoint(e.clientX,e.clientY),i,r;
+svg.addEventListener('click',function(e){var l=e.target.closest?e.target.closest('.lk'):null,s,i,r;
+if(l){var a=l.getAttribute('data-a'),b=l.getAttribute('data-b');pinL=pinL&&pinL.a===a&&pinL.b===b?null:{a:a,b:b};paint();return;}
+s=document.elementsFromPoint(e.clientX,e.clientY);
 for(i=0;i<s.length;i++){r=s[i].closest?s[i].closest('.g-row'):null;if(r){r.firstElementChild.click();break;}}});
 G.addEventListener('toggle',function(e){var r=e.target;if(!r.classList||!r.classList.contains('g-row')){sched();return;}
 var id=r.getAttribute('data-id');r.firstElementChild.setAttribute('aria-pressed',String(r.open));
 if(r.open){rows.forEach(function(x){if(x!==r&&x.open)x.open=false;});pinned=id;}else if(pinned===id)pinned=null;
 paint();sched();},true);
-document.addEventListener('keydown',function(e){if(e.key==='Escape'&&pinned&&byId[pinned])byId[pinned].open=false;});
+document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;if(pinL){pinL=null;paint();}if(pinned&&byId[pinned])byId[pinned].open=false;});
 document.addEventListener('click',function(e){var b=e.target.closest('[data-pin]'),r=b&&byId[b.getAttribute('data-pin')];if(!r)return;
 if(r.parentNode.nodeName==='DETAILS')r.parentNode.open=true;r.hidden=false;r.open=true;
 r.scrollIntoView({block:'center',inline:'nearest'});r.firstElementChild.focus({preventScroll:true});});

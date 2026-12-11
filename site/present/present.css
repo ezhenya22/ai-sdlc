@@ -16,6 +16,8 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #000B2B; fon
 .board .body { position: absolute; left: 140px; right: 140px; top: 96px; bottom: 54px; }
 .board > footer { position: absolute; left: 140px; right: 400px; bottom: 9px; height: 36px; display: flex; align-items: center; gap: 14px; white-space: nowrap; font: 600 14px var(--f-num); color: var(--muted); }
 .board > footer .src { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+/* The date and the "not affiliated" line never shrink; only the source path before them may be cut short. */
+.board > footer .foot { flex: 0 0 auto; margin-left: -8px; }
 /* "Open" links: the real file or page behind a board, in a new tab. Big enough to click while presenting. */
 .board > footer .open { display: inline-flex; align-items: center; gap: 8px; flex: none; font: 700 15px var(--f-num); color: var(--ink2); }
 .board > footer .open a { display: inline-block; padding: 6px 12px; border-radius: 999px; border: 2px solid var(--c1); color: var(--c1); background: var(--panel); text-decoration: none; font: 700 15px var(--f-num); }
@@ -73,3 +75,9 @@ svg text { font-family: var(--f-num); fill: var(--ink2); } :root[data-theme="dar
 #ov button[aria-current], #ov button:focus-visible { border-color: #FFC220; }
 [hidden] { display: none !important; }
 @media print { html, body { overflow: visible; height: auto; background: #fff; } #stage { position: static; transform: none !important; height: auto; width: 1600px; } .board { display: block; position: relative; height: 900px; page-break-after: always; } #nav, #help, #ov { display: none !important; } @page { size: 1600px 900px; margin: 0; } }
+
+/* A command the presenter copies into a terminal (board 8). */
+.cmd { display: flex; align-items: center; gap: 14px; margin: 26px 0 0 58px; font-size: 21px; color: var(--ink2); }
+.cmd code { font: 600 22px ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--panel2); border: 1.5px solid var(--line2); border-radius: 10px; padding: 6px 14px; color: var(--ink); user-select: all; }
+.cmd .copy { all: unset; cursor: pointer; padding: 6px 16px; border-radius: 999px; border: 2px solid var(--c1); color: var(--c1); background: var(--panel); font: 700 16px var(--f-num); }
+.cmd .copy:hover, .cmd .copy:focus-visible { background: var(--c1); color: #fff; }

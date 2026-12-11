@@ -62,7 +62,7 @@ export function boards(d: Data, h: Helpers): Board[] {
 
   B.push({ act: 2, kicker: 'Act 3 · One requirement, start to finish', title: 'The rule is data, with its source', src: 'policy/rules.yaml · scripts/check-sources.ts · ADR-006', html:
     `<div class="split w"><div><blockquote>“${esc(t.quote ?? '')}”<cite>${esc(t.quote_source ?? '')}</cite></blockquote>
-${row(1, '<b>Every rule carries its source:</b> address, section and exact quote, or the label <code>SAMPLE</code>.')}${row(2, '<b>The build fails</b> when a quote is not found word for word in the guidelines.')}${row(3, '<b>The database computes the flags.</b> The app only shows them.')}</div>
+${row(1, '<b>Every rule carries its source:</b> address, section and exact quote, or the label <code>SAMPLE</code>.')}${row(2, '<b>The build fails</b> when a quote is not found word for word in the guidelines.')}${row(3, '<b>The database computes the flags.</b> The app only shows them.')}<div class="cmd"><span>Live check, in a terminal</span><code>npm run check-sources</code><button type="button" class="copy" data-copy="npm run check-sources">Copy</button></div></div>
 <div>${phone(shot(5), 'The flag on a trip', { w: 250, ry: -20, rx: 5 })}</div></div>` });
 
   B.push({ act: 2, kicker: 'Act 3 · One requirement, start to finish', title: 'What the AI drafted, what the checkers caught, what I decided', src: 'Run reports of 30 Nov · sdlc/corrections.jsonl · gate records', html:
@@ -101,7 +101,7 @@ ${row(1, '<b>Every rule carries its source:</b> address, section and exact quote
   // The real thing behind a board, one click away: [label, address]. Addresses are relative to site/present/.
   const open: Record<number, [string, string][]> = {
     4: [['The lifecycle document', '../docs/lifecycle.html'], ['Lifecycle: timeline and charts', '../lifecycle.html']],
-    5: [['The 12 skills', '../skills.html']],
+    5: [['The 12 skills', '../skills.html'], ['A real review: ST-04', `${REPO}/blob/main/docs/travel/reviews/code/ST-04.review.md`]],
     6: [['The gates and what I decided', '../how-i-decide.html']],
     7: [['The PRD in plain English', '../docs/prd-plain.html'], ['ST-04 in the full PRD', '../docs/prd.html#ST-04'], ['The one-page brief', '../docs/brief.html']],
     8: [['rules.yaml, rule PF-01', `${REPO}/blob/main/policy/rules.yaml#L14-L23`], ['The check script', `${REPO}/blob/main/scripts/check-sources.ts`]],
@@ -125,7 +125,7 @@ export function deckPage(d: Data, h: Helpers): string {
 <div id="stage">${B.map((b, i) => `<section class="board${b.cls ? ' ' + b.cls : ''}${i === 0 ? ' on' : ''}" id="b${i + 1}" data-title="${esc(b.title)}" data-kick="${esc(b.kicker)}" aria-label="Board ${i + 1}: ${esc(b.title)}">
 <header><a class="logo" href="../../index.html" title="Back to the site"><i></i>AI-SDLC</a><span class="rule"></span><span class="kick">${esc(b.kicker)}</span>${rail(b.act)}</header>
 <div class="body"><h1>${b.title}</h1>${b.html}</div>
-<footer>${b.links?.length ? `<span class="open">Open:${b.links.map(([label, href]) => `<a href="${esc(href)}" target="_blank" rel="noopener">${esc(label)} ↗</a>`).join('')}</span>` : ''}<span class="src">${esc(b.src)} · as of ${esc(h.dm(d.asof))} · ${h.FOOT}</span></footer></section>`).join('\n')}</div>
+<footer>${b.links?.length ? `<span class="open">Open:${b.links.map(([label, href]) => `<a href="${esc(href)}" target="_blank" rel="noopener">${esc(label)} ↗</a>`).join('')}</span>` : ''}<span class="src">${esc(b.src)}</span><span class="foot">· as of ${esc(h.dm(d.asof))} · ${h.FOOT}</span></footer></section>`).join('\n')}</div>
 <div id="ov" hidden><div class="in"></div></div>
 <nav id="nav" aria-label="Boards"><a id="home" href="../../index.html" title="Back to the site">‹ Site</a><button id="grid" type="button" aria-label="All boards" title="All boards (G)">▦</button><button id="prev" type="button" aria-label="Previous board">←</button><span id="count"></span><button id="next" type="button" aria-label="Next board">→</button></nav>
 <div id="help" hidden>→ ← or space: boards · 1–9: jump · G: all boards · T: day or night · F: full screen · H: this line · "‹ Site" goes back to the website · an "Open" link shows the real file in a new tab</div>
@@ -139,6 +139,7 @@ function overview(){if(!ov.hidden){ov.hidden=true;return}ov.querySelector('.in')
 ov.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)});
 function theme(){const m=root.dataset.theme==='dark'?'light':'dark';root.dataset.theme=m;try{localStorage.setItem('aisdlc.theme',m)}catch(e){}}
 try{const m=localStorage.getItem('aisdlc.theme');if(m==='dark'||m==='light')root.dataset.theme=m}catch(e){}
+document.addEventListener('click',e=>{const b=e.target.closest('.copy');if(!b)return;const done=t=>{b.textContent=t;b.blur();setTimeout(()=>{b.textContent='Copy'},1600)};(navigator.clipboard?navigator.clipboard.writeText(b.dataset.copy):Promise.reject()).then(()=>done('Copied'),()=>done('Select it and copy'))});
 addEventListener('resize',fit);
 addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('.phone'))return;const k=e.key;if(['ArrowRight','PageDown',' '].includes(k)){e.preventDefault();show(at+1)}else if(['ArrowLeft','PageUp'].includes(k)){e.preventDefault();show(at-1)}else if(k==='Home')show(0);else if(k==='End')show(boards.length-1);else if(/^[1-9]$/.test(k))show(+k-1);else if(k==='g'||k==='G')overview();else if(k==='Escape')ov.hidden=true;else if(k==='t'||k==='T')theme();else if(k==='f'||k==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()}else if(k==='h'||k==='H'){const x=document.getElementById('help');x.hidden=!x.hidden}});
 document.getElementById('prev').onclick=()=>show(at-1);document.getElementById('next').onclick=()=>show(at+1);document.getElementById('grid').onclick=overview;
