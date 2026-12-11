@@ -81,7 +81,7 @@ ${row(1, '<b>Every rule carries its source:</b> address, section and exact quote
     `<div class="kpis k4"><div class="kpi hero"><span>Status, computed</span><b>${esc(d.snapshot.status ?? '')}</b><i>from the plan and the lifecycle's records</i></div><div class="kpi"><span>Milestones</span><b>${Object.keys(d.snapshot.milestones ?? {}).length}</b><i>in one plan file</i></div><div class="kpi"><span>Dependencies</span><b>${Object.keys(d.snapshot.dependencies ?? {}).length}</b><i>who owes what, by when</i></div><div class="kpi"><span>Change requests</span><b>${Object.keys(cr).length}</b><i>after the scope gate</i></div></div>
 <div class="gap">${row(1, '<b>After the scope gate, a new requirement is a change request.</b> A script computes its cost on the critical path.')}${row(2, `<b>A real one.</b> ${md(t.change_request ?? '')}`)}${row(3, '<b>One board, three readers:</b> executive, engineering lead, owner. Nudges are drafted, never sent without a go.')}</div>` });
 
-  B.push({ act: 3, kicker: 'Act 4 · Running it as a program', title: 'The release check lists every gap as it is', src: 'docs/travel/release/G5-evidence.md', html:
+  B.push({ act: 3, kicker: 'Act 4 · Running it as a program', title: 'The release check lists every gap as it is', src: 'docs/travel/release/', html:
     `<table class="tight"><tr><th></th><th>Release criterion</th><th>Verdict</th></tr>${rc.map((c) => `<tr><td class="n"><span class="num sm">${esc(String(c.id).replace('RC-', ''))}</span></td><td>${md(cut(c.text, 165))}</td><td class="nw"><span class="chip ${/^met/.test(c.verdict) ? 'ok' : c.verdict === 'gap' ? 'gap' : ''}">${esc(c.verdict)}</span></td></tr>`).join('')}</table>
 <p class="note">${esc(releaseLine(d))} ${esc(uatLine(d))}</p>` });
 
@@ -109,7 +109,7 @@ ${row(1, '<b>Every rule carries its source:</b> address, section and exact quote
     10: [['Architecture', '../architecture.html'], ['ADR-010: test project', '../docs/adr-010.html'], ['Test pipeline', `${REPO}/blob/main/.github/workflows/app.yml#L1-L5`]],
     11: [['Gate records and decisions', '../how-i-decide.html']],
     12: [['The live dashboard', '../../program/dashboard/index.html'], ['plan.yaml', `${REPO}/blob/main/program/plan.yaml`]],
-    13: [['Release evidence (G5)', '../docs/g5-evidence.html'], ['UAT record', '../docs/uat-record.html']],
+    13: [['Release evidence', '../docs/g5-evidence.html'], ['UAT record', '../docs/uat-record.html'], ['Scripted run', `${REPO}/blob/main/docs/travel/release/checks/README.md`]],
     15: [['The rollout plan', '../docs/rollout.html']],
     16: [['The MVP 1 scope', '../docs/mvp-slice.html']],
   };
