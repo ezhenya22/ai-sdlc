@@ -69,7 +69,7 @@ ${row(1, '<b>Every rule carries its source:</b> address, section and exact quote
     `<div class="cols c3"><div class="box"><h3>The AI drafted</h3><ul>${(t.drafted ?? []).map((x: string) => `<li>${md(x)}</li>`).join('')}</ul></div><div class="box"><h3>The checkers caught</h3><ul>${(t.caught ?? []).map((x: string) => `<li>${md(x)}</li>`).join('')}</ul></div><div class="box"><h3>I decided</h3><ul>${(t.decided ?? []).map((x: string) => `<li>${md(x)}</li>`).join('')}</ul></div></div>
 <div class="box navy gap"><h3>Where the AI was wrong</h3><p>${md(t.wrong ?? '')}</p></div>` });
 
-  B.push({ act: 2, kicker: 'Design and architecture', title: 'The database enforces access and trip rules', src: 'docs/travel/adr/ · ADR-009 is the system decision', html:
+  B.push({ act: 2, kicker: 'Design and architecture', title: 'The database enforces access and trip rules', src: 'docs/travel/adr/', html:
     `<div class="arch"><div class="side">${ab.browser.map(abox).join('')}</div><div class="mid">${ab.flows.map((f: string) => `<div><span class="arrow">→</span>${md(f)}</div>`).join('')}</div>
 <div class="back"><div class="kick sm">Supabase: access and trip rules</div><div class="cols c2">${ab.backend.map(abox).join('')}</div></div></div>` });
 
@@ -106,7 +106,7 @@ ${row(1, '<b>Every rule carries its source:</b> address, section and exact quote
     7: [['The PRD in plain English', '../docs/prd-plain.html'], ['ST-04 in the full PRD', '../docs/prd.html#ST-04'], ['The one-page brief', '../docs/brief.html']],
     8: [['rules.yaml, rule PF-01', `${REPO}/blob/main/policy/rules.yaml#L14-L23`], ['The check script', `${REPO}/blob/main/scripts/check-sources.ts`]],
     9: [['Gate G2 record', '../docs/gate-g2.html'], ['The withdrawn diagnosis', `${REPO}/blob/main/sdlc/corrections.jsonl#L101`], ['The fix: 137, not 301', `${REPO}/commit/0b59cd4`]],
-    10: [['Architecture', '../architecture.html'], ['ADR-010: separate test project', '../docs/adr-010.html'], ['The test pipeline', `${REPO}/blob/main/.github/workflows/app.yml#L1-L5`]],
+    10: [['Architecture', '../architecture.html'], ['ADR-010: test project', '../docs/adr-010.html'], ['Test pipeline', `${REPO}/blob/main/.github/workflows/app.yml#L1-L5`]],
     11: [['Gate records and decisions', '../how-i-decide.html']],
     12: [['The live dashboard', '../../program/dashboard/index.html'], ['plan.yaml', `${REPO}/blob/main/program/plan.yaml`]],
     13: [['Release evidence (G5)', '../docs/g5-evidence.html'], ['UAT record', '../docs/uat-record.html']],
