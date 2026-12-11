@@ -106,7 +106,7 @@ ${row(1, '<b>Every rule carries its source:</b> address, section and exact quote
     7: [['The PRD in plain English', '../docs/prd-plain.html'], ['ST-04 in the full PRD', '../docs/prd.html#ST-04'], ['The one-page brief', '../docs/brief.html']],
     8: [['rules.yaml, rule PF-01', `${REPO}/blob/main/policy/rules.yaml#L14-L23`], ['The check script', `${REPO}/blob/main/scripts/check-sources.ts`]],
     9: [['Gate G2 record', '../docs/gate-g2.html'], ['The withdrawn diagnosis', `${REPO}/blob/main/sdlc/corrections.jsonl#L101`], ['The fix: 137, not 301', `${REPO}/commit/0b59cd4`]],
-    10: [['Architecture', '../architecture.html']],
+    10: [['Architecture', '../architecture.html'], ['ADR-010: separate test project', '../docs/adr-010.html'], ['The test pipeline', `${REPO}/blob/main/.github/workflows/app.yml#L1-L5`]],
     11: [['Gate records and decisions', '../how-i-decide.html']],
     12: [['The live dashboard', '../../program/dashboard/index.html'], ['plan.yaml', `${REPO}/blob/main/program/plan.yaml`]],
     13: [['Release evidence (G5)', '../docs/g5-evidence.html'], ['UAT record', '../docs/uat-record.html']],
