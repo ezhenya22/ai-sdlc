@@ -52,6 +52,46 @@
     apply();
   });
 
+  // "Open the live app" on a laptop: one fresh room in three tabs, like the panel launcher - Org leader on Invite (QR),
+  // Manager on Team trips, Traveler on My trips. Site and app share an origin, so this page sees the room the Org leader
+  // tab opened and seats the other two tabs. A browser lets one click open one tab: when it blocks the other two, a
+  // button per tab appears (or allow pop-ups for the site once). Phones, and a modified click, get the one plain tab.
+  const until = (test, then, ms = 30000) => { const t0 = Date.now(); const tick = () => { let v = null; try { v = test(); } catch (_) { /* page loading */ } if (v) then(v); else if (Date.now() - t0 < ms) setTimeout(tick, 300); }; tick(); };
+  const nameTab = (w, title) => { try { const set = () => { if (w.document.title !== title) w.document.title = title; }; set(); new w.MutationObserver(set).observe(w.document.querySelector('title') || w.document.head, { childList: true, subtree: true, characterData: true }); } catch (_) { /* tab closed */ } };
+  const roomCode = () => { try { const r = JSON.parse(localStorage.getItem('travel.openedRoom') || 'null'); return r && r.code; } catch (_) { return null; } };
+  const seatTab = (w, who, app) => {   // w: a tab this page opened; it joins the new room and takes the seat
+    try { w.document.write('<title>' + who + '</title><p style="font:16px system-ui;margin:24px">Opening the room as ' + who + '…</p>'); } catch (_) { /* ignore */ }
+    until(roomCode, (code) => {
+      w.location.href = app + '?r=' + encodeURIComponent(code);
+      const btn = (d, label) => [...d.querySelectorAll('button')].find((b) => b.textContent.trim() === label && !b.disabled);
+      until(() => w.location.search.includes(code) && btn(w.document, who), (b) => {
+        b.click();
+        until(() => btn(w.document, 'Not now'), (n) => n.click(), 8000);   // hide the install offer, as the launcher does
+        nameTab(w, 'APP: ' + who);
+      });
+    });
+  };
+  document.querySelectorAll('a[data-launch]').forEach((a) => a.addEventListener('click', (e) => {
+    if (matchMedia('(pointer: coarse)').matches || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    const app = a.href.split('#')[0].split('?')[0], acts = a.parentElement;
+    acts.querySelectorAll('.launch-more').forEach((x) => x.remove());
+    try { localStorage.removeItem('travel.openedRoom'); } catch (_) { /* no storage: the app opens a new room anyway */ }
+    const org = window.open(app + '#invite', '_blank');
+    if (!org) { location.href = app; return; }
+    until(() => roomCode() && org.document.querySelector('[data-testid="short-link"]'), () => nameTab(org, 'APP: Org leader (QR)'));
+    const blocked = ['Manager', 'Traveler'].filter((who) => { const w = window.open('', '_blank'); if (w) seatTab(w, who, app); return !w; });
+    if (!blocked.length) return;
+    const more = document.createElement('div'); more.className = 'launch-more';
+    more.innerHTML = '<span>The browser opened one tab. Open the others:</span>';
+    blocked.forEach((who) => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'btn alt'; b.textContent = 'Open the ' + who + ' tab';
+      b.addEventListener('click', () => { const w = window.open('', '_blank'); if (!w) return; seatTab(w, who, app); b.remove(); if (!more.querySelector('button')) more.remove(); });
+      more.appendChild(b);
+    });
+    acts.appendChild(more);
+  }));
+
   // The app showcase: pick a step, the phone shows that screen.
   document.querySelectorAll('.stagebox').forEach((box) => {
     const img = box.querySelector('.ph-front img'), cap = box.querySelector('.cap');

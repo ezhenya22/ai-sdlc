@@ -239,7 +239,7 @@ function landing(d: Data): string {
       { label: 'Agent time', value: `${hours(n.minutes)} h`, line: `timing available for ${n.timedRuns} of ${n.runs} runs, to ${dm(n.metricsTo)}` },
       { label: 'Gates decided', value: `${Object.keys(d.snapshot.gates ?? {}).length} of 5`, line: g5Done(d) ? `by a person. Release approved ${dm(g5Done(d))}, evidence incomplete` : 'by a person. Go / no-go is open' },
     ],
-    acts: `<a class="btn sun" href="{{rel:app/}}">Open the live app</a><a class="btn alt" href="{{rel:site/present/index.html}}">Start the deck</a><a class="btn alt" href="${REPO}">Source on GitHub</a>`,
+    acts: `<a class="btn sun" href="{{rel:app/}}" target="_blank" rel="noopener" data-launch>Open the live app</a><a class="btn alt" href="{{rel:site/present/index.html}}" target="_blank" rel="noopener">Start the deck</a><a class="btn alt" href="${REPO}" target="_blank" rel="noopener">Source on GitHub</a>`,
   }, `
 ${sec('The product', 'How a travel request gets approved', 'This independent demo follows a hypothetical travel request. A traveler submits it, a manager reviews policy flags and decides, and the traveler books through the approved agency and records the confirmation.',
     `<div class="pair w c"><div class="panel"><div class="ph"><h3>From request to confirmation</h3><span class="sub">Captured on the live app, ${dm(d.showcase._meta?.captured_on ?? d.asof)}. Demo data.</span></div>
@@ -274,7 +274,7 @@ function appPage(d: Data): string {
       { label: 'Accessibility', value: n.axe.violations, line: `violations in ${n.axe.pages} automated scans covering ${n.axeUrls} pages` },
       { label: 'Browser tests', value: n.browser.passed, line: `passing at phone and laptop size, ${dm(n.browser.on)}` },
     ],
-    acts: `<a class="btn sun" href="{{rel:app/}}">Open the live app</a><a class="btn alt" href="{{rel:docs/travel/prototype/index.html}}">The prototype it was built from</a>`,
+    acts: `<a class="btn sun" href="{{rel:app/}}" target="_blank" rel="noopener" data-launch>Open the live app</a><a class="btn alt" href="{{rel:docs/travel/prototype/index.html}}" target="_blank" rel="noopener">The prototype it was built from</a>`,
   }, `
 ${sec('Every screen', 'Follow a trip from request to confirmation', 'Choose a step to see its screen. Drag the phone to turn it.',
     `<div class="stagebox"><div>${phone(`{{rel:${s[5]?.file ?? ''}}}`, s[5]?.title ?? '', { w: 320, ry: -22, rx: 6 })}<p class="hint cap">${esc(s[5]?.caption ?? '')}</p></div><div class="film">${film}</div></div>`)}
