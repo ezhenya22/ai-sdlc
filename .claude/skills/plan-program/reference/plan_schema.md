@@ -34,6 +34,7 @@ Dates are `YYYY-MM-DD`, unquoted or quoted.
 | `time_zone` | yes (PR05) | IANA name: `America/Chicago`, `America/Los_Angeles`, `Asia/Kolkata`. Never CST or IST |
 | `working_hours` | yes (PR05) | Local `HH:MM-HH:MM`; nudges are timed to the start of it |
 | `working_days` | no | Default `[Mon, Tue, Wed, Thu, Fri]` |
+| `people` | no | Names that answer for this workstream in the documents' `confirm — <who>` lines, so the dashboard's Owner filter can file those confirms under it |
 | `holidays` | no | List of dates with no nudges |
 
 Typical workstreams: product, app engineering (one per team), platform / CloudOps, DevOps, SecOps, QA / UAT,

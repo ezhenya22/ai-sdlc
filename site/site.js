@@ -107,6 +107,11 @@
       'position:fixed;top:0;left:0;right:0;z-index:9999;display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:8px 14px;background:#001e60;color:#fff;font:15px system-ui;box-shadow:0 2px 8px rgba(0,0,0,.3)'));
   }));
 
+  // Documents: "Jump to story" goes to the story's heading; the choice stays shown until another is picked.
+  document.querySelectorAll('select[data-jump]').forEach((sel) => {
+    sel.addEventListener('change', () => { if (!sel.value) return; const h = document.getElementById(sel.value); if (h) { h.scrollIntoView({ block: 'start' }); history.replaceState(null, '', '#' + sel.value); } });
+  });
+
   // The app showcase: pick a step, the phone shows that screen.
   document.querySelectorAll('.stagebox').forEach((box) => {
     const img = box.querySelector('.ph-front img'), cap = box.querySelector('.cap');

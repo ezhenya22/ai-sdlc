@@ -153,6 +153,8 @@ svg text { font-family: var(--f-num); fill: var(--ink2); } svg .v { fill: var(--
 /* the label and the filter stay at the top of the list while it scrolls */
 .toc summary { position: sticky; top: 0; z-index: 2; background: var(--ground); margin: 0; padding: 2px 0 8px; } .toc .tochead { position: sticky; top: 26px; z-index: 1; background: var(--ground); padding-bottom: 2px; } .toc a:hover { color: var(--link); } .toc a.on { border-left-color: var(--c1); color: var(--ink); font-weight: 700; background: var(--panel2); }
 .toc input { width: 100%; font: inherit; padding: 6px 10px; border: 1px solid var(--line2); border-radius: 10px; background: var(--panel); color: var(--ink); margin-bottom: 10px; }
+.toc select[data-jump] { width: 100%; font: inherit; font-weight: 600; padding: 6px 10px; border: 1.5px solid var(--line2); border-radius: 10px; background: var(--panel); color: var(--ink); margin-bottom: 10px; cursor: pointer; }
+.toc select[data-jump]:focus-visible { outline: 3px solid var(--c1); outline-offset: 2px; }
 .meta { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0 22px; }
 article { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 30px 36px 40px; box-shadow: var(--sh-panel); min-width: 0; }
 article h2 { margin: 40px 0 10px; padding-top: 8px; border-top: 1px solid var(--line); } article h2:first-child { margin-top: 0; border: 0; padding: 0; }

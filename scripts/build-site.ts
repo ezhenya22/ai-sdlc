@@ -490,8 +490,11 @@ export function docs(d: Data, workflowsSource: string): { pages: Record<string, 
   for (const doc of rendered) {
     const toc = doc.toc.filter((t) => t.level <= 3).map((t) => `<a class="l${t.level}" href="#${t.id}" title="${esc(t.text)}">${t.text}</a>`).join('');
     const minutes = Math.max(1, Math.round(doc.words / 220));
+    // A document with stories as headings (the PRD) gets a "Jump to story" list under the contents filter (owner, 11 Dec).
+    const stories = doc.toc.filter((t) => /^ST-\d+$/.test(t.id));
+    const jump = stories.length ? `<select data-jump aria-label="Jump to story"><option value="">Jump to story…</option>${stories.map((t) => `<option value="${t.id}">${esc(t.text.replace(/<[^>]+>/g, ''))}</option>`).join('')}</select>` : '';
     pages[doc.out] = shell(d, doc.out, { kicker: `AI-SDLC · ${doc.kicker}`, title: esc(doc.title), tab: 'site/docs/index.html' },
-      `<div class="doc${doc.toc.length ? '' : ' solo'}">${doc.toc.length ? `<aside class="toc" aria-label="Contents"><details open><summary>Contents · ${doc.toc.length} sections</summary><div class="tochead"><input type="search" placeholder="Filter sections" aria-label="Filter sections"></div>${toc}</details></aside>` : ''}
+      `<div class="doc${doc.toc.length ? '' : ' solo'}">${doc.toc.length ? `<aside class="toc" aria-label="Contents"><details open><summary>Contents · ${doc.toc.length} sections</summary><div class="tochead"><input type="search" placeholder="Filter sections" aria-label="Filter sections">${jump}</div>${toc}</details></aside>` : ''}
 <article><div class="meta">${doc.meta.map(([k, v]) => `<span class="chip${k === 'Status' && /approved/.test(v) ? ' ok' : ''}">${esc(k)}: ${esc(v)}</span>`).join('')}<span class="chip">${minutes} min read</span>${doc.ids.length ? `<span class="chip">${doc.ids.length} linked IDs</span>` : ''}<a class="chip" href="${gh(doc.path)}">Source: ${esc(doc.path)}</a></div>
 <div class="inshort"><p class="kicker">${esc(docLabel(name(doc)))}</p><p class="doch">${doc.title}</p>${inShort(d, name(doc), doc.title)}</div>${doc.html}</article></div>`);
   }

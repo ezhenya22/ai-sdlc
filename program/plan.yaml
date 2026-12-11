@@ -13,6 +13,7 @@ workstreams:
   - id: WS-01
     name: Product
     owner: Product owner
+    people: [Eugene Tarasov]   # who answers for this workstream in the documents' confirm lines (the dashboard's Owner filter)
     time_zone: America/Los_Angeles
     working_hours: "18:00-23:00"
     working_days: [Mon, Tue, Wed, Thu, Fri, Sat, Sun]

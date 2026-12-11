@@ -513,7 +513,7 @@ def gantt_html(plan, res, today, horizon, gate_marks):
             seg = ' '.join(s for s, on in (('open', not fin), ('crit', bool(c))) if on)
             search = ' '.join(str(v) for v in (rid, n['title'], who, P.ws_label(ws, wid))).lower()
             full = f' title="{E(plain(n["title"]))}"' if P.short(n['title']) != n['title'] else ''
-            rows += (f'<details class="g-row{" done" if fin else ""}{c}" data-id="{E(rid)}" data-pre="{E(pre)}" data-seg="{seg}" '
+            rows += (f'<details class="g-row{" done" if fin else ""}{c}" data-id="{E(rid)}" data-pre="{E(pre)}" data-seg="{seg}" data-ws="{E(wid)}" '
                      f'data-s="{E(search)}"><summary aria-pressed="false"><div class="g-r"><div class="g-lab">{idc(rid, "lane")}'
                      f'<span class="g-t"{full}>{H(P.short(n["title"]))}</span></div>'
                      f'<div class="g-tr">{marks}<span class="g-l" style="--at:{at}">{label} · {E(who)}</span></div>'
@@ -667,6 +667,7 @@ code{font:.9em var(--f-mono);background:var(--chip-bg);padding:1px 4px;border-ra
 .site a{font-size:13.5px;font-weight:600;color:var(--ink2);text-decoration:none;padding:3px 11px;border:1px solid var(--line);border-radius:9px;background:var(--panel);transition:border-color .12s ease-out}
 .site a[aria-current="page"]{color:var(--ink);font-weight:700;border-color:var(--spark);border-bottom-width:3px;padding-bottom:1px;background:var(--panel2)}
 .site .hint{margin-left:auto;font:600 12.5px var(--f-num);color:var(--muted)}
+.ownf{display:inline-flex;align-items:center;gap:8px;margin-left:auto}.ownf select{font:600 14px var(--f-num);color:var(--ink);background:var(--panel);border:1.5px solid var(--line2);border-radius:999px;padding:5px 12px}.ownf select:focus-visible{outline:3px solid var(--c1);outline-offset:2px}html:not(.js) .ownf{display:none}
 .tabs{position:sticky;top:0;z-index:20;background:var(--ground);border-bottom:1px solid var(--line)}
 .tabs .in{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.3fr);gap:8px;padding-top:9px;padding-bottom:9px}
 .tabs a{position:relative;display:block;text-decoration:none;color:var(--ink);border:1.5px solid var(--line);border-radius:11px;padding:7px 12px 8px;background:var(--panel);min-width:0;transition:border-color .12s ease-out}
@@ -917,11 +918,12 @@ if(j>=0){e.preventDefault();go(ids[j],true);}else if(e.key===' '){e.preventDefau
 show(cur());
 /* Lists: one function per list. It applies the search box, the Open / Critical switch and the row cap together, and
    the count reads "showing N of M" at rest and "filtered: N of M" when narrowed. A filter lifts the cap. */
+var OWN='',APPLY=[];
 function wire(box,rows,after){var bar=box.id?document.querySelector('.fbar[data-for="'+box.id+'"]'):null,cap=+box.getAttribute('data-cap')||0,
 more=box.querySelector('.more'),inp=bar&&bar.querySelector('input'),count=bar&&bar.querySelector('.count'),
 segs=bar?bar.querySelectorAll('.seg.f button'):[],none=box.id?document.getElementById(box.id+'-none'):null,seg='',all=false;
-function apply(){var q=inp?inp.value.trim().toLowerCase():'',f=!!(q||seg),n=0,m=0;
-rows.forEach(function(r){var ok=(!seg||(' '+(r.getAttribute('data-seg')||'')+' ').indexOf(' '+seg+' ')>=0)&&(!q||(r.getAttribute('data-s')||'').indexOf(q)>=0);
+function apply(){var q=inp?inp.value.trim().toLowerCase():'',f=!!(q||seg||OWN),n=0,m=0;
+rows.forEach(function(r){var ok=(!seg||(' '+(r.getAttribute('data-seg')||'')+' ').indexOf(' '+seg+' ')>=0)&&(!q||(r.getAttribute('data-s')||'').indexOf(q)>=0)&&(!OWN||!r.hasAttribute('data-ws')||r.getAttribute('data-ws')===OWN);
 if(ok)m++;var on=ok&&(f||all||!cap||m<=cap);r.hidden=!on;if(on)n++;});
 if(count){count.textContent=(f?'filtered: ':'showing ')+n+' of '+rows.length;count.classList.toggle('on',f);}
 if(more){more.hidden=f||rows.length<=cap;more.textContent=all?'show first '+cap:'show all '+rows.length;more.setAttribute('aria-expanded',String(all));}
@@ -931,7 +933,7 @@ if(inp)inp.addEventListener('input',apply);
 each(segs,function(b){b.addEventListener('click',function(){var s=b.getAttribute('data-seg');seg=s===seg?'':s;apply();});});
 if(bar&&bar.querySelector('.reset'))bar.querySelector('.reset').addEventListener('click',function(){if(inp)inp.value='';seg='';apply();});
 if(more)more.addEventListener('click',function(){all=!all;apply();});
-apply();}
+APPLY.push(apply);apply();}
 each(document.querySelectorAll('.list'),function(box){wire(box,Array.prototype.filter.call(box.children,function(c){return c.classList.contains('row');}));});
 /* The Gantt. Zoom sets one value (--ppd, pixels per day) and keeps the middle of the view in place. The dependency
    links are one SVG layer as large as the scrolled content: a curve from the end of each predecessor's bar to the
@@ -1008,6 +1010,13 @@ window.addEventListener('beforeprint',function(){keepP=G.style.getPropertyValue(
 G.style.setProperty('--ppd',Math.max(3,(960-num('--lw')-num('--sw')-num('--tail'))/days).toFixed(3));gates();draw();});
 window.addEventListener('afterprint',function(){root.classList.remove('printing');if(keepP!==null)G.style.setProperty('--ppd',keepP);gates();sched();});
 })();}
+/* Owner: one workstream at a time across every list that has rows. A confirm group or a timeline lane with nothing
+   left is hidden; Everyone brings all back. The pick leaves the select, so the keys 1 to 5 keep switching views. */
+var OS=document.getElementById('ownf');
+if(OS){var own=function(v){OWN=v;APPLY.forEach(function(f){f();});
+each(document.querySelectorAll('.grp,.g-grp'),function(g){var k=0;each(g.querySelectorAll('.row,.g-row'),function(x){if(!x.hidden)k++;});g.hidden=!!OWN&&k===0;});};
+OS.addEventListener('change',function(){own(OS.value);OS.blur();});
+if(OS.value)own(OS.value);}
 })();""".replace('__IDS__', json.dumps(VIEW_IDS))
 
 
@@ -1047,6 +1056,26 @@ def who_short(who):
     """Who owes an answer, as a group heading: the text before " (", first letter upper case."""
     w = str(who or '').split(' (')[0].strip() or 'Nobody named'
     return w[0].upper() + w[1:]
+
+
+def ws_of(n):
+    """The workstream a row belongs to, for the Owner filter: a milestone's own workstream, a dependency's owing side."""
+    return str((n.get('workstream') if n['kind'] == 'MS' else n.get('from')) or '')
+
+
+def ws_for_who(ws, who):
+    """The workstream that answers for a confirm line's "who", for the Owner filter: the workstream whose owner role is
+    that text, or whose optional `people` list names it, or whose name holds its last word ("The panel" -> "Interview
+    panel"). '' when none does: the row then shows only under Everyone."""
+    w = who_short(who).lower()
+    for wid, x in ws.items():
+        if w == str(x.get('owner') or '').lower() or w in [str(p).lower() for p in (x.get('people') or [])]:
+            return wid
+    last = w.split()[-1] if w.split() else ''
+    for wid, x in ws.items():
+        if last and last in str(x.get('name') or '').lower().split():
+            return wid
+    return ''
 
 
 def cut(text, limit):
@@ -1236,7 +1265,7 @@ def render(plan, text, plan_rel, res, today, gates, confirms, metrics, prev, rea
         else:
             when = 'no date'
         att_rows.append(row(f'{idc(a["id"])}<span>{chip(cat[a["category"]][1], cat[a["category"]][0])}</span>{nm(n["title"], 46)}'
-                            f'<span class="w">{E(who)}</span><span class="w">{when}</span>', nfold(n)))
+                            f'<span class="w">{E(who)}</span><span class="w">{when}</span>', nfold(n), f'data-ws="{E(ws_of(n))}"'))
     dep_nodes = sorted((n for n in nodes.values() if n['kind'] == 'DEP'), key=lambda n: (n['pd'] or dt.date.max, n['id']))
     dep_rows = []
     for n in dep_nodes:
@@ -1248,7 +1277,7 @@ def render(plan, text, plan_rel, res, today, gates, confirms, metrics, prev, rea
         chips = st_chip + (chip('critical', 'crit') if n['id'] in crit else '')
         dep_rows.append(row(f'{idc(n["id"])}{nm(n["title"])}<span class="w">{E(P.ws_short(ws, n["from"]))} → {E(P.ws_short(ws, n["owed_to"]))}</span>'
                             f'<span class="w">{D(n["pd"]) or "no date"}</span><span class="cs">{chips}</span>',
-                            nfold(n), f'data-seg="{seg}" data-s="{E(search)}"', lanes.get(n['from'], '')))
+                            nfold(n), f'data-seg="{seg}" data-s="{E(search)}" data-ws="{E(ws_of(n))}"', lanes.get(n['from'], '')))
     agenda = []
     for n in sorted(nodes.values(), key=lambda n: n['id']):
         evs = []
@@ -1261,11 +1290,12 @@ def render(plan, text, plan_rel, res, today, gates, confirms, metrics, prev, rea
                 evs.append((n['promise'], n, 'promised'))
         agenda += [e for e in evs if today <= e[0] <= horizon]
     agenda += [(pc['date'], nodes[pc['id']], 'answer due') for pc in plan_confirms if pc['date'] and today <= pc['date'] <= horizon]
-    agenda_rows = [row(f'<span class="w"><b>{D(d)}</b></span>{idc(n["id"])}{nm(n["title"], 46)}<span class="w">{E(k)}</span>', nfold(n))
+    agenda_rows = [row(f'<span class="w"><b>{D(d)}</b></span>{idc(n["id"])}{nm(n["title"], 46)}<span class="w">{E(k)}</span>', nfold(n),
+                       f'data-ws="{E(ws_of(n))}"')
                    for d, n, k in sorted(agenda, key=lambda e: (e[0], e[1]['id'], e[2]))]
     blk_rows = [row(f'{idc(b["id"])}{nm(nodes[b["id"]]["title"])}<span class="w">{H(P.short(nodes[b["by"]]["title"]))}</span>'
                     f'<span class="cs">{chip(E(b["why"]), "gap")}</span>',
-                    fold([('Waits', H(b['text']))])) for b in blk]
+                    fold([('Waits', H(b['text']))]), f'data-ws="{E(ws_of(nodes[b["id"]]))}"') for b in blk]
     if dep_nodes:
         deps_body = ('<div class="fbar" data-for="deps"><input type="search" placeholder="Filter dependencies" aria-label="Filter dependencies">'
                      '<div class="seg f" role="group" aria-label="Show"><button type="button" data-seg="open" aria-pressed="false">Open</button>'
@@ -1330,13 +1360,15 @@ def render(plan, text, plan_rel, res, today, gates, confirms, metrics, prev, rea
         conf_all.append((c['date'], 0, c['file'], c['line'], c['who'],
                          row(f'<span>{chip(D(c["date"]), "gap" if c["date"] < today else "warn")}</span><span class="t">{H(q)}</span><span>{src}</span>',
                              fold([('Asked', H(c['text'])), ('Who', E(c['who'])),
-                                   ('Source', f'<code>docs/{E(app)}/{E(c["file"])}:{c["line"]}</code>')]))))
+                                   ('Source', f'<code>docs/{E(app)}/{E(c["file"])}:{c["line"]}</code>')]),
+                             f'data-ws="{E(ws_for_who(ws, c["who"]))}"')))
     for pc in plan_confirms:
         over = bool(pc['date'] and pc['date'] < today)
         conf_all.append((pc['date'] or dt.date.max, 1, pc['id'], 0, pc['who'],
                          row(f'<span>{chip(D(pc["date"]), "gap" if over else "warn")}</span><span class="t">{H(P.short(pc["title"], QUESTION_LIMIT))}</span>'
                              f'<span>{idc(pc["id"])}</span>',
-                             nfold(nodes[pc['id']], [('Who', E(pc['who'])), ('Source', f'the plan, {plan_code}')]))))
+                             nfold(nodes[pc['id']], [('Who', E(pc['who'])), ('Source', f'the plan, {plan_code}')]),
+                             f'data-ws="{E(ws_of(nodes[pc["id"]]))}"')))
     conf_all.sort(key=lambda c: c[:4])               # oldest date first, so overdue comes first
     groups = {}
     for c in conf_all:
@@ -1453,6 +1485,11 @@ def render(plan, text, plan_rel, res, today, gates, confirms, metrics, prev, rea
     site_html = ''.join(f'<a href="{SITE}/{href}">{E(name)}</a>' if href else f'<a href="index.html" aria-current="page">{E(name)}</a>'
                         for href, name in SITE_PAGES)
     asof = f'As of {today.day} {today:%b} {today.year}'
+    # The Owner filter: one pick narrows every list in the Eng lead, Owner and Timeline views to one workstream.
+    owner_html_sel = ('<label class="ownf" title="Shows only what one workstream owes, in the Eng lead, Owner and Timeline views">'
+                      '<span class="navk">Owner</span><select id="ownf"><option value="">Everyone</option>'
+                      + ''.join(f'<option value="{E(wid)}">{E(str(w.get("owner") or wid))} · {E(P.short_name(w.get("name") or wid))}</option>'
+                                for wid, w in ws.items()) + '</select></label>')
     lede = (f'{plan.get("product")}. Every number is computed from the plan and its records.' if records_read else
             f'{plan.get("product")}. Computed from the plan alone: gate records not read.')
     title = f'{plan.get("program") or "Program"} dashboard'
@@ -1465,7 +1502,7 @@ def render(plan, text, plan_rel, res, today, gates, confirms, metrics, prev, rea
 <h1>{E(str(plan.get("program")))}</h1><p class="lede">{E(lede)}</p>
 <div class="kpis">{kpi_html}</div>
 </div></header>
-<nav class="site" aria-label="Site pages"><div class="in"><span class="navk">Site</span>{site_html}<span class="hint">Keys 1 to 5 switch views</span></div></nav>
+<nav class="site" aria-label="Site pages"><div class="in"><span class="navk">Site</span>{site_html}{owner_html_sel}<span class="hint">Keys 1 to 5 switch views</span></div></nav>
 <nav class="tabs" aria-label="Dashboard views"><div class="in" role="tablist">{tab_html}</div></nav>
 <main>{sect_html}
 <div class="key"><span class="navk">Chips</span><span class="chip ok">done · on track</span><span class="chip warn">due soon · at risk</span><span class="chip gap">late · gap</span><span class="chip proposed">proposed</span><span class="chip soon">not started</span><span class="chip crit">critical</span><span class="muted">Click a row to open it.</span></div>

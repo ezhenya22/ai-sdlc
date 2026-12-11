@@ -288,6 +288,34 @@ def dashboard_seed_content():
 
 
 @test
+def dashboard_2026_12_11_owner_filter():
+    """2026-12-11 (owner: "add them"): one Owner select lists Everyone plus every workstream (owner role · name); every
+    row in the Eng lead, Owner and Timeline lists carries the workstream it belongs to (a milestone's own, a
+    dependency's owing side, a confirm's answering one or '' when no workstream answers for it), and the script filters
+    on it together with the search box and the Open / Critical switch."""
+    tmp = tempfile.mkdtemp()
+    out = os.path.join(tmp, 'index.html')
+    assert build(SEED, out, '--previous', os.path.join(EX, 'wave2-previous-snapshot.json'), '--save-snapshot', 'none') == 0
+    h = open(out, encoding='utf-8').read()
+    plan = load(SEED)
+    opts = re.findall(r'<option value="([^"]*)">([^<]*)</option>', h[h.index('id="ownf"'):h.index('</select>')])
+    assert opts[0] == ('', 'Everyone') and [v for v, _ in opts[1:]] == [w['id'] for w in plan['workstreams']], opts
+    known = {w['id'] for w in plan['workstreams']} | {''}
+    for view in ('v-eng', 'v-owner', 'v-timeline'):
+        part = h[h.index(f'id="{view}"'):]
+        part = part[:part.index('</section>')]
+        if view == 'v-owner':                          # gates and change requests belong to no workstream: they stay
+            part = part[part.index('Open confirms'):]
+        tags = re.findall(r'<details class="(?:row|g-row)[^"]*"[^>]*>', part)
+        assert tags and all('data-ws="' in t for t in tags), f'{view}: a row without data-ws'
+        assert {re.search(r'data-ws="([^"]*)"', t).group(1) for t in tags} <= known, view
+    js = h[h.rindex('<script>'):]
+    assert "(!OWN||!r.hasAttribute('data-ws')||r.getAttribute('data-ws')===OWN)" in js and 'APPLY.push(apply)' in js
+    ws = {'WS-01': {'owner': 'Product owner', 'name': 'Product', 'people': ['Pat Doe']}, 'WS-05': {'owner': 'Panel lead', 'name': 'Interview panel'}}
+    assert [B.ws_for_who(ws, w) for w in ('Pat Doe', 'Panel lead (by 2026-12-04)', 'The panel', 'Enablement lead')] == ['WS-01', 'WS-05', 'WS-05', '']
+
+
+@test
 def dashboard_snapshot_diff_and_determinism():
     tmp = tempfile.mkdtemp()
     a, b, snap = (os.path.join(tmp, f) for f in ('a.html', 'b.html', 'snap.json'))
